@@ -149,6 +149,21 @@ export const dynamicRoutes = [
         meta: { title: '调度日志', activeMenu: '/monitor/job' }
       }
     ]
+  },
+  {
+    // 编码规则设计器：后端菜单未下发设计器页面，这里注册隐藏路由供列表跳转
+    path: '/system/number-rule-designer',
+    component: Layout,
+    hidden: true,
+    permissions: ['system:number:list'],
+    children: [
+      {
+        path: '',
+        component: () => import('@/views/system/number/rule/designer.vue'),
+        name: 'NumberRuleDesigner',
+        meta: { title: '编码规则设计器', activeMenu: '/system/number-rule', noCache: true }
+      }
+    ]
   }
 ]
 
