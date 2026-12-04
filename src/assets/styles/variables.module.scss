@@ -1,0 +1,331 @@
+// base color
+$blue: #324157;
+$light-blue: #333c46;
+$red: #C03639;
+$pink: #E65D6E;
+$green: #30B08F;
+$tiffany: #4AB7BD;
+$yellow: #FEC171;
+$panGreen: #30B08F;
+
+// 默认主题变量
+$menuText: rgba(255, 255, 255, .66);
+$menuActiveText: #2878A8;
+$menuBg: #172B40;
+$menuHover: rgba(255, 255, 255, .06);
+
+// 浅色主题theme-light
+$menuLightBg: #ffffff;
+$menuLightHover: #f0f1f5;
+$menuLightText: #303133;
+$menuLightActiveText: #2878A8;
+
+// 基础变量
+$base-sidebar-width: 224px;
+$sideBarWidth: 224px;
+
+// 菜单暗色变量
+$base-menu-color: rgba(255,255,255,.65);
+$base-menu-color-active: #ffffff;
+$base-menu-background: #172B40;
+$base-sub-menu-background: #141824;
+$base-sub-menu-hover: rgba(255,255,255,.06);
+
+// 组件变量
+$--color-primary: #409EFF;
+$--color-success: #67C23A;
+$--color-warning: #E6A23C;
+$--color-danger: #F56C6C;
+$--color-info: #909399;
+
+:export {
+  menuText: $menuText;
+  menuActiveText: $menuActiveText;
+  menuBg: $menuBg;
+  menuHover: $menuHover;
+  menuLightBg: $menuLightBg;
+  menuLightHover: $menuLightHover;
+  menuLightText: $menuLightText;
+  menuLightActiveText: $menuLightActiveText;
+  sideBarWidth: $sideBarWidth;
+  // 导出基础颜色
+  blue: $blue;
+  lightBlue: $light-blue;
+  red: $red;
+  pink: $pink;
+  green: $green;
+  tiffany: $tiffany;
+  yellow: $yellow;
+  panGreen: $panGreen;
+  // 导出组件颜色
+  colorPrimary: $--color-primary;
+  colorSuccess: $--color-success;
+  colorWarning: $--color-warning;
+  colorDanger: $--color-danger;
+  colorInfo: $--color-info;
+}
+
+// CSS变量定义
+// 说明：本文件由 SFC 注入，加载顺序晚于 index.scss，因此这里只声明布局自用的语义变量；
+// --el-* 一律交给 element-overrides.scss 统一管理，避免两处 html.dark 相互覆盖。
+:root {
+  /* 亮色模式变量 */
+  --sidebar-bg: #{$menuBg};
+  --sidebar-text: #{$menuText};
+  --sidebar-logo-text: #ffffff;
+  --menu-hover: #{$menuHover};
+  --menu-active-text: #{$menuActiveText};
+
+  --navbar-bg: var(--erp-surface);
+  --navbar-text: var(--erp-text-1);
+  --navbar-hover: var(--erp-surface-2);
+
+  --tags-bg: var(--erp-page-bg);
+  --tags-item-bg: var(--erp-surface);
+  --tags-item-border: var(--erp-border);
+  --tags-item-text: var(--erp-text-2);
+  --tags-item-hover: var(--erp-surface-3);
+  --tags-close-hover: var(--erp-text-1);
+
+  /* splitpanes default-theme 变量 */
+  --splitpanes-default-bg: var(--erp-surface);
+}
+
+// 暗黑模式变量
+html.dark {
+  /* 侧边栏：比页面底更暗一档，形成“结构深、内容亮”的层次 */
+  --sidebar-bg: #0B1219;
+  --sidebar-text: var(--erp-text-2);
+  --sidebar-logo-text: var(--erp-text-1);
+  --menu-hover: rgba(255, 255, 255, .07);
+  --menu-active-text: var(--erp-accent);
+
+  /* 顶部导航栏 */
+  --navbar-bg: var(--erp-surface);
+  --navbar-text: var(--erp-text-1);
+  --navbar-hover: var(--erp-surface-2);
+
+  /* 标签栏 */
+  --tags-bg: var(--erp-page-bg);
+  --tags-item-bg: var(--erp-surface);
+  --tags-item-border: var(--erp-border);
+  --tags-item-text: var(--erp-text-2);
+  --tags-item-hover: var(--erp-surface-3);
+  --tags-close-hover: var(--erp-text-1);
+  /* 卡片模式激活页签 */
+  --tags-card-active-bg: color-mix(in srgb, var(--el-color-primary) 22%, var(--erp-surface) 78%);
+  --tags-card-active-border: var(--tags-card-active-bg);
+
+  /* primary 浅底 */
+  --primary-bg: var(--erp-info-bg);
+
+  /* splitpanes 组件暗黑模式变量 */
+  --splitpanes-bg: var(--erp-surface);
+  --splitpanes-border: var(--erp-border);
+  --splitpanes-splitter-bg: var(--erp-surface-2);
+  --splitpanes-splitter-hover-bg: var(--erp-surface-3);
+
+  /* blockquote 暗黑模式变量 */
+  --blockquote-bg: var(--erp-surface-2);
+  --blockquote-border: var(--erp-border);
+  --blockquote-text: var(--erp-text-2);
+
+  /* Cron 时间表达式 模式变量 */
+  --cron-border: var(--erp-border);
+
+  /* splitpanes default-theme 暗黑模式变量 */
+  --splitpanes-default-bg: var(--erp-surface);
+
+  /* 侧边栏菜单覆盖 */
+  .sidebar-container {
+    .el-menu-item:not(.is-active), .menu-title {
+      color: var(--erp-text-2);
+    }
+    & .el-menu .theme-dark .nest-menu .el-sub-menu > .el-sub-menu__title,
+    & .el-menu .theme-dark .el-sub-menu .el-menu-item,
+    & .theme-dark .nest-menu .el-sub-menu > .el-sub-menu__title,
+    & .theme-dark .el-sub-menu .el-menu-item {
+      background-color: transparent !important;
+
+      &:hover {
+        background-color: var(--menu-hover) !important;
+      }
+    }
+    &.theme-light {
+      border-right: none !important;
+      .el-menu-item,
+      .el-sub-menu__title {
+        color: var(--sidebar-text) !important;
+      }
+      .el-menu-item:not(.is-active):hover,
+      .submenu-title-noDropdown:hover,
+      .el-sub-menu__title:hover {
+        background-color: var(--erp-surface-2) !important;
+      }
+      .el-menu .nest-menu .el-sub-menu>.el-sub-menu__title,
+      .el-menu .el-sub-menu .el-menu-item,
+      .nest-menu .el-sub-menu>.el-sub-menu__title,
+      .el-sub-menu .el-menu-item {
+        background-color: transparent !important;
+        &:hover {
+          background-color: var(--menu-hover) !important;
+        }
+      }
+    }
+  }
+
+  .topmenu-container {
+    .el-menu-item,
+    .el-sub-menu .el-sub-menu__title {
+      color: var(--erp-text-2) !important;
+    }
+  }
+
+  .topbar-menu.el-menu--horizontal > .el-sub-menu .el-sub-menu__title{
+    color: var(--erp-text-2) !important;
+  }
+
+  /* 顶部栏栏菜单覆盖 */
+  .el-menu--horizontal {
+    .el-menu-item, .el-sub-menu {
+      &:not(.is-disabled) {
+        &:hover,
+        &:focus {
+          background-color: var(--navbar-hover) !important;
+          .el-sub-menu__title {
+            background-color: var(--navbar-hover) !important;
+          }
+        }
+      }
+    }
+  }
+
+  /* 页签样式覆盖 */
+  .navbar {
+    box-shadow: 0 1px 0 var(--erp-border);
+  }
+  .tags-view-container {
+    &.tags-view-container--chrome {
+      --chrome-strip-bg: var(--erp-page-bg);
+      --chrome-strip-border: var(--erp-border);
+      --chrome-tab-active-bg: color-mix(in srgb, var(--el-color-primary) 22%, var(--erp-surface) 78%);
+      --chrome-tab-text: var(--erp-text-2);
+      --chrome-tab-text-active: var(--el-color-primary);
+      .tags-view-wrapper .tags-view-item:not(.active) + .tags-view-item:not(.active) {
+        border-left-color: var(--erp-border);
+      }
+      .tags-view-wrapper .tags-view-item {
+        &:hover:not(.active) {
+          background: var(--erp-surface-3) !important;
+          color: var(--erp-text-1);
+        }
+        &.active {
+          box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+        }
+      }
+    }
+    &:not(.tags-view-container--chrome) .tags-view-wrapper .tags-view-item.active {
+      background-color: var(--tags-card-active-bg) !important;
+      border-color: var(--tags-card-active-border) !important;
+      color: var(--current-color, var(--erp-accent)) !important;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+
+      &::before {
+        background: var(--current-color, var(--erp-accent)) !important;
+      }
+    }
+  }
+
+  /* 树侧栏与 el-tree 的高亮由 TreePanel 组件自身的 tokens 控制，此处不再重复覆盖，避免层次丢失 */
+
+  /* 按钮样式覆盖 */
+  .el-button--primary.is-plain {
+    background-color: var(--primary-bg);
+    border: 1px solid var(--erp-accent);
+    color: var(--erp-accent);
+
+    &:hover {
+      background-color: var(--el-button-hover-bg-color);
+      border-color: var(--el-button-hover-border-color);
+      color: var(--el-button-hover-text-color);
+    }
+
+    &.is-disabled {
+      background-color: var(--primary-bg);
+      border-color: var(--erp-info-border);
+      color: var(--erp-text-4);
+      opacity: 0.5;
+    }
+  }
+
+  /* primary tag 样式覆盖 */
+  .el-tag--primary {
+    background-color: var(--primary-bg);
+    border: 1px solid var(--erp-info-border);
+    color: var(--erp-accent);
+  }
+
+  /* 下拉菜单样式覆盖 */
+  .el-dropdown-menu__item:not(.is-disabled):focus, .el-dropdown-menu__item:not(.is-disabled):hover{
+    background-color: var(--erp-surface-2) !important;
+  }
+
+  /* blockquote样式覆盖 */
+  blockquote {
+    background-color: var(--blockquote-bg) !important;
+    border-left-color: var(--blockquote-border) !important;
+    color: var(--blockquote-text) !important;
+  }
+  
+  /* 时间表达式标题样式覆盖 */
+  .popup-result .title {
+    background: var(--erp-surface-3);
+  }
+
+  /* 底部版权样式覆盖 */
+  .copyright {
+    background-color: var(--erp-page-bg) !important;
+    color: var(--erp-text-3) !important;
+    border-top: 1px solid var(--erp-border-light) !important;
+  }
+
+  /* 详情抽屉 / 详情卡片 / 代码块：由 ruoyi.scss 统一用 --erp-* 处理，此处不再重复覆盖 */
+
+  /* 字典详情抽屉变量 */
+  --dict-drawer-title-color: var(--erp-text-1);
+  --dict-drawer-subtext-color: var(--erp-text-2);
+  --dict-drawer-card-bg: var(--erp-surface-2);
+  --dict-drawer-border-color: var(--erp-border);
+  --dict-drawer-cell-divider: var(--erp-border-light);
+
+  /* 通知公告详情抽屉变量 */
+  --notice-title-color: var(--erp-text-1);
+  --notice-meta-color: var(--erp-text-2);
+  --notice-meta-icon-color: var(--erp-text-3);
+  --notice-border-color: var(--erp-border);
+  --notice-body-bg: var(--erp-surface);
+  --notice-body-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --notice-content-color: var(--erp-text-1);
+  --notice-drawer-body-bg: var(--erp-surface);
+  --notice-divider-gradient: linear-gradient(to right, transparent, var(--erp-border), transparent);
+  --notice-divider-dot-color: var(--erp-border-strong);
+  --notice-blockquote-bg: var(--erp-surface-2);
+  --notice-blockquote-border: var(--erp-border);
+  --notice-table-border: var(--erp-border);
+  --notice-table-header-bg: var(--erp-surface-2);
+  --notice-tag-notify-bg: rgba(217, 119, 6, 0.15);
+  --notice-tag-notify-color: #f6ad55;
+  --notice-tag-announce-bg: rgba(56, 161, 105, 0.15);
+  --notice-tag-announce-color: #68d391;
+}
+
+.notice-detail-drawer {
+  .notice-content {
+    color: var(--erp-text-1) !important;
+    * { color: var(--erp-text-1) !important; }
+    h1~h6, strong, b { color: var(--erp-heading) !important; }
+    a, a * { color: var(--erp-accent) !important; }
+    blockquote, blockquote * { color: var(--erp-text-2) !important; }
+  }
+}
+

@@ -1,0 +1,459 @@
+@use "sass:color";
+@use "./tokens.scss" as t;
+
+// =============================================================
+// element-overrides.scss
+// 只做 Element Plus 组件层覆盖，不写业务选择器
+// 加载顺序必须在 element-plus 自带样式之后
+// =============================================================
+
+$primary: t.$accent-600;
+
+// ---------- 1. 全局 CSS 变量 ----------
+:root {
+  // 交互主色（不是深蓝！深蓝只用于按钮与结构，见下方按钮覆盖）
+  --el-color-primary: #{$primary};
+  --el-color-primary-light-3: #{color.mix(#ffffff, $primary, 30%)};
+  --el-color-primary-light-5: #{color.mix(#ffffff, $primary, 50%)};
+  --el-color-primary-light-7: #{color.mix(#ffffff, $primary, 70%)};
+  --el-color-primary-light-8: #{color.mix(#ffffff, $primary, 80%)};
+  --el-color-primary-light-9: #{color.mix(#ffffff, $primary, 90%)};
+  --el-color-primary-dark-2: #{color.mix(#000000, $primary, 20%)};
+
+  --el-color-success: #{t.$success};
+  --el-color-warning: #{t.$warning};
+  --el-color-danger:  #{t.$danger};
+  --el-color-error:   #{t.$danger};
+  --el-color-info:    #{t.$text-3};
+  --el-color-success-light-9: #{t.$success-bg};
+  --el-color-warning-light-9: #{t.$warning-bg};
+  --el-color-danger-light-9:  #{t.$danger-bg};
+  --el-color-info-light-9:    #{t.$info-bg};
+  --el-color-success-light-8: #{t.$success-border};
+  --el-color-warning-light-8: #{t.$warning-border};
+  --el-color-danger-light-8:  #{t.$danger-border};
+  --el-color-info-light-8:    #{t.$info-border};
+
+  // 文字
+  --el-text-color-primary:   #{t.$text-1};
+  --el-text-color-regular:   #{t.$text-2};
+  --el-text-color-secondary: #{t.$text-3};
+  --el-text-color-placeholder: #{t.$text-4};
+  --el-text-color-disabled:  #{t.$text-4};
+
+  // 边框 / 填充
+  --el-border-color:         #{t.$border};
+  --el-border-color-light:   #{t.$border-light};
+  --el-border-color-lighter: #{t.$border-light};
+  --el-border-color-extra-light: #{t.$surface-3};
+  --el-fill-color:           #{t.$surface-3};
+  --el-fill-color-light:     #{t.$surface-2};
+  --el-fill-color-lighter:   #{t.$surface-2};
+  --el-fill-color-blank:     #{t.$surface};
+
+  --el-bg-color:        #{t.$surface};
+  --el-bg-color-page:   #{t.$page-bg};
+  --el-bg-color-overlay: #{t.$surface};
+
+  // 形状 —— 统一小圆角，消灭胶囊
+  --el-border-radius-base:  #{t.$radius};
+  --el-border-radius-small: #{t.$radius-sm};
+  --el-border-radius-round: #{t.$radius};   // round 按钮不再变胶囊
+  --el-border-radius-circle: 50%;
+
+  // 字号与控件高度
+  --el-font-size-base: #{t.$font-base};
+  --el-font-size-small: #{t.$font-sm};
+  --el-font-size-extra-small: #{t.$font-xs};
+  --el-component-size: #{t.$h-control};
+  --el-component-size-large: 36px;
+  --el-component-size-small: #{t.$h-compact};
+
+  --el-box-shadow-light: 0 4px 14px rgba(19, 36, 52, .08);
+  --el-box-shadow: 0 8px 24px rgba(19, 36, 52, .12);
+}
+
+// ---------- 2. 按钮 ----------
+.el-button {
+  border-radius: t.$radius;
+  font-weight: 400;
+  letter-spacing: .3px;
+
+  &.is-round { border-radius: t.$radius; }
+}
+
+// 主按钮：工业深蓝（与链接/focus 用的 primary 区分开）
+.el-button--primary {
+  --el-button-bg-color: #{t.$brand-800};
+  --el-button-border-color: #{t.$brand-800};
+  --el-button-hover-bg-color: #{t.$brand-700};
+  --el-button-hover-border-color: #{t.$brand-700};
+  --el-button-active-bg-color: #{t.$brand-600};
+  --el-button-active-border-color: #{t.$brand-600};
+  --el-button-disabled-bg-color: #{color.mix(#ffffff, t.$brand-800, 45%)};
+  --el-button-disabled-border-color: #{color.mix(#ffffff, t.$brand-800, 45%)};
+  font-weight: 500;
+}
+
+.el-button--small { height: t.$h-compact; padding: 0 11px; font-size: t.$font-sm; }
+.el-button--large { height: 36px; }
+
+// ---------- 3. 输入框 / 选择器 / 日期 ----------
+.el-input__wrapper,
+.el-textarea__inner {
+  border-radius: t.$radius;
+  box-shadow: 0 0 0 1px t.$border inset;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+
+.el-input__wrapper:hover,
+.el-textarea__inner:hover { box-shadow: 0 0 0 1px t.$border-strong inset; }
+
+.el-input__wrapper.is-focus,
+.el-input__wrapper:focus-within,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px t.$accent-600 inset, 0 0 0 2px rgba(40, 120, 168, .12);
+}
+
+.el-input__inner::placeholder { color: t.$text-4; }
+
+// Element Plus 2.2+ 的 Select 使用独立 wrapper
+.el-select .el-select__wrapper {
+  border-radius: t.$radius;
+  box-shadow: 0 0 0 1px t.$border inset;
+  // EP 在 wrapper 上硬编码 14px/small12px，这里改为全局字号变量
+  font-size: t.$font-base;
+
+  &:hover { box-shadow: 0 0 0 1px t.$border-strong inset; }
+  &.is-focused { box-shadow: 0 0 0 1px t.$accent-600 inset, 0 0 0 2px rgba(40, 120, 168, .12); }
+}
+
+// EP 内部把下拉框字号写死为 14px，这里改回全局字号变量
+.el-select {
+  --el-select-input-font-size: #{t.$font-base};
+  font-size: t.$font-base;
+}
+
+.el-select-dropdown__item { font-size: t.$font-sm; }
+.el-popper.is-light { border-radius: t.$radius-card; }
+
+.el-date-editor .el-range-input { font-size: t.$font-sm; }
+
+// ---------- 4. 表单 ----------
+.el-form-item { margin-bottom: 12px; }
+.el-form-item__label {
+  font-size: t.$font-sm;
+  color: t.$text-2;
+  padding-right: 12px;
+}
+.el-form-item__error { font-size: t.$font-xs; }
+.el-radio, .el-checkbox { font-size: t.$font-sm; }
+.el-checkbox__inner, .el-radio__inner { border-radius: t.$radius-sm; }
+
+// ---------- 5. 表格 ----------
+.el-table {
+  // 底色显式指向主题面，fixed 列遮罩与面板同色
+  --el-table-bg-color: var(--erp-surface);
+  --el-table-tr-bg-color: var(--erp-surface);
+  --el-table-expanded-cell-bg-color: var(--erp-surface);
+  --el-table-border-color: var(--erp-border-light);
+  --el-table-header-bg-color: var(--erp-surface-2);
+  --el-table-header-text-color: var(--erp-text-2);
+  --el-table-text-color: var(--erp-text-1);
+  --el-table-row-hover-bg-color: var(--erp-row-hover);
+  font-size: t.$font-sm;
+
+  th.el-table__cell {
+    height: t.$header-height;
+    font-weight: 600;
+    font-size: t.$font-sm;
+    letter-spacing: .3px;
+    padding: 0;
+  }
+
+  td.el-table__cell {
+    height: t.$row-height;
+    padding: 0;
+  }
+
+  .cell { padding: 0 8px; line-height: 1.5; }
+
+  // 空数据与 loading 区
+  .el-table__empty-block { min-height: 180px; }
+  .el-table__empty-text { color: t.$text-3; font-size: t.$font-sm; }
+}
+
+// 卡片与表格同面：element dark 把 el-card 指向 --el-bg-color-overlay（surface-2），
+// 会让卡片内的表格显得比卡片更暗；选择器需压过 element 的 html.dark .el-card
+html.dark .el-card.el-card { --el-card-bg-color: var(--erp-surface); }
+
+// 数字列右对齐（配合 DataTable 的 type: number / money）
+.el-table .is-right { text-align: right; }
+.el-table .cell.is-numeric { font-variant-numeric: tabular-nums; }
+
+// ---------- 6. 弹窗 ----------
+.el-dialog {
+  border-radius: t.$radius-card;
+  padding: 0;
+  border: 1px solid t.$border;
+  box-shadow: 0 12px 32px rgba(19, 36, 52, .18);
+
+  .el-dialog__header {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    margin: 0;
+    padding: 0 16px;
+    border-bottom: 1px solid t.$border;
+  }
+
+  .el-dialog__title {
+    font-size: calc(var(--erp-font-base) + 1.5px);
+    font-weight: 600;
+    color: var(--erp-heading);
+  }
+
+  .el-dialog__headerbtn { top: 10px; right: 12px; }
+
+  .el-dialog__body { padding: 4px 16px 6px; }
+
+  .el-dialog__footer {
+    padding: 8px 16px;
+    border-top: 1px solid t.$border;
+    background: t.$surface-2;
+    border-radius: 0 0 t.$radius-card t.$radius-card;
+  }
+}
+
+.el-overlay { background-color: rgba(19, 36, 52, .50); }
+
+// 消息框（危险操作二次确认）
+.el-message-box {
+  border-radius: t.$radius-card;
+  padding: 0;
+
+  .el-message-box__header { padding: 18px 20px 10px; }
+  .el-message-box__title { font-size: calc(var(--erp-font-base) + 1.5px); font-weight: 600; color: var(--erp-heading); }
+  .el-message-box__content { padding: 0 20px 18px; font-size: t.$font-base; }
+  .el-message-box__btns { padding: 12px 20px; border-top: 1px solid t.$border; background: t.$surface-2; }
+}
+
+// ---------- 7. 标签 ----------
+.el-tag {
+  --el-tag-border-radius: #{t.$radius-sm};
+  height: 20px;
+  padding: 0 7px;
+  font-size: t.$font-xs;
+  letter-spacing: .2px;
+  border-width: 1px;
+}
+
+// ---------- 8. 分页 ----------
+.el-pagination {
+  --el-pagination-font-size: #{t.$font-sm};
+  font-weight: 400;
+
+  .el-pager li {
+    height: 26px;
+    min-width: 26px;
+    margin: 0 2px;
+    border: 1px solid t.$border;
+    border-radius: t.$radius-sm;
+    font-size: t.$font-sm;
+    font-weight: 400;
+    color: t.$text-2;
+
+    &:hover { border-color: t.$accent-600; color: t.$accent-600; }
+    &.is-active {
+      background: t.$brand-800;
+      border-color: t.$brand-800;
+      color: #fff;
+    }
+  }
+
+  .btn-prev, .btn-next {
+    height: 26px;
+    min-width: 26px;
+    border: 1px solid t.$border;
+    border-radius: t.$radius-sm;
+  }
+}
+
+// ---------- 9. 加载状态 ----------
+// 页面切换用轻遮罩，表格区域由 v-loading 局部挂载
+.el-loading-mask {
+  background-color: var(--erp-mask);
+
+  .el-loading-spinner .path { stroke: t.$accent-600; }
+  .el-loading-spinner .el-loading-text { color: t.$text-2; font-size: t.$font-sm; }
+}
+
+// ---------- 10. 滚动条 ----------
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb {
+  background: var(--erp-scrollbar);
+  border-radius: 9px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--erp-scrollbar-hover); background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+// ---------- 11. 暗色主题 ----------
+// element-plus 自带的 dark/css-vars.css 里 html.dark 特异性高于上面的 :root，
+// 不重新声明就会退回它那套纯灰黑，与业务面板的蓝灰两套色。
+html.dark {
+  --el-bg-color:         var(--erp-surface);
+  --el-bg-color-page:    var(--erp-page-bg);
+  --el-bg-color-overlay: var(--erp-surface-2);
+
+  --el-text-color-primary:     var(--erp-text-1);
+  --el-text-color-regular:     var(--erp-text-2);
+  --el-text-color-secondary:   var(--erp-text-3);
+  --el-text-color-placeholder: var(--erp-text-4);
+  --el-text-color-disabled:    var(--erp-text-4);
+
+  --el-border-color:             var(--erp-border);
+  --el-border-color-light:       var(--erp-border-light);
+  --el-border-color-lighter:     var(--erp-border-light);
+  --el-border-color-extra-light: var(--erp-surface-3);
+
+  --el-fill-color:         var(--erp-surface-3);
+  --el-fill-color-light:   var(--erp-surface-2);
+  --el-fill-color-lighter: var(--erp-surface-2);
+  --el-fill-color-blank:   var(--erp-surface);
+
+  --el-color-success-light-9: var(--erp-success-bg);
+  --el-color-warning-light-9: var(--erp-warning-bg);
+  --el-color-danger-light-9:  var(--erp-danger-bg);
+  --el-color-info-light-9:    var(--erp-info-bg);
+
+  --el-color-success-light-8: var(--erp-success-border);
+  --el-color-warning-light-8: var(--erp-warning-border);
+  --el-color-danger-light-8:  var(--erp-danger-border);
+  --el-color-info-light-8:    var(--erp-info-border);
+
+  --el-box-shadow-light: 0 4px 14px rgba(0, 0, 0, .40);
+  --el-box-shadow:       0 8px 24px rgba(0, 0, 0, .50);
+  --el-mask-color: rgba(8, 14, 20, .68);
+
+  // 主按钮：深蓝在深底上对比过低，改用亮一档的交互色
+  .el-button--primary {
+    --el-button-bg-color: #{t.$accent-600};
+    --el-button-border-color: #{t.$accent-600};
+    --el-button-hover-bg-color: #{t.$accent-500};
+    --el-button-hover-border-color: #{t.$accent-500};
+    --el-button-active-bg-color: #{t.$accent-700};
+    --el-button-active-border-color: #{t.$accent-700};
+    --el-button-disabled-bg-color: rgba(40, 120, 168, .32);
+    --el-button-disabled-border-color: rgba(40, 120, 168, .32);
+  }
+
+  // 朴素主按钮：Element 用 --el-color-primary 取字色，深色下已被柔化成灰蓝，
+  // 叠在上面的实底上几乎不可读，这里整套换成交互色
+  .el-button--primary.is-plain {
+    --el-button-text-color: var(--erp-accent);
+    --el-button-bg-color: rgba(74, 155, 201, .12);
+    --el-button-border-color: rgba(74, 155, 201, .40);
+    --el-button-hover-text-color: #ffffff;
+    --el-button-hover-bg-color: #{t.$accent-600};
+    --el-button-hover-border-color: #{t.$accent-600};
+    --el-button-active-bg-color: #{t.$accent-700};
+    --el-button-active-border-color: #{t.$accent-700};
+  }
+
+  // 文字按钮：表格操作列（存量页面大量使用 link type="primary"）
+  .el-button--primary.is-link,
+  .el-button--primary.is-text {
+    --el-button-text-color: var(--erp-accent);
+    --el-button-hover-link-text-color: var(--erp-heading);
+    --el-button-hover-text-color: var(--erp-heading);
+    --el-button-active-color: var(--erp-heading);
+  }
+
+  // 分页当前页
+  .el-pagination .el-pager li.is-active {
+    background: var(--erp-accent);
+    border-color: var(--erp-accent);
+    color: #fff;
+  }
+
+  // 弹窗与遮罩加深
+  .el-overlay { background-color: rgba(0, 0, 0, .60); }
+  .el-dialog { box-shadow: 0 12px 32px rgba(0, 0, 0, .55); }
+
+  // 输入框 focus 环在深底上略增强
+  .el-input__wrapper.is-focus,
+  .el-input__wrapper:focus-within,
+  .el-textarea__inner:focus,
+  .el-select__wrapper.is-focused {
+    box-shadow: 0 0 0 1px var(--erp-accent) inset, 0 0 0 2px rgba(74, 155, 201, .18);
+  }
+
+  // 富文本编辑器（Quill snow 主题自带白底）
+  .ql-toolbar.ql-snow,
+  .ql-container.ql-snow {
+    background: var(--erp-surface);
+    border-color: var(--erp-border);
+  }
+  .ql-editor { color: var(--erp-text-1); }
+  .ql-snow .ql-stroke { stroke: var(--erp-text-2); }
+  .ql-snow .ql-fill { fill: var(--erp-text-2); }
+  .ql-snow .ql-picker { color: var(--erp-text-2); }
+  .ql-snow.ql-toolbar button:hover .ql-stroke { stroke: var(--erp-accent); }
+
+  // 组件内部用 --el-color-white 当底色的地方（默认主题下是白块）
+  .el-alert {
+    background-color: var(--erp-surface-2);
+    color: var(--erp-text-1);
+
+    .el-alert__title { color: var(--erp-text-1); }
+    .el-alert__description { color: var(--erp-text-2); }
+
+    &.el-alert--info.is-light { background-color: var(--erp-info-bg); color: var(--erp-info); }
+    &.el-alert--success.is-light { background-color: var(--erp-success-bg); color: var(--erp-success); }
+    &.el-alert--warning.is-light { background-color: var(--erp-warning-bg); color: var(--erp-warning); }
+    &.el-alert--error.is-light { background-color: var(--erp-danger-bg); color: var(--erp-danger); }
+  }
+  .el-carousel__mask { background-color: #04070A; }
+  .el-timeline-item__node.is-hollow { background: var(--erp-surface-2); }
+  .el-upload-list--picture .el-upload-list__item-thumbnail { background-color: var(--erp-surface-2); }
+
+  // 开关：主色被柔化后「开」状态在深底上不可辨，改用交互色
+  .el-switch {
+    --el-switch-on-color: var(--erp-accent);
+    --el-switch-off-color: var(--erp-border-strong);
+  }
+
+  // 文字链接：hover 提亮，避免柔化 primary 变浑
+  .el-link.el-link--primary {
+    --el-link-text-color: var(--erp-accent);
+    --el-link-hover-text-color: var(--erp-heading);
+    --el-link-active-color: var(--erp-heading);
+  }
+
+  // 分段按钮 / 单选按钮组：选中态固定用品牌交互蓝 + 白字
+  .el-radio-button {
+    --el-radio-button-checked-bg-color: #{t.$accent-600};
+    --el-radio-button-checked-border-color: #{t.$accent-600};
+    --el-radio-button-checked-text-color: #ffffff;
+  }
+
+  // 复选框：选中底与勾选态不跟随被柔化的主色
+  .el-checkbox {
+    --el-checkbox-checked-bg-color: var(--erp-accent);
+    --el-checkbox-checked-input-border-color: var(--erp-accent);
+    --el-checkbox-checked-text-color: var(--erp-text-1);
+  }
+
+  // 单选框（圆点）：同样改用交互色
+  .el-radio {
+    --el-radio-input-border-color-hover: var(--erp-accent);
+  }
+  .el-radio.is-checked .el-radio__inner,
+  .el-radio__input.is-checked .el-radio__inner {
+    background: var(--erp-accent);
+    border-color: var(--erp-accent);
+  }
+  .el-radio__input.is-checked + .el-radio__label { color: var(--erp-accent); }
+}

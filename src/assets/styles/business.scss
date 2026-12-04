@@ -1,0 +1,315 @@
+@use "./tokens.scss" as t;
+
+// =============================================================
+// business.scss —— 业务语义样式
+// 状态标签、编码字体、数字列、查询区栅格、表单分区、选择器
+// =============================================================
+
+// ---------- 状态标签 ----------
+.erp-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: t.$radius-sm;
+  border: 1px solid transparent;
+  font-size: t.$font-xs;
+  letter-spacing: .2px;
+  white-space: nowrap;
+
+  &--info { color: t.$info;    border-color: t.$info-border;    background: t.$info-bg; }
+  &--ok   { color: t.$success; border-color: t.$success-border; background: t.$success-bg; }
+  &--warn { color: t.$warning; border-color: t.$warning-border; background: t.$warning-bg; }
+  &--bad  { color: t.$danger;  border-color: t.$danger-border;  background: t.$danger-bg; }
+  &--mute { color: t.$text-2;  border-color: t.$border;         background: t.$surface-2; }
+}
+
+// 业务状态 → 视觉语义的统一映射表（在 JS 中复用同一份）
+// 已下达 / 执行中 / 部分入库 → info
+// 已完成 / 已审核 / 正常       → ok
+// 待审批 / 待处理 / 库存不足   → warn
+// 逾期 / 异常 / 已驳回         → bad
+// 已关闭 / 已作废 / 草稿       → mute
+
+// ---------- 编码与单号 ----------
+.erp-code {
+  font-family: t.$font-mono;
+  font-size: t.$font-sm;
+  color: t.$code;
+  letter-spacing: -.2px;
+
+  .copy {
+    margin-left: 6px;
+    opacity: 0;
+    color: t.$text-4;
+    cursor: pointer;
+    transition: .14s;
+  }
+}
+
+tr:hover .erp-code .copy { opacity: 1; }
+.erp-code .copy:hover { color: t.$accent-600; }
+
+// ---------- 数字 ----------
+.num,
+.erp-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.money {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+// 数量后的单位：弱化，不抢数字
+.unit {
+  margin-left: 2px;
+  font-size: t.$font-xs;
+  color: t.$text-3;
+}
+
+// ---------- 查询区 ----------
+.erp-search {
+  padding: 10px 14px 2px;
+}
+
+.erp-search__legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: t.$font-sm;
+  color: t.$text-3;
+  letter-spacing: .3px;
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: t.$border;
+  }
+}
+
+.erp-search__grid {
+  display: grid;
+  gap: 8px 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+// 屏幕宽度自适应：从 4 列收敛到 3 / 2 / 1
+@media (max-width: 1440px) { .erp-search__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .erp-search__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px)  { .erp-search__grid { grid-template-columns: 1fr; } }
+
+.erp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  label {
+    font-size: t.$font-sm;
+    color: t.$text-2;
+    letter-spacing: .2px;
+  }
+
+  // 查询控件统一 30px；内高必须改 --el-input-height，min-height 压不住 36px 的输入框
+  // （EP 在 .el-input / .el-date-editor 上各自声明该变量，所以必须直接命中）
+  .el-input,
+  .el-date-editor {
+    --el-input-height: #{t.$h-search};
+  }
+
+  .el-input__wrapper { min-height: t.$h-search; }
+  .el-select__wrapper { min-height: t.$h-search; }
+
+  // 下拉默认不撑满单元格，这里强制满宽
+  .el-select { width: 100%; }
+}
+
+// 跨两列的条件（日期范围等）
+.erp-field--span-2 {
+  grid-column: span 2;
+
+  .el-date-editor { width: 100%; }
+}
+
+@media (max-width: 760px) {
+  .erp-field--span-2 { grid-column: auto; }
+}
+
+.erp-search__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 0 10px;
+
+  .more {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: t.$font-sm;
+    color: t.$accent-600;
+    cursor: pointer;
+    user-select: none;
+  }
+}
+
+// ---------- 内容面板 ----------
+// 查询区与表格区的白底容器，页面不再各自写卡片样式
+.erp-panel {
+  margin-bottom: 8px;
+  background: t.$surface;
+  border: 1px solid t.$border;
+  border-radius: t.$radius-card;
+  overflow: hidden;
+}
+
+// ---------- 表格工具条 ----------
+.erp-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-top: 1px solid t.$border;
+  border-bottom: 1px solid t.$border;
+  background: t.$surface-2;
+
+  .hint {
+    font-size: t.$font-sm;
+    color: t.$text-3;
+
+    b { color: t.$accent; font-weight: 500; }
+  }
+
+  .right { margin-left: auto; display: flex; gap: 6px; }
+}
+
+// 表格面板：工具条紧贴面板顶部，不需要上分隔线
+.erp-panel--table .erp-toolbar {
+  border-top: none;
+
+  // 右侧工具按钮改为小圆角，去掉圆形
+  .top-right-btn .el-button.is-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: t.$radius-sm;
+  }
+}
+
+// 面板底部分页区
+.erp-table-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 14px;
+  border-top: 1px solid t.$border-light;
+}
+
+// ---------- 表单分区 ----------
+.erp-section {
+  padding: 10px 0 2px;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+
+    i {
+      display: block;
+      width: 2px;
+      height: 12px;
+      background: t.$accent-600;
+    }
+
+    h4 {
+      font-size: calc(var(--erp-font-sm) + .5px);
+      font-weight: 600;
+      color: t.$text-1;
+      letter-spacing: .4px;
+    }
+
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: t.$surface-3;
+    }
+  }
+}
+
+.erp-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+// ---------- 主数据选择器触发器 ----------
+.erp-picker {
+  height: t.$h-control;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 12px;
+  border: 1px solid t.$border;
+  border-radius: t.$radius;
+  background: t.$surface;
+  cursor: pointer;
+  transition: border-color .15s;
+
+  &:hover { border-color: t.$border-strong; }
+  &.is-active { border-color: t.$accent-600; box-shadow: 0 0 0 2px rgba(40, 120, 168, .12); }
+
+  .v {
+    flex: 1;
+    font-size: calc(var(--erp-font-sm) + .5px);
+    color: t.$text-1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &.is-placeholder { color: t.$text-4; }
+  }
+
+  .pick {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid t.$border;
+    border-radius: t.$radius-sm;
+    color: t.$accent-600;
+  }
+}
+
+// ---------- 明细可编辑表格 ----------
+.erp-lines {
+  border: 1px solid t.$border;
+  border-radius: t.$radius;
+  overflow: hidden;
+
+  .lines-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-top: 1px solid t.$border;
+    background: t.$surface-2;
+
+    .add { font-size: t.$font-sm; color: t.$accent-600; cursor: pointer; }
+
+    .sum {
+      margin-left: auto;
+      font-size: t.$font-sm;
+      color: t.$text-2;
+
+      b { color: t.$heading; font-size: t.$font-base; font-variant-numeric: tabular-nums; }
+    }
+  }
+}

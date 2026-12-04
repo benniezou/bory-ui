@@ -1,0 +1,186 @@
+// =============================================================
+// tokens.scss —— 制造业 ERP 工业风设计变量（唯一色值来源）
+// 页面 <style scoped> 中禁止出现十六进制色值，只能引用本文件
+//
+// 语义色分两层：
+//   1) 中性色与状态色的 SCSS 变量指向 --erp-* CSS 变量，业务样式照原样引用；
+//   2) 文件末尾 :root 定义浅色值，html.dark 定义深色值，切主题自动跟随。
+// 品牌结构色（$brand-*）与交互色（$accent-*）固定，不随主题翻转。
+// =============================================================
+
+// ---------- 品牌 / 结构色（固定） ----------
+$brand-900: #132434;        // 深色底、遮罩基准
+$brand-800: #172B40;        // 顶栏 / 侧栏 / 主按钮
+$brand-700: #1F3852;        // 主按钮 hover
+$brand-600: #2A4763;        // 主按钮 active / 次级深色
+
+// ---------- 交互色（固定） ----------
+$accent-700: #1F668F;
+$accent-600: #2878A8;       // 链接、focus、选中描边
+$accent-500: #3A8FBF;
+$accent-100: #CBE0EC;
+$accent-50:  #EDF3F7;
+
+// ---------- 中性色（随主题翻转） ----------
+$page-bg:      var(--erp-page-bg);     // 页面背景 / 标签栏
+$surface:      var(--erp-surface);     // 表格、表单、卡片、面板
+$surface-2:    var(--erp-surface-2);   // 表头、工具条
+$surface-3:    var(--erp-surface-3);   // 行分隔线、浅填充
+
+$border:        var(--erp-border);
+$border-strong: var(--erp-border-strong);
+$border-light:  var(--erp-border-light);
+
+$text-1: var(--erp-text-1);            // 主文字
+$text-2: var(--erp-text-2);            // 次要文字 / 表头
+$text-3: var(--erp-text-3);            // 辅助文字
+$text-4: var(--erp-text-4);            // 占位 / 禁用
+
+// 强调文字：标题、编码、链接强调
+$heading: var(--erp-heading);
+$code:    var(--erp-code);
+$accent:  var(--erp-accent);
+
+// ---------- 状态色（随主题翻转） ----------
+$success: var(--erp-success);
+$success-bg: var(--erp-success-bg);
+$success-border: var(--erp-success-border);
+
+$warning: var(--erp-warning);
+$warning-bg: var(--erp-warning-bg);
+$warning-border: var(--erp-warning-border);
+
+$danger: var(--erp-danger);
+$danger-bg: var(--erp-danger-bg);
+$danger-border: var(--erp-danger-border);
+
+$info: var(--erp-info);
+$info-bg: var(--erp-info-bg);
+$info-border: var(--erp-info-border);
+
+// ---------- 尺寸规格 ----------
+$radius: 3px;               // 常规控件
+$radius-sm: 2px;            // 标签、小控件
+$radius-card: 4px;          // 卡片、面板、弹窗
+
+$h-control: 32px;           // 标准表单控件
+$h-search: 30px;            // 查询条件控件
+$h-compact: 26px;           // 表格工具条 / 小型筛选
+$h-btn: 32px;
+
+$row-height: 34px;          // 表格行高
+$header-height: 32px;       // 表头高度
+
+// 字号：运行时 CSS 变量，随右上角「字体大小」设置切换（见 utils/fontSize.ts）
+// 档位：较大 15/13/12 ｜ 默认 13/12/11.5 ｜ 稍小 12/11.5/11
+$font-base: var(--erp-font-base, 13px);
+$font-sm:   var(--erp-font-sm, 12px);
+$font-xs:   var(--erp-font-xs, 11.5px);
+$font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+$font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+  "Microsoft YaHei", "Segoe UI", sans-serif;
+
+// ---------- 结构尺寸 ----------
+$sidebar-width: 224px;
+$navbar-height: 56px;
+$tabs-height: 32px;
+$menu-1st-height: 36px;
+$menu-2nd-height: 34px;
+
+// ---------- 层级 ----------
+$z-mask: 700;
+$z-loading: 800;
+
+// =============================================================
+// 主题变量：浅色（:root）与深色（html.dark）
+// 只在这里出现十六进制色值
+// =============================================================
+:root {
+  --erp-page-bg:   #F3F5F7;
+  --erp-surface:   #FFFFFF;
+  --erp-surface-2: #F7F9FA;
+  --erp-surface-3: #EBEFF3;
+
+  --erp-border:        #D8DEE5;
+  --erp-border-strong: #C3CBD5;
+  --erp-border-light:  #E4E9EE;
+
+  --erp-text-1: #263445;
+  --erp-text-2: #5A6B7D;
+  --erp-text-3: #8A97A5;
+  --erp-text-4: #A0AAB5;
+
+  --erp-heading: #172B40;
+  --erp-code:    #1F3852;
+  --erp-accent:  #2878A8;
+
+  --erp-success:        #26936B;
+  --erp-success-bg:     #F2F9F5;
+  --erp-success-border: #C8E3D8;
+
+  --erp-warning:        #D97706;
+  --erp-warning-bg:     #FDF7EF;
+  --erp-warning-border: #F1DCC1;
+
+  --erp-danger:        #D14343;
+  --erp-danger-bg:     #FDF4F4;
+  --erp-danger-border: #EBCBCB;
+
+  --erp-info:        #2878A8;
+  --erp-info-bg:     #F3F9FC;
+  --erp-info-border: #CBE0EC;
+
+  --erp-row-hover: #F8FAFC;
+  --erp-tab-hover: #EAEEF2;
+  --erp-mask: rgba(243, 245, 247, .62);
+  --erp-scrollbar: #C9D2DB;
+  --erp-scrollbar-hover: #AFBAC5;
+
+  // 字号档位默认值（默认档）；较大/稍小由 utils/fontSize.ts 写入 html 根节点
+  --erp-font-base: 13px;
+  --erp-font-sm:   12px;
+  --erp-font-xs:   11.5px;
+}
+
+// 深色：深蓝灰底，与侧栏 #172B40 同一色系，避免纯黑割裂
+html.dark {
+  --erp-page-bg:   #0E1720;
+  --erp-surface:   #16212D;
+  --erp-surface-2: #1B2733;
+  --erp-surface-3: #24313E;
+
+  --erp-border:        #2B3A48;
+  --erp-border-strong: #3B4C5C;
+  --erp-border-light:  #22303D;
+
+  --erp-text-1: #DEE7EF;
+  --erp-text-2: #A6B5C3;
+  --erp-text-3: #7E8D9C;
+  --erp-text-4: #647482;
+
+  --erp-heading: #E9F0F7;
+  --erp-code:    #8FC4E3;
+  --erp-accent:  #4A9BC9;
+
+  --erp-success:        #4FBE94;
+  --erp-success-bg:     rgba(38, 147, 107, .15);
+  --erp-success-border: rgba(38, 147, 107, .36);
+
+  --erp-warning:        #E2A24A;
+  --erp-warning-bg:     rgba(217, 119, 6, .15);
+  --erp-warning-border: rgba(217, 119, 6, .36);
+
+  --erp-danger:        #E4797A;
+  --erp-danger-bg:     rgba(209, 67, 67, .15);
+  --erp-danger-border: rgba(209, 67, 67, .36);
+
+  --erp-info:        #4A9BC9;
+  --erp-info-bg:     rgba(40, 120, 168, .15);
+  --erp-info-border: rgba(40, 120, 168, .36);
+
+  --erp-row-hover: #1C2936;
+  --erp-tab-hover: #1C2936;
+  --erp-mask: rgba(8, 14, 20, .68);
+  --erp-scrollbar: #35434F;
+  --erp-scrollbar-hover: #465562;
+}
