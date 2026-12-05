@@ -5,6 +5,7 @@ export interface MaintenanceQuery {
   pageNum?: number
   pageSize?: number
   taskNo?: string
+  equipId?: string
   equipCode?: string
   equipName?: string
   level?: string
