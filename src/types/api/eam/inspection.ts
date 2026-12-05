@@ -131,7 +131,7 @@ export interface InspectionRecordDetail {
   checkMethod?: string
   standardValue?: string
   actualValue?: string
-  /** 结论：OK/NG */
+  /** 单项结论：PASS-正常 / ABNORMAL-异常 / NA-不适用（对齐 DDL） */
   result?: string
   abnormalDescription?: string
   attachmentIds?: string

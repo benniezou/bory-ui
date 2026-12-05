@@ -353,10 +353,10 @@ function resultLabel(result?: string): string {
   return result === 'ABNORMAL' ? '异常' : '正常'
 }
 function rowResultLabel(result?: string): string {
-  return result === 'NG' ? '异常' : '正常'
+  return result === 'ABNORMAL' ? '异常' : '正常'
 }
 function rowResultTagType(result?: string): 'success' | 'danger' {
-  return result === 'NG' ? 'danger' : 'success'
+  return result === 'ABNORMAL' ? 'danger' : 'success'
 }
 
 getTemplateList()

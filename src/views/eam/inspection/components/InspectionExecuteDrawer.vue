@@ -201,11 +201,12 @@ function submitForm() {
       checkMethod: row.checkMethod,
       standardValue: effStandard(row) || undefined,
       actualValue: row.actualValue || undefined,
-      result: abnormal ? 'NG' : 'OK',
+      // 明细落库口径对齐 DDL：PASS-正常 / ABNORMAL-异常
+      result: abnormal ? 'ABNORMAL' : 'PASS',
       abnormalDescription: abnormal ? row.abnormalDescription?.trim() : undefined,
     }
   })
-  const abnormalCount = details.filter((detail) => detail.result === 'NG').length
+  const abnormalCount = details.filter((detail) => detail.result === 'ABNORMAL').length
   const record: InspectionRecord = {
     templateId: form.templateId,
     templateVersion: template.templateVersion ?? 1,
@@ -330,7 +331,11 @@ defineExpose({ open })
         </el-table-column>
         <el-table-column label="结论" width="130" align="center">
           <template #default="scope">
-            <el-radio-group v-model="scope.row.result" :disabled="isOutOfRange(scope.row)">
+            <el-radio-group
+              :model-value="isOutOfRange(scope.row) ? 'NG' : scope.row.result"
+              :disabled="isOutOfRange(scope.row)"
+              @update:model-value="(value) => (scope.row.result = value as 'OK' | 'NG')"
+            >
               <el-radio value="OK">正常</el-radio>
               <el-radio value="NG">异常</el-radio>
             </el-radio-group>
