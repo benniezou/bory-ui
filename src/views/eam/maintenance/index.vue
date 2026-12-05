@@ -205,11 +205,13 @@ function submitForm() {
     .then((valid: boolean) => {
       if (!valid) return
       formSubmitting.value = true
+      const isEdit = formMode.value === 'edit'
       const payload: MaintenanceTask = {
         level: form.level,
         planDate: form.planDate,
-        executor: form.executor?.trim() || undefined,
-        checklistSummary: form.checklistSummary?.trim() || undefined,
+        // 编辑态空串代表"显式清空"（undefined 会被 JSON 丢弃，后端 NOT_NULL 策略不会写列）
+        executor: isEdit ? form.executor.trim() : form.executor?.trim() || undefined,
+        checklistSummary: isEdit ? form.checklistSummary.trim() : form.checklistSummary?.trim() || undefined,
       }
       const request =
         formMode.value === 'add'
@@ -362,16 +364,16 @@ getList()
       </el-table-column>
       <el-table-column label="计划日期" prop="planDate" width="110" align="center" />
       <el-table-column label="执行人" prop="executor" width="90" />
-      <el-table-column label="工时(h)" width="90" align="right">
-        <template #default="scope">{{ hoursText(scope.row.workHours) }}</template>
-      </el-table-column>
-      <el-table-column label="作业内容" prop="checklistSummary" min-width="180" show-overflow-tooltip />
       <el-table-column label="状态" width="140" align="center">
         <template #default="scope">
           <el-tag size="small" :type="statusTagType(scope.row.status)">{{ statusLabel(scope.row.status) }}</el-tag>
           <el-tag v-if="scope.row.overdue" size="small" type="danger" style="margin-left: 4px">逾期</el-tag>
         </template>
       </el-table-column>
+      <el-table-column label="工时(h)" width="90" align="right">
+        <template #default="scope">{{ hoursText(scope.row.workHours) }}</template>
+      </el-table-column>
+      <el-table-column label="作业内容" prop="checklistSummary" min-width="180" show-overflow-tooltip />
       <el-table-column label="完工时间" width="165" align="center">
         <template #default="scope">{{ formatTime(scope.row.actualFinishTime) }}</template>
       </el-table-column>
