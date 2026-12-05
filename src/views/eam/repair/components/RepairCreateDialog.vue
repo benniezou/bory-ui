@@ -19,6 +19,8 @@ const visible = ref(false)
 const submitting = ref(false)
 const equipLoading = ref(false)
 const equipOptions = ref<Equipment[]>([])
+/** 当前选中设备的行快照：远程搜索会在再次展开下拉时重置选项集，提交时不能反查 equipOptions */
+const selectedEquip = ref<Equipment>()
 const formRef = ref()
 
 const form = reactive({
@@ -48,9 +50,14 @@ function searchEquips(keyword: string) {
     })
 }
 
+function handleEquipChange(equipId?: string) {
+  selectedEquip.value = equipId ? equipOptions.value.find((item) => item.id === equipId) : undefined
+}
+
 function open() {
   visible.value = true
   Object.assign(form, { equipId: undefined, faultType: undefined, faultDesc: '' })
+  selectedEquip.value = undefined
   nextTick(() => formRef.value?.clearValidate())
   searchEquips('')
 }
@@ -61,8 +68,7 @@ function submitForm() {
     .catch(() => false)
     .then((valid: boolean) => {
       if (!valid) return
-      const equipment = equipOptions.value.find((item) => item.id === form.equipId)
-      const assetId = equipment?.assetId
+      const assetId = selectedEquip.value?.assetId
       if (!assetId) {
         proxy?.$modal.msgWarning('该设备缺少关联资产，无法报修')
         return
@@ -95,6 +101,7 @@ defineExpose({ open })
           v-model="form.equipId"
           filterable
           remote
+          @change="handleEquipChange"
           :remote-method="searchEquips"
           :loading="equipLoading"
           clearable

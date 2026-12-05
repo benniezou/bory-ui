@@ -41,6 +41,11 @@ export default {
   tagsViewStyle: 'card',
 
   /**
+   * 界面密度：compact 紧凑 / standard 标准 / loose 宽松
+   */
+  density: 'standard',
+
+  /**
    * 是否固定头部
    */
   fixedHeader: true,

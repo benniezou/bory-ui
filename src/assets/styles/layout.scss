@@ -43,8 +43,8 @@
 
   .el-menu-item,
   .el-sub-menu__title {
-    height: t.$menu-1st-height;
-    line-height: t.$menu-1st-height;
+    height: var(--erp-menu-1st-h, #{t.$menu-1st-height});
+    line-height: var(--erp-menu-1st-h, #{t.$menu-1st-height});
     padding-left: 18px !important;
     font-size: t.$font-base;
     color: rgba(255, 255, 255, .66);
@@ -75,8 +75,8 @@
 
   // 二级菜单
   .el-sub-menu .el-menu-item {
-    height: t.$menu-2nd-height;
-    line-height: t.$menu-2nd-height;
+    height: var(--erp-menu-2nd-h, #{t.$menu-2nd-height});
+    line-height: var(--erp-menu-2nd-h, #{t.$menu-2nd-height});
     padding-left: 42px !important;
     font-size: calc(var(--erp-font-sm) + .5px);
     color: rgba(255, 255, 255, .56);

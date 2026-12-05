@@ -2,11 +2,12 @@ import defaultSettings from '@/settings'
 import { useDark, useToggle } from '@vueuse/core'
 import { useDynamicTitle } from '@/utils/dynamicTitle'
 import { handleThemeStyle } from '@/utils/theme'
+import { applyDensity, normalizeDensity } from '@/utils/density'
 
 const isDark = useDark()
 const toggleDark = useToggle(isDark)
 
-const { sideTheme, showSettings, navType, tagsView, tagsViewPersist, tagsIcon, tagsViewStyle, fixedHeader, sidebarLogo, dynamicTitle, footerVisible, footerContent } = defaultSettings
+const { sideTheme, showSettings, navType, tagsView, tagsViewPersist, tagsIcon, tagsViewStyle, density, fixedHeader, sidebarLogo, dynamicTitle, footerVisible, footerContent } = defaultSettings
 
 const storageSetting = JSON.parse(localStorage.getItem('layout-setting') || '{}') || {} 
 
@@ -20,6 +21,7 @@ interface SettingsState {
   tagsViewPersist: boolean
   tagsViewStyle: string
   tagsIcon: boolean
+  density: string
   fixedHeader: boolean
   sidebarLogo: boolean
   dynamicTitle: boolean
@@ -44,6 +46,7 @@ const useSettingsStore = defineStore(
       tagsViewPersist: storageSetting.tagsViewPersist === undefined ? tagsViewPersist : storageSetting.tagsViewPersist,
       tagsIcon: storageSetting.tagsIcon === undefined ? tagsIcon : storageSetting.tagsIcon,
       tagsViewStyle: storageSetting.tagsViewStyle === undefined ? tagsViewStyle : storageSetting.tagsViewStyle,
+      density: normalizeDensity(storageSetting.density || density),
       fixedHeader: storageSetting.fixedHeader === undefined ? fixedHeader : storageSetting.fixedHeader,
       sidebarLogo: storageSetting.sidebarLogo === undefined ? sidebarLogo : storageSetting.sidebarLogo,
       dynamicTitle: storageSetting.dynamicTitle === undefined ? dynamicTitle : storageSetting.dynamicTitle,
@@ -63,6 +66,19 @@ const useSettingsStore = defineStore(
       setTitle(title: string) {
         this.title = title
         useDynamicTitle()
+      },
+      // 切换界面密度并立即生效、持久化
+      setDensity(value: string) {
+        const next = normalizeDensity(value)
+        this.density = next
+        applyDensity(next)
+        try {
+          const saved = JSON.parse(localStorage.getItem('layout-setting') || '{}') || {}
+          saved.density = next
+          localStorage.setItem('layout-setting', JSON.stringify(saved))
+        } catch {
+          // 本地存储不可用时只保留当前会话内的密度
+        }
       },
       // 切换暗黑模式
       toggleTheme() {

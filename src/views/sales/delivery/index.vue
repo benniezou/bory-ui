@@ -268,7 +268,7 @@ getList()
   align-items: flex-start;
 }
 .filter-form :deep(.el-form-item) {
-  margin-bottom: 8px;
+  margin-bottom: var(--erp-filter-form-gap, 8px);
 }
 .erp-mono {
   font-family: Consolas, Monaco, monospace;

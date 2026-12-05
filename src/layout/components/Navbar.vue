@@ -19,6 +19,10 @@
           </div>
         </el-tooltip>
 
+        <el-tooltip content="界面密度" effect="dark" placement="bottom">
+          <density-select id="density-select" class="right-menu-item hover-effect" />
+        </el-tooltip>
+
         <el-tooltip content="字体大小" effect="dark" placement="bottom">
           <size-select id="size-select" class="right-menu-item hover-effect" />
         </el-tooltip>
@@ -63,6 +67,7 @@ import Logo from './Sidebar/Logo.vue'
 import Hamburger from '@/components/Hamburger/index.vue'
 import Screenfull from '@/components/Screenfull/index.vue'
 import SizeSelect from '@/components/SizeSelect/index.vue'
+import DensitySelect from '@/components/DensitySelect/index.vue'
 import HeaderSearch from '@/components/HeaderSearch/index.vue'
 import useAppStore from '@/store/modules/app'
 import useUserStore from '@/store/modules/user'

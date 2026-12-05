@@ -9,6 +9,7 @@
 @use './element-overrides.scss';
 @use './layout.scss';
 @use './business.scss';
+@use './density.scss';
 // 存量页面适配层：给未迁移的 el-form / el-row / el-table / pagination 套上同一层外壳
 @use './legacy-pages.scss';
 

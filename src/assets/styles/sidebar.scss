@@ -75,8 +75,8 @@
       overflow: hidden !important;
       text-overflow: ellipsis !important;
       white-space: nowrap !important;
-      height: t.$menu-1st-height !important;
-      line-height: t.$menu-1st-height !important;
+      height: var(--erp-menu-1st-h, #{t.$menu-1st-height}) !important;
+      line-height: var(--erp-menu-1st-h, #{t.$menu-1st-height}) !important;
     }
 
     .el-menu-item .el-menu-tooltip__trigger {
