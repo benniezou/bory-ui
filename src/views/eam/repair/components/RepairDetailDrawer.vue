@@ -38,8 +38,16 @@ function money(value?: number): string {
   return Number(value ?? 0).toFixed(2)
 }
 
-function downtimeText(value?: number): string {
-  return value == null ? '-' : `${value} 分钟`
+/** 停机分钟仅在完结/无法修复后才有业务含义；未完结的行恒为 0，展示为 '-' 避免误读为零停机 */
+function downtimeText(value?: number, status?: string): string {
+  const finished = status === 'COMPLETED' || status === 'UNREPAIRABLE'
+  return finished && value != null ? `${value} 分钟` : '-'
+}
+
+/** 时间轴归一化：兼容 ISO 形态（T...含毫秒）并保证三个节点展示格式一致 */
+function formatTime(value?: string): string {
+  if (!value) return '-'
+  return String(value).replace('T', ' ').replace(/\.\d+$/, '')
 }
 
 function canRegister(): boolean {
@@ -108,7 +116,7 @@ defineExpose({ open })
           <el-descriptions-item label="故障类型">
             <dict-tag :options="erp_eam_fault_type" :value="current.faultType" />
           </el-descriptions-item>
-          <el-descriptions-item label="停机分钟">{{ downtimeText(current.downtimeMinutes) }}</el-descriptions-item>
+          <el-descriptions-item label="停机分钟">{{ downtimeText(current.downtimeMinutes, current.repairStatus) }}</el-descriptions-item>
           <el-descriptions-item label="维修人">{{ current.repairPersonName || '-' }}</el-descriptions-item>
           <el-descriptions-item label="维修费用（合计）">
             {{ current.repairStatus === 'COMPLETED' ? money(current.repairCost) : '尚未完结' }}
@@ -121,11 +129,11 @@ defineExpose({ open })
 
         <el-divider content-position="left">工单时间轴</el-divider>
         <el-timeline>
-          <el-timeline-item :timestamp="current.gmtCreate || '-'" type="primary">报修</el-timeline-item>
-          <el-timeline-item v-if="current.startTime" :timestamp="current.startTime" type="warning">开始维修</el-timeline-item>
+          <el-timeline-item :timestamp="formatTime(current.gmtCreate)" type="primary">报修</el-timeline-item>
+          <el-timeline-item v-if="current.startTime" :timestamp="formatTime(current.startTime)" type="warning">开始维修</el-timeline-item>
           <el-timeline-item
             v-if="current.completedTime"
-            :timestamp="current.completedTime"
+            :timestamp="formatTime(current.completedTime)"
             :type="current.repairStatus === 'UNREPAIRABLE' ? 'danger' : 'success'"
           >
             {{ current.repairStatus === 'UNREPAIRABLE' ? '标记无法修复' : '维修完结' }}

@@ -116,8 +116,10 @@ function money(value?: number): string {
   return Number(value ?? 0).toFixed(2)
 }
 
-function downtimeText(value?: number): string {
-  return value == null ? '-' : `${value} 分钟`
+/** 停机分钟仅在完结/无法修复后才有业务含义；未完结的行恒为 0，展示为 '-' 避免误读为零停机 */
+function downtimeText(value?: number, status?: string): string {
+  const finished = status === 'COMPLETED' || status === 'UNREPAIRABLE'
+  return finished && value != null ? `${value} 分钟` : '-'
 }
 
 function canOperate(row: RepairRecord): boolean {
@@ -199,7 +201,7 @@ getList()
         </template>
       </el-table-column>
       <el-table-column label="停机分钟" width="100" align="right">
-        <template #default="scope">{{ downtimeText(scope.row.downtimeMinutes) }}</template>
+        <template #default="scope">{{ downtimeText(scope.row.downtimeMinutes, scope.row.repairStatus) }}</template>
       </el-table-column>
       <el-table-column label="维修人" prop="repairPersonName" width="100" />
       <el-table-column label="维修费用" width="110" align="right">

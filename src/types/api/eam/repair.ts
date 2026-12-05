@@ -28,7 +28,7 @@ export interface RepairRecord extends BaseEntity {
   /** 来源：MANUAL/INSPECTION */
   sourceType?: string
   sourceId?: string
-  /** 故障类型：字典 erp_asset_fault_type */
+  /** 故障类型：字典 erp_eam_fault_type */
   faultType?: string
   startTime?: string
   downtimeMinutes?: number

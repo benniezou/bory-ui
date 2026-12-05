@@ -50,6 +50,13 @@ function searchEquips(keyword: string) {
     })
 }
 
+const displayOptions = computed(() => {
+  if (!selectedEquip.value || equipOptions.value.some((item) => item.id === selectedEquip.value!.id)) {
+    return equipOptions.value
+  }
+  return [selectedEquip.value, ...equipOptions.value]
+})
+
 function handleEquipChange(equipId?: string) {
   selectedEquip.value = equipId ? equipOptions.value.find((item) => item.id === equipId) : undefined
 }
@@ -109,7 +116,7 @@ defineExpose({ open })
           style="width: 100%"
         >
           <el-option
-            v-for="item in equipOptions"
+            v-for="item in displayOptions"
             :key="item.id!"
             :label="`${item.equipCode} - ${item.assetName} - ${item.workshop || ''}`"
             :value="item.id!"
