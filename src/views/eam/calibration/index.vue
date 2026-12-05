@@ -312,7 +312,7 @@ getList()
     <el-table v-loading="loading" :data="list" border>
       <el-table-column label="设备编号" prop="equipCode" width="120" />
       <el-table-column label="设备名称" prop="equipName" min-width="150" show-overflow-tooltip />
-      <el-table-column label="证书号" prop="certNo" width="150" />
+      <el-table-column label="证书号" prop="certNo" width="150" show-overflow-tooltip />
       <el-table-column label="精度等级" prop="accuracyClass" width="130" show-overflow-tooltip />
       <el-table-column label="周期(月)" prop="calibrationCycleMonths" width="90" align="center" />
       <el-table-column label="上次校准" prop="lastCalDate" width="110" align="center" />
@@ -362,7 +362,7 @@ getList()
             <el-option
               v-for="item in formEquip.displayOptions.value"
               :key="item.id!"
-              :label="`${item.equipCode} - ${item.assetName} - ${item.workshop || ''}`"
+              :label="[item.equipCode, item.assetName, item.categoryName].filter(Boolean).join(' - ')"
               :value="item.id!"
             />
           </el-select>
