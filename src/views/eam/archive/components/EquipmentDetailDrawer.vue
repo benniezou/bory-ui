@@ -53,7 +53,9 @@
           <el-divider content-position="left">最近维修（近 5 条）</el-divider>
           <el-table :data="detail.recentRepairs || []" size="small" border>
             <el-table-column prop="repairNo" label="维修单号" width="150" />
-            <el-table-column prop="faultType" label="故障类型" width="110" />
+            <el-table-column label="故障类型" width="110">
+              <template #default="{ row }">{{ faultTypeLabel(row.faultType) }}</template>
+            </el-table-column>
             <el-table-column label="状态" width="90" align="center">
               <template #default="{ row }">
                 <el-tag size="small" :type="repairStatusType(row.repairStatus) as any">
@@ -83,7 +85,9 @@
             <el-table-column prop="nextCalDate" label="到期日期" width="110" align="center" />
             <el-table-column label="状态" width="90" align="center">
               <template #default="{ row }">
-                <el-tag size="small" :type="calStatusType(row.status) as any">{{ calStatusLabel(row.status) }}</el-tag>
+                <el-tag size="small" :type="calStatusType(calStatus(row)) as any">
+                  {{ calStatusLabel(calStatus(row)) }}
+                </el-tag>
               </template>
             </el-table-column>
           </el-table>
@@ -98,6 +102,13 @@
 import { ref } from 'vue'
 import { getEquipment } from '@/api/eam/equipment'
 import type { EquipmentDetail } from '@/types/api/eam/equipment'
+
+const { erp_eam_equipment_status, erp_asset_status, erp_eam_maintenance_level, erp_eam_fault_type } = useDict(
+  'erp_eam_equipment_status',
+  'erp_asset_status',
+  'erp_eam_maintenance_level',
+  'erp_eam_fault_type'
+)
 
 const visible = ref(false)
 const loading = ref(false)
@@ -125,15 +136,15 @@ defineExpose({ open })
 const EQUIP_STATUS: Record<string, { label: string; type: string }> = {
   RUNNING: { label: '正常运行', type: 'success' },
   STANDBY: { label: '待机停用', type: 'info' },
-  REPAIRING: { label: '故障维修', type: 'danger' },
-  MAINTENANCE: { label: '计划保养', type: 'warning' },
-  SCRAPPED: { label: '已报废', type: 'info' }
+  REPAIRING: { label: '故障维修', type: 'warning' },
+  MAINTENANCE: { label: '计划保养', type: 'primary' },
+  SCRAPPED: { label: '已报废', type: 'danger' }
 }
 const ASSET_STATUS: Record<string, { label: string; type: string }> = {
   IDLE: { label: '闲置', type: 'info' },
   IN_USE: { label: '在用', type: 'success' },
-  REPAIRING: { label: '维修中', type: 'danger' },
-  SCRAPPED: { label: '已报废', type: 'info' }
+  REPAIRING: { label: '维修中', type: 'warning' },
+  SCRAPPED: { label: '已报废', type: 'danger' }
 }
 const REPAIR_STATUS: Record<string, { label: string; type: string }> = {
   PENDING: { label: '待维修', type: 'info' },
@@ -154,7 +165,15 @@ const CAL_STATUS: Record<string, { label: string; type: string }> = {
 const MAINT_LEVEL: Record<string, string> = {
   LEVEL_1: '一级保养',
   LEVEL_2: '二级保养',
-  OVERHAUL: '大修'
+  OVERHAUL: '年度大修'
+}
+const FAULT_TYPE: Record<string, string> = {
+  MECHANICAL: '机械',
+  ELECTRICAL: '电气',
+  HYDRAULIC: '液压',
+  PNEUMATIC: '气动',
+  SOFTWARE: '软件',
+  OTHER: '其他'
 }
 const ACQUISITION: Record<string, string> = {
   DOMESTIC: '内购',
@@ -162,17 +181,23 @@ const ACQUISITION: Record<string, string> = {
   CONTRIBUTED: '投入'
 }
 
+function dictLabel(dictRef: any, value?: string) {
+  return (dictRef?.value || []).find((d: any) => d.value === value)?.label
+}
+function dictTagType(dictRef: any, value?: string) {
+  return (dictRef?.value || []).find((d: any) => d.value === value)?.elTagType
+}
 function equipStatusLabel(value?: string) {
-  return EQUIP_STATUS[value || '']?.label || value || '-'
+  return dictLabel(erp_eam_equipment_status, value) || EQUIP_STATUS[value || '']?.label || value || '-'
 }
 function equipStatusType(value?: string) {
-  return EQUIP_STATUS[value || '']?.type || 'info'
+  return dictTagType(erp_eam_equipment_status, value) || EQUIP_STATUS[value || '']?.type || 'info'
 }
 function assetStatusLabel(value?: string) {
-  return ASSET_STATUS[value || '']?.label || value || '-'
+  return dictLabel(erp_asset_status, value) || ASSET_STATUS[value || '']?.label || value || '-'
 }
 function assetStatusType(value?: string) {
-  return ASSET_STATUS[value || '']?.type || 'info'
+  return dictTagType(erp_asset_status, value) || ASSET_STATUS[value || '']?.type || 'info'
 }
 function repairStatusLabel(value?: string) {
   return REPAIR_STATUS[value || '']?.label || value || '-'
@@ -193,7 +218,20 @@ function calStatusType(value?: string) {
   return CAL_STATUS[value || '']?.type || 'info'
 }
 function levelLabel(value?: string) {
-  return MAINT_LEVEL[value || ''] || value || '-'
+  return dictLabel(erp_eam_maintenance_level, value) || MAINT_LEVEL[value || ''] || value || '-'
+}
+function faultTypeLabel(value?: string) {
+  return dictLabel(erp_eam_fault_type, value) || FAULT_TYPE[value || ''] || value || '-'
+}
+/** 详情接口不返回校准计算列 status：按后端同口径（到期日 < 今天过期；<= 今天+30 临期）前端推导 */
+function calStatus(row: { nextCalDate?: string }) {
+  if (!row?.nextCalDate) return 'VALID'
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const due = new Date(row.nextCalDate + 'T00:00:00').getTime()
+  if (due < today.getTime()) return 'EXPIRED'
+  if (due <= today.getTime() + 30 * 86400000) return 'EXPIRING_SOON'
+  return 'VALID'
 }
 function acquisitionLabel(value?: string) {
   return ACQUISITION[value || ''] || value || '-'

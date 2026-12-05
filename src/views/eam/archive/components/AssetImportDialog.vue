@@ -56,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { h, ref, watch } from 'vue'
 import { ElMessageBox } from 'element-plus'
 import { listImportCandidates, importEquipments } from '@/api/eam/equipment'
 import type { ImportCandidate } from '@/types/api/eam/equipment'
@@ -79,6 +79,10 @@ watch(
 watch(visible, (value) => {
   emit('update:modelValue', value)
   if (value) {
+    // destroy-on-close 销毁表格但实例状态仍在：重开必须清空选中与筛选，防止对陈旧数据提交
+    selected.value = []
+    keyword.value = ''
+    categoryId.value = undefined
     loadCandidates()
   }
 })
@@ -127,13 +131,12 @@ async function handleImport() {
     const res = await importEquipments(assetIds)
     const result = res.data
     if (!result) return
-    const detail = result.skipped.length
-      ? '<br/>' + result.skipped.map((s) => `${s.assetCode ?? s.assetId}: ${s.reason}`).join('<br/>')
-      : ''
     ElMessageBox.alert(
-      `成功 ${result.successCount} 台，跳过 ${result.skipCount} 台` + detail,
-      '引入结果',
-      { dangerouslyUseHTMLString: true }
+      h('div', [
+        h('div', `成功 ${result.successCount} 台，跳过 ${result.skipCount} 台`),
+        ...result.skipped.map((s) => h('div', `${s.assetCode ?? s.assetId}: ${s.reason}`))
+      ]),
+      '引入结果'
     )
     emit('imported')
     visible.value = false

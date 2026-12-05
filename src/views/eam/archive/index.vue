@@ -72,7 +72,7 @@
       </el-table-column>
       <el-table-column label="操作" width="200" fixed="right" align="center" class-name="small-padding fixed-width">
         <template #default="{ row }">
-          <el-button link type="primary" icon="View" @click="handleDetail(row)">详情</el-button>
+          <el-button link type="primary" icon="View" v-hasPermi="['eam:equipment:query']" @click="handleDetail(row)">详情</el-button>
           <el-button link type="primary" icon="Edit" v-hasPermi="['eam:equipment:edit']" @click="handleUpdate(row)">修改</el-button>
           <el-button link type="danger" icon="Delete" v-hasPermi="['eam:equipment:remove']" @click="handleDelete(row)">删除</el-button>
         </template>
@@ -173,9 +173,9 @@ const { erp_eam_equipment_status } = useDict('erp_eam_equipment_status')
 const STATUS_FALLBACK: Record<string, { label: string; type: string }> = {
   RUNNING: { label: '正常运行', type: 'success' },
   STANDBY: { label: '待机停用', type: 'info' },
-  REPAIRING: { label: '故障维修', type: 'danger' },
-  MAINTENANCE: { label: '计划保养', type: 'warning' },
-  SCRAPPED: { label: '已报废', type: 'info' }
+  REPAIRING: { label: '故障维修', type: 'warning' },
+  MAINTENANCE: { label: '计划保养', type: 'primary' },
+  SCRAPPED: { label: '已报废', type: 'danger' }
 }
 
 const loading = ref(false)
@@ -233,7 +233,9 @@ async function loadCategoryTree() {
     const res = await getCategoryTree({ status: 1 })
     categoryTree.value = res.data ?? []
   } catch {
+    // 分类树接口守卫 asset:category:list / asset:info:list，缺权限时提示而非静默
     categoryTree.value = []
+    proxy.$modal.msgWarning('资产分类数据不可用，请确认已授予资产分类查询权限')
   }
 }
 
@@ -295,10 +297,25 @@ async function handleSyncAsset() {
   try {
     const res = await syncAsset(editForm.id)
     proxy.$modal.msgSuccess(res.msg || '同步成功')
-    // 回读详情：报废资产同步只会返回提示而不刷新，需以服务端结果为准
+    // 回读详情只回填资产来源字段与版本；运营字段保留用户未保存的输入
     const detail = await getEquipment(editForm.id)
     const eq = (detail.data as any)?.equipment
-    if (eq) Object.assign(editForm, eq)
+    if (eq) {
+      ;[
+        'equipCode',
+        'assetName',
+        'categoryId',
+        'categoryCode',
+        'categoryName',
+        'modelSpec',
+        'manufacturer',
+        'serialNo',
+        'unit',
+        'enableDate',
+        'assetValue',
+        'version'
+      ].forEach((key) => ((editForm as any)[key] = eq[key]))
+    }
     getList()
   } catch {
     // 拦截器已提示
