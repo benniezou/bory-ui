@@ -57,7 +57,7 @@
   }
 
   .el-menu-item.is-active {
-    background: rgba(40, 120, 168, .16) !important;
+    background: var(--erp-menu-active-bg) !important;
     color: #fff !important;
     font-weight: 500;
     position: relative;

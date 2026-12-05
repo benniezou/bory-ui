@@ -3,31 +3,42 @@
  * 资产台账
  *
  * - 顶部统计卡（总数/在用/维修中/净值合计）与列表并行刷新
+ * - 资产分类筛选支持选中非末级节点（后端按分类路径包含全部下级），也支持筛选已停用的历史分类
  * - 建档/编辑走抽屉（扩展信息仅建档可维护），详情抽屉带业务时间线
  * - 报修/报废提供轻量 prompt 入口；完整报废表单见报废页
  * - 已报废资产仍可编辑（抽屉内仅备注可改），报修/报废入口置灰
  * - 删除仅对闲置、无折旧、无业务记录的资产开放（服务端二次守卫）
+ * - 导入按资产编号匹配：留空自动发号，勾选覆盖可更新已有资产
  */
 import { ElMessageBox } from 'element-plus'
 import type { AssetInfo, AssetInfoQuery, AssetStats } from '@/types/api/asset/info'
 import type { SiteNode } from '@/types/api/site'
 import { delAsset, getAssetStats, listAsset } from '@/api/asset/info'
+import { getCategoryTree } from '@/api/asset/category'
+import type { AssetCategoryNode } from '@/types/api/asset/category'
 import { querySelectableSites } from '@/api/site'
 import { createRepair } from '@/api/asset/repair'
 import { addScrap } from '@/api/asset/scrap'
+import ExcelImportDialog from '@/components/ExcelImportDialog/index.vue'
 import AssetFormDrawer from './components/AssetFormDrawer.vue'
 import AssetDetailDrawer from './components/AssetDetailDrawer.vue'
 
 const { proxy } = getCurrentInstance()
-const { erp_asset_category, erp_asset_status } = useDict('erp_asset_category', 'erp_asset_status')
+const { erp_asset_category, erp_asset_status, erp_asset_source_type } = useDict(
+  'erp_asset_category',
+  'erp_asset_status',
+  'erp_asset_source_type',
+)
 
 const loading = ref(false)
 const showSearch = ref(true)
 const list = ref<AssetInfo[]>([])
 const total = ref(0)
 const siteOptions = ref<SiteNode[]>([])
+const categoryOptions = ref<AssetCategoryNode[]>([])
 const formDrawerRef = ref()
 const detailDrawerRef = ref()
+const importDialogRef = ref()
 
 const stats = reactive<AssetStats>({
   totalCount: 0,
@@ -41,9 +52,22 @@ const query = reactive<AssetInfoQuery>({
   pageSize: 10,
   keyword: undefined,
   assetCategory: undefined,
+  categoryId: undefined,
   assetStatus: undefined,
+  acquisitionType: undefined,
   siteId: undefined,
 })
+
+/** 分类筛选树：包含停用分类，便于查询历史资产；非末级节点同样可选（含下级） */
+const categoryTreeOptions = computed(() => toQueryOptions(categoryOptions.value))
+
+function toQueryOptions(nodes: AssetCategoryNode[]): Record<string, any>[] {
+  return nodes.map((node) => ({
+    id: node.id,
+    label: node.categoryCode + ' ' + node.categoryName,
+    children: node.children && node.children.length > 0 ? toQueryOptions(node.children) : undefined,
+  }))
+}
 
 const statCards = computed(() => [
   { label: '资产总数', value: String(stats.totalCount ?? 0), cls: 'is-primary' },
@@ -77,6 +101,13 @@ function loadStats() {
 function loadSiteOptions() {
   querySelectableSites({ onlyEnabled: true }).then((res) => {
     siteOptions.value = res.data || []
+  })
+}
+
+function loadCategoryOptions() {
+  if (categoryOptions.value.length > 0) return
+  getCategoryTree().then((res) => {
+    categoryOptions.value = res.data || []
   })
 }
 
@@ -159,6 +190,7 @@ function canOperate(row: AssetInfo): boolean {
 getList()
 loadStats()
 loadSiteOptions()
+loadCategoryOptions()
 </script>
 
 <template>
@@ -187,9 +219,27 @@ loadSiteOptions()
           <el-option v-for="item in erp_asset_category" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
+      <el-form-item label="资产分类" prop="categoryId">
+        <el-tree-select
+          v-model="query.categoryId"
+          :data="categoryTreeOptions"
+          :props="{ label: 'label', value: 'id', children: 'children' }"
+          node-key="id"
+          check-strictly
+          filterable
+          clearable
+          placeholder="含下级分类"
+          style="width: 200px"
+        />
+      </el-form-item>
       <el-form-item label="状态" prop="assetStatus">
         <el-select v-model="query.assetStatus" placeholder="全部状态" clearable style="width: 130px">
           <el-option v-for="item in erp_asset_status" :key="item.value" :label="item.label" :value="item.value" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="取得方式" prop="acquisitionType">
+        <el-select v-model="query.acquisitionType" placeholder="全部方式" clearable style="width: 130px">
+          <el-option v-for="item in erp_asset_source_type" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="存放地点" prop="siteId">
@@ -214,6 +264,7 @@ loadSiteOptions()
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['asset:info:add']">建档</el-button>
+        <el-button v-hasPermi="['asset:info:import']" plain icon="Upload" @click="importDialogRef?.open()">导入</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="refreshAll"></right-toolbar>
     </el-row>
@@ -226,7 +277,16 @@ loadSiteOptions()
           <dict-tag :options="erp_asset_category" :value="scope.row.assetCategory" />
         </template>
       </el-table-column>
+      <el-table-column label="取得方式" width="100" align="center">
+        <template #default="scope">
+          <dict-tag :options="erp_asset_source_type" :value="scope.row.acquisitionType" />
+        </template>
+      </el-table-column>
+      <el-table-column label="资产分类" min-width="170" show-overflow-tooltip>
+        <template #default="scope">{{ scope.row.categoryName || scope.row.categoryCode || '-' }}</template>
+      </el-table-column>
       <el-table-column label="规格型号" prop="specModel" width="140" show-overflow-tooltip />
+      <el-table-column label="单位" prop="unit" width="80" align="center" />
       <el-table-column label="存放地点" prop="siteName" min-width="160" show-overflow-tooltip />
       <el-table-column label="使用部门" prop="deptName" width="130" show-overflow-tooltip />
       <el-table-column label="保管人" prop="custodianName" width="100" />
@@ -238,6 +298,13 @@ loadSiteOptions()
       </el-table-column>
       <el-table-column label="净值" width="120" align="right">
         <template #default="scope">{{ money(scope.row.netValue) }}</template>
+      </el-table-column>
+      <el-table-column label="是否到期" width="100" align="center">
+        <template #default="scope">
+          <el-tag v-if="scope.row.depreciationExpired === true" type="danger" size="small">已到期</el-tag>
+          <el-tag v-else-if="scope.row.depreciationExpired === false" type="success" size="small">未到期</el-tag>
+          <span v-else>-</span>
+        </template>
       </el-table-column>
       <el-table-column label="状态" width="90" align="center">
         <template #default="scope">
@@ -295,6 +362,17 @@ loadSiteOptions()
 
     <AssetFormDrawer ref="formDrawerRef" @success="refreshAll" />
     <AssetDetailDrawer ref="detailDrawerRef" />
+
+    <!-- 导入：按资产编号新增或覆盖更新，逐行事务，结果以汇总弹窗返回 -->
+    <excel-import-dialog
+      ref="importDialogRef"
+      title="资产台账导入"
+      action="/asset/info/importData"
+      template-action="/asset/info/importTemplate"
+      template-file-name="asset_info_import"
+      update-support-label="是否更新已存在的资产（按资产编号匹配）"
+      @success="refreshAll"
+    />
   </div>
 </template>
 

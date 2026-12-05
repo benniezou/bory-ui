@@ -15,7 +15,7 @@ const model = computed(() => props.modelValue)
 <template>
   <el-row :gutter="16">
     <el-col :span="8">
-      <el-form-item label="主机名" required>
+      <el-form-item label="主机名">
         <el-input v-model="model.hostname" placeholder="如：app-prod-01" maxlength="128" />
       </el-form-item>
     </el-col>

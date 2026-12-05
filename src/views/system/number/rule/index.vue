@@ -54,8 +54,11 @@
       <el-table-column label="更新时间" prop="gmtModified" width="160" align="center" />
       <el-table-column label="操作" width="300" align="center" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" v-if="scope.row.status === RULE_STATUS.DRAFT"
-                     v-hasPermi="['system:number:edit']" @click="handleEdit(scope.row)">编辑</el-button>
+          <!-- 已发布/停用版本默认冻结，仅管理员可直接修订（与后端 isAdminOperator 同口径） -->
+          <el-button link type="primary" icon="Edit" v-if="scope.row.status === RULE_STATUS.DRAFT || isAdmin"
+                     v-hasPermi="['system:number:edit']" @click="handleEdit(scope.row)">
+            {{ scope.row.status === RULE_STATUS.DRAFT ? '编辑' : '修订' }}
+          </el-button>
           <el-button link type="primary" icon="DocumentCopy" v-hasPermi="['system:number:add']"
                      @click="handleCopy(scope.row)">复制</el-button>
           <el-button link type="primary" icon="Clock" @click="handleVersions(scope.row)">版本</el-button>
@@ -117,9 +120,14 @@ import { copyRule, delRule, disableRule, getRuleStatuses, getResetTypes, getSequ
          listRule, listVersions, previewNumber, publishRule } from '@/api/system/number'
 import type { NumberOption, NumberRuleQueryParams, SysNumberRule } from '@/types'
 import { RULE_STATUS } from '@/types'
+import useUserStore from '@/store/modules/user'
 
 const router = useRouter()
 const { proxy } = getCurrentInstance()
+const userStore = useUserStore()
+
+/** 与后端 isAdminOperator 同口径：超级管理员 userId=1 或 admin 角色可直接修订已发布/停用版本 */
+const isAdmin = computed(() => String(userStore.id) === '1' || userStore.roles.includes('admin'))
 
 const loading = ref<boolean>(false)
 const ruleList = ref<SysNumberRule[]>([])
@@ -207,7 +215,7 @@ function handlePreview(row: SysNumberRule) {
 
 function handlePublish(row: SysNumberRule) {
   proxy.$modal.confirm(
-    `发布后「${row.ruleCode} V${row.version}」将立即生效且不可再修改，同规则旧版本自动停用。是否继续？`
+    `发布后「${row.ruleCode} V${row.version}」将立即生效，同规则旧版本自动停用；发布后仅管理员可直接修订。是否继续？`
   ).then(() => publishRule(row.id!)).then(() => {
     proxy.$modal.msgSuccess('发布成功')
     getList()

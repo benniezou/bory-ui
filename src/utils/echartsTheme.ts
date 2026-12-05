@@ -27,32 +27,32 @@ const FONT_SANS = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino S
 // 与 tokens.scss 保持一致的兜底值（仅在 CSS 变量尚未挂载时生效）
 const FALLBACK: Record<'light' | 'dark', TokenFallback> = {
   light: {
-    '--erp-accent': '#2878A8',
-    '--erp-success': '#26936B',
+    '--erp-accent': '#1D4ED8',
+    '--erp-success': '#059669',
     '--erp-warning': '#D97706',
-    '--erp-danger': '#D14343',
-    '--erp-heading': '#172B40',
-    '--erp-code': '#1F3852',
-    '--erp-text-1': '#263445',
-    '--erp-text-2': '#5A6B7D',
-    '--erp-text-3': '#8A97A5',
+    '--erp-danger': '#DC2626',
+    '--erp-heading': '#0F172A',
+    '--erp-code': '#1E3A8A',
+    '--erp-text-1': '#0F172A',
+    '--erp-text-2': '#334155',
+    '--erp-text-3': '#64748B',
     '--erp-surface': '#FFFFFF',
-    '--erp-border': '#D8DEE5',
-    '--erp-border-strong': '#C3CBD5'
+    '--erp-border': '#CBD5E1',
+    '--erp-border-strong': '#94A3B8'
   },
   dark: {
-    '--erp-accent': '#4A9BC9',
-    '--erp-success': '#4FBE94',
-    '--erp-warning': '#E2A24A',
-    '--erp-danger': '#E4797A',
-    '--erp-heading': '#E9F0F7',
-    '--erp-code': '#8FC4E3',
-    '--erp-text-1': '#DEE7EF',
-    '--erp-text-2': '#A6B5C3',
-    '--erp-text-3': '#7E8D9C',
-    '--erp-surface': '#16212D',
-    '--erp-border': '#2B3A48',
-    '--erp-border-strong': '#3B4C5C'
+    '--erp-accent': '#60A5FA',
+    '--erp-success': '#34D399',
+    '--erp-warning': '#FBBF24',
+    '--erp-danger': '#F87171',
+    '--erp-heading': '#F1F5F9',
+    '--erp-code': '#93C5FD',
+    '--erp-text-1': '#E2E8F0',
+    '--erp-text-2': '#CBD5E1',
+    '--erp-text-3': '#94A3B8',
+    '--erp-surface': '#111C2E',
+    '--erp-border': '#334155',
+    '--erp-border-strong': '#475569'
   }
 }
 

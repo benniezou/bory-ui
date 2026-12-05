@@ -1,7 +1,5 @@
 import { createApp } from 'vue'
 
-import Cookies from 'js-cookie'
-
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 import 'element-plus/theme-chalk/dark/css-vars.css'
@@ -84,8 +82,8 @@ directive(app)
 // @ts-ignore
 app.use(ElementPlus, {
   locale: locale,
-  // 支持 large、default、small
-  size: Cookies.get('size') || 'default'
+  // ERP 工业风固定紧凑档；右上角「字体大小」只调 --erp-font-*，不反向覆盖 Element 尺寸
+  size: 'small'
 })
 
 app.mount('#app')

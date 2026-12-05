@@ -8,14 +8,23 @@
 import type { AssetDetail, AssetTimeline } from '@/types/api/asset/info'
 import { getAsset, getAssetTimeline } from '@/api/asset/info'
 
-const { erp_asset_category, erp_asset_status, erp_asset_depreciation_method, erp_asset_running_status, erp_asset_online_status } =
-  useDict(
-    'erp_asset_category',
-    'erp_asset_status',
-    'erp_asset_depreciation_method',
-    'erp_asset_running_status',
-    'erp_asset_online_status',
-  )
+const {
+  erp_asset_category,
+  erp_asset_status,
+  erp_asset_depreciation_method,
+  erp_asset_depreciation_start_rule,
+  erp_asset_running_status,
+  erp_asset_online_status,
+  erp_asset_source_type,
+} = useDict(
+  'erp_asset_category',
+  'erp_asset_status',
+  'erp_asset_depreciation_method',
+  'erp_asset_depreciation_start_rule',
+  'erp_asset_running_status',
+  'erp_asset_online_status',
+  'erp_asset_source_type',
+)
 
 const visible = ref(false)
 const loading = ref(false)
@@ -77,6 +86,10 @@ defineExpose({ open })
         <el-descriptions-item label="资产大类">
           {{ dictLabel(erp_asset_category, detail.asset.assetCategory) }}
         </el-descriptions-item>
+        <el-descriptions-item label="资产分类">
+          {{ detail.asset.categoryName || detail.asset.categoryCode || '未分类' }}
+        </el-descriptions-item>
+        <el-descriptions-item label="分类编码">{{ detail.asset.categoryCode || '-' }}</el-descriptions-item>
         <el-descriptions-item label="状态">
           <dict-tag :options="erp_asset_status" :value="detail.asset.assetStatus" />
         </el-descriptions-item>
@@ -84,6 +97,9 @@ defineExpose({ open })
         <el-descriptions-item label="序列号">{{ detail.asset.serialNo || '-' }}</el-descriptions-item>
         <el-descriptions-item label="品牌">{{ detail.asset.brand || '-' }}</el-descriptions-item>
         <el-descriptions-item label="计量单位">{{ detail.asset.unit || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="取得方式">
+          {{ dictLabel(erp_asset_source_type, detail.asset.acquisitionType) }}
+        </el-descriptions-item>
         <el-descriptions-item label="购置日期">{{ detail.asset.purchaseDate || '-' }}</el-descriptions-item>
         <el-descriptions-item label="启用日期">{{ detail.asset.enableDate || '-' }}</el-descriptions-item>
         <el-descriptions-item label="原值">{{ money(detail.asset.originalValue) }}</el-descriptions-item>
@@ -94,6 +110,16 @@ defineExpose({ open })
         <el-descriptions-item label="使用寿命(月)">{{ detail.asset.usefulLifeMonths ?? '-' }}</el-descriptions-item>
         <el-descriptions-item label="折旧方法">
           {{ dictLabel(erp_asset_depreciation_method, detail.asset.depreciationMethod) }}
+        </el-descriptions-item>
+        <el-descriptions-item label="折旧起算规则">
+          {{ dictLabel(erp_asset_depreciation_start_rule, detail.asset.depreciationStartRule) }}
+        </el-descriptions-item>
+        <el-descriptions-item label="折旧开始日期">{{ detail.asset.depreciationStartDate || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="折旧到期日">{{ detail.asset.depreciationExpireDate || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="是否到期">
+          <el-tag v-if="detail.asset.depreciationExpired === true" type="danger" size="small">已到期</el-tag>
+          <el-tag v-else-if="detail.asset.depreciationExpired === false" type="success" size="small">未到期</el-tag>
+          <span v-else>-</span>
         </el-descriptions-item>
         <el-descriptions-item label="使用部门">{{ detail.asset.deptName || '-' }}</el-descriptions-item>
         <el-descriptions-item label="保管人">{{ detail.asset.custodianName || '-' }}</el-descriptions-item>

@@ -139,7 +139,7 @@ const theme = ref<string>(settingsStore.theme)
 const sideTheme = ref<string>(settingsStore.sideTheme)
 const tagsViewPersist = ref(settingsStore.tagsViewPersist)
 const storeSettings = computed(() => settingsStore)
-const predefineColors = ref<string[]>(["#409EFF", "#ff4500", "#ff8c00", "#ffd700", "#90ee90", "#00ced1", "#1e90ff", "#c71585"])
+const predefineColors = ref<string[]>(["#1D4ED8", "#1E40AF", "#3B82F6", "#059669", "#D97706", "#DC2626", "#0F172A", "#64748B"])
 
 /** 是否需要dynamicTitle */
 function dynamicTitleChange(): void {

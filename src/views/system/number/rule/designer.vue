@@ -8,10 +8,19 @@
       </div>
       <div class="action-wrap">
         <el-button icon="CircleCheck" @click="handleValidate">校验规则</el-button>
-        <el-button type="primary" icon="DocumentChecked" @click="handleSave">保存草稿</el-button>
-        <el-button type="success" icon="Upload" :disabled="!rule.id" @click="handlePublish">发布</el-button>
+        <el-button type="primary" icon="DocumentChecked" :disabled="isLockedVersion && !isAdmin" @click="handleSave">
+          {{ isLockedVersion ? '保存修改' : '保存草稿' }}
+        </el-button>
+        <el-button v-if="!isLockedVersion" type="success" icon="Upload" :disabled="!rule.id" @click="handlePublish">发布</el-button>
       </div>
     </div>
+
+    <!-- 已发布/停用版本：管理员可原地修订并立即生效；其他用户只能复制为新版本 -->
+    <el-alert v-if="isLockedVersion" class="alert-bar" :closable="false" show-icon
+              :type="isAdmin ? 'warning' : 'info'"
+              :title="isAdmin
+                ? `修订模式：保存将直接覆盖 V${rule.version} 的配置并立即影响后续取号，已生成单号不受影响。`
+                : '已发布/停用版本仅管理员可直接修改，请返回列表复制为新版本。'" />
 
     <el-row :gutter="12">
       <!-- 左侧配置区 -->
@@ -277,6 +286,8 @@ import { addRule, getDateFormats, getResetTypes, getRule, getSegmentTypes, getSe
          listBusinessTypes, listFields, previewNumber, publishRule, updateRule, validateRule } from '@/api/system/number'
 import type { NumberCondition, NumberConditionConfig, NumberOption, NumberFieldOption,
               SysNumberRule, SysNumberRuleSegment } from '@/types'
+import { RULE_STATUS } from '@/types'
+import useUserStore from '@/store/modules/user'
 
 /** 列表页实际访问路径（设计器不走菜单，见 router/index.ts dynamicRoutes） */
 const LIST_PATH = '/system/number-rule'
@@ -284,6 +295,10 @@ const LIST_PATH = '/system/number-rule'
 const route = useRoute()
 const router = useRouter()
 const { proxy } = getCurrentInstance()
+const userStore = useUserStore()
+
+/** 与后端 isAdminOperator 同口径：超级管理员 userId=1 或 admin 角色可直接修订已发布/停用版本 */
+const isAdmin = computed(() => String(userStore.id) === '1' || userStore.roles.includes('admin'))
 
 const separators = ['-', '_', '.', '/']
 const fieldSegmentTypes = ['COMPANY', 'SITE', 'DEPARTMENT', 'CATEGORY', 'FIELD', 'MAPPING']
@@ -321,6 +336,8 @@ const scopeFieldOptions = computed(() => fieldOptions.value.filter(f => f.scopeF
 const previewContextFields = computed(() => fieldOptions.value.slice(0, 6))
 const statusLabel = computed(() => ({ 0: '草稿', 1: '启用', 2: '停用' } as Record<number, string>)[rule.status ?? -1] || '-')
 const statusTagType = computed(() => (rule.status === 1 ? 'success' : rule.status === 2 ? 'info' : 'warning'))
+/** 已发布/停用版本：默认冻结，仅管理员可原地修订（保存后状态不变、立即生效） */
+const isLockedVersion = computed(() => rule.status === RULE_STATUS.ENABLED || rule.status === RULE_STATUS.DISABLED)
 
 function defaultRule(): SysNumberRule {
   return {
@@ -565,18 +582,27 @@ function handleValidate() {
 }
 
 function handleSave() {
-  const payload = { rule: buildRulePayload(), segments: prepareSegments() }
-  const action = rule.id ? updateRule(payload) : addRule(payload)
-  action.then(() => {
-    if (rule.id) {
-      proxy.$modal.msgSuccess('保存草稿成功')
-      loadRule()
-    } else {
-      // 新增接口返回受影响行数、不返回新 id：回列表重新进入，避免再次保存时新增下一版本草稿
-      proxy.$modal.msgSuccess('保存草稿成功，请在列表中进入编辑')
-      router.push({ path: LIST_PATH })
-    }
-  })
+  const save = () => {
+    const payload = { rule: buildRulePayload(), segments: prepareSegments() }
+    const action = rule.id ? updateRule(payload) : addRule(payload)
+    action.then(() => {
+      if (rule.id) {
+        // 已发布/停用版本保存后状态不变，改动立即参与取号
+        proxy.$modal.msgSuccess(isLockedVersion.value ? '修改已保存，立即生效' : '保存草稿成功')
+        loadRule()
+      } else {
+        // 新增接口返回受影响行数、不返回新 id：回列表重新进入，避免再次保存时新增下一版本草稿
+        proxy.$modal.msgSuccess('保存草稿成功，请在列表中进入编辑')
+        router.push({ path: LIST_PATH })
+      }
+    })
+  }
+  if (isLockedVersion.value) {
+    proxy.$modal.confirm('该版本已发布/停用，保存将直接覆盖原版本配置并立即影响后续取号（已生成单号不受影响）。是否继续？')
+      .then(save).catch(() => {})
+    return
+  }
+  save()
 }
 
 function handlePublish() {
@@ -584,7 +610,7 @@ function handlePublish() {
     proxy.$modal.msgWarning('请先保存草稿再发布')
     return
   }
-  proxy.$modal.confirm('发布后该版本立即生效且不可修改，同规则旧版本自动停用。是否继续？').then(() => publishRule(rule.id!))
+  proxy.$modal.confirm('发布后该版本立即生效，同规则旧版本自动停用；发布后仅管理员可直接修订。是否继续？').then(() => publishRule(rule.id!))
     .then(() => {
       proxy.$modal.msgSuccess('发布成功')
       router.push({ path: LIST_PATH })
@@ -641,4 +667,5 @@ onMounted(() => {
 .segment-pieces { display: flex; flex-wrap: wrap; gap: 6px; }
 .piece-tag { max-width: 100%; }
 .mt8 { margin-top: 8px; }
+.alert-bar { margin-bottom: 10px; }
 </style>

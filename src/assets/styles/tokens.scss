@@ -1,5 +1,6 @@
 // =============================================================
-// tokens.scss —— 制造业 ERP 工业风设计变量（唯一色值来源）
+// tokens.scss —— Bory ERP 设计令牌（唯一色值来源）
+// 调色板来源：docs/superpowers/specs/2026-12-05-bory-ui-erp-refactor-design.md
 // 页面 <style scoped> 中禁止出现十六进制色值，只能引用本文件
 //
 // 语义色分两层：
@@ -9,17 +10,19 @@
 // =============================================================
 
 // ---------- 品牌 / 结构色（固定） ----------
-$brand-900: #132434;        // 深色底、遮罩基准
-$brand-800: #172B40;        // 顶栏 / 侧栏 / 主按钮
-$brand-700: #1F3852;        // 主按钮 hover
-$brand-600: #2A4763;        // 主按钮 active / 次级深色
+$brand-900: #0B1220;        // 深色底、遮罩基准
+$brand-800: #0F172A;        // 顶栏 / 侧栏
+$brand-700: #1E293B;        // 深色 hover
+$brand-600: #334155;        // 深色 active / 次级深色
+
+$white: #FFFFFF;            // Sass color.mix 需要编译期颜色（CSS 变量不可用于 mix）
 
 // ---------- 交互色（固定） ----------
-$accent-700: #1F668F;
-$accent-600: #2878A8;       // 链接、focus、选中描边
-$accent-500: #3A8FBF;
-$accent-100: #CBE0EC;
-$accent-50:  #EDF3F7;
+$accent-700: #1E40AF;
+$accent-600: #1D4ED8;       // 主按钮、链接、focus、选中描边
+$accent-500: #3B82F6;
+$accent-100: #DBEAFE;
+$accent-50:  #EFF6FF;
 
 // ---------- 中性色（随主题翻转） ----------
 $page-bg:      var(--erp-page-bg);     // 页面背景 / 标签栏
@@ -63,12 +66,12 @@ $radius: 3px;               // 常规控件
 $radius-sm: 2px;            // 标签、小控件
 $radius-card: 4px;          // 卡片、面板、弹窗
 
-$h-control: 32px;           // 标准表单控件
-$h-search: 30px;            // 查询条件控件
-$h-compact: 26px;           // 表格工具条 / 小型筛选
-$h-btn: 32px;
+$h-control: 28px;           // 标准表单控件
+$h-search: 28px;            // 查询条件控件
+$h-compact: 24px;           // 表格工具条 / 小型筛选
+$h-btn: 28px;
 
-$row-height: 34px;          // 表格行高
+$row-height: 28px;          // 表格行高
 $header-height: 32px;       // 表头高度
 
 // 字号：运行时 CSS 变量，随右上角「字体大小」设置切换（见 utils/fontSize.ts）
@@ -96,45 +99,52 @@ $z-loading: 800;
 // 只在这里出现十六进制色值
 // =============================================================
 :root {
-  --erp-page-bg:   #F3F5F7;
+  --erp-page-bg:   #F1F5F9;
   --erp-surface:   #FFFFFF;
-  --erp-surface-2: #F7F9FA;
-  --erp-surface-3: #EBEFF3;
+  --erp-surface-2: #F8FAFC;
+  --erp-surface-3: #E9EEF4;
 
-  --erp-border:        #D8DEE5;
-  --erp-border-strong: #C3CBD5;
-  --erp-border-light:  #E4E9EE;
+  --erp-border:        #CBD5E1;
+  --erp-border-strong: #94A3B8;
+  --erp-border-light:  #E2E8F0;
 
-  --erp-text-1: #263445;
-  --erp-text-2: #5A6B7D;
-  --erp-text-3: #8A97A5;
-  --erp-text-4: #A0AAB5;
+  --erp-text-1: #0F172A;
+  --erp-text-2: #334155;
+  --erp-text-3: #64748B;
+  --erp-text-4: #94A3B8;
 
-  --erp-heading: #172B40;
-  --erp-code:    #1F3852;
-  --erp-accent:  #2878A8;
+  --erp-heading: #0F172A;
+  --erp-code:    #1E3A8A;
+  --erp-accent:  #1D4ED8;
 
-  --erp-success:        #26936B;
-  --erp-success-bg:     #F2F9F5;
-  --erp-success-border: #C8E3D8;
+  --erp-success:        #059669;
+  --erp-success-bg:     #ECFDF5;
+  --erp-success-border: #A7F3D0;
 
   --erp-warning:        #D97706;
-  --erp-warning-bg:     #FDF7EF;
-  --erp-warning-border: #F1DCC1;
+  --erp-warning-bg:     #FFFBEB;
+  --erp-warning-border: #FDE68A;
 
-  --erp-danger:        #D14343;
-  --erp-danger-bg:     #FDF4F4;
-  --erp-danger-border: #EBCBCB;
+  --erp-danger:        #DC2626;
+  --erp-danger-bg:     #FEF2F2;
+  --erp-danger-border: #FECACA;
 
-  --erp-info:        #2878A8;
-  --erp-info-bg:     #F3F9FC;
-  --erp-info-border: #CBE0EC;
+  --erp-info:        #1D4ED8;
+  --erp-info-bg:     #EFF6FF;
+  --erp-info-border: #BFDBFE;
 
   --erp-row-hover: #F8FAFC;
-  --erp-tab-hover: #EAEEF2;
-  --erp-mask: rgba(243, 245, 247, .62);
-  --erp-scrollbar: #C9D2DB;
-  --erp-scrollbar-hover: #AFBAC5;
+  --erp-tab-hover: #E2E8F0;
+  --erp-mask: rgba(241, 245, 249, .62);
+  --erp-scrollbar: #CBD5E1;
+  --erp-scrollbar-hover: #94A3B8;
+
+  --erp-menu-active-bg: rgba(29, 78, 216, .18);
+  --erp-focus-ring: rgba(29, 78, 216, .15);
+  --erp-on-accent: #FFFFFF;
+  --erp-overlay: rgba(15, 23, 42, .50);
+  --erp-shadow-sm: 0 2px 6px -1px rgba(15, 23, 42, .08);
+  --erp-shadow-lg: 0 12px 32px rgba(15, 23, 42, .18);
 
   // 字号档位默认值（默认档）；较大/稍小由 utils/fontSize.ts 写入 html 根节点
   --erp-font-base: 13px;
@@ -142,45 +152,52 @@ $z-loading: 800;
   --erp-font-xs:   11.5px;
 }
 
-// 深色：深蓝灰底，与侧栏 #172B40 同一色系，避免纯黑割裂
+// 深色：深蓝灰底，与侧栏 #0F172A 同一色系，避免纯黑割裂
 html.dark {
-  --erp-page-bg:   #0E1720;
-  --erp-surface:   #16212D;
-  --erp-surface-2: #1B2733;
-  --erp-surface-3: #24313E;
+  --erp-page-bg:   #0B1220;
+  --erp-surface:   #111C2E;
+  --erp-surface-2: #16233A;
+  --erp-surface-3: #1C2A42;
 
-  --erp-border:        #2B3A48;
-  --erp-border-strong: #3B4C5C;
-  --erp-border-light:  #22303D;
+  --erp-border:        #334155;
+  --erp-border-strong: #475569;
+  --erp-border-light:  #1E293B;
 
-  --erp-text-1: #DEE7EF;
-  --erp-text-2: #A6B5C3;
-  --erp-text-3: #7E8D9C;
-  --erp-text-4: #647482;
+  --erp-text-1: #E2E8F0;
+  --erp-text-2: #CBD5E1;
+  --erp-text-3: #94A3B8;
+  --erp-text-4: #64748B;
 
-  --erp-heading: #E9F0F7;
-  --erp-code:    #8FC4E3;
-  --erp-accent:  #4A9BC9;
+  --erp-heading: #F1F5F9;
+  --erp-code:    #93C5FD;
+  --erp-accent:  #60A5FA;
 
-  --erp-success:        #4FBE94;
-  --erp-success-bg:     rgba(38, 147, 107, .15);
-  --erp-success-border: rgba(38, 147, 107, .36);
+  --erp-success:        #34D399;
+  --erp-success-bg:     rgba(5, 150, 105, .15);
+  --erp-success-border: rgba(5, 150, 105, .36);
 
-  --erp-warning:        #E2A24A;
+  --erp-warning:        #FBBF24;
   --erp-warning-bg:     rgba(217, 119, 6, .15);
   --erp-warning-border: rgba(217, 119, 6, .36);
 
-  --erp-danger:        #E4797A;
-  --erp-danger-bg:     rgba(209, 67, 67, .15);
-  --erp-danger-border: rgba(209, 67, 67, .36);
+  --erp-danger:        #F87171;
+  --erp-danger-bg:     rgba(220, 38, 38, .15);
+  --erp-danger-border: rgba(220, 38, 38, .36);
 
-  --erp-info:        #4A9BC9;
-  --erp-info-bg:     rgba(40, 120, 168, .15);
-  --erp-info-border: rgba(40, 120, 168, .36);
+  --erp-info:        #60A5FA;
+  --erp-info-bg:     rgba(29, 78, 216, .15);
+  --erp-info-border: rgba(29, 78, 216, .36);
 
-  --erp-row-hover: #1C2936;
-  --erp-tab-hover: #1C2936;
-  --erp-mask: rgba(8, 14, 20, .68);
-  --erp-scrollbar: #35434F;
-  --erp-scrollbar-hover: #465562;
+  --erp-row-hover: #16233A;
+  --erp-tab-hover: #1C2A42;
+  --erp-mask: rgba(8, 14, 24, .68);
+  --erp-scrollbar: #334155;
+  --erp-scrollbar-hover: #475569;
+
+  --erp-menu-active-bg: rgba(59, 130, 246, .20);
+  --erp-focus-ring: rgba(96, 165, 250, .22);
+  --erp-on-accent: #FFFFFF;
+  --erp-overlay: rgba(0, 0, 0, .60);
+  --erp-shadow-sm: 0 2px 8px rgba(0, 0, 0, .35);
+  --erp-shadow-lg: 0 14px 36px rgba(0, 0, 0, .55);
 }

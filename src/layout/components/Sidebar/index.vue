@@ -94,7 +94,7 @@ const activeMenu = computed(() => {
       
       &.is-active {
         color: #fff;
-        background-color: rgba(40, 120, 168, 0.16) !important;
+        background-color: var(--erp-menu-active-bg) !important;
       }
     }
 

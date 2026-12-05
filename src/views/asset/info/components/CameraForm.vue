@@ -20,14 +20,14 @@ const model = computed(() => props.modelValue)
 <template>
   <el-row :gutter="16">
     <el-col :span="8">
-      <el-form-item label="摄像头类型" required>
+      <el-form-item label="摄像头类型">
         <el-select v-model="model.cameraType" placeholder="请选择类型" style="width: 100%">
           <el-option v-for="item in erp_asset_camera_type" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
     </el-col>
     <el-col :span="8">
-      <el-form-item label="IP 地址" required>
+      <el-form-item label="IP 地址">
         <el-input v-model="model.ipAddress" placeholder="如：192.168.2.31" maxlength="64" />
       </el-form-item>
     </el-col>

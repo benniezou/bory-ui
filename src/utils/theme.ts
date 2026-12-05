@@ -15,7 +15,7 @@ export function handleThemeStyle(theme: string): void {
 }
 
 /** 暗色下混色基准 = 页面底色，保证 light-N 逐级贴向背景而不是趋白 */
-const DARK_MIX_BASE = '#0E1720'
+const DARK_MIX_BASE = '#0B1220'
 
 /** 混合两种十六进制颜色 */
 export function mixHexColors(fg: string, bg: string, t: number): string {
@@ -27,7 +27,7 @@ export function mixHexColors(fg: string, bg: string, t: number): string {
 
 /** 暗色模式下柔化主题色 */
 export function softenPrimaryForDark(theme: string): string {
-  return mixHexColors(theme, '#16212D', 0.34)
+  return mixHexColors(theme, '#111C2E', 0.34)
 }
 
 // hex颜色转rgb颜色

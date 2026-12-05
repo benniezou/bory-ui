@@ -20,7 +20,10 @@ import { deptTreeSelect, listUser } from '@/api/system/user'
 const emit = defineEmits<{ success: [] }>()
 
 const { proxy } = getCurrentInstance()
-const { erp_asset_depreciation_method } = useDict('erp_asset_depreciation_method')
+const { erp_asset_depreciation_method, erp_asset_source_type } = useDict(
+  'erp_asset_depreciation_method',
+  'erp_asset_source_type',
+)
 
 const visible = ref(false)
 const submitting = ref(false)
@@ -41,6 +44,7 @@ const rules = {
   qty: [{ required: true, message: '转固数量不能为空', trigger: 'blur' }],
   usefulLifeMonths: [{ required: true, message: '使用寿命不能为空', trigger: 'blur' }],
   residualRate: [{ required: true, message: '残值率不能为空', trigger: 'blur' }],
+  acquisitionType: [{ required: true, message: '请选择取得方式', trigger: 'change' }],
 }
 
 const remainQty = computed(() => {
@@ -58,6 +62,8 @@ function resetForm() {
     custodianId: undefined,
     siteId: undefined,
     enableDate: undefined,
+    // 采购收货以国内采购为主：默认内购，可按实际改为外购/投入
+    acquisitionType: 'DOMESTIC',
     usefulLifeMonths: 60,
     residualRate: 5,
     depreciationMethod: 'STRAIGHT_LINE',
@@ -143,6 +149,7 @@ function submitForm() {
         custodianId: form.custodianId || undefined,
         siteId: form.siteId || undefined,
         enableDate: form.enableDate,
+        acquisitionType: form.acquisitionType,
         usefulLifeMonths: form.usefulLifeMonths,
         residualRate: form.residualRate,
         depreciationMethod: form.depreciationMethod,
@@ -230,6 +237,13 @@ defineExpose({ open })
           <el-col :span="12">
             <el-form-item label="品牌">
               <el-input v-model="form.brand" maxlength="64" placeholder="可选" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="取得方式" prop="acquisitionType">
+              <el-select v-model="form.acquisitionType" style="width: 100%">
+                <el-option v-for="item in erp_asset_source_type" :key="item.value" :label="item.label" :value="item.value" />
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">

@@ -20,7 +20,7 @@ const model = computed(() => props.modelValue)
 <template>
   <el-row :gutter="16">
     <el-col :span="8">
-      <el-form-item label="设备类型" required>
+      <el-form-item label="设备类型">
         <el-select v-model="model.equipmentType" placeholder="请选择设备类型" style="width: 100%">
           <el-option v-for="item in erp_asset_equipment_type" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>

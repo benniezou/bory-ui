@@ -33,9 +33,9 @@ const useSettingsStore = defineStore(
   {
     state: (): SettingsState => ({
       title: '',
-      // 历史默认值 #409EFF 统一迁移为工业风主色，避免旧 localStorage 覆盖设计令牌
-      theme: !storageSetting.theme || String(storageSetting.theme).toUpperCase() === '#409EFF'
-        ? '#2878A8'
+      // 历史默认值（Element 蓝 / 旧工业蓝）统一迁移为文档主色，避免旧 localStorage 覆盖设计令牌
+      theme: !storageSetting.theme || ['#409EFF', '#2878A8'].includes(String(storageSetting.theme).toUpperCase())
+        ? '#1D4ED8'
         : storageSetting.theme,
       sideTheme: storageSetting.sideTheme || sideTheme,
       showSettings: showSettings,

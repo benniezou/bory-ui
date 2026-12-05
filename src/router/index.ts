@@ -89,7 +89,17 @@ export const constantRoutes = [
         meta: { title: '个人中心', icon: 'user' }
       }
     ]
-  }
+  },
+  ...(import.meta.env.DEV
+    ? [
+        {
+          path: '/dev/erp-kit',
+          component: () => import('@/dev/erp-kit.vue'),
+          hidden: true,
+          meta: { title: 'ERP 组件预览' }
+        }
+      ]
+    : []),
 ]
 
 // 动态路由，基于用户权限动态去加载
@@ -162,6 +172,20 @@ export const dynamicRoutes = [
         component: () => import('@/views/system/number/rule/designer.vue'),
         name: 'NumberRuleDesigner',
         meta: { title: '编码规则设计器', activeMenu: '/system/number-rule', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/purchase/order-edit',
+    component: Layout,
+    hidden: true,
+    permissions: ['purchase:order:add', 'purchase:order:edit'],
+    children: [
+      {
+        path: ':id?',
+        component: () => import('@/views/purchase/order/edit.vue'),
+        name: 'PurchaseOrderEdit',
+        meta: { title: '采购订单编辑', activeMenu: '/purchase/order', noCache: true }
       }
     ]
   }

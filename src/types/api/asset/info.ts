@@ -9,8 +9,14 @@ export interface AssetInfo extends BaseEntity {
   assetCode?: string
   /** 资产名称 */
   assetName?: string
-  /** 资产大类：字典 erp_asset_category */
+  /** 资产大类：字典 erp_asset_category（决定扩展表，不是分类字典） */
   assetCategory?: string
+  /** 资产分类ID（表 asset_category，必须为末级分类） */
+  categoryId?: string
+  /** 建档时分类编码快照 */
+  categoryCode?: string
+  /** 建档时分类名称快照 */
+  categoryName?: string
   /** 规格型号 */
   specModel?: string
   /** 序列号 */
@@ -23,6 +29,8 @@ export interface AssetInfo extends BaseEntity {
   purchaseDate?: string
   /** 启用日期 */
   enableDate?: string
+  /** 取得方式：字典 erp_asset_source_type（内购 DOMESTIC/外购 OVERSEAS/投入 CONTRIBUTED） */
+  acquisitionType?: string
   /** 原值 */
   originalValue?: number
   /** 预计净残值率(%) */
@@ -37,6 +45,14 @@ export interface AssetInfo extends BaseEntity {
   usefulLifeMonths?: number
   /** 折旧方法：字典 erp_asset_depreciation_method */
   depreciationMethod?: string
+  /** 折旧起算规则：字典 erp_asset_depreciation_start_rule */
+  depreciationStartRule?: string
+  /** 折旧开始日期（MANUAL 起算时必填） */
+  depreciationStartDate?: string
+  /** 折旧到期日（服务端派生：折旧开始日期 + 使用寿命，不落库） */
+  depreciationExpireDate?: string
+  /** 是否到期（服务端派生：今天不早于折旧到期日） */
+  depreciationExpired?: boolean
   /** 使用部门ID */
   deptId?: string
   /** 使用部门快照 */
@@ -200,7 +216,11 @@ export interface AssetInfoQuery extends PageDomain {
   assetCode?: string
   assetName?: string
   assetCategory?: string
+  /** 资产分类ID（选中非末级分类时后端自动包含其全部下级） */
+  categoryId?: string
   assetStatus?: string
+  /** 取得方式（精确）：字典 erp_asset_source_type */
+  acquisitionType?: string
   deptId?: string
   custodianId?: string
   siteId?: string

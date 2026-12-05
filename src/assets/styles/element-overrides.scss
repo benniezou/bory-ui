@@ -11,7 +11,7 @@ $primary: t.$accent-600;
 
 // ---------- 1. 全局 CSS 变量 ----------
 :root {
-  // 交互主色（不是深蓝！深蓝只用于按钮与结构，见下方按钮覆盖）
+  // 交互主色（文档主色，同时用于按钮与链接）
   --el-color-primary: #{$primary};
   --el-color-primary-light-3: #{color.mix(#ffffff, $primary, 30%)};
   --el-color-primary-light-5: #{color.mix(#ffffff, $primary, 50%)};
@@ -66,7 +66,7 @@ $primary: t.$accent-600;
   --el-font-size-small: #{t.$font-sm};
   --el-font-size-extra-small: #{t.$font-xs};
   --el-component-size: #{t.$h-control};
-  --el-component-size-large: 36px;
+  --el-component-size-large: 32px;
   --el-component-size-small: #{t.$h-compact};
 
   --el-box-shadow-light: 0 4px 14px rgba(19, 36, 52, .08);
@@ -82,21 +82,21 @@ $primary: t.$accent-600;
   &.is-round { border-radius: t.$radius; }
 }
 
-// 主按钮：工业深蓝（与链接/focus 用的 primary 区分开）
+// 主按钮：文档主色 #1D4ED8（hover 提亮、active 压深）
 .el-button--primary {
-  --el-button-bg-color: #{t.$brand-800};
-  --el-button-border-color: #{t.$brand-800};
-  --el-button-hover-bg-color: #{t.$brand-700};
-  --el-button-hover-border-color: #{t.$brand-700};
-  --el-button-active-bg-color: #{t.$brand-600};
-  --el-button-active-border-color: #{t.$brand-600};
-  --el-button-disabled-bg-color: #{color.mix(#ffffff, t.$brand-800, 45%)};
-  --el-button-disabled-border-color: #{color.mix(#ffffff, t.$brand-800, 45%)};
+  --el-button-bg-color: #{t.$accent-600};
+  --el-button-border-color: #{t.$accent-600};
+  --el-button-hover-bg-color: #{t.$accent-500};
+  --el-button-hover-border-color: #{t.$accent-500};
+  --el-button-active-bg-color: #{t.$accent-700};
+  --el-button-active-border-color: #{t.$accent-700};
+  --el-button-disabled-bg-color: #{color.mix(t.$white, t.$accent-600, 45%)};
+  --el-button-disabled-border-color: #{color.mix(t.$white, t.$accent-600, 45%)};
   font-weight: 500;
 }
 
 .el-button--small { height: t.$h-compact; padding: 0 11px; font-size: t.$font-sm; }
-.el-button--large { height: 36px; }
+.el-button--large { height: 32px; }
 
 // ---------- 3. 输入框 / 选择器 / 日期 ----------
 .el-input__wrapper,
@@ -112,7 +112,7 @@ $primary: t.$accent-600;
 .el-input__wrapper.is-focus,
 .el-input__wrapper:focus-within,
 .el-textarea__inner:focus {
-  box-shadow: 0 0 0 1px t.$accent-600 inset, 0 0 0 2px rgba(40, 120, 168, .12);
+  box-shadow: 0 0 0 1px t.$accent-600 inset, 0 0 0 2px var(--erp-focus-ring);
 }
 
 .el-input__inner::placeholder { color: t.$text-4; }
@@ -125,7 +125,7 @@ $primary: t.$accent-600;
   font-size: t.$font-base;
 
   &:hover { box-shadow: 0 0 0 1px t.$border-strong inset; }
-  &.is-focused { box-shadow: 0 0 0 1px t.$accent-600 inset, 0 0 0 2px rgba(40, 120, 168, .12); }
+  &.is-focused { box-shadow: 0 0 0 1px t.$accent-600 inset, 0 0 0 2px var(--erp-focus-ring); }
 }
 
 // EP 内部把下拉框字号写死为 14px，这里改回全局字号变量
@@ -196,7 +196,7 @@ html.dark .el-card.el-card { --el-card-bg-color: var(--erp-surface); }
   border-radius: t.$radius-card;
   padding: 0;
   border: 1px solid t.$border;
-  box-shadow: 0 12px 32px rgba(19, 36, 52, .18);
+  box-shadow: var(--erp-shadow-lg);
 
   .el-dialog__header {
     display: flex;
@@ -225,7 +225,7 @@ html.dark .el-card.el-card { --el-card-bg-color: var(--erp-surface); }
   }
 }
 
-.el-overlay { background-color: rgba(19, 36, 52, .50); }
+.el-overlay { background-color: var(--erp-overlay); }
 
 // 消息框（危险操作二次确认）
 .el-message-box {
@@ -265,9 +265,9 @@ html.dark .el-card.el-card { --el-card-bg-color: var(--erp-surface); }
 
     &:hover { border-color: t.$accent-600; color: t.$accent-600; }
     &.is-active {
-      background: t.$brand-800;
-      border-color: t.$brand-800;
-      color: #fff;
+      background: t.$accent-600;
+      border-color: t.$accent-600;
+      color: var(--erp-on-accent);
     }
   }
 
@@ -345,16 +345,16 @@ html.dark {
     --el-button-hover-border-color: #{t.$accent-500};
     --el-button-active-bg-color: #{t.$accent-700};
     --el-button-active-border-color: #{t.$accent-700};
-    --el-button-disabled-bg-color: rgba(40, 120, 168, .32);
-    --el-button-disabled-border-color: rgba(40, 120, 168, .32);
+    --el-button-disabled-bg-color: rgba(59, 130, 246, .32);
+    --el-button-disabled-border-color: rgba(59, 130, 246, .32);
   }
 
   // 朴素主按钮：Element 用 --el-color-primary 取字色，深色下已被柔化成灰蓝，
   // 叠在上面的实底上几乎不可读，这里整套换成交互色
   .el-button--primary.is-plain {
     --el-button-text-color: var(--erp-accent);
-    --el-button-bg-color: rgba(74, 155, 201, .12);
-    --el-button-border-color: rgba(74, 155, 201, .40);
+    --el-button-bg-color: rgba(96, 165, 250, .12);
+    --el-button-border-color: rgba(96, 165, 250, .40);
     --el-button-hover-text-color: #ffffff;
     --el-button-hover-bg-color: #{t.$accent-600};
     --el-button-hover-border-color: #{t.$accent-600};
@@ -373,21 +373,21 @@ html.dark {
 
   // 分页当前页
   .el-pagination .el-pager li.is-active {
-    background: var(--erp-accent);
-    border-color: var(--erp-accent);
-    color: #fff;
+    background: #{t.$accent-600};
+    border-color: #{t.$accent-600};
+    color: var(--erp-on-accent);
   }
 
   // 弹窗与遮罩加深
-  .el-overlay { background-color: rgba(0, 0, 0, .60); }
-  .el-dialog { box-shadow: 0 12px 32px rgba(0, 0, 0, .55); }
+  .el-overlay { background-color: var(--erp-overlay); }
+  .el-dialog { box-shadow: var(--erp-shadow-lg); }
 
   // 输入框 focus 环在深底上略增强
   .el-input__wrapper.is-focus,
   .el-input__wrapper:focus-within,
   .el-textarea__inner:focus,
   .el-select__wrapper.is-focused {
-    box-shadow: 0 0 0 1px var(--erp-accent) inset, 0 0 0 2px rgba(74, 155, 201, .18);
+    box-shadow: 0 0 0 1px var(--erp-accent) inset, 0 0 0 2px var(--erp-focus-ring);
   }
 
   // 富文本编辑器（Quill snow 主题自带白底）

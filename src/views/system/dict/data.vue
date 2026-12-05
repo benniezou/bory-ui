@@ -92,7 +92,7 @@
          <el-table-column label="字典标签" align="center" prop="dictLabel">
             <template #default="scope">
                <span v-if="(scope.row.listClass == '' || scope.row.listClass == 'default') && (scope.row.cssClass == '' || scope.row.cssClass == null)">{{ scope.row.dictLabel }}</span>
-               <el-tag v-else :type="scope.row.listClass == 'primary' ? '' : scope.row.listClass" :class="scope.row.cssClass">{{ scope.row.dictLabel }}</el-tag>
+               <el-tag v-else :type="['success', 'info', 'warning', 'danger'].includes(scope.row.listClass) ? scope.row.listClass : undefined" :class="scope.row.cssClass">{{ scope.row.dictLabel }}</el-tag>
             </template>
          </el-table-column>
          <el-table-column label="字典键值" align="center" prop="dictValue" />
@@ -193,7 +193,7 @@ const dataList = ref<SysDictData[]>([])
 const open = ref<boolean>(false)
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
-const ids = ref<number[]>([])
+const ids = ref<Array<string | number>>([])
 const single = ref<boolean>(true)
 const multiple = ref<boolean>(true)
 const total = ref<number>(0)
@@ -229,11 +229,17 @@ const data = reactive({
 
 const { queryParams, form, rules } = toRefs(data)
 
-/** 查询字典类型详细 */
-function getTypes(dictId: number) {
+/** 查询字典类型详细（雪花 ID 必须按字符串传递，转 Number 会丢失精度导致查不到） */
+function getTypes(dictId: string | number) {
   getType(dictId).then(response => {
-    queryParams.value.dictType = response.data!.dictType
-    defaultDictType.value = response.data!.dictType!
+    const dictType = response.data
+    if (!dictType?.dictType) {
+      loading.value = false
+      proxy.$modal.msgError("字典类型不存在或已删除")
+      return
+    }
+    queryParams.value.dictType = dictType.dictType
+    defaultDictType.value = dictType.dictType
     getList()
   })
 }
@@ -363,6 +369,12 @@ function handleExport() {
   }, `dict_data_${new Date().getTime()}.xlsx`)
 }
 
-getTypes(route.params && Number(route.params.dictId))
+const routeDictId = route.params?.dictId
+if (routeDictId) {
+  // 雪花 ID 超过 JS 安全整数：按字符串原样传递，禁止 Number(...)
+  getTypes(String(routeDictId))
+} else {
+  loading.value = false
+}
 getTypeList()
 </script>

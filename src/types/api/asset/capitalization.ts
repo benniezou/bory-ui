@@ -55,6 +55,8 @@ export interface AssetCapitalizationConfirmForm {
   siteId?: string
   /** 启用日期 YYYY-MM-DD */
   enableDate?: string
+  /** 取得方式：字典 erp_asset_source_type；留空后端按内购兜底 */
+  acquisitionType?: string
   usefulLifeMonths?: number
   residualRate?: number
   /** 折旧方法：字典 erp_asset_depreciation_method */

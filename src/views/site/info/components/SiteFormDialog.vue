@@ -13,7 +13,7 @@
       <el-row :gutter="12">
         <el-col :span="12">
           <el-form-item label="地点编码" prop="siteCode">
-            <el-input v-model="form.siteCode" :disabled="isEdit" placeholder="如 WH01-Z01-L01" maxlength="48" />
+            <el-input v-model="form.siteCode" :disabled="isEdit" placeholder="留空自动生成（如 A、A01）" maxlength="48" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -69,6 +69,7 @@
  * 地点新增/修改弹窗
  *
  * - 新增：可指定父节点（顶级传 undefined），主要用途默认取字典默认值 GENERAL
+ * - 新增：编码可留空，后端自动生成（一级分配 A~Z 字母，下级为「上级编码 + 两位序号」）
  * - 修改：编码不可变更（后端同样忽略入参 siteCode）；状态变更走与启停接口一致的父子守卫
  * - 主用途变更会同步用途子表，后端追加 USAGE_CHANGE 审计日志
  */
@@ -101,7 +102,6 @@ const form = reactive<SiteForm>({
 })
 
 const rules = reactive({
-  siteCode: [{ required: true, message: '请输入地点编码', trigger: 'blur' }],
   siteName: [{ required: true, message: '请输入地点名称', trigger: 'blur' }],
   primaryUsage: [{ required: true, message: '请选择主要用途', trigger: 'change' }],
 })
