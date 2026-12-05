@@ -9,6 +9,10 @@ export interface RepairQuery {
   assetName?: string
   faultType?: string
   repairStatus?: string
+  /** 报修时间区间起（yyyy-MM-dd，listRepair 内部转为后端 BaseEntity.params 键） */
+  beginTime?: string
+  /** 报修时间区间止（yyyy-MM-dd，含当日） */
+  endTime?: string
 }
 
 /** 维修工单（表 asset_repair_record） */
@@ -44,9 +48,9 @@ export interface RepairCreateForm {
   faultType?: string
 }
 
-/** 完结核验表单 */
+/** 完结核验表单（id 以路径参数为准，后端会覆盖 body 中的 id，可不传） */
 export interface RepairCompleteForm {
-  id: string
+  id?: string
   repairPersonName?: string
   otherCost?: number
   solutionDesc?: string

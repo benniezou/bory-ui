@@ -24,12 +24,12 @@ export interface MaintenanceTask extends BaseEntity {
   equipId?: string
   equipCode?: string
   equipName?: string
-  /** 保养级别：LEVEL_1/LEVEL_2/LEVEL_3 */
+  /** 保养级别：LEVEL_1/LEVEL_2/OVERHAUL */
   level?: string
   planDate?: string
   actualFinishTime?: string
   executor?: string
-  /** 状态：SCHEDULED/EXECUTING/COMPLETED/CANCELLED */
+  /** 状态：SCHEDULED/EXECUTING/COMPLETED */
   status?: string
   workHours?: number
   checklistSummary?: string

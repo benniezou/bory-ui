@@ -47,8 +47,8 @@ export function getItem(id: string): Promise<AjaxResult<InspectionItem>> {
   return request({ url: '/eam/inspection/item/' + id, method: 'get' })
 }
 
-/** 新建检查项 */
-export function addItem(data: InspectionItem): Promise<AjaxResult> {
+/** 新建检查项（返回检查项ID） */
+export function addItem(data: InspectionItem): Promise<AjaxResult<string>> {
   return request({ url: '/eam/inspection/item', method: 'post', data })
 }
 

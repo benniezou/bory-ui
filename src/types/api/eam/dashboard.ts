@@ -43,6 +43,6 @@ export interface DashboardSummary {
   workshopStats: WorkshopStat[]
   /** 待处理维修单（PENDING/REPAIRING，最多 10 条） */
   pendingRepairs: RepairRecord[]
-  /** 逾期保养任务（最多 10 条） */
+  /** 逾期保养任务（最多 10 条；工作台列表不返回 overdue 标志，列表本身即已达期未完工） */
   overdueTasks: MaintenanceTask[]
 }
