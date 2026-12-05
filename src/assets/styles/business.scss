@@ -41,7 +41,8 @@
 }
 
 .erp-card .el-card__body {
-  padding: 10px 14px;
+  // ruoyi.scss 用 !important 统一了 15px 20px 20px，这里按 ERP 骨架收紧
+  padding: 10px 14px !important;
 }
 
 // ---------- 状态标签 ----------
