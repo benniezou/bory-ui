@@ -9,6 +9,8 @@ export interface RepairQuery {
   assetName?: string
   faultType?: string
   repairStatus?: string
+  /** 来源：MANUAL/INSPECTION */
+  sourceType?: string
   /** 报修时间区间起（yyyy-MM-dd，listRepair 内部转为后端 BaseEntity.params 键） */
   beginTime?: string
   /** 报修时间区间止（yyyy-MM-dd，含当日） */
@@ -80,6 +82,8 @@ export interface RepairPartItem {
   issuedQty?: number
   unitCost?: number
   lotNo?: string
+  /** 本行已领成本 = issuedQty × unitCost（服务端计算；未过账为 0） */
+  partCost?: number
 }
 
 /** 备件登记行 */
