@@ -28,6 +28,7 @@ export interface InspectionRecordQuery {
   equipCode?: string
   equipName?: string
   inspectionStatus?: string
+  inspectionResult?: string
   businessType?: string
 }
 
@@ -74,6 +75,20 @@ export interface InspectionTemplateItem {
   standardValue?: string
   minValue?: number
   maxValue?: number
+  /** 项目编码（详情回填，只读） */
+  itemCode?: string
+  /** 项目名称（详情回填，只读） */
+  itemName?: string
+  /** 检查方式（详情回填，只读） */
+  checkMethod?: string
+  /** 单位（详情回填，只读） */
+  unit?: string
+  /** 项目库标准值（模板级覆盖为空时的回落值） */
+  itemStandardValue?: string
+  /** 项目库下限（模板级覆盖为空时的回落值） */
+  itemMinValue?: number
+  /** 项目库上限（模板级覆盖为空时的回落值） */
+  itemMaxValue?: number
 }
 
 /** 模板表单（明细整单提交） */
