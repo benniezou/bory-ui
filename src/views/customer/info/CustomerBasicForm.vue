@@ -182,14 +182,14 @@ defineExpose({ validate })
   padding-bottom: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: #1e3a5f;
-  border-bottom: 1px solid #d8dee6;
+  color: var(--erp-heading);
+  border-bottom: 1px solid var(--erp-border);
 }
 .form-item-full {
   grid-column: 1 / -1;
 }
 .erp-mono :deep(.el-input__inner) {
   font-family: Consolas, Monaco, monospace;
-  color: #1e3a5f;
+  color: var(--erp-code);
 }
 </style>

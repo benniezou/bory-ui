@@ -5,6 +5,45 @@
 // 状态标签、编码字体、数字列、查询区栅格、表单分区、选择器
 // =============================================================
 
+// ---------- 业务页面骨架 ----------
+// 客户/销售等列表页共用外壳；颜色走全局 token，随亮暗主题切换
+.erp-page {
+  padding: 12px;
+  background: t.$page-bg;
+}
+
+.erp-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: t.$surface;
+  border: 1px solid t.$border;
+}
+
+.erp-page-title {
+  font-size: calc(var(--erp-font-base) + 3px);
+  font-weight: 600;
+  color: var(--erp-heading);
+}
+
+.erp-page-sub {
+  margin-left: 10px;
+  font-size: t.$font-sm;
+  color: t.$text-3;
+}
+
+.erp-card {
+  margin-bottom: 12px;
+  border: 1px solid t.$border;
+  border-radius: t.$radius-sm;
+}
+
+.erp-card .el-card__body {
+  padding: 10px 14px;
+}
+
 // ---------- 状态标签 ----------
 .erp-tag {
   display: inline-flex;

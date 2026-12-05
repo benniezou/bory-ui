@@ -6,8 +6,9 @@ export default {
 
   /**
    * 侧边栏主题 深色主题theme-dark，浅色主题theme-light
+   * 日间（非暗黑模式）默认白底，暗黑模式下侧栏固定深色
    */
-  sideTheme: 'theme-dark',
+  sideTheme: 'theme-light',
 
   /**
    * 是否系统布局配置

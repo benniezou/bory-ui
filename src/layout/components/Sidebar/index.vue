@@ -1,5 +1,5 @@
 <template>
-  <div :class="['sidebar-theme-wrapper', {'has-logo':showLogo}, sideTheme]" class="sidebar-container">
+  <div :class="['sidebar-theme-wrapper', {'has-logo':showLogo}, effectiveSideTheme]" class="sidebar-container">
     <logo v-if="showLogo" :collapse="isCollapse" />
     <el-scrollbar wrap-class="scrollbar-wrapper">
       <el-menu
@@ -11,7 +11,7 @@
         :active-text-color="theme"
         :collapse-transition="false"
         mode="vertical"
-        :class="[sideTheme, 'sidebar-menu']"
+        :class="[effectiveSideTheme, 'sidebar-menu']"
       >
         <sidebar-item
           v-for="(route, index) in sidebarRouters"
@@ -40,6 +40,8 @@ const permissionStore = usePermissionStore()
 const sidebarRouters = computed(() => permissionStore.sidebarRouters)
 const showLogo = computed(() => settingsStore.sidebarLogo)
 const sideTheme = computed(() => settingsStore.sideTheme)
+// 暗黑模式下侧栏固定深色皮肤，日间再按用户选择的 theme-dark/theme-light 渲染
+const effectiveSideTheme = computed(() => (settingsStore.isDark ? 'theme-dark' : sideTheme.value))
 const theme = computed(() => settingsStore.theme)
 const isCollapse = computed(() => !appStore.sidebar.opened)
 
