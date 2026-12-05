@@ -7,7 +7,7 @@ import type {
 } from '@/types/api/eam/maintenance'
 
 /** 查询保养任务分页 */
-export function listMaintenance(query: MaintenanceQuery): Promise<TableDataInfo<MaintenanceTask[]>> {
+export function listMaintenance(query: MaintenanceQuery): Promise<TableDataInfo<MaintenanceTask>> {
   return request({ url: '/eam/maintenance/list', method: 'get', params: query })
 }
 

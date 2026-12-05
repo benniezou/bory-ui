@@ -10,7 +10,7 @@ import type {
 } from '@/types/api/eam/equipment'
 
 /** 设备档案分页 */
-export function listEquipment(query: EquipmentQuery): Promise<TableDataInfo<Equipment[]>> {
+export function listEquipment(query: EquipmentQuery): Promise<TableDataInfo<Equipment>> {
   return request({ url: '/eam/equipment/list', method: 'get', params: query })
 }
 

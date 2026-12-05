@@ -7,7 +7,7 @@ import type {
 } from '@/types/api/eam/calibration'
 
 /** 查询校准台账分页 */
-export function listCalibration(query: CalibrationQuery): Promise<TableDataInfo<CalibrationRecord[]>> {
+export function listCalibration(query: CalibrationQuery): Promise<TableDataInfo<CalibrationRecord>> {
   return request({ url: '/eam/calibration/list', method: 'get', params: query })
 }
 

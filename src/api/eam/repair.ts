@@ -12,7 +12,7 @@ import type {
 } from '@/types/api/eam/repair'
 
 /** 查询维修工单分页（日期区间经后端 BaseEntity.params.beginTime/endTime 按报修时间过滤） */
-export function listRepair(query: RepairQuery): Promise<TableDataInfo<RepairRecord[]>> {
+export function listRepair(query: RepairQuery): Promise<TableDataInfo<RepairRecord>> {
   const { beginTime, endTime, ...rest } = query
   const params: Record<string, unknown> = { ...rest }
   if (beginTime || endTime) {

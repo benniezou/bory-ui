@@ -13,7 +13,7 @@ import type {
 } from '@/types/api/eam/inspection'
 
 /** 查询点检模板分页 */
-export function listTemplate(query: InspectionTemplateQuery): Promise<TableDataInfo<InspectionTemplate[]>> {
+export function listTemplate(query: InspectionTemplateQuery): Promise<TableDataInfo<InspectionTemplate>> {
   return request({ url: '/eam/inspection/template/list', method: 'get', params: query })
 }
 
@@ -38,7 +38,7 @@ export function delTemplate(ids: string | string[]): Promise<AjaxResult> {
 }
 
 /** 查询检查项库分页 */
-export function listItem(query: InspectionItemQuery): Promise<TableDataInfo<InspectionItem[]>> {
+export function listItem(query: InspectionItemQuery): Promise<TableDataInfo<InspectionItem>> {
   return request({ url: '/eam/inspection/item/list', method: 'get', params: query })
 }
 
@@ -63,7 +63,7 @@ export function delItem(ids: string | string[]): Promise<AjaxResult> {
 }
 
 /** 查询点检记录分页 */
-export function listRecord(query: InspectionRecordQuery): Promise<TableDataInfo<InspectionRecord[]>> {
+export function listRecord(query: InspectionRecordQuery): Promise<TableDataInfo<InspectionRecord>> {
   return request({ url: '/eam/inspection/record/list', method: 'get', params: query })
 }
 
