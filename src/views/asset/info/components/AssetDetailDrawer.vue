@@ -7,6 +7,7 @@
  */
 import type { AssetDetail, AssetTimeline } from '@/types/api/asset/info'
 import { getAsset, getAssetTimeline } from '@/api/asset/info'
+import ItExtensionPanel from './ItExtensionPanel.vue'
 
 const {
   erp_asset_category,
@@ -31,6 +32,17 @@ const loading = ref(false)
 const detail = ref<AssetDetail>({ asset: {} })
 const timeline = ref<AssetTimeline[]>([])
 
+type ItTab = 'computer' | 'server' | 'portable' | 'info' | 'transfer'
+
+const activeTab = ref('basic')
+const currentId = ref('')
+const itDefaultTab = computed<ItTab>(() => {
+  const category = detail.value.asset.assetCategory
+  if (category === 'COMPUTER') return 'computer'
+  if (category === 'SERVER') return 'server'
+  return 'info'
+})
+
 const BIZ_LABELS: Record<string, string> = {
   CHANGE: '变更',
   INSPECTION: '点检',
@@ -52,7 +64,7 @@ function bizLabel(type?: string): string {
   return (type && BIZ_LABELS[type]) || type || '-'
 }
 
-function bizTag(type?: string): string {
+function bizTag(type?: string): 'primary' | 'success' | 'warning' | 'info' | 'danger' {
   if (type === 'SCRAP') return 'danger'
   if (type === 'REPAIR') return 'warning'
   if (type === 'INSPECTION') return 'success'
@@ -61,6 +73,8 @@ function bizTag(type?: string): string {
 
 function open(id: string) {
   visible.value = true
+  currentId.value = id
+  activeTab.value = 'basic'
   detail.value = { asset: {} }
   timeline.value = []
   loading.value = true
@@ -74,12 +88,22 @@ function open(id: string) {
     })
 }
 
+/** 流转登记会联动主档状态/归属，成功后刷新摘要 */
+function refreshAsset() {
+  if (!currentId.value) return
+  getAsset(currentId.value).then((res) => {
+    if (res.data) detail.value = res.data
+  })
+}
+
 defineExpose({ open })
 </script>
 
 <template>
-  <el-drawer v-model="visible" title="资产详情" size="760px" destroy-on-close>
+  <el-drawer v-model="visible" title="资产详情" size="920px" destroy-on-close>
     <div v-loading="loading">
+      <el-tabs v-model="activeTab">
+        <el-tab-pane label="基础信息" name="basic">
       <el-descriptions title="基础信息" :column="2" border size="small">
         <el-descriptions-item label="资产编号">{{ detail.asset.assetCode || '-' }}</el-descriptions-item>
         <el-descriptions-item label="资产名称">{{ detail.asset.assetName || '-' }}</el-descriptions-item>
@@ -220,6 +244,17 @@ defineExpose({ open })
           <div v-if="item.content" class="timeline-content">{{ item.content }}</div>
         </el-timeline-item>
       </el-timeline>
+        </el-tab-pane>
+        <el-tab-pane label="IT 扩展" name="it">
+          <ItExtensionPanel
+            v-if="detail.asset.id"
+            :key="detail.asset.id"
+            :asset-info="detail.asset"
+            :default-tab="itDefaultTab"
+            @updated="refreshAsset"
+          />
+        </el-tab-pane>
+      </el-tabs>
     </div>
   </el-drawer>
 </template>
