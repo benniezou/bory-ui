@@ -40,8 +40,8 @@ const kpiCards = computed<KpiCard[]>(() => {
     { title: '平均无故障 MTBF', value: fmt(s.mtbfHours), unit: 'h', foot: '无工时数据时为近似值' },
     { title: '平均修复 MTTR', value: fmt(s.mttrMinutes), unit: 'min', foot: '区间内已完结工单平均停机' },
     { title: '设备完好率', value: fmt(s.healthyRate), unit: '%', foot: '与工作台同口径（扣保养/报废）', tone: 'primary' },
-    { title: '故障次数', value: s.totalFaults, unit: '次', foot: `其中已完结 ${s.completedFaults} 单` },
-    { title: '停机总分钟', value: s.totalDowntimeMinutes, unit: 'min', foot: '区间内故障累计停机' },
+    { title: '故障次数', value: s.totalFaults, unit: '次', foot: `区间内完结 ${s.completedFaults} 单（按完工时间）` },
+    { title: '停机总分钟', value: s.totalDowntimeMinutes, unit: 'min', foot: '区间内完结工单停机累计' },
   ]
 })
 
@@ -63,12 +63,19 @@ const calibrationPieData = computed(() => {
     label === '有效' ? '#16a34a' : label === '临期' ? '#d97706' : label === '已过期' ? '#cf222e' : '#8b949e'
   return (summary.value?.calibrationDistribution || [])
     .map((row) => ({ name: CAL_STATUS_LABEL[row.name] || row.name, value: row.value }))
+    // 后端仅返回出现过的状态，过滤 0 值为防御兜底
     .filter((row) => row.value > 0)
     .map((row) => ({ ...row, itemStyle: { color: colorOf(row.name) } }))
 })
 
 const workshopRows = computed(() => summary.value?.workshopStats || [])
 const completionRows = computed(() => summary.value?.maintenanceCompletion || [])
+
+// 车间统计为设备 LEFT JOIN 维修，无设备或区间内零故障时图表无意义，走空态
+const workshopEmpty = computed(() => {
+  const rows = workshopRows.value
+  return rows.length === 0 || rows.every((row) => !row.faultCount && !row.downtimeMinutes)
+})
 
 const faultPieRef = ref<HTMLElement>()
 const workshopChartRef = ref<HTMLElement>()
@@ -121,7 +128,7 @@ function renderFaultPie() {
 function renderWorkshopChart() {
   workshopChart?.dispose()
   workshopChart = undefined
-  if (!workshopChartRef.value || !workshopRows.value.length) return
+  if (!workshopChartRef.value || workshopEmpty.value) return
   workshopChart = echarts.init(workshopChartRef.value)
   workshopChart.setOption({
     tooltip: { trigger: 'axis' },
@@ -164,6 +171,7 @@ function renderCompletionChart() {
         yAxisIndex: 1,
         smooth: true,
         itemStyle: { color: '#cf222e' },
+        tooltip: { valueFormatter: (value: number) => `${value}%` },
         data: rows.map((row) => Number(rateOf(row.total, row.completed).toFixed(1))),
       },
     ],
@@ -196,29 +204,41 @@ function handleResize() {
   calibrationPie?.resize()
 }
 
+let reqSeq = 0
+
 function getSummary() {
   if (!dateRange.value) return
   const [beginDate, endDate] = dateRange.value
+  // 连续改区间时只认最后一次请求，防旧响应乱序覆盖
+  const seq = ++reqSeq
   loading.value = true
   getStatisticsSummary({ beginDate, endDate })
     .then((res) => {
-      summary.value = res.data
+      if (seq === reqSeq) summary.value = res.data
     })
     .finally(() => {
-      loading.value = false
+      if (seq === reqSeq) loading.value = false
     })
 }
+
+let chartResizeObserver: ResizeObserver | undefined
 
 onMounted(() => {
   getSummary()
   window.addEventListener('resize', handleResize)
+  // 侧栏折叠等容器级尺寸变化不触发 window.resize，观察图表容器兜底
+  chartResizeObserver = new ResizeObserver(handleResize)
+  ;[faultPieRef, workshopChartRef, completionChartRef, calibrationPieRef].forEach((chartRef) => {
+    if (chartRef.value) chartResizeObserver?.observe(chartRef.value)
+  })
 })
 
-// 图表依赖异步数据：拿到汇总后再渲染（空数据由模板 el-empty 承接）
-watch(summary, () => nextTick(renderCharts))
+// 图表依赖异步数据：汇总或故障类型字典到货后重渲染（空数据由模板 el-empty 承接）
+watch([summary, erp_eam_fault_type], () => nextTick(renderCharts))
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
+  chartResizeObserver?.disconnect()
   faultPie?.dispose()
   workshopChart?.dispose()
   completionChart?.dispose()
@@ -241,7 +261,7 @@ onBeforeUnmount(() => {
         :clearable="false"
         @change="getSummary"
       />
-      <span class="filter-tip">默认近 12 个月；完好率按当前设备状态口径统计</span>
+      <span class="filter-tip">默认近 12 个月；故障次数按报修时间、停机/MTTR 按完工时间归属；完好率为当前设备状态口径</span>
     </div>
 
     <!-- KPI 指标区 -->
@@ -277,8 +297,8 @@ onBeforeUnmount(() => {
             <div class="card-header-bar"><span>车间维度（故障次数 / 停机分钟）</span></div>
           </template>
           <div class="chart-wrap">
-            <div ref="workshopChartRef" v-show="workshopRows.length > 0" class="chart" />
-            <el-empty v-if="workshopRows.length === 0" :image-size="64" description="区间内暂无车间维修数据" />
+            <div ref="workshopChartRef" v-show="!workshopEmpty" class="chart" />
+            <el-empty v-if="workshopEmpty" :image-size="64" description="区间内暂无车间维修数据" />
           </div>
         </el-card>
       </el-col>
