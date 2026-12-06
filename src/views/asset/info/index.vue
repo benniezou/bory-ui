@@ -145,7 +145,7 @@ function handleRepair(row: AssetInfo) {
     inputValidator: (value: string) => (value && value.trim() ? true : '故障描述不能为空'),
   })
     .then(({ value }: { value: string }) =>
-      addRepair({ assetId: row.id, faultDesc: value.trim() }).then(() => {
+      addRepair({ assetId: row.id!, faultDesc: value.trim() }).then(() => {
         proxy?.$modal.msgSuccess('报修成功，资产已进入维修中')
         refreshAll()
       }),
@@ -331,7 +331,7 @@ loadCategoryOptions()
             icon="Tools"
             :disabled="!canOperate(scope.row)"
             @click="handleRepair(scope.row)"
-            v-hasPermi="['asset:repair:add']"
+            v-hasPermi="['eam:repair:add']"
           >
             报修
           </el-button>
