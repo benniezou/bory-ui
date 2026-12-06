@@ -17,7 +17,7 @@ import { delAsset, getAssetStats, listAsset } from '@/api/asset/info'
 import { getCategoryTree } from '@/api/asset/category'
 import type { AssetCategoryNode } from '@/types/api/asset/category'
 import { querySelectableSites } from '@/api/site'
-import { createRepair } from '@/api/asset/repair'
+import { addRepair } from '@/api/eam/repair'
 import { addScrap } from '@/api/asset/scrap'
 import ExcelImportDialog from '@/components/ExcelImportDialog/index.vue'
 import AssetFormDrawer from './components/AssetFormDrawer.vue'
@@ -145,7 +145,7 @@ function handleRepair(row: AssetInfo) {
     inputValidator: (value: string) => (value && value.trim() ? true : '故障描述不能为空'),
   })
     .then(({ value }: { value: string }) =>
-      createRepair({ assetId: row.id, faultDesc: value.trim() }).then(() => {
+      addRepair({ assetId: row.id, faultDesc: value.trim() }).then(() => {
         proxy?.$modal.msgSuccess('报修成功，资产已进入维修中')
         refreshAll()
       }),
