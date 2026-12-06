@@ -17,7 +17,6 @@ import type {
   AssetItServer,
   AssetTransferLog,
 } from '@/types/api/asset/itExtension'
-import type { SiteNode } from '@/types/api/site'
 import type { SysUser, TreeSelect } from '@/types'
 import {
   executeAssetTransfer,
@@ -31,7 +30,6 @@ import {
   saveItPortable,
   saveItServer,
 } from '@/api/asset/itExtension'
-import { querySelectableSites } from '@/api/site'
 import { deptTreeSelect, listUser } from '@/api/system/user'
 
 type ItTab = 'computer' | 'server' | 'portable' | 'info' | 'transfer'
@@ -105,13 +103,18 @@ const portableForm = reactive<AssetItPortable>(freshPortable())
 const infoForm = reactive<AssetItInfoDevice>(freshInfoDevice())
 
 const loading = ref(false)
-const saving = ref(false)
+const savingTab = ref<'' | 'computer' | 'server' | 'portable' | 'info'>('')
+
+function resetForm<T extends object>(form: T, defaults: T) {
+  Object.keys(form).forEach((key) => delete (form as Record<string, unknown>)[key])
+  Object.assign(form, defaults)
+}
 
 function resetForms(assetId?: string) {
-  Object.assign(computerForm, freshComputer(assetId))
-  Object.assign(serverForm, freshServer(assetId))
-  Object.assign(portableForm, freshPortable(assetId))
-  Object.assign(infoForm, freshInfoDevice(assetId))
+  resetForm(computerForm, freshComputer(assetId))
+  resetForm(serverForm, freshServer(assetId))
+  resetForm(portableForm, freshPortable(assetId))
+  resetForm(infoForm, freshInfoDevice(assetId))
 }
 
 async function reload() {
@@ -126,6 +129,9 @@ async function reload() {
       getItInfoDevice(aid),
       listAssetTransferLogs(aid),
     ])
+    if ([cRes, sRes, pRes, iRes, tRes].some((item) => item.status === 'rejected')) {
+      ElMessage.warning('部分扩展档案加载失败，请刷新后重试')
+    }
     if (cRes.status === 'fulfilled' && cRes.value.data) Object.assign(computerForm, cRes.value.data)
     if (sRes.status === 'fulfilled' && sRes.value.data) Object.assign(serverForm, sRes.value.data)
     if (pRes.status === 'fulfilled' && pRes.value.data) Object.assign(portableForm, pRes.value.data)
@@ -198,53 +204,57 @@ function onCoresChange(cores?: number) {
 
 function saveComputer() {
   if (!validateComputer()) return
-  saving.value = true
+  savingTab.value = 'computer'
   saveItComputer({ ...computerForm })
     .then(() => {
       ElMessage.success('电脑扩展档案已保存')
       return reload()
     })
+    .catch(() => undefined)
     .finally(() => {
-      saving.value = false
+      savingTab.value = ''
     })
 }
 
 function saveServer() {
   if (!validateServer()) return
-  saving.value = true
+  savingTab.value = 'server'
   saveItServer({ ...serverForm })
     .then(() => {
       ElMessage.success('服务器扩展档案已保存')
       return reload()
     })
+    .catch(() => undefined)
     .finally(() => {
-      saving.value = false
+      savingTab.value = ''
     })
 }
 
 function savePortable() {
   if (!validatePortable()) return
-  saving.value = true
+  savingTab.value = 'portable'
   saveItPortable({ ...portableForm })
     .then(() => {
       ElMessage.success('便携设备扩展档案已保存')
       return reload()
     })
+    .catch(() => undefined)
     .finally(() => {
-      saving.value = false
+      savingTab.value = ''
     })
 }
 
 function saveInfoDevice() {
   if (!validateInfoDevice()) return
-  saving.value = true
+  savingTab.value = 'info'
   saveItInfoDevice({ ...infoForm })
     .then(() => {
       ElMessage.success('信息设备扩展档案已保存')
       return reload()
     })
+    .catch(() => undefined)
     .finally(() => {
-      saving.value = false
+      savingTab.value = ''
     })
 }
 
@@ -272,7 +282,6 @@ const ACTION_LABELS: Record<string, string> = {
 const transferLogs = ref<AssetTransferLog[]>([])
 const transferVisible = ref(false)
 const transferSubmitting = ref(false)
-const siteOptions = ref<SiteNode[]>([])
 const deptOptions = ref<TreeSelect[]>([])
 const userOptions = ref<SysUser[]>([])
 const transferForm = reactive<AssetTransferLog>({})
@@ -295,11 +304,6 @@ function isActionDisabled(action: string): boolean {
 }
 
 function loadTransferOptions() {
-  if (siteOptions.value.length === 0) {
-    querySelectableSites({ onlyEnabled: true }).then((res) => {
-      siteOptions.value = res.data || []
-    })
-  }
   if (deptOptions.value.length === 0) {
     deptTreeSelect().then((res) => {
       deptOptions.value = (res.data as unknown as TreeSelect[]) || []
@@ -353,6 +357,7 @@ function submitTransfer() {
       emit('updated')
       return reload()
     })
+    .catch(() => undefined)
     .finally(() => {
       transferSubmitting.value = false
     })
@@ -398,7 +403,7 @@ function submitTransfer() {
             </el-col>
             <el-col :span="8">
               <el-form-item label="CPU型号" required>
-                <el-input v-model="computerForm.cpuModel" placeholder="如 i5-12400" maxlength="64" />
+                <el-input v-model="computerForm.cpuModel" placeholder="如 i5-12400" maxlength="100" />
               </el-form-item>
             </el-col>
           </el-row>
@@ -413,7 +418,7 @@ function submitTransfer() {
                 <el-input-number
                   v-model="computerForm.cpuCores"
                   :min="1"
-                  :max="256"
+                  :max="255"
                   class="w-full"
                   @change="onCoresChange"
                 />
@@ -450,19 +455,19 @@ function submitTransfer() {
           <el-row :gutter="10">
             <el-col :span="8">
               <el-form-item label="IP地址">
-                <el-input v-model="computerForm.ipAddress" maxlength="64" />
+                <el-input v-model="computerForm.ipAddress" maxlength="45" />
               </el-form-item>
             </el-col>
             <el-col :span="8">
               <el-form-item label="操作系统">
-                <el-input v-model="computerForm.osVersion" maxlength="128" />
+                <el-input v-model="computerForm.osVersion" maxlength="100" />
               </el-form-item>
             </el-col>
             <el-col :span="8" class="text-right">
               <el-button
                 type="primary"
                 size="small"
-                :loading="saving"
+                :loading="savingTab === 'computer'"
                 v-hasPermi="['asset:info:edit']"
                 @click="saveComputer"
               >
@@ -484,7 +489,7 @@ function submitTransfer() {
             </el-col>
             <el-col :span="8">
               <el-form-item label="机柜编号" required>
-                <el-input v-model="serverForm.cabinetNo" placeholder="同机柜 U 位不可重叠" maxlength="64" />
+                <el-input v-model="serverForm.cabinetNo" placeholder="同机柜 U 位不可重叠" maxlength="32" />
               </el-form-item>
             </el-col>
             <el-col :span="8">
@@ -541,19 +546,19 @@ function submitTransfer() {
           <el-row :gutter="10">
             <el-col :span="8">
               <el-form-item label="业务IP">
-                <el-input v-model="serverForm.businessIp" maxlength="64" />
+                <el-input v-model="serverForm.businessIp" maxlength="45" />
               </el-form-item>
             </el-col>
             <el-col :span="8">
               <el-form-item label="带外管理IP">
-                <el-input v-model="serverForm.oobMgmtIp" maxlength="64" />
+                <el-input v-model="serverForm.oobMgmtIp" maxlength="45" />
               </el-form-item>
             </el-col>
             <el-col :span="8" class="text-right">
               <el-button
                 type="primary"
                 size="small"
-                :loading="saving"
+                :loading="savingTab === 'server'"
                 v-hasPermi="['asset:info:edit']"
                 @click="saveServer"
               >
@@ -564,7 +569,7 @@ function submitTransfer() {
           <el-row :gutter="10">
             <el-col :span="16">
               <el-form-item label="存储RAID配置" required>
-                <el-input v-model="serverForm.storageRaidConfig" placeholder="如 2x480G SSD RAID1 + 4x4T SAS RAID5" maxlength="128" />
+                <el-input v-model="serverForm.storageRaidConfig" placeholder="如 2x480G SSD RAID1 + 4x4T SAS RAID5" maxlength="255" />
               </el-form-item>
             </el-col>
           </el-row>
@@ -640,7 +645,7 @@ function submitTransfer() {
               <el-button
                 type="primary"
                 size="small"
-                :loading="saving"
+                :loading="savingTab === 'portable'"
                 v-hasPermi="['asset:info:edit']"
                 @click="savePortable"
               >
@@ -667,12 +672,12 @@ function submitTransfer() {
             </el-col>
             <el-col :span="8">
               <el-form-item label="设备小类">
-                <el-input v-model="infoForm.deviceSubCategory" maxlength="64" />
+                <el-input v-model="infoForm.deviceSubCategory" maxlength="32" />
               </el-form-item>
             </el-col>
             <el-col :span="8">
               <el-form-item label="管理IP">
-                <el-input v-model="infoForm.mgmtIp" maxlength="64" />
+                <el-input v-model="infoForm.mgmtIp" maxlength="45" />
               </el-form-item>
             </el-col>
           </el-row>
@@ -689,7 +694,7 @@ function submitTransfer() {
             </el-col>
             <el-col :span="8">
               <el-form-item label="维保级别">
-                <el-input v-model="infoForm.warrantyLevel" maxlength="32" />
+                <el-input v-model="infoForm.warrantyLevel" maxlength="64" />
               </el-form-item>
             </el-col>
           </el-row>
@@ -708,7 +713,7 @@ function submitTransfer() {
               <el-button
                 type="primary"
                 size="small"
-                :loading="saving"
+                :loading="savingTab === 'info'"
                 v-hasPermi="['asset:info:edit']"
                 @click="saveInfoDevice"
               >

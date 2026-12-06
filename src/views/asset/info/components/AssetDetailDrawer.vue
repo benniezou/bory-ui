@@ -91,9 +91,11 @@ function open(id: string) {
 /** 流转登记会联动主档状态/归属，成功后刷新摘要 */
 function refreshAsset() {
   if (!currentId.value) return
-  getAsset(currentId.value).then((res) => {
-    if (res.data) detail.value = res.data
-  })
+  getAsset(currentId.value)
+    .then((res) => {
+      if (res.data) detail.value = res.data
+    })
+    .catch(() => undefined)
 }
 
 defineExpose({ open })
