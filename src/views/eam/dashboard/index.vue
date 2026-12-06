@@ -2,7 +2,7 @@
 /**
  * 设备工作台
  *
- * - KPI 汇总（状态分布/健康率/MTBF/MTTR/校准预警/逾期保养）来自 getDashboardSummary()
+ * - KPI 十项（设备总数/运行/待机/维修中/保养中/完好率/MTBF/MTTR/校准预警/逾期保养）来自 getDashboardSummary()
  * - 趋势图仅渲染近 6 月故障次数柱状：trend.healthyRate 为服务端预留字段（无历史健康率快照，恒 null），不渲染折线
  * - 不展示 OEE（spec 5.6：月故障与健康率足以为决策提供依据，OEE 需生产节拍数据不在本期范围）
  * - 待处理维修 / 逾期保养行点击跳转对应管理页
@@ -13,24 +13,37 @@ import type { DashboardSummary, WorkshopStat } from '@/types/api/eam/dashboard'
 import { getDashboardSummary } from '@/api/eam/dashboard'
 
 const router = useRouter()
+// 保养级别字典（种子 erp_eam_maintenance_level：一级保养/二级保养/年度大修）
+const { erp_eam_maintenance_level } = useDict('erp_eam_maintenance_level')
 
 const loading = ref(false)
 const summary = ref<DashboardSummary>()
 const trendChartRef = ref<HTMLElement>()
 let chartInstance: echarts.ECharts | undefined
 
-const kpiCards = computed(() => {
+interface KpiCard {
+  title: string
+  value: number | string
+  unit: string
+  foot: string
+  tone?: string
+}
+
+// brief 十项 KPI 逐项成卡；已报废数并入设备总数脚注，不单列
+const kpiCards = computed<KpiCard[]>(() => {
   const s = summary.value
   if (!s) return []
   return [
-    { title: '设备总数', value: s.total, unit: '台', foot: `运行 ${s.running} / 待机 ${s.standby}` },
+    { title: '设备总数', value: s.total, unit: '台', foot: `已报废 ${s.scrapped ?? 0} 台` },
+    { title: '运行中', value: s.running, unit: '台', foot: '在役运行设备' },
+    { title: '待机', value: s.standby, unit: '台', foot: '待机/停机设备' },
     { title: '维修中', value: s.repairing, unit: '台', foot: '停机工单实时监控', tone: 'warn' },
     { title: '保养中', value: s.maintenance, unit: '台', foot: '执行中的保养任务', tone: 'warn' },
     { title: '设备完好率', value: fmt(s.healthyRate), unit: '%', foot: '健康率 ≥ 95% 为良好', tone: 'primary' },
-    { title: '平均无故障 MTBF', value: fmt(s.mtbfHours), unit: 'h', foot: `平均修复 MTTR ${fmt(s.mttrMinutes)} min` },
+    { title: '平均无故障 MTBF', value: fmt(s.mtbfHours), unit: 'h', foot: '近 6 月完结工单口径' },
+    { title: '平均修复 MTTR', value: fmt(s.mttrMinutes), unit: 'min', foot: '近 6 月完结工单口径' },
     { title: '校准预警', value: s.calibrationWarning, unit: '台', foot: '临期 + 超期台账', tone: s.calibrationWarning > 0 ? 'danger' : undefined },
     { title: '逾期保养', value: s.overdueMaintenance, unit: '项', foot: '到期未完工任务', tone: s.overdueMaintenance > 0 ? 'danger' : undefined },
-    { title: '已报废', value: s.scrapped, unit: '台', foot: '不含在役统计', tone: undefined },
   ]
 })
 
@@ -39,11 +52,25 @@ function fmt(value?: number | string | null): string {
   return Number(value).toFixed(1)
 }
 
-function healthyCell(row: WorkshopStat): string {
-  if (!row.equipCount) return '-'
-  const rate = ((row.equipCount - (row.repairingCount || 0)) / row.equipCount) * 100
-  return `${rate.toFixed(1)}%`
+/**
+ * 车间"非维修占比" =（设备数 − 维修中）/ 设备数
+ * 与顶部 KPI 完好率口径不同：后者为 (总数-维修中-保养中-已报废)/总数，
+ * workshopStats 未返回保养/报废维度，故列头与脚注明示口径，两者不作横向对比。
+ */
+function nonRepairRate(row: WorkshopStat): number {
+  if (!row.equipCount) return -1
+  return ((row.equipCount - (row.repairingCount || 0)) / row.equipCount) * 100
 }
+
+function nonRepairCell(row: WorkshopStat): string {
+  const rate = nonRepairRate(row)
+  return rate < 0 ? '-' : `${rate.toFixed(1)}%`
+}
+
+// 后端默认按 faultCount 排序；排行按展示口径（非维修占比）降序在前端重排
+const workshopRows = computed(() =>
+  [...(summary.value?.workshopStats || [])].sort((a, b) => nonRepairRate(b) - nonRepairRate(a)),
+)
 
 function renderChart() {
   if (!trendChartRef.value || !summary.value) return
@@ -108,7 +135,7 @@ onBeforeUnmount(() => {
   <div v-loading="loading" class="app-container">
     <!-- KPI 卡片行 -->
     <el-row v-if="summary" :gutter="12">
-      <el-col v-for="card in kpiCards" :key="card.title" :xs="12" :sm="8" :md="6" :lg="3">
+      <el-col v-for="card in kpiCards" :key="card.title" :xs="12" :sm="8" :md="6" :lg="4">
         <el-card shadow="never" class="kpi-card">
           <div class="kpi-title">{{ card.title }}</div>
           <div class="kpi-num" :class="card.tone ? `is-${card.tone}` : ''">
@@ -135,17 +162,20 @@ onBeforeUnmount(() => {
       <el-col :xs="24" :md="10">
         <el-card shadow="never" class="panel-card">
           <template #header>
-            <div class="card-header-bar"><span>车间完好率排行</span></div>
+            <div class="card-header-bar"><span>车间非维修占比排行</span></div>
           </template>
-          <el-table :data="summary?.workshopStats || []" size="small" border max-height="300">
-            <el-table-column label="车间" prop="workshop" min-width="110" show-overflow-tooltip />
-            <el-table-column label="设备数" prop="equipCount" width="80" align="center" />
-            <el-table-column label="故障次数" prop="faultCount" width="90" align="center" />
-            <el-table-column label="维修中" prop="repairingCount" width="80" align="center" />
-            <el-table-column label="完好率" width="90" align="center">
-              <template #default="scope">{{ healthyCell(scope.row as WorkshopStat) }}</template>
+          <el-table :data="workshopRows" size="small" border max-height="300">
+            <el-table-column label="车间" prop="workshop" min-width="100" show-overflow-tooltip />
+            <el-table-column label="设备数" prop="equipCount" width="70" align="center" />
+            <el-table-column label="故障次数(近6月)" prop="faultCount" width="110" align="center" />
+            <el-table-column label="维修中" prop="repairingCount" width="70" align="center" />
+            <el-table-column label="非维修占比" width="90" align="center">
+              <template #default="scope">{{ nonRepairCell(scope.row as WorkshopStat) }}</template>
             </el-table-column>
           </el-table>
+          <div class="table-note">
+            非维修占比 =（设备数 − 维修中）/ 设备数；与顶部完好率口径不同（后者含保养中/已报废），不作对比
+          </div>
         </el-card>
       </el-col>
     </el-row>
@@ -207,7 +237,9 @@ onBeforeUnmount(() => {
             </el-table-column>
             <el-table-column label="计划日期" prop="planDate" width="110" align="center" />
             <el-table-column label="级别" width="90" align="center">
-              <template #default="scope">{{ scope.row.level === 'LEVEL_1' ? '一级保养' : scope.row.level === 'LEVEL_2' ? '二级保养' : scope.row.level === 'OVERHAUL' ? '年度大修' : scope.row.level }}</template>
+              <template #default="scope">
+                <dict-tag :options="erp_eam_maintenance_level" :value="scope.row.level" />
+              </template>
             </el-table-column>
             <el-table-column label="执行人" prop="executor" width="90" />
           </el-table>
@@ -276,6 +308,13 @@ onBeforeUnmount(() => {
 
 .trend-chart {
   height: 300px;
+}
+
+.table-note {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #57606a;
+  line-height: 1.5;
 }
 
 .clickable-table :deep(.el-table__row) {
