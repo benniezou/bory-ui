@@ -83,6 +83,7 @@ function open(id: string) {
       detail.value = assetRes.data || { asset: {} }
       timeline.value = timelineRes.data || []
     })
+    .catch(() => undefined)
     .finally(() => {
       loading.value = false
     })

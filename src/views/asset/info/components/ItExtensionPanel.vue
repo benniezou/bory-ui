@@ -212,7 +212,7 @@ function saveComputer() {
     })
     .catch(() => undefined)
     .finally(() => {
-      savingTab.value = ''
+      if (savingTab.value === 'computer') savingTab.value = ''
     })
 }
 
@@ -226,7 +226,7 @@ function saveServer() {
     })
     .catch(() => undefined)
     .finally(() => {
-      savingTab.value = ''
+      if (savingTab.value === 'server') savingTab.value = ''
     })
 }
 
@@ -240,7 +240,7 @@ function savePortable() {
     })
     .catch(() => undefined)
     .finally(() => {
-      savingTab.value = ''
+      if (savingTab.value === 'portable') savingTab.value = ''
     })
 }
 
@@ -254,7 +254,7 @@ function saveInfoDevice() {
     })
     .catch(() => undefined)
     .finally(() => {
-      savingTab.value = ''
+      if (savingTab.value === 'info') savingTab.value = ''
     })
 }
 
