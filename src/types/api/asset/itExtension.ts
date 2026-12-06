@@ -162,7 +162,7 @@ export interface AssetItPortable extends BaseEntity {
 export interface AssetItInfoDevice extends BaseEntity {
   id?: string
   assetId?: string
-  /** 设备大类：NETWORK/SECURITY/PERIPHERAL/AV（必填） */
+  /** 设备大类：NETWORK/SECURITY/PERIPHERAL/AV/STORAGE/OTHER（必填） */
   deviceCategory?: string
   /** 设备小类 */
   deviceSubCategory?: string

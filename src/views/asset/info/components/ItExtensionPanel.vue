@@ -667,6 +667,8 @@ function submitTransfer() {
                   <el-option label="安全设备" value="SECURITY" />
                   <el-option label="办公外设" value="PERIPHERAL" />
                   <el-option label="视听设备" value="AV" />
+                  <el-option label="存储设备" value="STORAGE" />
+                  <el-option label="其他" value="OTHER" />
                 </el-select>
               </el-form-item>
             </el-col>
