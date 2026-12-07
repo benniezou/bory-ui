@@ -37,17 +37,28 @@ type ItTab = 'computer' | 'server' | 'portable' | 'info' | 'transfer'
 const props = defineProps<{
   assetInfo: AssetInfo
   defaultTab?: ItTab
+  /** 限定展示的扩展子页；缺省展示全部（资产台账详情抽屉），独立档案页只传本类型 */
+  onlyTabs?: ItTab[]
 }>()
 
 const emit = defineEmits<{ updated: [] }>()
 
 const { erp_asset_status } = useDict('erp_asset_status')
 
-const activeTab = ref<ItTab>(props.defaultTab || 'info')
+function showTab(tab: ItTab): boolean {
+  return !props.onlyTabs?.length || props.onlyTabs.includes(tab)
+}
+
+function initialTab(): ItTab {
+  const preferred = props.defaultTab || 'info'
+  return showTab(preferred) ? preferred : props.onlyTabs![0]
+}
+
+const activeTab = ref<ItTab>(initialTab())
 watch(
   () => props.defaultTab,
   (tab) => {
-    if (tab) activeTab.value = tab
+    if (tab && showTab(tab)) activeTab.value = tab
   },
 )
 
@@ -383,7 +394,7 @@ function submitTransfer() {
 
     <el-tabs v-model="activeTab" class="compact-tabs">
       <!-- 1. 电脑扩展 -->
-      <el-tab-pane label="电脑扩展" name="computer">
+      <el-tab-pane v-if="showTab('computer')" label="电脑扩展" name="computer">
         <el-form :model="computerForm" label-width="110px" size="small" class="compact-form">
           <el-row :gutter="10">
             <el-col :span="8">
@@ -468,7 +479,7 @@ function submitTransfer() {
                 type="primary"
                 size="small"
                 :loading="savingTab === 'computer'"
-                v-hasPermi="['asset:info:edit']"
+                v-hasPermi="['asset:info:edit', 'asset:it:edit']"
                 @click="saveComputer"
               >
                 保存电脑扩展
@@ -479,7 +490,7 @@ function submitTransfer() {
       </el-tab-pane>
 
       <!-- 2. 服务器扩展 -->
-      <el-tab-pane label="服务器扩展" name="server">
+      <el-tab-pane v-if="showTab('server')" label="服务器扩展" name="server">
         <el-form :model="serverForm" label-width="110px" size="small" class="compact-form">
           <el-row :gutter="10">
             <el-col :span="8">
@@ -559,7 +570,7 @@ function submitTransfer() {
                 type="primary"
                 size="small"
                 :loading="savingTab === 'server'"
-                v-hasPermi="['asset:info:edit']"
+                v-hasPermi="['asset:info:edit', 'asset:it:edit']"
                 @click="saveServer"
               >
                 保存服务器扩展
@@ -577,7 +588,7 @@ function submitTransfer() {
       </el-tab-pane>
 
       <!-- 3. 便携设备扩展 -->
-      <el-tab-pane label="便携设备扩展" name="portable">
+      <el-tab-pane v-if="showTab('portable')" label="便携设备扩展" name="portable">
         <el-form :model="portableForm" label-width="110px" size="small" class="compact-form">
           <el-row :gutter="10">
             <el-col :span="8">
@@ -646,7 +657,7 @@ function submitTransfer() {
                 type="primary"
                 size="small"
                 :loading="savingTab === 'portable'"
-                v-hasPermi="['asset:info:edit']"
+                v-hasPermi="['asset:info:edit', 'asset:it:edit']"
                 @click="savePortable"
               >
                 保存便携扩展
@@ -657,7 +668,7 @@ function submitTransfer() {
       </el-tab-pane>
 
       <!-- 4. 信息设备扩展 -->
-      <el-tab-pane label="信息设备扩展" name="info">
+      <el-tab-pane v-if="showTab('info')" label="信息设备扩展" name="info">
         <el-form :model="infoForm" label-width="110px" size="small" class="compact-form">
           <el-row :gutter="10">
             <el-col :span="8">
@@ -716,7 +727,7 @@ function submitTransfer() {
                 type="primary"
                 size="small"
                 :loading="savingTab === 'info'"
-                v-hasPermi="['asset:info:edit']"
+                v-hasPermi="['asset:info:edit', 'asset:it:edit']"
                 @click="saveInfoDevice"
               >
                 保存信息扩展
@@ -727,7 +738,7 @@ function submitTransfer() {
       </el-tab-pane>
 
       <!-- 5. 流转轨迹 -->
-      <el-tab-pane label="流转轨迹" name="transfer">
+      <el-tab-pane v-if="showTab('transfer')" label="流转轨迹" name="transfer">
         <el-alert
           v-if="assetInfo.assetStatus === 'SCRAPPED'"
           type="error"
@@ -750,7 +761,7 @@ function submitTransfer() {
             :key="act.value"
             size="small"
             :disabled="isActionDisabled(act.value)"
-            v-hasPermi="['asset:info:edit']"
+            v-hasPermi="['asset:info:edit', 'asset:it:edit']"
             @click="openTransferDialog(act.value)"
           >
             {{ act.label }}
