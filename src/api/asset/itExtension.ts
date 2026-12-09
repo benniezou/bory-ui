@@ -7,6 +7,7 @@ import type {
   AssetItServer,
   AssetTransferLog,
 } from '@/types/api/asset/itExtension'
+import type { ItServerDetail } from '@/types/api/asset/itArchive'
 
 /** 查询信息设备扩展（无档案时 data 为 null） */
 export function getItInfoDevice(assetId: string): Promise<AjaxResult<AssetItInfoDevice | null>> {
@@ -36,6 +37,11 @@ export function getItServer(assetId: string): Promise<AjaxResult<AssetItServer |
 /** 保存服务器扩展（按 assetId 新增或更新，含同机柜 U 位冲突校验） */
 export function saveItServer(data: AssetItServer): Promise<AjaxResult> {
   return request({ url: '/asset/it/server/save', method: 'post', data })
+}
+
+/** 查询服务器详情（主档 + 磁盘/网络/服务 + 配置历史；无档案时后端返回业务错误） */
+export function getItServerDetail(assetId: string): Promise<AjaxResult<ItServerDetail>> {
+  return request({ url: '/asset/it/server/' + assetId + '/detail', method: 'get' })
 }
 
 /** 查询便携设备扩展（无档案时 data 为 null） */

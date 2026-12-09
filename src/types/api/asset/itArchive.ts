@@ -153,6 +153,121 @@ export interface ItArchivePortable {
   siteName?: string
 }
 
+/** 服务器主档（详情用，字段与 asset_server_info 对齐；数值列后端为整型） */
+export interface ItServerMain {
+  id?: string
+  assetId?: string
+  equipmentId?: string
+  serverCode?: string
+  serverName?: string
+  serverType?: string
+  hostServerId?: string
+  manufacturer?: string
+  serverModel?: string
+  formFactor?: string
+  rackUnits?: number
+  chassisNo?: string
+  cabinetNo?: string
+  startU?: number
+  endU?: number
+  businessSystem?: string
+  envType?: string
+  criticalityLevel?: string
+  saOwnerName?: string
+  appOwnerName?: string
+  backupOwnerName?: string
+  cpuModel?: string
+  cpuSockets?: number
+  cpuTotalCores?: number
+  cpuCores?: number
+  memoryGb?: number
+  memorySize?: string
+  memoryDetail?: string
+  diskConfig?: string
+  storageRaidConfig?: string
+  networkConfig?: string
+  powerConfig?: string
+  operatingSystem?: string
+  osHypervisor?: string
+  businessIp?: string
+  managementIp?: string
+  oobMgmtIp?: string
+  oobMgmtUrl?: string
+  hostname?: string
+  rackLocation?: string
+  serverPurpose?: string
+  serviceStatus?: string
+  runStatus?: string
+  monitorAgentStatus?: string
+  warrantyLevel?: string
+  keySpareParts?: string
+  onlineDate?: string
+  warrantyEndDate?: string
+}
+
+/** 服务器磁盘 */
+export interface ItServerDiskRow {
+  id?: string
+  diskName?: string
+  diskType?: string
+  capacityGb?: number
+  raidLevel?: string
+  mountPoint?: string
+}
+
+/** 服务器网卡/网络 */
+export interface ItServerNetworkRow {
+  id?: string
+  nicName?: string
+  ipAddress?: string
+  subnetMask?: string
+  gateway?: string
+  macAddress?: string
+  vlanId?: number
+  purpose?: string
+}
+
+/** 服务器服务信息 */
+export interface ItServerServiceRow {
+  id?: string
+  serviceName?: string
+  serviceCode?: string
+  port?: number
+  environment?: string
+  serviceStatus?: string
+}
+
+/** 服务器配置变更历史 */
+export interface ItServerConfigHistoryRow {
+  id?: string
+  changeTime?: string
+  changeReason?: string
+  operatorId?: string
+  updateByName?: string
+  beforeConfig?: string
+  afterConfig?: string
+}
+
+/** 服务器档案详情（详情抽屉一次性数据包） */
+export interface ItServerDetail {
+  asset?: {
+    assetCode?: string
+    assetName?: string
+    specModel?: string
+    serialNo?: string
+    brand?: string
+    deptName?: string
+    custodianName?: string
+    siteName?: string
+    assetStatus?: string
+  } | null
+  server: ItServerMain
+  disks: ItServerDiskRow[]
+  networks: ItServerNetworkRow[]
+  services: ItServerServiceRow[]
+  configHistory: ItServerConfigHistoryRow[]
+}
+
 /** 档案列表查询参数 */
 export interface ItArchiveQuery {
   pageNum?: number
