@@ -105,11 +105,11 @@ onMounted(getList)
   gap: 8px;
   margin-bottom: 10px;
   padding: 8px 10px;
-  background: #f8fafc;
-  border: 1px solid #d8dee6;
+  background: var(--erp-surface-2);
+  border: 1px solid var(--erp-border);
 }
 .tab-tip {
-  color: #6b7280;
+  color: var(--erp-text-3);
   font-size: 12px;
 }
 .snapshot-wrap {
@@ -125,7 +125,7 @@ onMounted(getList)
   margin-bottom: 4px;
   font-size: 12px;
   font-weight: 600;
-  color: #1e3a5f;
+  color: var(--erp-heading);
 }
 .snapshot {
   margin: 0;
@@ -135,9 +135,9 @@ onMounted(getList)
   font-family: Consolas, Monaco, monospace;
   font-size: 12px;
   line-height: 1.5;
-  color: #374151;
-  background: #f8fafc;
-  border: 1px solid #d8dee6;
+  color: var(--erp-text-1);
+  background: var(--erp-surface-2);
+  border: 1px solid var(--erp-border);
   white-space: pre-wrap;
   word-break: break-all;
 }

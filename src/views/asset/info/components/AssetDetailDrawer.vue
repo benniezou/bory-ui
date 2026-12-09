@@ -7,6 +7,7 @@
  */
 import type { AssetDetail, AssetTimeline } from '@/types/api/asset/info'
 import { getAsset, getAssetTimeline } from '@/api/asset/info'
+import ItExtensionPanel from './ItExtensionPanel.vue'
 
 const {
   erp_asset_category,
@@ -16,6 +17,7 @@ const {
   erp_asset_running_status,
   erp_asset_online_status,
   erp_asset_source_type,
+  erp_asset_tax_type,
 } = useDict(
   'erp_asset_category',
   'erp_asset_status',
@@ -24,12 +26,24 @@ const {
   'erp_asset_running_status',
   'erp_asset_online_status',
   'erp_asset_source_type',
+  'erp_asset_tax_type',
 )
 
 const visible = ref(false)
 const loading = ref(false)
 const detail = ref<AssetDetail>({ asset: {} })
 const timeline = ref<AssetTimeline[]>([])
+
+type ItTab = 'computer' | 'server' | 'portable' | 'info' | 'transfer'
+
+const activeTab = ref('basic')
+const currentId = ref('')
+const itDefaultTab = computed<ItTab>(() => {
+  const category = detail.value.asset.assetCategory
+  if (category === 'COMPUTER') return 'computer'
+  if (category === 'SERVER') return 'server'
+  return 'info'
+})
 
 const BIZ_LABELS: Record<string, string> = {
   CHANGE: '变更',
@@ -52,7 +66,7 @@ function bizLabel(type?: string): string {
   return (type && BIZ_LABELS[type]) || type || '-'
 }
 
-function bizTag(type?: string): string {
+function bizTag(type?: string): 'primary' | 'success' | 'warning' | 'info' | 'danger' {
   if (type === 'SCRAP') return 'danger'
   if (type === 'REPAIR') return 'warning'
   if (type === 'INSPECTION') return 'success'
@@ -61,6 +75,8 @@ function bizTag(type?: string): string {
 
 function open(id: string) {
   visible.value = true
+  currentId.value = id
+  activeTab.value = 'basic'
   detail.value = { asset: {} }
   timeline.value = []
   loading.value = true
@@ -69,20 +85,34 @@ function open(id: string) {
       detail.value = assetRes.data || { asset: {} }
       timeline.value = timelineRes.data || []
     })
+    .catch(() => undefined)
     .finally(() => {
       loading.value = false
     })
+}
+
+/** 流转登记会联动主档状态/归属，成功后刷新摘要 */
+function refreshAsset() {
+  if (!currentId.value) return
+  getAsset(currentId.value)
+    .then((res) => {
+      if (res.data) detail.value = res.data
+    })
+    .catch(() => undefined)
 }
 
 defineExpose({ open })
 </script>
 
 <template>
-  <el-drawer v-model="visible" title="资产详情" size="760px" destroy-on-close>
+  <el-drawer v-model="visible" title="资产详情" size="920px" destroy-on-close>
     <div v-loading="loading">
+      <el-tabs v-model="activeTab">
+        <el-tab-pane label="基础信息" name="basic">
       <el-descriptions title="基础信息" :column="2" border size="small">
         <el-descriptions-item label="资产编号">{{ detail.asset.assetCode || '-' }}</el-descriptions-item>
         <el-descriptions-item label="资产名称">{{ detail.asset.assetName || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="别名">{{ detail.asset.aliasName || '-' }}</el-descriptions-item>
         <el-descriptions-item label="资产大类">
           {{ dictLabel(erp_asset_category, detail.asset.assetCategory) }}
         </el-descriptions-item>
@@ -93,12 +123,22 @@ defineExpose({ open })
         <el-descriptions-item label="状态">
           <dict-tag :options="erp_asset_status" :value="detail.asset.assetStatus" />
         </el-descriptions-item>
+        <el-descriptions-item label="设备引入">
+          <el-tag v-if="detail.asset.introduceStatus === 1" type="success" size="small">已引入设备</el-tag>
+          <span v-else>未引入</span>
+        </el-descriptions-item>
         <el-descriptions-item label="规格型号">{{ detail.asset.specModel || '-' }}</el-descriptions-item>
         <el-descriptions-item label="序列号">{{ detail.asset.serialNo || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="铭牌编号">{{ detail.asset.nameplateNo || '-' }}</el-descriptions-item>
         <el-descriptions-item label="品牌">{{ detail.asset.brand || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="制造厂商">{{ detail.asset.manufacturer || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="代理厂商">{{ detail.asset.agent || '-' }}</el-descriptions-item>
         <el-descriptions-item label="计量单位">{{ detail.asset.unit || '-' }}</el-descriptions-item>
         <el-descriptions-item label="取得方式">
           {{ dictLabel(erp_asset_source_type, detail.asset.acquisitionType) }}
+        </el-descriptions-item>
+        <el-descriptions-item label="税别">
+          {{ dictLabel(erp_asset_tax_type, detail.asset.taxType) }}
         </el-descriptions-item>
         <el-descriptions-item label="购置日期">{{ detail.asset.purchaseDate || '-' }}</el-descriptions-item>
         <el-descriptions-item label="启用日期">{{ detail.asset.enableDate || '-' }}</el-descriptions-item>
@@ -123,6 +163,8 @@ defineExpose({ open })
         </el-descriptions-item>
         <el-descriptions-item label="使用部门">{{ detail.asset.deptName || '-' }}</el-descriptions-item>
         <el-descriptions-item label="保管人">{{ detail.asset.custodianName || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="责任者">{{ detail.asset.responsiblePerson || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="管理类别">{{ detail.asset.mgmtCategory || '-' }}</el-descriptions-item>
         <el-descriptions-item label="存放地点">{{ detail.asset.siteName || '-' }}</el-descriptions-item>
         <el-descriptions-item label="备注">{{ detail.asset.remark || '-' }}</el-descriptions-item>
       </el-descriptions>
@@ -220,6 +262,17 @@ defineExpose({ open })
           <div v-if="item.content" class="timeline-content">{{ item.content }}</div>
         </el-timeline-item>
       </el-timeline>
+        </el-tab-pane>
+        <el-tab-pane label="IT 扩展" name="it">
+          <ItExtensionPanel
+            v-if="detail.asset.id"
+            :key="detail.asset.id"
+            :asset-info="detail.asset"
+            :default-tab="itDefaultTab"
+            @updated="refreshAsset"
+          />
+        </el-tab-pane>
+      </el-tabs>
     </div>
   </el-drawer>
 </template>

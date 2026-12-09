@@ -140,7 +140,7 @@ $primary: t.$accent-600;
 .el-date-editor .el-range-input { font-size: t.$font-sm; }
 
 // ---------- 4. 表单 ----------
-.el-form-item { margin-bottom: 12px; }
+.el-form-item { margin-bottom: var(--erp-form-gap, 12px); }
 .el-form-item__label {
   font-size: t.$font-sm;
   color: t.$text-2;
@@ -164,7 +164,7 @@ $primary: t.$accent-600;
   font-size: t.$font-sm;
 
   th.el-table__cell {
-    height: t.$header-height;
+    height: var(--erp-header-h, #{t.$header-height});
     font-weight: 600;
     font-size: t.$font-sm;
     letter-spacing: .3px;
@@ -172,7 +172,7 @@ $primary: t.$accent-600;
   }
 
   td.el-table__cell {
-    height: t.$row-height;
+    height: var(--erp-row-h, #{t.$row-height});
     padding: 0;
   }
 

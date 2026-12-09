@@ -261,22 +261,22 @@ defineExpose({ open })
   margin-bottom: 8px;
   padding: 8px 12px;
   font-size: 13px;
-  background: #f8fafc;
-  border: 1px solid #d8dee6;
+  background: var(--erp-surface-2);
+  border: 1px solid var(--erp-border);
 }
 .summary-left {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 2px;
-  color: #374151;
+  color: var(--erp-text-1);
 }
 .summary-left strong {
-  color: #1e3a5f;
+  color: var(--erp-heading);
 }
 .owner-name {
   margin-left: 6px;
-  color: #1e3a5f;
+  color: var(--erp-heading);
 }
 .tag-bar {
   display: flex;
@@ -284,19 +284,19 @@ defineExpose({ open })
   gap: 6px;
   margin-bottom: 10px;
   padding: 6px 12px;
-  background: #fff;
-  border: 1px solid #e5eaf0;
+  background: var(--erp-surface);
+  border: 1px solid var(--erp-border-light);
 }
 .tag-label {
   font-size: 13px;
-  color: #374151;
+  color: var(--erp-text-2);
 }
 .tag-item {
   margin-right: 2px;
 }
 .tag-empty {
   font-size: 12px;
-  color: #9ca3af;
+  color: var(--erp-text-4);
 }
 .tab-actions {
   padding-top: 4px;
@@ -304,6 +304,6 @@ defineExpose({ open })
 }
 .erp-mono {
   font-family: Consolas, Monaco, monospace;
-  color: #1e3a5f;
+  color: var(--erp-code);
 }
 </style>

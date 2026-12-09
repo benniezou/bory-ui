@@ -5,13 +5,53 @@
 // 状态标签、编码字体、数字列、查询区栅格、表单分区、选择器
 // =============================================================
 
+// ---------- 业务页面骨架 ----------
+// 客户/销售等列表页共用外壳；颜色走全局 token，随亮暗主题切换
+.erp-page {
+  padding: var(--erp-page-pad, 12px);
+  background: t.$page-bg;
+}
+
+.erp-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--erp-page-header-gap, 12px);
+  padding: var(--erp-page-header-pad-y, 10px) var(--erp-page-header-pad-x, 14px);
+  background: t.$surface;
+  border: 1px solid t.$border;
+}
+
+.erp-page-title {
+  font-size: calc(var(--erp-font-base) + 3px);
+  font-weight: 600;
+  color: var(--erp-heading);
+}
+
+.erp-page-sub {
+  margin-left: 10px;
+  font-size: t.$font-sm;
+  color: t.$text-3;
+}
+
+.erp-card {
+  margin-bottom: var(--erp-card-gap, 12px);
+  border: 1px solid t.$border;
+  border-radius: t.$radius-sm;
+}
+
+.erp-card .el-card__body {
+  // ruoyi.scss 用 !important 统一了 15px 20px 20px，这里按 ERP 骨架收紧
+  padding: var(--erp-card-pad-y, 10px) var(--erp-card-pad-x, 14px) !important;
+}
+
 // ---------- 状态标签 ----------
 .erp-tag {
   display: inline-flex;
   align-items: center;
-  height: 20px;
-  padding: 0 7px;
-  border-radius: t.$radius-sm;
+  height: var(--erp-stamp-h, 20px);
+  padding: 0 var(--erp-stamp-px, 7px);
+  border-radius: var(--erp-stamp-radius, #{t.$radius-sm});
   border: 1px solid transparent;
   font-size: t.$font-xs;
   letter-spacing: .2px;

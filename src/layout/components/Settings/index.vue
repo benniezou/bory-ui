@@ -95,6 +95,17 @@
     </div>
 
     <div class="drawer-item">
+      <span>界面密度</span>
+      <span class="comp-style">
+        <el-radio-group :model-value="settingsStore.density" size="small" @update:model-value="densityChange">
+          <el-radio-button label="compact">紧凑</el-radio-button>
+          <el-radio-button label="standard">标准</el-radio-button>
+          <el-radio-button label="loose">宽松</el-radio-button>
+        </el-radio-group>
+      </span>
+    </div>
+
+    <div class="drawer-item">
       <span>显示 Logo</span>
       <span class="comp-style">
         <el-switch v-model="settingsStore.sidebarLogo" class="drawer-switch" />
@@ -156,6 +167,10 @@ function themeChange(val: string): void {
   handleThemeStyle(val)
 }
 
+function densityChange(val: string | number | boolean): void {
+  settingsStore.setDensity(String(val))
+}
+
 function handleTheme(val: string): void {
   settingsStore.sideTheme = val
   sideTheme.value = val
@@ -196,6 +211,7 @@ function saveSetting(): void {
     "tagsIcon": storeSettings.value.tagsIcon,
     "tagsViewStyle": storeSettings.value.tagsViewStyle,
     "tagsViewPersist": storeSettings.value.tagsViewPersist,
+    "density": storeSettings.value.density,
     "fixedHeader": storeSettings.value.fixedHeader,
     "sidebarLogo": storeSettings.value.sidebarLogo,
     "dynamicTitle": storeSettings.value.dynamicTitle,

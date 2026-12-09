@@ -41,6 +41,7 @@ const usePermissionStore = defineStore(
             const defaultData = JSON.parse(JSON.stringify(res.data))
             const sidebarRoutes = filterAsyncRouter(sdata)
             const rewriteRoutes = filterAsyncRouter(rdata, false, true)
+            ensureUniqueRouteNames(rewriteRoutes)
             const defaultRoutes = filterAsyncRouter(defaultData)
             const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
             asyncRoutes.forEach(route => { router.addRoute(route) })
@@ -54,6 +55,31 @@ const usePermissionStore = defineStore(
       }
     }
   })
+
+// 跨模块同名路由（如 Workbench/Inspection/Task/Standard）会在 addRoute 时互相覆盖，
+// 导致后注册模块整棵子树无法访问；用顶级模块路径前缀消解重名，先注册者保持原名。
+function ensureUniqueRouteNames(routes: any[]) {
+  const used = new Set<string>()
+  const walk = (node: any, topName: string) => {
+    if (node && typeof node.name === 'string' && node.name) {
+      let name = node.name
+      if (used.has(name)) {
+        const base = topName + name
+        name = base
+        let i = 2
+        while (used.has(name)) name = base + i++
+      }
+      node.name = name
+      used.add(name)
+    }
+    ;(node?.children || []).forEach((child: any) => walk(child, topName))
+  }
+  routes.forEach((top: any) => {
+    const seg = String(top.path || '').split('/').filter(Boolean).pop() || 'Root'
+    const topName = seg.charAt(0).toUpperCase() + seg.slice(1)
+    walk(top, topName)
+  })
+}
 
 // 遍历后台传来的路由字符串，转换为组件对象
 function filterAsyncRouter(asyncRouterMap: any[], lastRouter = false, type = false) {

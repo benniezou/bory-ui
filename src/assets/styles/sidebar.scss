@@ -75,8 +75,8 @@
       overflow: hidden !important;
       text-overflow: ellipsis !important;
       white-space: nowrap !important;
-      height: t.$menu-1st-height !important;
-      line-height: t.$menu-1st-height !important;
+      height: var(--erp-menu-1st-h, #{t.$menu-1st-height}) !important;
+      line-height: var(--erp-menu-1st-h, #{t.$menu-1st-height}) !important;
     }
 
     .el-menu-item .el-menu-tooltip__trigger {
@@ -147,14 +147,33 @@
       }
     }
     
-    // theme-light 浅色主题
+    // theme-light 浅色主题（仅日间模式生效，暗黑模式由 effectiveSideTheme 切回 theme-dark）
     &.theme-light {
       border-right: 1px solid t.$border-light;
       box-shadow: none;
 
+      // 覆盖 layout.scss 中侧栏深色硬编码，白底从菜单容器一直铺到滚动区
+      .el-menu,
+      .el-scrollbar {
+        background-color: t.$surface;
+      }
+
+      .sidebar-logo-container {
+        border-bottom-color: t.$border-light;
+      }
+
       .el-menu-item,
       .el-sub-menu__title {
         color: t.$text-1;
+      }
+
+      .el-menu-item [class^='el-icon'],
+      .el-sub-menu__title [class^='el-icon'] {
+        color: t.$text-3;
+      }
+
+      .el-sub-menu__icon-arrow {
+        color: t.$text-4;
       }
 
       .el-menu-item.is-active {
@@ -178,7 +197,7 @@
       .el-menu-item:not(.is-active):hover,
       .submenu-title-noDropdown:hover,
       .el-sub-menu__title:hover {
-        background-color: t.$surface-2;
+        background-color: t.$surface-2 !important;
         color: t.$text-1 !important;
       }
 
@@ -187,7 +206,7 @@
         background-color: t.$surface;
 
         &:hover {
-          background-color: t.$surface-3;
+          background-color: t.$surface-3 !important;
         }
       }
     }
