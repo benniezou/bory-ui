@@ -17,6 +17,7 @@ const {
   erp_asset_running_status,
   erp_asset_online_status,
   erp_asset_source_type,
+  erp_asset_tax_type,
 } = useDict(
   'erp_asset_category',
   'erp_asset_status',
@@ -25,6 +26,7 @@ const {
   'erp_asset_running_status',
   'erp_asset_online_status',
   'erp_asset_source_type',
+  'erp_asset_tax_type',
 )
 
 const visible = ref(false)
@@ -110,6 +112,7 @@ defineExpose({ open })
       <el-descriptions title="基础信息" :column="2" border size="small">
         <el-descriptions-item label="资产编号">{{ detail.asset.assetCode || '-' }}</el-descriptions-item>
         <el-descriptions-item label="资产名称">{{ detail.asset.assetName || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="别名">{{ detail.asset.aliasName || '-' }}</el-descriptions-item>
         <el-descriptions-item label="资产大类">
           {{ dictLabel(erp_asset_category, detail.asset.assetCategory) }}
         </el-descriptions-item>
@@ -120,12 +123,22 @@ defineExpose({ open })
         <el-descriptions-item label="状态">
           <dict-tag :options="erp_asset_status" :value="detail.asset.assetStatus" />
         </el-descriptions-item>
+        <el-descriptions-item label="设备引入">
+          <el-tag v-if="detail.asset.introduceStatus === 1" type="success" size="small">已引入设备</el-tag>
+          <span v-else>未引入</span>
+        </el-descriptions-item>
         <el-descriptions-item label="规格型号">{{ detail.asset.specModel || '-' }}</el-descriptions-item>
         <el-descriptions-item label="序列号">{{ detail.asset.serialNo || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="铭牌编号">{{ detail.asset.nameplateNo || '-' }}</el-descriptions-item>
         <el-descriptions-item label="品牌">{{ detail.asset.brand || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="制造厂商">{{ detail.asset.manufacturer || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="代理厂商">{{ detail.asset.agent || '-' }}</el-descriptions-item>
         <el-descriptions-item label="计量单位">{{ detail.asset.unit || '-' }}</el-descriptions-item>
         <el-descriptions-item label="取得方式">
           {{ dictLabel(erp_asset_source_type, detail.asset.acquisitionType) }}
+        </el-descriptions-item>
+        <el-descriptions-item label="税别">
+          {{ dictLabel(erp_asset_tax_type, detail.asset.taxType) }}
         </el-descriptions-item>
         <el-descriptions-item label="购置日期">{{ detail.asset.purchaseDate || '-' }}</el-descriptions-item>
         <el-descriptions-item label="启用日期">{{ detail.asset.enableDate || '-' }}</el-descriptions-item>
@@ -150,6 +163,8 @@ defineExpose({ open })
         </el-descriptions-item>
         <el-descriptions-item label="使用部门">{{ detail.asset.deptName || '-' }}</el-descriptions-item>
         <el-descriptions-item label="保管人">{{ detail.asset.custodianName || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="责任者">{{ detail.asset.responsiblePerson || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="管理类别">{{ detail.asset.mgmtCategory || '-' }}</el-descriptions-item>
         <el-descriptions-item label="存放地点">{{ detail.asset.siteName || '-' }}</el-descriptions-item>
         <el-descriptions-item label="备注">{{ detail.asset.remark || '-' }}</el-descriptions-item>
       </el-descriptions>

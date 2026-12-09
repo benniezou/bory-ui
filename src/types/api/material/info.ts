@@ -54,6 +54,14 @@ export interface MaterialCategoryOption {
   label?: string
 }
 
+/** 物料单位下拉选项（字典 erp_material_unit，value = dict_code，与 material.base_unit_id 同口径） */
+export interface MaterialUnitOption {
+  /** 单位ID（字典 erp_material_unit 的 dict_code，雪花ID以字符串下发） */
+  value: string
+  /** 单位名称 */
+  label: string
+}
+
 /** 物料选择器项（/material/info/options 出参，仅正常状态、最多 200 条） */
 export interface MaterialOption {
   /** 物料ID（Long 序列化为字符串） */

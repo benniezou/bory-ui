@@ -5,21 +5,18 @@
  * - 修改时先查详情回填（编码不可变更，后端会忽略回写）
  * - 新增时默认属性=原材料、状态=正常、批次/序列号=否
  * - 材料类别下拉取字典 erp_material_category 的 dict_code，留空落 0（未分类）；基本单位必填
- * - 基本单位取字典 erp_material_unit 的 dict_code，雪花 ID 全程用字符串，不做数值转换
+ * - 基本单位取字典 erp_material_unit 的 dict_code（useDict 只有 dictValue，改用 loadMaterialUnitOptions），
+ *   雪花 ID 全程用字符串，不做数值转换
  * - 事件：@success — 提交成功后触发（父组件刷新列表）
  */
-import type { Material, MaterialCategoryOption } from '@/types/api/material/info'
+import type { Material, MaterialCategoryOption, MaterialUnitOption } from '@/types/api/material/info'
 import { addMaterial, getMaterial, updateMaterial } from '@/api/material/info'
-import { loadMaterialCategoryOptions, yesNoOptions } from '../shared'
+import { loadMaterialCategoryOptions, loadMaterialUnitOptions, yesNoOptions } from '../shared'
 
 const emit = defineEmits<{ success: [] }>()
 const { proxy } = getCurrentInstance()
 
-const { erp_material_type, erp_material_status, erp_material_unit } = useDict(
-  'erp_material_type',
-  'erp_material_status',
-  'erp_material_unit',
-)
+const { erp_material_type, erp_material_status } = useDict('erp_material_type', 'erp_material_status')
 
 const visible = ref(false)
 const title = ref('')
@@ -30,6 +27,9 @@ const form = ref<Material>({})
 /** 分类下拉：value = 字典 erp_material_category 的 dict_code */
 const categoryOptions = ref<MaterialCategoryOption[]>([])
 const categoryLoaded = ref(false)
+
+/** 基本单位下拉：value = 字典 erp_material_unit 的 dict_code，与 baseUnitId 同口径 */
+const unitOptions = ref<MaterialUnitOption[]>([])
 
 const rules = reactive({
   materialName: [{ required: true, message: '物料名称不能为空', trigger: 'blur' }],
@@ -42,6 +42,8 @@ function ensureCategoryOptions() {
   if (categoryLoaded.value) return
   categoryLoaded.value = true
   loadMaterialCategoryOptions().then((options) => (categoryOptions.value = options))
+  // 单位选项模块级缓存，重复打开不再请求
+  loadMaterialUnitOptions().then((options) => (unitOptions.value = options))
 }
 
 function toFormValue(data: Material): Material {
@@ -127,7 +129,7 @@ defineExpose({ open })
       <div class="form-section">计量与分类</div>
       <el-form-item label="基本单位" prop="baseUnitId">
         <el-select v-model="form.baseUnitId" placeholder="请选择基本单位" filterable style="width: 100%">
-          <el-option v-for="item in erp_material_unit" :key="item.value" :label="item.label" :value="item.value" />
+          <el-option v-for="item in unitOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="材料类别" prop="categoryId">

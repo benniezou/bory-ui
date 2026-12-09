@@ -1,7 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
-  <!-- BORY 占位标识：两个高低错落的机组方块 + 传送基座，白色描边版，用于深色底 -->
-  <rect x="6" y="18" width="14" height="16" stroke="#FFFFFF" stroke-width="2.4" stroke-opacity="0.92"/>
-  <rect x="28" y="12" width="14" height="22" stroke="#FFFFFF" stroke-width="2.4" stroke-opacity="0.92"/>
-  <path d="M20 26h8" stroke="#FFFFFF" stroke-width="2.4" stroke-opacity="0.92"/>
-  <path d="M4 40h40" stroke="#FFFFFF" stroke-width="2.4" stroke-opacity="0.92"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="48" height="48">
+<title>舒文 · 文予融合 F1「叠合」</title>
+<desc>上下叠合：文居上、予居下，共用同一道横画作分界；文的撇捺收于该横，予的竖钩、中横与尾画在其下展开。</desc>
+<!-- 画布 120×120；每一笔均为有限直线段 y=kx+b 或 x=c；无曲线、无圆、无渐变 -->
+<rect width="120" height="120" fill="#1C1D21"/>
+<!-- 文·上横：y = 24, x ∈ [16, 104]；线宽 4.4 -->
+<line x1="16" y1="24" x2="104" y2="24" stroke="#E9EAEB" stroke-width="4.4" stroke-linecap="butt"/>
+<!-- 文·撇：y = (17/28)x + 165/14, x ∈ [30, 86]；线宽 4.0 -->
+<line x1="30" y1="30" x2="86" y2="64" stroke="#E9EAEB" stroke-width="4.0" stroke-linecap="butt"/>
+<!-- 文·捺：y = (-17/28)x + 1185/14, x ∈ [34, 90]；线宽 4.0 -->
+<line x1="90" y1="30" x2="34" y2="64" stroke="#E9EAEB" stroke-width="4.0" stroke-linecap="butt"/>
+<!-- 共用横（予·上横）：y = 64, x ∈ [16, 104]；线宽 4.4 -->
+<line x1="16" y1="64" x2="104" y2="64" stroke="#E9EAEB" stroke-width="4.4" stroke-linecap="butt"/>
+<!-- 予·竖：x = 60, y ∈ [64, 108]；线宽 3.6 -->
+<line x1="60" y1="64" x2="60" y2="108" stroke="#E9EAEB" stroke-width="3.6" stroke-linecap="butt"/>
+<!-- 予·钩：y = 108, x ∈ [46, 60]；线宽 3.6 -->
+<line x1="60" y1="108" x2="46" y2="108" stroke="#E9EAEB" stroke-width="3.6" stroke-linecap="butt"/>
+<!-- 予·中横：y = 86, x ∈ [16, 96]；线宽 3.6 -->
+<line x1="16" y1="86" x2="96" y2="86" stroke="#E9EAEB" stroke-width="3.6" stroke-linecap="butt"/>
+<!-- 予·尾：y = (-4/3)x + 214, x ∈ [84, 96]；线宽 3.6 -->
+<line x1="96" y1="86" x2="84" y2="102" stroke="#E9EAEB" stroke-width="3.6" stroke-linecap="butt"/>
+<!-- 文·点（正方形）：x ∈ [54, 60], y ∈ [10, 16] -->
+<rect x="54" y="10" width="6" height="6" fill="#E9EAEB"/>
+<!-- 予·点（电光青点缀，正方形）：x ∈ [44, 50], y ∈ [69, 75] -->
+<rect x="44" y="69" width="6" height="6" fill="#35C2C1"/>
 </svg>

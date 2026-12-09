@@ -9,6 +9,8 @@ export interface AssetInfo extends BaseEntity {
   assetCode?: string
   /** 资产名称 */
   assetName?: string
+  /** 别名 */
+  aliasName?: string
   /** 资产大类：字典 erp_asset_category（决定扩展表，不是分类字典） */
   assetCategory?: string
   /** 资产分类ID（表 asset_category，必须为末级分类） */
@@ -21,8 +23,14 @@ export interface AssetInfo extends BaseEntity {
   specModel?: string
   /** 序列号 */
   serialNo?: string
+  /** 铭牌编号/出厂序列号 */
+  nameplateNo?: string
   /** 品牌 */
   brand?: string
+  /** 制造厂商 */
+  manufacturer?: string
+  /** 代理厂商 */
+  agent?: string
   /** 计量单位 */
   unit?: string
   /** 购置日期 */
@@ -31,6 +39,8 @@ export interface AssetInfo extends BaseEntity {
   enableDate?: string
   /** 取得方式：字典 erp_asset_source_type（内购 DOMESTIC/外购 OVERSEAS/投入 CONTRIBUTED） */
   acquisitionType?: string
+  /** 税别：字典 erp_asset_tax_type（内购/进口免税/进口应税） */
+  taxType?: string
   /** 原值 */
   originalValue?: number
   /** 预计净残值率(%) */
@@ -61,12 +71,18 @@ export interface AssetInfo extends BaseEntity {
   custodianId?: string
   /** 保管人姓名快照 */
   custodianName?: string
+  /** 责任者 */
+  responsiblePerson?: string
   /** 存放地点ID（site.id） */
   siteId?: string
   /** 存放地点全路径快照 */
   siteName?: string
   /** 状态：字典 erp_asset_status */
   assetStatus?: string
+  /** 管理类别 */
+  mgmtCategory?: string
+  /** 设备引入状态（0-未引入 1-已引入设备档案） */
+  introduceStatus?: number
   /** 更新人姓名快照 */
   updateByName?: string
   delFlag?: string

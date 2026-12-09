@@ -68,6 +68,6 @@ export default {
   /**
    * 底部版权文本内容
    */
-  footerContent: 'Copyright © 2018-2026 AERPS. All Rights Reserved.'
+  footerContent: 'Copyright © 2019-2026 bennie.zou & olia.zhang All Rights Reserved.'
 }
 

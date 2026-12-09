@@ -42,3 +42,5 @@ export * from "./dispatch/runlog";
 export * from "./dispatch/setting";
 export * from "./dispatch/source";
 export * from "./dispatch/standard";
+// exchangeRate 模块（汇率管理）
+export * from "./exchangeRate";
