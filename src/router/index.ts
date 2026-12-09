@@ -188,6 +188,21 @@ export const dynamicRoutes = [
         meta: { title: '采购订单编辑', activeMenu: '/purchase/order', noCache: true }
       }
     ]
+  },
+  {
+    // 凭证编辑页（后端菜单仅下发列表页，编辑页在此注册供列表跳转）
+    path: '/fms/voucher-edit',
+    component: Layout,
+    hidden: true,
+    permissions: ['fms:voucher:add', 'fms:voucher:edit'],
+    children: [
+      {
+        path: ':id?',
+        component: () => import('@/views/fms/gl/voucher/edit.vue'),
+        name: 'FmsVoucherEdit',
+        meta: { title: '会计凭证编辑', activeMenu: '/fms/voucher', noCache: true }
+      }
+    ]
   }
 ]
 

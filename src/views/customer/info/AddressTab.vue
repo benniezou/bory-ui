@@ -211,7 +211,7 @@ function handleDelete(row: CustomerAddress) {
 <style scoped>
 .tab-tip {
   line-height: 24px;
-  color: #6b7280;
+  color: var(--erp-text-3);
   font-size: 12px;
 }
 </style>

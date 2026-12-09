@@ -1,0 +1,73 @@
+@use "./tokens.scss" as t;
+
+// =============================================================
+// density.scss —— 界面密度（紧凑 / 标准 / 宽松）
+// 只调节行高、间距与状态印章尺寸；字号仍由右上角「字体大小」档位控制
+// =============================================================
+
+:root {
+  --erp-row-h: #{t.$row-height};
+  --erp-header-h: #{t.$header-height};
+  --erp-menu-1st-h: #{t.$menu-1st-height};
+  --erp-menu-2nd-h: #{t.$menu-2nd-height};
+  --erp-form-gap: 12px;
+  --erp-filter-form-gap: 8px;
+  --erp-page-pad: 12px;
+  --erp-page-header-gap: 12px;
+  --erp-page-header-pad-y: 10px;
+  --erp-page-header-pad-x: 14px;
+  --erp-card-gap: 12px;
+  --erp-card-pad-y: 10px;
+  --erp-card-pad-x: 14px;
+  --erp-stamp-h: 20px;
+  --erp-stamp-px: 7px;
+  --erp-stamp-radius: #{t.$radius-sm};
+}
+
+html[data-density='compact'] {
+  --erp-row-h: 26px;
+  --erp-header-h: 30px;
+  --erp-menu-1st-h: 32px;
+  --erp-menu-2nd-h: 30px;
+  --erp-form-gap: 8px;
+  --erp-filter-form-gap: 6px;
+  --erp-page-pad: 8px;
+  --erp-page-header-gap: 8px;
+  --erp-page-header-pad-y: 8px;
+  --erp-page-header-pad-x: 12px;
+  --erp-card-gap: 8px;
+  --erp-card-pad-y: 8px;
+  --erp-card-pad-x: 12px;
+  --erp-stamp-h: 18px;
+  --erp-stamp-px: 6px;
+}
+
+html[data-density='loose'] {
+  --erp-row-h: 34px;
+  --erp-header-h: 38px;
+  --erp-menu-1st-h: 42px;
+  --erp-menu-2nd-h: 40px;
+  --erp-form-gap: 16px;
+  --erp-filter-form-gap: 12px;
+  --erp-page-pad: 16px;
+  --erp-page-header-gap: 16px;
+  --erp-page-header-pad-y: 12px;
+  --erp-page-header-pad-x: 16px;
+  --erp-card-gap: 16px;
+  --erp-card-pad-y: 14px;
+  --erp-card-pad-x: 18px;
+  --erp-stamp-h: 22px;
+  --erp-stamp-px: 8px;
+}
+
+// 只对结构性间距加过渡，避免全站 transition 开销
+.el-menu-item,
+.el-sub-menu__title,
+.el-table .el-table__cell,
+.el-form-item,
+.erp-page,
+.erp-page-header,
+.erp-card .el-card__body,
+.erp-tag {
+  transition: height .16s ease, line-height .16s ease, padding .16s ease, margin-bottom .16s ease;
+}

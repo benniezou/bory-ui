@@ -206,11 +206,11 @@ function handleDelete(row: CustomerBank) {
 <style scoped>
 .tab-tip {
   line-height: 24px;
-  color: #6b7280;
+  color: var(--erp-text-3);
   font-size: 12px;
 }
 .erp-mono {
   font-family: Consolas, Monaco, monospace;
-  color: #1e3a5f;
+  color: var(--erp-code);
 }
 </style>

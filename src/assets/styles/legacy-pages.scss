@@ -191,6 +191,14 @@
   border-radius: t.$radius-card;
 }
 
+// 列分隔线：与新式页面「写了 border 的表格」保持同一套全网格外观。
+// 模板零改动——只给没有 border 属性的经典表格补 1px 竖线（颜色同一令牌）。
+.app-container .el-table:not(.el-table--border) {
+  .el-table__cell:not(:last-child) {
+    border-right: 1px solid var(--el-table-border-color);
+  }
+}
+
 // ---------- 4. 分页：与表格拼成一张卡片 ----------
 // 仅在「表格 + 分页」相邻时生效，卡片类页面不受影响
 .app-container > .el-table:has(+ .pagination-container) {

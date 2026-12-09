@@ -4,14 +4,14 @@
  *
  * - 计划号由编码中心发号，保存后展示；修改不允许改编号
  * - 巡检对象二选一：生产工单 / 物料；只提交 targetId，targetCode/名称等快照由服务端按主档回填
- * - 检验标准必选：服务端校验标准启用且有检验项目
+ * - 检验方案必选：服务端校验方案已发布且有检验项目
  * - 时间规则三选一：固定间隔 / 每日固定时间 / 按班次；固定时间与班次以 JSON 数组提交
  */
 import type { ProdInspPlanSaveDTO } from '@/types/api/production/inspection'
 import { addInspPlan, getInspPlan, previewInspPlanSchedule, updateInspPlan } from '@/api/production/inspection'
 import { listMo } from '@/api/production/order'
 import { listMaterialOptions } from '@/api/material/info'
-import { listBaseline } from '@/api/qc/baseline'
+import { listPlan } from '@/api/qms/plan'
 import { listUser } from '@/api/system/user'
 
 const { proxy } = getCurrentInstance()
@@ -67,7 +67,7 @@ const rules = {
   planName: [{ required: true, message: '计划名称不能为空', trigger: 'blur' }],
   targetType: [{ required: true, message: '请选择巡检对象类型', trigger: 'change' }],
   targetId: [{ required: true, message: '请选择巡检对象', trigger: 'change' }],
-  baselineId: [{ required: true, message: '请选择检验标准', trigger: 'change' }],
+  baselineId: [{ required: true, message: '请选择检验方案', trigger: 'change' }],
   ruleType: [{ required: true, message: '请选择时间规则', trigger: 'change' }],
   ownerId: [{ required: true, message: '请选择计划负责人', trigger: 'change' }],
   firstExecTime: [{ required: true, message: '请选择首次执行时间', trigger: 'change' }],
@@ -108,7 +108,7 @@ function loadOptions() {
     materialOptions.value = res.data || []
     ensureSelectedOption()
   })
-  listBaseline({ pageNum: 1, pageSize: 200, status: '0' }).then((res) => {
+  listPlan({ pageNum: 1, pageSize: 200, status: 'PUBLISHED' }).then((res) => {
     baselineOptions.value = res.rows || []
     ensureSelectedOption()
   })
@@ -133,7 +133,7 @@ function ensureSelectedOption() {
   }
   const baseline = baselineOptions.value.some((item: Record<string, any>) => String(item.id) === String(form.baselineId))
   if (!baseline && form.baselineId) {
-    baselineOptions.value.push({ id: form.baselineId, baselineCode: '', baselineName: form.baselineName })
+    baselineOptions.value.push({ id: form.baselineId, planCode: '', planName: form.baselineName })
   }
 }
 
@@ -334,12 +334,12 @@ defineExpose({ open })
         </el-col>
 
         <el-col :span="12">
-          <el-form-item label="检验标准" prop="baselineId">
-            <el-select v-model="form.baselineId" filterable placeholder="选择启用的检验标准" style="width: 100%">
+          <el-form-item label="检验方案" prop="baselineId">
+            <el-select v-model="form.baselineId" filterable placeholder="选择已发布的检验方案" style="width: 100%">
               <el-option
                 v-for="item in baselineOptions"
                 :key="item.id"
-                :label="`${item.baselineCode || ''} ${item.baselineName || ''}`"
+                :label="`${item.planCode || ''} ${item.planName || ''}`"
                 :value="item.id"
               />
             </el-select>

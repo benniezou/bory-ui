@@ -139,6 +139,7 @@ async function copyCode(text: string) {
     v-loading="loading"
     element-loading-text="加载中…"
     size="small"
+    border
     @selection-change="(rows: any[]) => emit('selection-change', rows)"
     @sort-change="(payload: any) => emit('sort-change', payload)"
   >

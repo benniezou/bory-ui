@@ -9,14 +9,14 @@
  * - 事件：@success — 保存成功后触发（父组件刷新明细与列表）
  */
 import type { MaterialBom, MaterialBomItem, MaterialBomSubstitute } from '@/types/api/material/bom'
-import type { MaterialOption } from '@/types/api/material/info'
+import type { MaterialOption, MaterialUnitOption } from '@/types/api/material/info'
 import { saveBomItems } from '@/api/material/bom'
-import { loadMaterialOptions, materialOptionLabel } from '../shared'
+import { loadMaterialOptions, loadMaterialUnitOptions, materialOptionLabel } from '../shared'
 
 const emit = defineEmits<{ success: [] }>()
 const { proxy } = getCurrentInstance()
 
-const { erp_bom_supply_type, erp_material_unit } = useDict('erp_bom_supply_type', 'erp_material_unit')
+const { erp_bom_supply_type } = useDict('erp_bom_supply_type')
 
 const visible = ref(false)
 const saving = ref(false)
@@ -24,6 +24,8 @@ const bomNo = ref('')
 const bomId = ref('')
 const items = ref<MaterialBomItem[]>([])
 const materialOptions = ref<MaterialOption[]>([])
+/** 发料单位下拉：value = 字典 erp_material_unit 的 dict_code，与 unit_id 同口径 */
+const unitOptions = ref<MaterialUnitOption[]>([])
 
 /** 替代料子弹窗 */
 const subVisible = ref(false)
@@ -67,6 +69,9 @@ function open(bom: MaterialBom) {
   visible.value = true
   loadMaterialOptions().then((options) => {
     materialOptions.value = options
+  })
+  loadMaterialUnitOptions().then((options) => {
+    unitOptions.value = options
   })
 }
 
@@ -233,7 +238,7 @@ defineExpose({ open })
       <el-table-column label="发料单位" align="center" width="120">
         <template #default="scope">
           <el-select v-model="scope.row.unitId" placeholder="请选择" filterable style="width: 100%">
-            <el-option v-for="item in erp_material_unit" :key="item.value" :label="item.label" :value="item.value" />
+            <el-option v-for="item in unitOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </template>
       </el-table-column>

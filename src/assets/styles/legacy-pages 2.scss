@@ -1,0 +1,208 @@
+// =============================================================
+// legacy-pages.scss —— 存量页面一次性适配层（纯 CSS，零模板改动）
+//
+// 新页面用 SearchPanel + DataTable + erp-toolbar 骨架；其余页面仍是
+// RuoYi 原始的这套结构：
+//
+//   <div class="app-container">
+//     <el-form :inline="true">   ← 查询区
+//     <el-row class="mb8">       ← 操作工具条
+//     <el-table>                 ← 列表
+//     <pagination>               ← 分页
+//
+// 这里把同一套工业风外壳直接套到这套原始结构上，页面不需要改一行
+// 代码就能获得与 SearchPanel / erp-panel 一致的外观。
+//
+// 依赖 tokens.scss 的 --erp-* 令牌，浅色/深色自动跟随。
+// 必须晚于 ruoyi.scss 加载（要盖掉其中写死的 200px 控件宽）。
+// =============================================================
+
+@use './tokens.scss' as t;
+
+// ---------- 1. 查询区：el-form[inline] → 查询面板 ----------
+.app-container > .el-form--inline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  background: t.$surface;
+  border: 1px solid t.$border;
+  border-radius: t.$radius-card;
+
+  // 面板标题：复刻 .erp-search__legend，右侧拖一条 1px 分隔线
+  &::before {
+    content: '查询条件';
+    grid-column: 1 / -1;
+    padding-bottom: 8px;
+    font-size: t.$font-sm;
+    letter-spacing: .3px;
+    color: t.$text-3;
+    background-image: linear-gradient(to right, #{t.$border}, #{t.$border});
+    background-size: calc(100% - 64px) 1px;
+    background-position: right bottom;
+    background-repeat: no-repeat;
+  }
+
+  // 输入框内高由 --el-input-height 推导，只压 min-height 时仍会按 36px 的
+  // --el-component-size 撑高，与 30px 的 label / 下拉框错位
+  // （EP 在 .el-input / .el-date-editor 上各自声明该变量，所以必须直接命中）
+  .el-input,
+  .el-date-editor {
+    --el-input-height: #{t.$h-search};
+  }
+
+  .el-form-item {
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+
+  .el-form-item__label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    // EP 自带 height:32px，只改 line-height 会让文字落在盒子顶部，需与查询控件同高并居中
+    height: t.$h-search;
+    padding-right: 10px;
+    font-size: t.$font-sm;
+    font-weight: 400;
+    line-height: 1.4;
+    color: t.$text-3;
+  }
+
+  .el-form-item__content {
+    flex: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+
+  // 查询条件一律铺满栅格；页面里写的 style="width: 240px" 需强制覆盖
+  .el-input,
+  .el-select,
+  .el-cascader,
+  .el-autocomplete,
+  .el-date-editor,
+  .el-input-number {
+    width: 100% !important;
+  }
+
+  // 查询控件统一 30px，与 .erp-field 对齐
+  .el-input__wrapper,
+  .el-select__wrapper {
+    min-height: t.$h-search;
+  }
+
+  // 最后一个表单项固定是「搜索 / 重置」，独占一行右对齐
+  > .el-form-item:last-child {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    margin-top: 2px;
+
+    .el-form-item__label {
+      display: none;
+    }
+
+    .el-form-item__content {
+      flex: 0 0 auto;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    // SearchPanel 的按钮是小号，这里保持一致
+    .el-button {
+      height: t.$h-compact;
+      padding: 0 14px;
+      font-size: t.$font-sm;
+    }
+
+    .el-button + .el-button {
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: 1440px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ---------- 2. 工具条：el-row.mb8 → erp-toolbar ----------
+// 只有带操作按钮的行才是工具条；不带按钮的 el-row.mb8 是普通栅格行（如工作台 KPI 行），
+// 套上工具条外壳会把 el-col 压成内容宽度，导致列宽参差
+.app-container > .el-row.mb8:has(> .el-col .el-button) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  // el-row 带 :gutter 时会有负外边距，必须压掉
+  margin: 0 0 8px 0 !important;
+  padding: 8px 14px;
+  background: t.$surface-2;
+  border: 1px solid t.$border;
+  border-radius: t.$radius-card;
+
+  // 按钮不再按 24 栅格分列，按内容宽度紧排
+  > .el-col {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    padding: 0 !important;
+  }
+
+  .el-button {
+    height: t.$h-compact;
+    padding: 0 12px;
+    font-size: t.$font-sm;
+  }
+
+  .el-button + .el-button {
+    margin-left: 0;
+  }
+
+  // 右侧刷新 / 显隐列工具组
+  .top-right-btn {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+
+    .el-row {
+      gap: 8px;
+    }
+
+    .el-button.is-circle {
+      width: t.$h-compact;
+      height: t.$h-compact;
+      border-radius: t.$radius-sm;
+    }
+  }
+}
+
+// ---------- 3. 表格：el-table → erp-panel ----------
+.app-container > .el-table {
+  margin-bottom: 0;
+  background: t.$surface;
+  border: 1px solid t.$border;
+  border-radius: t.$radius-card;
+}
+
+// ---------- 4. 分页：与表格拼成一张卡片 ----------
+// 仅在「表格 + 分页」相邻时生效，卡片类页面不受影响
+.app-container > .el-table:has(+ .pagination-container) {
+  border-bottom-color: transparent;
+  border-radius: t.$radius-card t.$radius-card 0 0;
+}
+
+.app-container > .el-table + .pagination-container {
+  margin-top: 0 !important;
+  padding: 6px 14px !important;
+  background-color: t.$surface !important;
+  border: 1px solid t.$border;
+  border-top: none;
+  border-radius: 0 0 t.$radius-card t.$radius-card;
+}

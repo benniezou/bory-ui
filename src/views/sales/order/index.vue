@@ -245,53 +245,13 @@ getList()
 </template>
 
 <style scoped>
-.erp-page {
-  padding: 12px;
-  min-height: calc(100vh - 84px);
-  background: #f4f6f8;
-}
-.erp-page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-  padding: 10px 14px;
-  background: #fff;
-  border: 1px solid #d8dee6;
-}
-.erp-page-title {
-  font-size: 16px;
-  color: #1e3a5f;
-}
-.erp-page-sub {
-  margin-left: 10px;
-  font-size: 12px;
-  color: #6b7280;
-}
-.erp-card {
-  margin-bottom: 12px;
-  border: 1px solid #d8dee6;
-  border-radius: 2px;
-}
-.erp-card :deep(.el-card__body) {
-  padding: 10px 14px;
-}
-.erp-card :deep(.el-table th.el-table__cell) {
-  background: #f5f7fa;
-  color: #374151;
-}
 .filter-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
 }
 .filter-form :deep(.el-form-item) {
-  margin-bottom: 8px;
-}
-.erp-code {
-  font-family: Consolas, Monaco, monospace;
-  font-weight: 600;
-  color: #1e3a5f;
+  margin-bottom: var(--erp-filter-form-gap, 8px);
 }
 .erp-mono {
   font-family: Consolas, Monaco, monospace;
@@ -299,12 +259,12 @@ getList()
 .erp-amount {
   font-family: Consolas, Monaco, monospace;
   font-weight: 600;
-  color: #1e3a5f;
+  color: var(--erp-heading);
 }
 .erp-date {
   font-family: Consolas, Monaco, monospace;
   font-size: 12px;
-  color: #4b5563;
+  color: var(--erp-text-2);
 }
 .pagination-wrap {
   display: flex;

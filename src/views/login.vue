@@ -17,13 +17,13 @@
       <div class="brand-inner">
         <div class="brand-lockup">
           <div class="brand-mark">
-            <img src="@/assets/images/logo.svg" alt="BORY"192.07378mis />
+            <img src="@/assets/images/logo.svg" alt="BORY" />
           </div>
           <div class="brand-name">BORY · AERPS</div>
         </div>
 
         <h1 class="brand-title">{{ title }}</h1>
-        <p class="brand-slogan">连接制造 · 管理生产</p>
+        <p class="brand-slogan">汽车制造 · 管理生产</p>
         <p class="brand-desc">
           物料、采购、仓储、生产、设备与项目<br />
           一体化协同管理

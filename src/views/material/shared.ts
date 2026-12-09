@@ -5,7 +5,8 @@
  *   import { loadMaterialOptions, materialLabelById } from '../shared'
  */
 import { listMaterialCategoryOptions, listMaterialOptions } from '@/api/material/info'
-import type { MaterialCategoryOption, MaterialOption } from '@/types/api/material/info'
+import { getDicts } from '@/api/system/dict/data'
+import type { MaterialCategoryOption, MaterialOption, MaterialUnitOption } from '@/types/api/material/info'
 
 /** 字典项（useDict 出参元素） */
 export interface DictOption {
@@ -76,6 +77,34 @@ export function categoryLabelById(id?: string | number | null, options: Material
   if (String(id) === '0') return '未分类'
   const found = options.find((item) => String(item.value) === String(id))
   return found?.label || `ID:${id}`
+}
+
+// ==================== 物料单位选项 ====================
+
+/** 单位选项：模块级缓存，物料档案/BOM 表单共用一次请求 */
+let unitOptionCache: MaterialUnitOption[] | null = null
+let unitOptionPromise: Promise<MaterialUnitOption[]> | null = null
+
+/**
+ * 加载基本单位选项（字典 erp_material_unit，value = dict_code）
+ * 不能用 useDict：其出参 value 是 dictValue，而 base_unit_id 落库的是 dict_code，回填会匹配不上
+ */
+export function loadMaterialUnitOptions(force = false): Promise<MaterialUnitOption[]> {
+  if (!force && unitOptionCache) return Promise.resolve(unitOptionCache)
+  if (!unitOptionPromise) {
+    unitOptionPromise = getDicts('erp_material_unit')
+      .then((res) => {
+        unitOptionCache = (res.data || []).map((item) => ({
+          value: String(item.dictCode),
+          label: item.dictLabel || ''
+        }))
+        return unitOptionCache
+      })
+      .finally(() => {
+        unitOptionPromise = null
+      })
+  }
+  return unitOptionPromise
 }
 
 // ==================== 物料选择器 ====================

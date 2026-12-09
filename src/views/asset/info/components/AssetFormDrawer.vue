@@ -28,13 +28,19 @@ import ProductEditor from './ProductEditor.vue'
 const emit = defineEmits<{ success: [] }>()
 
 const { proxy } = getCurrentInstance()
-const { erp_asset_category, erp_asset_depreciation_method, erp_asset_depreciation_start_rule, erp_asset_source_type } =
-  useDict(
-    'erp_asset_category',
-    'erp_asset_depreciation_method',
-    'erp_asset_depreciation_start_rule',
-    'erp_asset_source_type',
-  )
+const {
+  erp_asset_category,
+  erp_asset_depreciation_method,
+  erp_asset_depreciation_start_rule,
+  erp_asset_source_type,
+  erp_asset_tax_type,
+} = useDict(
+  'erp_asset_category',
+  'erp_asset_depreciation_method',
+  'erp_asset_depreciation_start_rule',
+  'erp_asset_source_type',
+  'erp_asset_tax_type',
+)
 
 const visible = ref(false)
 const activeTab = ref('base')
@@ -82,10 +88,15 @@ function resetForm() {
     id: undefined,
     assetCode: '',
     assetName: '',
+    aliasName: '',
     assetCategory: undefined,
     specModel: '',
     serialNo: '',
+    nameplateNo: '',
     brand: '',
+    manufacturer: '',
+    agent: '',
+    taxType: undefined,
     unit: '台',
     acquisitionType: undefined,
     purchaseDate: undefined,
@@ -100,6 +111,8 @@ function resetForm() {
     depreciationStartRule: 'NEXT_MONTH',
     depreciationStartDate: undefined,
     deptId: undefined,
+    responsiblePerson: '',
+    mgmtCategory: '',
     custodianId: undefined,
     siteId: undefined,
     remark: '',
@@ -161,15 +174,20 @@ function loadAsset(id: string) {
         id: asset.id,
         assetCode: asset.assetCode,
         assetName: asset.assetName,
+        aliasName: asset.aliasName,
         assetCategory: asset.assetCategory,
         categoryId: asset.categoryId,
         categoryCode: asset.categoryCode,
         categoryName: asset.categoryName,
         specModel: asset.specModel,
         serialNo: asset.serialNo,
+        nameplateNo: asset.nameplateNo,
         brand: asset.brand,
+        manufacturer: asset.manufacturer,
+        agent: asset.agent,
         unit: asset.unit,
         acquisitionType: asset.acquisitionType,
+        taxType: asset.taxType,
         purchaseDate: asset.purchaseDate,
         enableDate: asset.enableDate,
         originalValue: asset.originalValue,
@@ -179,6 +197,8 @@ function loadAsset(id: string) {
         depreciationStartRule: asset.depreciationStartRule || 'NEXT_MONTH',
         depreciationStartDate: asset.depreciationStartDate,
         deptId: asset.deptId,
+        responsiblePerson: asset.responsiblePerson,
+        mgmtCategory: asset.mgmtCategory,
         custodianId: asset.custodianId,
         siteId: asset.siteId,
         remark: asset.remark,
@@ -293,12 +313,17 @@ function buildCreatePayload(): AssetInfoForm {
   const payload: AssetInfoForm = {
     assetCode: form.assetCode?.trim() || undefined,
     assetName: form.assetName,
+    aliasName: form.aliasName,
     assetCategory: category,
     specModel: form.specModel,
     serialNo: form.serialNo,
+    nameplateNo: form.nameplateNo,
     brand: form.brand,
+    manufacturer: form.manufacturer,
+    agent: form.agent,
     unit: form.unit,
     acquisitionType: form.acquisitionType,
+    taxType: form.taxType,
     purchaseDate: form.purchaseDate,
     enableDate: form.enableDate,
     originalValue: form.originalValue,
@@ -309,6 +334,8 @@ function buildCreatePayload(): AssetInfoForm {
     depreciationStartRule: form.depreciationStartRule,
     depreciationStartDate: form.depreciationStartDate,
     deptId: form.deptId || undefined,
+    responsiblePerson: form.responsiblePerson,
+    mgmtCategory: form.mgmtCategory,
     custodianId: form.custodianId || undefined,
     siteId: form.siteId || undefined,
     remark: form.remark,
@@ -330,12 +357,17 @@ function buildUpdatePayload(): AssetInfoForm {
     id: form.id,
     assetCode: form.assetCode,
     assetName: form.assetName,
+    aliasName: form.aliasName,
     assetCategory: form.assetCategory,
     specModel: form.specModel,
     serialNo: form.serialNo,
+    nameplateNo: form.nameplateNo,
     brand: form.brand,
+    manufacturer: form.manufacturer,
+    agent: form.agent,
     unit: form.unit,
     acquisitionType: form.acquisitionType,
+    taxType: form.taxType,
     purchaseDate: form.purchaseDate,
     enableDate: form.enableDate,
     originalValue: form.originalValue,
@@ -428,6 +460,11 @@ defineExpose({ open })
               </el-form-item>
             </el-col>
             <el-col :span="12">
+              <el-form-item label="别名" prop="aliasName">
+                <el-input v-model="form.aliasName" :disabled="scrappedLocked" placeholder="可选" maxlength="128" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
               <el-form-item label="资产大类" prop="assetCategory">
                 <el-select v-model="form.assetCategory" :disabled="isEdit" style="width: 100%">
                   <el-option v-for="item in erp_asset_category" :key="item.value" :label="item.label" :value="item.value" />
@@ -466,6 +503,21 @@ defineExpose({ open })
               </el-form-item>
             </el-col>
             <el-col :span="12">
+              <el-form-item label="铭牌编号" prop="nameplateNo">
+                <el-input v-model="form.nameplateNo" :disabled="scrappedLocked" placeholder="铭牌/出厂序列号" maxlength="64" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="制造厂商" prop="manufacturer">
+                <el-input v-model="form.manufacturer" :disabled="scrappedLocked" placeholder="可选" maxlength="128" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="代理厂商" prop="agent">
+                <el-input v-model="form.agent" :disabled="scrappedLocked" placeholder="可选" maxlength="128" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
               <el-form-item label="品牌" prop="brand">
                 <el-input v-model="form.brand" :disabled="scrappedLocked" placeholder="可选" maxlength="64" />
               </el-form-item>
@@ -484,6 +536,13 @@ defineExpose({ open })
                     :label="item.label"
                     :value="item.value"
                   />
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="税别" prop="taxType">
+                <el-select v-model="form.taxType" clearable :disabled="scrappedLocked" style="width: 100%">
+                  <el-option v-for="item in erp_asset_tax_type" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
               </el-form-item>
             </el-col>
@@ -625,6 +684,16 @@ defineExpose({ open })
                     :value="item.userId"
                   />
                 </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="责任者" prop="responsiblePerson">
+                <el-input v-model="form.responsiblePerson" :disabled="scrappedLocked" placeholder="可选" maxlength="64" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="管理类别" prop="mgmtCategory">
+                <el-input v-model="form.mgmtCategory" :disabled="scrappedLocked" placeholder="可选" maxlength="64" />
               </el-form-item>
             </el-col>
             <el-col :span="12">

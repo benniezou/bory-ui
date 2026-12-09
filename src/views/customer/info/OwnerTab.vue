@@ -101,11 +101,11 @@ onMounted(() => {
   gap: 8px;
   margin-bottom: 10px;
   padding: 8px 10px;
-  background: #f8fafc;
-  border: 1px solid #d8dee6;
+  background: var(--erp-surface-2);
+  border: 1px solid var(--erp-border);
 }
 .tab-tip {
-  color: #6b7280;
+  color: var(--erp-text-3);
   font-size: 12px;
 }
 </style>

@@ -6,8 +6,9 @@ export default {
 
   /**
    * 侧边栏主题 深色主题theme-dark，浅色主题theme-light
+   * 日间（非暗黑模式）默认白底，暗黑模式下侧栏固定深色
    */
-  sideTheme: 'theme-dark',
+  sideTheme: 'theme-light',
 
   /**
    * 是否系统布局配置
@@ -40,6 +41,11 @@ export default {
   tagsViewStyle: 'card',
 
   /**
+   * 界面密度：compact 紧凑 / standard 标准 / loose 宽松
+   */
+  density: 'standard',
+
+  /**
    * 是否固定头部
    */
   fixedHeader: true,
@@ -62,6 +68,6 @@ export default {
   /**
    * 底部版权文本内容
    */
-  footerContent: 'Copyright © 2018-2026 AERPS. All Rights Reserved.'
+  footerContent: 'Copyright © 2019-2026 bennie.zou & olia.zhang All Rights Reserved.'
 }
 
