@@ -14,7 +14,7 @@ export interface CalibrationQuery {
   endNextCalDate?: string
 }
 
-/** 校准台账（表 eam_calibration_record；一台设备一条有效台账） */
+/** 校准台账（表 md_equipment_calibration_record；一台设备一条有效台账） */
 export interface CalibrationRecord extends BaseEntity {
   id?: string
   companyId?: string

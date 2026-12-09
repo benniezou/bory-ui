@@ -32,7 +32,7 @@ export interface InspectionRecordQuery {
   businessType?: string
 }
 
-/** 检查项库（表 asset_inspection_item） */
+/** 检查项库（表 md_equipment_inspection_item） */
 export interface InspectionItem extends BaseEntity {
   id?: string
   itemCode?: string
@@ -49,7 +49,7 @@ export interface InspectionItem extends BaseEntity {
   version?: number
 }
 
-/** 点检模板（表 asset_inspection_template） */
+/** 点检模板（表 md_equipment_inspection_template） */
 export interface InspectionTemplate extends BaseEntity {
   id?: string
   templateCode?: string
@@ -97,7 +97,7 @@ export interface InspectionTemplateForm {
   items: InspectionTemplateItem[]
 }
 
-/** 点检记录（表 asset_inspection_record） */
+/** 点检记录（表 md_equipment_inspection） */
 export interface InspectionRecord extends BaseEntity {
   id?: string
   inspectionNo?: string

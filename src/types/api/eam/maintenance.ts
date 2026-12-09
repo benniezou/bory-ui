@@ -15,7 +15,7 @@ export interface MaintenanceQuery {
   endPlanDate?: string
 }
 
-/** 保养任务（表 eam_maintenance_task） */
+/** 保养任务（表 md_equipment_maintenance_task） */
 export interface MaintenanceTask extends BaseEntity {
   id?: string
   companyId?: string

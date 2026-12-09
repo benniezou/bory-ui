@@ -17,7 +17,7 @@ export interface RepairQuery {
   endTime?: string
 }
 
-/** 维修工单（表 asset_repair_record） */
+/** 维修工单（表 md_equipment_repair） */
 export interface RepairRecord extends BaseEntity {
   id?: string
   companyId?: string
