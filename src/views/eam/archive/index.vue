@@ -5,6 +5,9 @@
       <el-form-item label="设备编号" prop="equipCode">
         <el-input v-model="queryParams.equipCode" placeholder="请输入设备编号" clearable style="width: 170px" @keyup.enter="handleQuery" />
       </el-form-item>
+      <el-form-item label="资产编号" prop="assetCode">
+        <el-input v-model="queryParams.assetCode" placeholder="请输入资产编号" clearable style="width: 170px" @keyup.enter="handleQuery" />
+      </el-form-item>
       <el-form-item label="设备名称" prop="assetName">
         <el-input v-model="queryParams.assetName" placeholder="请输入设备名称" clearable style="width: 170px" @keyup.enter="handleQuery" />
       </el-form-item>
@@ -59,6 +62,9 @@
       <el-table-column prop="equipCode" label="设备编号" width="150">
         <template #default="{ row }"><span class="mono-text">{{ row.equipCode }}</span></template>
       </el-table-column>
+      <el-table-column prop="assetCode" label="资产编号" width="140" show-overflow-tooltip>
+        <template #default="{ row }"><span class="mono-text">{{ row.assetCode }}</span></template>
+      </el-table-column>
       <el-table-column prop="assetName" label="设备名称" min-width="170" show-overflow-tooltip />
       <el-table-column prop="categoryName" label="设备分类" width="150" show-overflow-tooltip />
       <el-table-column prop="modelSpec" label="规格型号" width="130" show-overflow-tooltip />
@@ -95,6 +101,9 @@
             <el-form-item label="设备编号"><el-input :model-value="editForm.equipCode" disabled /></el-form-item>
           </el-col>
           <el-col :span="12">
+            <el-form-item label="资产编号"><el-input :model-value="editForm.assetCode" disabled /></el-form-item>
+          </el-col>
+          <el-col :span="12">
             <el-form-item label="设备名称"><el-input :model-value="editForm.assetName" disabled /></el-form-item>
           </el-col>
           <el-col :span="12">
@@ -121,6 +130,8 @@
           <el-col :span="12">
             <el-form-item label="运行状态"><el-input :model-value="statusLabel(editForm.status)" disabled /></el-form-item>
           </el-col>
+          <!-- 只读字段共 11 项，补空档让下方三个可编辑字段各占整行 -->
+          <el-col :span="12" />
           <el-col :span="12">
             <el-form-item label="所属车间"><el-input v-model="editForm.workshop" placeholder="请输入车间" maxlength="64" /></el-form-item>
           </el-col>
@@ -192,6 +203,7 @@ const queryParams = reactive<EquipmentQuery>({
   pageNum: 1,
   pageSize: 10,
   equipCode: '',
+  assetCode: '',
   assetName: '',
   categoryId: undefined,
   workshop: '',
@@ -303,6 +315,7 @@ async function handleSyncAsset() {
     if (eq) {
       ;[
         'equipCode',
+        'assetCode',
         'assetName',
         'categoryId',
         'categoryCode',

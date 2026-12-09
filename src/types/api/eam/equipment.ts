@@ -9,13 +9,15 @@ export interface EquipmentQuery {
   pageNum?: number
   pageSize?: number
   equipCode?: string
+  /** 资产编号（来源固定资产编号快照，模糊匹配） */
+  assetCode?: string
   assetName?: string
   categoryId?: string
   workshop?: string
   status?: string
 }
 
-/** 设备档案（表 eam_equipment；资产来源字段只读，状态由业务联动） */
+/** 设备档案（表 md_equipment；资产来源字段只读，状态由业务联动） */
 export interface Equipment extends BaseEntity {
   id?: string
   companyId?: string
@@ -23,13 +25,19 @@ export interface Equipment extends BaseEntity {
   plantCode?: string
   /** 来源资产ID（只读） */
   assetId?: string
-  /** 设备编码（=资产编号快照） */
+  /** 设备编号（EQUIPMENT 编号规则生成，不等于资产编号） */
   equipCode?: string
+  /** 来源资产编号快照（只读，可按它检索） */
+  assetCode?: string
   /** 设备名称（=资产名称快照） */
   assetName?: string
   categoryId?: string
   categoryCode?: string
   categoryName?: string
+  /** 设备类型（由分类编码前缀推导） */
+  equipmentType?: string
+  /** 建档来源：MANUAL/ASSET_IMPORT/ERP_SYNC */
+  managementSource?: string
   modelSpec?: string
   manufacturer?: string
   serialNo?: string
