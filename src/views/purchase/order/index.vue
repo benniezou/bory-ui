@@ -10,10 +10,12 @@ import type { PurchaseOrder, PurchaseOrderQueryParams } from '@/types/api/purcha
 import type { Supplier } from '@/types/api/supplier/info'
 import type { ErpFilterField, ErpListColumn, ErpListQueryParams } from '@/components/Erp/types/query-list'
 import { approveOrder, closeOrder, delOrder, listOrder } from '@/api/purchase/order'
+import { printPurchaseOrder } from '@/api/print/biz'
 import { listPurchaseSupplierOptions } from '@/api/purchase/option'
 import { checkPermi } from '@/utils/permission'
 import { useErpHotkeys } from '@/composables/useErpHotkeys'
 import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
+import PrintSendDialog from '@/components/Print/PrintSendDialog.vue'
 import OrderDetailDrawer from './OrderDetailDrawer.vue'
 
 const { proxy } = getCurrentInstance()
@@ -116,6 +118,29 @@ function handleDetail(row: PurchaseOrder): void {
   detailDrawerRef.value?.open(row.id)
 }
 
+const printVisible = ref(false)
+const printTarget = ref<PurchaseOrder>()
+const printSubject = computed(() => (printTarget.value ? `采购订单 ${printTarget.value.poNo ?? ''}` : ''))
+
+function handlePrint(row: PurchaseOrder): void {
+  printTarget.value = row
+  printVisible.value = true
+}
+
+function handlePrintConfirm(payload: { printerCode?: string; copies: number }): void {
+  const target = printTarget.value
+  if (!target?.id) return
+  printPurchaseOrder(target.id, payload.copies, payload.printerCode).then((res) => {
+    const job = res.data?.job
+    const jobNo = job?.jobNo || ''
+    if (res.data?.renderError) {
+      proxy.$modal.msgWarning(`打印任务 ${jobNo} 已创建，但 PDF 生成失败：${res.data.renderError}`)
+    } else {
+      proxy.$modal.msgSuccess(`打印任务 ${jobNo} 已创建，PDF 已归档`)
+    }
+  })
+}
+
 function handleApprove(row: PurchaseOrder): void {
   proxy.$modal
     .confirm(`是否确认审批生效采购订单「${row.poNo}」？生效后即可按明细收货。`)
@@ -184,7 +209,7 @@ useErpHotkeys({
       :default-page-size="20"
       :show-selection="false"
       :show-action-column="true"
-      :action-column-width="330"
+      :action-column-width="400"
       :show-summary="false"
       :open-drawer-on-doc-click="false"
       @query-change="handleQueryChange"
@@ -204,6 +229,15 @@ useErpHotkeys({
 
       <template #row-actions="{ row }">
         <el-button link type="primary" icon="View" @click="handleDetail(row)" v-hasPermi="['purchase:order:query']">详情</el-button>
+        <el-button
+          link
+          type="primary"
+          icon="Printer"
+          @click="handlePrint(row)"
+          v-hasPermi="['print:job:add']"
+        >
+          打印
+        </el-button>
         <el-button
           v-if="editable(row)"
           link
@@ -248,5 +282,6 @@ useErpHotkeys({
     </ErpQueryListPage>
 
     <OrderDetailDrawer ref="detailDrawerRef" />
+    <PrintSendDialog v-model="printVisible" :subject="printSubject" @confirm="handlePrintConfirm" />
   </div>
 </template>
