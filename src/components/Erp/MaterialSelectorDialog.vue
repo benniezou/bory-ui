@@ -119,7 +119,7 @@ const handleConfirm = (): void => {
 
 watch(
   () => props.modelValue,
-  (open) => {
+  (open: boolean) => {
     if (open) {
       query.value.keyword = props.initialKeyword || '';
       query.value.pageNum = 1;

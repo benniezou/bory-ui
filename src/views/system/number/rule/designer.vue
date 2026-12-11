@@ -406,7 +406,7 @@ function buildConditionJson(): string | null {
   const list = conditions.value
     .filter(c => c.field)
     .map(c => {
-      const item: NumberCondition & { value?: unknown } = { field: c.field, operator: c.operator }
+      const item: Omit<NumberCondition, 'value'> & { value?: string | string[] } = { field: c.field, operator: c.operator }
       if (c.operator === 'IN' || c.operator === 'NOT_IN') {
         item.value = String(c.value || '').split(',').map(v => v.trim()).filter(Boolean)
       } else if (c.operator !== 'IS_NULL' && c.operator !== 'NOT_NULL') {

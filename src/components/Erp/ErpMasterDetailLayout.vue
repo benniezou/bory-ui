@@ -77,7 +77,7 @@ const DEFAULT_STATUS_MAP: Record<ErpDocStatus, ErpStatusStampConfig> = {
 };
 
 const currentStamp = computed<ErpStatusStampConfig>(() =>
-  props.statusMap[props.status] ?? DEFAULT_STATUS_MAP[props.status] ?? DEFAULT_STATUS_MAP.draft
+  props.statusMap[props.status] ?? DEFAULT_STATUS_MAP[props.status as ErpDocStatus] ?? DEFAULT_STATUS_MAP.draft
 );
 
 const mergedRules = computed<FormRules>(() => {
@@ -179,14 +179,14 @@ defineExpose({ validateHeader, clearHeaderValidate, formRef });
             <el-form-item :prop="field.prop" :label="field.label" class="compact-form-item">
               <slot :name="`field-${field.prop}`" :field="field" :model="modelValue" :readonly="isFieldReadonly(field)" :update="(val: unknown) => handleFieldUpdate(field.prop, val)">
                 <div v-if="isFieldReadonly(field)" class="readonly-field-box" :class="{ 'font-mono-code': field.mono }">{{ modelValue[field.prop] ?? '-' }}</div>
-                <el-input-number v-else-if="field.type === 'number'" :model-value="Number(modelValue[field.prop] ?? 0)" :controls="false" :precision="field.precision ?? 2" class="w-full tabular-nums" @update:model-value="(val) => handleFieldUpdate(field.prop, val ?? 0)" />
-                <el-select v-else-if="field.type === 'select'" :model-value="modelValue[field.prop]" filterable clearable class="w-full" @update:model-value="(val) => handleFieldUpdate(field.prop, val)">
+                <el-input-number v-else-if="field.type === 'number'" :model-value="Number(modelValue[field.prop] ?? 0)" :controls="false" :precision="field.precision ?? 2" class="w-full tabular-nums" @update:model-value="(val: unknown) => handleFieldUpdate(field.prop, val ?? 0)" />
+                <el-select v-else-if="field.type === 'select'" :model-value="modelValue[field.prop]" filterable clearable class="w-full" @update:model-value="(val: unknown) => handleFieldUpdate(field.prop, val)">
                   <el-option v-for="opt in field.options ?? []" :key="String(opt.value)" :label="opt.label" :value="opt.value" :disabled="opt.disabled" />
                 </el-select>
-                <el-date-picker v-else-if="field.type === 'date' || field.type === 'datetime'" :model-value="modelValue[field.prop]" :type="field.type === 'datetime' ? 'datetime' : 'date'" :value-format="field.type === 'datetime' ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD'" class="w-full" @update:model-value="(val) => handleFieldUpdate(field.prop, val)" />
-                <el-input v-else-if="field.type === 'textarea'" :model-value="String(modelValue[field.prop] ?? '')" type="textarea" :rows="field.rows ?? 1" @update:model-value="(val) => handleFieldUpdate(field.prop, val)" />
-                <el-switch v-else-if="field.type === 'switch'" :model-value="Boolean(modelValue[field.prop])" @update:model-value="(val) => handleFieldUpdate(field.prop, val)" />
-                <el-input v-else :model-value="String(modelValue[field.prop] ?? '')" :class="{ 'font-mono-code': field.mono }" clearable @update:model-value="(val) => handleFieldUpdate(field.prop, val)" />
+                <el-date-picker v-else-if="field.type === 'date' || field.type === 'datetime'" :model-value="modelValue[field.prop]" :type="field.type === 'datetime' ? 'datetime' : 'date'" :value-format="field.type === 'datetime' ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD'" class="w-full" @update:model-value="(val: unknown) => handleFieldUpdate(field.prop, val)" />
+                <el-input v-else-if="field.type === 'textarea'" :model-value="String(modelValue[field.prop] ?? '')" type="textarea" :rows="field.rows ?? 1" @update:model-value="(val: unknown) => handleFieldUpdate(field.prop, val)" />
+                <el-switch v-else-if="field.type === 'switch'" :model-value="Boolean(modelValue[field.prop])" @update:model-value="(val: unknown) => handleFieldUpdate(field.prop, val)" />
+                <el-input v-else :model-value="String(modelValue[field.prop] ?? '')" :class="{ 'font-mono-code': field.mono }" clearable @update:model-value="(val: unknown) => handleFieldUpdate(field.prop, val)" />
               </slot>
             </el-form-item>
           </div>

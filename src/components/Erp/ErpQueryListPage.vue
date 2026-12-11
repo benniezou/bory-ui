@@ -155,13 +155,13 @@ function resetColumns(): void {
 }
 
 const primaryFilterFields = computed<ErpFilterField[]>(() => {
-  const explicit = props.filterFields.filter((field) => field.primary)
+  const explicit = props.filterFields.filter((field: ErpFilterField) => field.primary)
   return explicit.length > 0 ? explicit : props.filterFields.slice(0, props.primaryFilterCount)
 })
 
 const advancedFilterFields = computed<ErpFilterField[]>(() => {
-  const primarySet = new Set(primaryFilterFields.value.map((field) => field.prop))
-  return props.filterFields.filter((field) => !primarySet.has(field.prop))
+  const primarySet = new Set(primaryFilterFields.value.map((field: ErpFilterField) => field.prop))
+  return props.filterFields.filter((field: ErpFilterField) => !primarySet.has(field.prop))
 })
 
 const renderedFilterFields = computed<ErpFilterField[]>(() =>
@@ -171,7 +171,7 @@ const renderedFilterFields = computed<ErpFilterField[]>(() =>
 )
 
 const visibleColumns = computed<ErpListColumn[]>(() =>
-  props.columns.filter((col) => columnState.value[col.prop]?.visible !== false)
+  props.columns.filter((col: ErpListColumn) => columnState.value[col.prop]?.visible !== false)
 )
 
 function toStatusMap(col: ErpListColumn): Record<string | number, StatusOption> | undefined {
@@ -184,7 +184,7 @@ function toStatusMap(col: ErpListColumn): Record<string | number, StatusOption> 
 }
 
 const tableColumns = computed<ErpColumn[]>(() => {
-  const cols: ErpColumn[] = visibleColumns.value.map((col) => {
+  const cols: ErpColumn[] = visibleColumns.value.map((col: ErpListColumn) => {
     const fixed = columnState.value[col.prop]?.fixed
     return {
       prop: col.prop,
@@ -215,9 +215,9 @@ const displayLoading = computed<boolean>(() => props.loading || internalLoading.
 
 const summaryCells = computed(() =>
   visibleColumns.value
-    .filter((col) => col.summary === 'sum')
-    .map((col) => {
-      const total = displayRows.value.reduce((sum, row) => sum + Number((row as any)?.[col.prop] ?? 0), 0)
+    .filter((col: ErpListColumn) => col.summary === 'sum')
+    .map((col: ErpListColumn) => {
+      const total = displayRows.value.reduce((sum: number, row: T) => sum + Number((row as any)?.[col.prop] ?? 0), 0)
       return { prop: col.prop, label: col.label, total, precision: col.precision ?? 2, prefix: col.prefix ?? '' }
     })
 )
@@ -498,7 +498,7 @@ defineExpose({ search, handleReset, openDetailDrawer, closeDetailDrawer })
           <el-checkbox
             :model-value="columnState[col.prop]?.visible !== false"
             :disabled="columnState[col.prop]?.visible !== false && visibleColumns.length <= 1"
-            @update:model-value="(val) => setColumnVisible(col.prop, Boolean(val))"
+            @update:model-value="(val: string | number | boolean) => setColumnVisible(col.prop, Boolean(val))"
           >
             {{ col.label }}
           </el-checkbox>

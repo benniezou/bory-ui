@@ -84,7 +84,7 @@ const canRefreshStock = computed(() =>
   Boolean(props.fetchBatchStock || (props.fetchMaterials && props.showAvailableStock))
 );
 const editableColumns = computed(() =>
-  props.columns.filter((col) => col.editable !== false && col.prop !== props.amountField)
+  props.columns.filter((col: ErpEditableColumn) => col.editable !== false && col.prop !== props.amountField)
 );
 
 const generateRowId = (): string =>
@@ -142,17 +142,17 @@ const removeRow = (index: number): void => {
   if (props.readonly) return;
   const target = modelValue.value[index];
   if (!target) return;
-  modelValue.value = modelValue.value.filter((_, idx) => idx !== index);
+  modelValue.value = modelValue.value.filter((_: ErpDetailRow, idx: number) => idx !== index);
   emit('row-remove', target, index);
 };
 
 const batchRemoveRows = (): void => {
   if (props.readonly || selectedRows.value.length === 0) return;
-  const targetIds = new Set(selectedRows.value.map((r) => r._rowId));
-  modelValue.value.forEach((row, index) => {
+  const targetIds = new Set(selectedRows.value.map((r: ErpDetailRow) => r._rowId));
+  modelValue.value.forEach((row: ErpDetailRow, index: number) => {
     if (targetIds.has(row._rowId)) emit('row-remove', row, index);
   });
-  modelValue.value = modelValue.value.filter((r) => !targetIds.has(r._rowId));
+  modelValue.value = modelValue.value.filter((r: ErpDetailRow) => !targetIds.has(r._rowId));
   selectedRows.value = [];
 };
 
@@ -161,7 +161,7 @@ const handleSelectionChange = (rows: ErpDetailRow[]): void => {
 };
 
 const focusCell = (rowIndex: number, prop: string): boolean => {
-  const container = tableWrapperRef.value;
+  const container = tableWrapperRef.value as HTMLElement | null;
   if (!container) return false;
   const cellEl = container.querySelector<HTMLElement>(
     `[data-erp-row="${rowIndex}"][data-erp-prop="${prop}"]`
@@ -303,7 +303,7 @@ const refreshAllStock = async (targetWarehouseCode?: string): Promise<number> =>
   const effectiveWarehouse = targetWarehouseCode ?? props.warehouseSiteId;
   const rows = modelValue.value;
 
-  const validRows = rows.filter((r) => {
+  const validRows = rows.filter((r: ErpDetailRow) => {
     const code = String(r.materialCode ?? '').trim();
     const id = r.materialId;
     return Boolean(code) || (id !== undefined && id !== null && String(id).trim() !== '');
@@ -318,13 +318,13 @@ const refreshAllStock = async (targetWarehouseCode?: string): Promise<number> =>
 
   try {
     const materialCodes = Array.from(
-      new Set(validRows.map((r) => String(r.materialCode ?? '').trim()).filter(Boolean))
+      new Set(validRows.map((r: ErpDetailRow) => String(r.materialCode ?? '').trim()).filter(Boolean))
     );
     const materialIds = Array.from(
       new Set(
         validRows
-          .map((r) => r.materialId)
-          .filter((id): id is string | number => id !== undefined && id !== null && String(id).trim() !== '')
+          .map((r: ErpDetailRow) => r.materialId)
+          .filter((id: unknown): id is string | number => id !== undefined && id !== null && String(id).trim() !== '')
       )
     );
 
@@ -347,7 +347,7 @@ const refreshAllStock = async (targetWarehouseCode?: string): Promise<number> =>
         keyword: materialCodes.join(' '),
         warehouseSiteId: effectiveWarehouse
       });
-      const listAsStock: ErpBatchStockItem[] = (res.list ?? []).map((m) => ({
+      const listAsStock: ErpBatchStockItem[] = (res.list ?? []).map((m: ErpMaterialItem) => ({
         materialId: m.id,
         materialCode: m.materialCode,
         availableStock: m.availableStock
@@ -360,7 +360,7 @@ const refreshAllStock = async (targetWarehouseCode?: string): Promise<number> =>
     if (currentSeq !== stockRefreshSeq) return 0;
 
     let updatedCount = 0;
-    const nextRows = modelValue.value.map((row) => {
+    const nextRows = modelValue.value.map((row: ErpDetailRow) => {
       const idKey = row.materialId !== undefined && row.materialId !== null ? String(row.materialId).trim() : '';
       const codeKey = String(row.materialCode ?? '').trim().toLowerCase();
 
@@ -391,7 +391,7 @@ const refreshAllStock = async (targetWarehouseCode?: string): Promise<number> =>
 
 watch(
   () => props.warehouseSiteId,
-  (newWh, oldWh) => {
+  (newWh?: string, oldWh?: string) => {
     if (!props.autoRefreshStockOnWarehouseChange || newWh === oldWh || !newWh) return;
     refreshAllStock(newWh);
   }
@@ -418,7 +418,7 @@ const handleCellKeydown = async (
   kbEvent.stopPropagation();
 
   const cols = editableColumns.value;
-  const colIdx = cols.findIndex((c) => c.prop === prop);
+  const colIdx = cols.findIndex((c: ErpEditableColumn) => c.prop === prop);
   if (colIdx === -1) return;
 
   if (kbEvent.shiftKey) {
@@ -449,7 +449,7 @@ const getSummaries = (param: { columns: Array<{ property?: string }>; data: ErpD
       return formatNumber(totalStock, props.stockPrecision);
     }
 
-    const colDef = props.columns.find((c) => c.prop === prop);
+    const colDef = props.columns.find((c: ErpEditableColumn) => c.prop === prop);
     if (!colDef || colDef.summary !== 'sum') return '';
 
     const total = data.reduce((acc, item) => {
@@ -467,8 +467,8 @@ const validateRows = (): boolean => {
   let valid = true;
   const firstInvalid = { rowIndex: -1, prop: '' };
 
-  modelValue.value.forEach((row, rIdx) => {
-    props.columns.forEach((col) => {
+  modelValue.value.forEach((row: ErpDetailRow, rIdx: number) => {
+    props.columns.forEach((col: ErpEditableColumn) => {
       if (!col.required) return;
       const val = row[col.prop];
       const isEmpty = val === undefined || val === null || String(val).trim() === '';
@@ -603,7 +603,7 @@ defineExpose({
                 :model-value="String(row[col.prop] ?? '')"
                 placeholder="编码/名称，点击搜索"
                 clearable
-                @update:model-value="(v) => handleFieldChange(row, $index, col.prop, v)"
+                @update:model-value="(v: unknown) => handleFieldChange(row, $index, col.prop, v)"
               >
                 <template #append>
                   <el-button
@@ -621,7 +621,7 @@ defineExpose({
                 :precision="col.precision ?? 2"
                 :min="col.min ?? 0"
                 class="erp-number-input tabular-nums"
-                @update:model-value="(v) => handleFieldChange(row, $index, col.prop, v ?? 0)"
+                @update:model-value="(v: unknown) => handleFieldChange(row, $index, col.prop, v ?? 0)"
               />
 
               <el-select
@@ -631,7 +631,7 @@ defineExpose({
                 clearable
                 placeholder="请选择"
                 class="w-full"
-                @update:model-value="(v) => handleSelectChange(row, $index, col.prop, v, col.options)"
+                @update:model-value="(v: string | number) => handleSelectChange(row, $index, col.prop, v, col.options)"
               >
                 <el-option
                   v-for="opt in col.options ?? []"
@@ -648,14 +648,14 @@ defineExpose({
                 value-format="YYYY-MM-DD"
                 placeholder="选择日期"
                 class="w-full"
-                @update:model-value="(v) => handleFieldChange(row, $index, col.prop, v)"
+                @update:model-value="(v: unknown) => handleFieldChange(row, $index, col.prop, v)"
               />
 
               <el-input
                 v-else
                 :model-value="String(row[col.prop] ?? '')"
                 placeholder="请输入"
-                @update:model-value="(v) => handleFieldChange(row, $index, col.prop, v)"
+                @update:model-value="(v: unknown) => handleFieldChange(row, $index, col.prop, v)"
               />
             </div>
           </template>

@@ -1,4 +1,4 @@
-import type { Directive, DirectiveBinding } from 'vue';
+import type { ObjectDirective, DirectiveBinding } from 'vue';
 
 export interface EnterNextOptions {
   ignoreSelector?: string;
@@ -56,7 +56,7 @@ function parseBinding(binding: DirectiveBinding<EnterNextBindingValue>): EnterNe
 
 const handlerMap = new WeakMap<HTMLElement, (e: KeyboardEvent) => void>();
 
-export const vEnterNext: Directive<HTMLElement, EnterNextBindingValue> = {
+export const vEnterNext: ObjectDirective<HTMLElement, EnterNextBindingValue> = {
   mounted(el, binding) {
     const onKeydown = (event: KeyboardEvent) => {
       if (event.key !== 'Enter' || event.isComposing) return;

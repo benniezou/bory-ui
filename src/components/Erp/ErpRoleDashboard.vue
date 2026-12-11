@@ -74,8 +74,8 @@ const currentPayload = computed<ErpDashboardPayload>(() => {
   return buildFallbackMockByRole(activeRole.value);
 });
 
-const currentRoleObj = computed(() => props.roles.find((r) => r.key === activeRole.value) ?? props.roles[0]);
-const visibleQuickActions = computed(() => props.quickActions.filter((act) => act.roles.includes(activeRole.value)));
+const currentRoleObj = computed(() => props.roles.find((r: ErpRoleOption) => r.key === activeRole.value) ?? props.roles[0]);
+const visibleQuickActions = computed(() => props.quickActions.filter((act: ErpQuickActionItem) => act.roles.includes(activeRole.value)));
 
 const todoCategories = computed(() => {
   const map = new Map<string, { code: string; label: string; count: number }>();
@@ -88,11 +88,11 @@ const todoCategories = computed(() => {
 });
 
 const filteredTodos = computed(() =>
-  activeTodoCategory.value === 'ALL' ? currentPayload.value.todos : currentPayload.value.todos.filter((t) => t.docTypeCode === activeTodoCategory.value)
+  activeTodoCategory.value === 'ALL' ? currentPayload.value.todos : currentPayload.value.todos.filter((t: ErpTodoItem) => t.docTypeCode === activeTodoCategory.value)
 );
 
 const overdueOrUrgentDeliveryCount = computed(() =>
-  currentPayload.value.deliveryAlerts.filter((d) => d.riskLevel === 'overdue' || d.riskLevel === 'urgent').length
+  currentPayload.value.deliveryAlerts.filter((d: ErpDeliveryAlertItem) => d.riskLevel === 'overdue' || d.riskLevel === 'urgent').length
 );
 
 function buildFallbackMockByRole(role: ErpRoleKey): ErpDashboardPayload {
@@ -153,9 +153,9 @@ const handleRoleSelect = (role: ErpRoleKey): void => {
 const formatMoney = (val?: number): string =>
   val === undefined || val === null ? '-' : `¥${Number(val).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-watch(() => props.modelValue, (val) => { if (val && val !== activeRole.value) { activeRole.value = val; loadDashboard(val); } });
+watch(() => props.modelValue, (val: ErpRoleKey) => { if (val && val !== activeRole.value) { activeRole.value = val; loadDashboard(val); } });
 onMounted(() => {
-  if (props.storageKey) { try { const saved = localStorage.getItem(props.storageKey) as ErpRoleKey | null; if (saved && props.roles.some((r) => r.key === saved)) activeRole.value = saved; } catch {} }
+  if (props.storageKey) { try { const saved = localStorage.getItem(props.storageKey) as ErpRoleKey | null; if (saved && props.roles.some((r: ErpRoleOption) => r.key === saved)) activeRole.value = saved; } catch {} }
   loadDashboard(activeRole.value);
 });
 </script>

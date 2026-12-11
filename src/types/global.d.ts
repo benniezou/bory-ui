@@ -16,8 +16,7 @@ interface ImportMeta {
   readonly env: ImportMetaEnv
 }
 
-// element-plus
-declare module 'element-plus'
+// element-plus（实验：移除裸声明，走真实类型）
 
 // vue
 // 说明：本文件是全局脚本（无顶层 import/export），此处的 declare module 'vue' 会被 TypeScript
@@ -79,6 +78,8 @@ declare module 'vue' {
   export type WritableComputedRef<T = any> = any
   export type ComponentPublicInstance = any
   export type PropType<T = any> = any
+  export type ObjectDirective<HostElement = any, Value = any> = any
+  export type DirectiveBinding<V = any> = any
 }
 
 // nprogress

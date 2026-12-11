@@ -54,11 +54,11 @@ const APPROVAL_STATUS_META: Record<ErpApprovalNodeStatus, { label: string; class
 
 const filteredAuditLogs = computed<ErpAuditLogItem[]>(() => {
   const kw = searchKeyword.value.trim().toLowerCase();
-  return props.auditLogs.filter((item) => {
+  return props.auditLogs.filter((item: ErpAuditLogItem) => {
     if (selectedCategory.value !== 'all' && item.category !== selectedCategory.value) return false;
     if (!kw) return true;
     const inBasic = item.actionTitle.toLowerCase().includes(kw) || item.operatorName.toLowerCase().includes(kw) || (item.remark ?? '').toLowerCase().includes(kw);
-    const inChanges = (item.fieldChanges ?? []).some((fc) => fc.fieldLabel.toLowerCase().includes(kw) || String(fc.oldValue ?? '').toLowerCase().includes(kw) || String(fc.newValue ?? '').toLowerCase().includes(kw));
+    const inChanges = (item.fieldChanges ?? []).some((fc: ErpFieldChangeItem) => fc.fieldLabel.toLowerCase().includes(kw) || String(fc.oldValue ?? '').toLowerCase().includes(kw) || String(fc.newValue ?? '').toLowerCase().includes(kw));
     return inBasic || inChanges;
   });
 });
@@ -106,7 +106,7 @@ const getCategoryTagClass = (cat: ErpAuditActionCategory): string => {
         <div v-for="(node, idx) in approvalNodes" :key="node.nodeId" class="approval-node-card" :class="APPROVAL_STATUS_META[node.status]?.className" @click="emit('node-click', node)">
           <div class="node-top-row">
             <div class="node-left">
-              <span class="node-step-badge tabular-nums">{{ node.stepOrder ?? idx + 1 }}</span>
+              <span class="node-step-badge tabular-nums">{{ node.stepOrder ?? (Number(idx) + 1) }}</span>
               <span class="node-name">{{ node.nodeName }}</span>
             </div>
             <span class="node-status-pill">{{ APPROVAL_STATUS_META[node.status]?.label }}</span>
