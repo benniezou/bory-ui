@@ -330,9 +330,9 @@ const mappingDialog = reactive<{ visible: boolean; rows: Array<{ key: string; va
   target: null
 })
 
-const hasSequence = computed(() => segments.value.some(s => s.segmentType === 'SEQUENCE'))
-const conditionFields = computed(() => fieldOptions.value.filter(f => f.conditionField !== false))
-const scopeFieldOptions = computed(() => fieldOptions.value.filter(f => f.scopeField !== false))
+const hasSequence = computed(() => segments.value.some((s: SysNumberRuleSegment) => s.segmentType === 'SEQUENCE'))
+const conditionFields = computed(() => fieldOptions.value.filter((f: NumberFieldOption) => f.conditionField !== false))
+const scopeFieldOptions = computed(() => fieldOptions.value.filter((f: NumberFieldOption) => f.scopeField !== false))
 const previewContextFields = computed(() => fieldOptions.value.slice(0, 6))
 const statusLabel = computed(() => ({ 0: '草稿', 1: '启用', 2: '停用' } as Record<number, string>)[rule.status ?? -1] || '-')
 const statusTagType = computed(() => (rule.status === 1 ? 'success' : rule.status === 2 ? 'info' : 'warning'))
@@ -404,8 +404,8 @@ function parseConditions(json?: string | null): NumberCondition[] {
 
 function buildConditionJson(): string | null {
   const list = conditions.value
-    .filter(c => c.field)
-    .map(c => {
+    .filter((c: NumberCondition) => c.field)
+    .map((c: NumberCondition) => {
       const item: Omit<NumberCondition, 'value'> & { value?: string | string[] } = { field: c.field, operator: c.operator }
       if (c.operator === 'IN' || c.operator === 'NOT_IN') {
         item.value = String(c.value || '').split(',').map(v => v.trim()).filter(Boolean)
@@ -457,7 +457,7 @@ function addSegment() {
 
 /** 片段标识在规则内唯一：删除片段后按长度编号会撞号，这里循环避让 */
 function nextSegmentCode(type: string) {
-  const used = new Set(segments.value.map(s => s.segmentCode))
+  const used = new Set(segments.value.map((s: SysNumberRuleSegment) => s.segmentCode))
   let seq = segments.value.length + 1
   while (used.has(`S${seq}_${type}`)) {
     seq++
@@ -491,7 +491,7 @@ function moveSegment(index: number, offset: number) {
 }
 
 function renumber() {
-  segments.value.forEach((s, idx) => { s.segmentOrder = idx + 1 })
+  segments.value.forEach((s: SysNumberRuleSegment, idx: number) => { s.segmentOrder = idx + 1 })
 }
 
 function openMapping(segment: SysNumberRuleSegment) {
@@ -510,7 +510,7 @@ function openMapping(segment: SysNumberRuleSegment) {
 
 function applyMapping() {
   const map: Record<string, string> = {}
-  mappingDialog.rows.forEach(row => {
+  mappingDialog.rows.forEach((row: { key: string; value: string }) => {
     if (row.key) map[row.key] = row.value
   })
   if (mappingDialog.target) {
@@ -572,7 +572,7 @@ function buildRulePayload(): SysNumberRule {
 }
 
 function prepareSegments(): SysNumberRuleSegment[] {
-  return segments.value.map((s, idx) => ({ ...s, segmentOrder: idx + 1, enabled: s.enabled === 0 ? 0 : 1 }))
+  return segments.value.map((s: SysNumberRuleSegment, idx: number) => ({ ...s, segmentOrder: idx + 1, enabled: s.enabled === 0 ? 0 : 1 }))
 }
 
 function handleValidate() {

@@ -38,12 +38,12 @@ function load() {
 }
 
 const filteredTasks = computed(() =>
-  statusFilter.value ? tasks.value.filter((item) => item.status === statusFilter.value) : tasks.value,
+  statusFilter.value ? tasks.value.filter((item: PmTask) => item.status === statusFilter.value) : tasks.value,
 )
 
 function phaseName(phaseId?: string): string {
   if (!phaseId) return '项目级'
-  return phases.value.find((item) => item.id === phaseId)?.phaseName || '-'
+  return phases.value.find((item: PmPhase) => item.id === phaseId)?.phaseName || '-'
 }
 
 async function handleAction(row: PmTask, command: string) {

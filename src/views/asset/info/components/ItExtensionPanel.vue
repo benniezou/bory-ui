@@ -57,7 +57,7 @@ function initialTab(): ItTab {
 const activeTab = ref<ItTab>(initialTab())
 watch(
   () => props.defaultTab,
-  (tab) => {
+  (tab: ItTab | undefined) => {
     if (tab && showTab(tab)) activeTab.value = tab
   },
 )
@@ -155,7 +155,7 @@ async function reload() {
 
 watch(
   () => props.assetInfo.id,
-  (aid) => {
+  (aid: string | undefined) => {
     resetForms(aid)
     reload()
   },

@@ -75,9 +75,9 @@ const emit = defineEmits<{
 const visible = ref(props.modelValue)
 watch(
   () => props.modelValue,
-  (value) => (visible.value = value)
+  (value: boolean) => (visible.value = value)
 )
-watch(visible, (value) => {
+watch(visible, (value: boolean) => {
   emit('update:modelValue', value)
   if (value) {
     // destroy-on-close 销毁表格但实例状态仍在：重开必须清空选中与筛选，防止对陈旧数据提交
@@ -131,7 +131,7 @@ function onSelectionChange(rows: ItImportCandidate[]) {
 }
 
 async function handleImport() {
-  const assetIds = selected.value.map((c) => c.assetId)
+  const assetIds = selected.value.map((c: ItImportCandidate) => c.assetId)
   if (!assetIds.length) return
   importing.value = true
   try {

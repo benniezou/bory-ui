@@ -10,7 +10,7 @@
 import * as echarts from 'echarts'
 import { ElMessage } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
-import type { PmBudgetDetail } from '@/types/api/pm/budget'
+import type { PmBudgetAllocation, PmBudgetDetail, PmBudgetItem } from '@/types/api/pm/budget'
 import type { PmCost } from '@/types/api/pm/cost'
 import type { PmProjectOverview } from '@/types/api/pm/project'
 import { getBudget, listBudget } from '@/api/pm/budget'
@@ -35,19 +35,34 @@ const monthChartRef = ref<HTMLElement>()
 let categoryChart: echarts.ECharts | null = null
 let monthChart: echarts.ECharts | null = null
 
-watch(projectId, (val) => {
+watch(projectId, (val: string | undefined) => {
   router.replace({ query: { ...route.query, projectId: val } })
   load()
 })
 
+interface CategoryRow {
+  category: string
+  label: string
+  budget: number
+  actual: number
+  variance: number
+  rate?: number
+}
+
+interface MonthRow {
+  month: string
+  budget: number
+  actual: number
+}
+
 const categoryRows = computed(() => {
   const budgetMap = new Map<string, number>()
-  ;(budgetDetail.value.items || []).forEach((item) => {
+  ;(budgetDetail.value.items || []).forEach((item: PmBudgetItem) => {
     const key = item.costCategory || 'OTHER'
     budgetMap.set(key, (budgetMap.get(key) || 0) + Number(item.budgetAmount || 0))
   })
   const costMap = new Map<string, number>()
-  costs.value.forEach((cost) => {
+  costs.value.forEach((cost: PmCost) => {
     const key = cost.costCategory || 'OTHER'
     costMap.set(key, (costMap.get(key) || 0) + Number(cost.baseAmount ?? cost.amount ?? 0))
   })
@@ -68,14 +83,14 @@ const categoryRows = computed(() => {
 
 const monthRows = computed(() => {
   const budgetMap = new Map<string, number>()
-  ;(budgetDetail.value.allocations || []).forEach((line) => {
+  ;(budgetDetail.value.allocations || []).forEach((line: PmBudgetAllocation) => {
     if (!line.periodMonth || line.periodMonth.startsWith('PHASE')) return
     // 阶段分配与月度分配二选一；仅统计形如 yyyy-MM 的切片，避免重复
     if (!/^\d{4}-\d{2}$/.test(line.periodMonth)) return
     budgetMap.set(line.periodMonth, (budgetMap.get(line.periodMonth) || 0) + Number(line.allocationAmount || 0))
   })
   const costMap = new Map<string, number>()
-  costs.value.forEach((cost) => {
+  costs.value.forEach((cost: PmCost) => {
     const month = (cost.costDate || '').slice(0, 7)
     if (!month) return
     costMap.set(month, (costMap.get(month) || 0) + Number(cost.baseAmount ?? cost.amount ?? 0))
@@ -103,11 +118,11 @@ function renderCharts() {
         tooltip: { trigger: 'axis', valueFormatter: (value: number) => fmtMoney(value) },
         legend: { data: ['预算', '已确认成本'], top: 0 },
         grid: { left: 80, right: 20, top: 36, bottom: 30 },
-        xAxis: { type: 'category', data: categoryRows.value.map((row) => row.label) },
+        xAxis: { type: 'category', data: categoryRows.value.map((row: CategoryRow) => row.label) },
         yAxis: { type: 'value' },
         series: [
-          { name: '预算', type: 'bar', data: categoryRows.value.map((row) => row.budget), itemStyle: { color: '#1d4ed8' }, barMaxWidth: 26 },
-          { name: '已确认成本', type: 'bar', data: categoryRows.value.map((row) => row.actual), itemStyle: { color: '#e6a23c' }, barMaxWidth: 26 },
+          { name: '预算', type: 'bar', data: categoryRows.value.map((row: CategoryRow) => row.budget), itemStyle: { color: '#1d4ed8' }, barMaxWidth: 26 },
+          { name: '已确认成本', type: 'bar', data: categoryRows.value.map((row: CategoryRow) => row.actual), itemStyle: { color: '#e6a23c' }, barMaxWidth: 26 },
         ],
       },
       true,
@@ -120,11 +135,11 @@ function renderCharts() {
         tooltip: { trigger: 'axis', valueFormatter: (value: number) => fmtMoney(value) },
         legend: { data: ['月度预算', '月度成本'], top: 0 },
         grid: { left: 80, right: 20, top: 36, bottom: 30 },
-        xAxis: { type: 'category', data: monthRows.value.map((row) => row.month) },
+        xAxis: { type: 'category', data: monthRows.value.map((row: MonthRow) => row.month) },
         yAxis: { type: 'value' },
         series: [
-          { name: '月度预算', type: 'line', step: 'middle', data: monthRows.value.map((row) => row.budget), itemStyle: { color: '#1d4ed8' } },
-          { name: '月度成本', type: 'bar', data: monthRows.value.map((row) => row.actual), itemStyle: { color: '#67c23a' }, barMaxWidth: 26 },
+          { name: '月度预算', type: 'line', step: 'middle', data: monthRows.value.map((row: MonthRow) => row.budget), itemStyle: { color: '#1d4ed8' } },
+          { name: '月度成本', type: 'bar', data: monthRows.value.map((row: MonthRow) => row.actual), itemStyle: { color: '#67c23a' }, barMaxWidth: 26 },
         ],
       },
       true,

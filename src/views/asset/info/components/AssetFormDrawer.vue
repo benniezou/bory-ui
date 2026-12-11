@@ -80,7 +80,7 @@ const residualPreview = computed(() => {
 
 /** 大类字典标签：分类扩展页提示用（未选大类时为空） */
 const assetCategoryLabel = computed(
-  () => erp_asset_category.value.find((item) => item.value === form.assetCategory)?.label || '',
+  () => erp_asset_category.value.find((item: any) => item.value === form.assetCategory)?.label || '',
 )
 
 function resetForm() {

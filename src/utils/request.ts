@@ -14,8 +14,10 @@ export let isRelogin = { show: false }
 const service = axios.create({
   // axios中请求配置有baseURL选项，表示请求URL公共部分
   baseURL: import.meta.env.VITE_APP_BASE_API,
-  // 超时
-  timeout: 10000,
+  // 超时。写操作（保存/提交）后端处理可能超过 10s，10s 会让请求被前端提前掐断，
+  // 造成「前端报失败、后端已提交成功」并诱发用户重复提交；统一放宽到 60s，
+  // 更慢的接口（打印渲染、图纸上传等）在各自 api 里单独设置更大值。
+  timeout: 60000,
   headers: { 'Content-Type': 'application/json;charset=utf-8' }
 })
 
@@ -122,7 +124,8 @@ service.interceptors.response.use((res: any) => {
     if (message == "Network Error") {
       message = "后端接口连接异常"
     } else if (message.includes("timeout")) {
-      message = "系统接口请求超时"
+      // 超时只代表前端没等到响应，后端可能已处理成功：引导去列表确认，而不是重复提交
+      message = "请求超时：服务器可能仍在处理，请稍后刷新列表确认是否已保存成功，请勿重复提交"
     } else if (message.includes("Request failed with status code")) {
       message = "系统接口" + message.slice(-3) + "异常"
     }

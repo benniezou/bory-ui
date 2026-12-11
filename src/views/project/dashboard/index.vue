@@ -9,7 +9,7 @@
  */
 import { useRouter } from 'vue-router'
 import type { PmProject } from '@/types/api/pm/project'
-import type { PmWorkbenchStats } from '@/types/api/pm/workbench'
+import type { PmStatusCount, PmWorkbenchStats } from '@/types/api/pm/workbench'
 import type { PmTask } from '@/types/api/pm/task'
 import { listMyProject, listProject } from '@/api/pm/project'
 import { getWorkbenchStats } from '@/api/pm/workbench'
@@ -52,20 +52,20 @@ function loadAll() {
 }
 
 const totalProjects = computed(() =>
-  (stats.value.projectStatusCounts || []).reduce((sum, item) => sum + Number(item.count || 0), 0),
+  (stats.value.projectStatusCounts || []).reduce((sum: number, item: PmStatusCount) => sum + Number(item.count || 0), 0),
 )
 
-const delayedProjects = computed(() => activeProjects.value.filter((item) => isProjectDelayed(item)))
+const delayedProjects = computed(() => activeProjects.value.filter((item: PmProject) => isProjectDelayed(item)))
 
 const pendingClosure = computed(() =>
-  allProjects.value.filter((item) => ['CHECKING', 'READY'].includes(String(item.closureStatus))),
+  allProjects.value.filter((item: PmProject) => ['CHECKING', 'READY'].includes(String(item.closureStatus))),
 )
 
 const taskCompletionRate = computed(() => {
   const counts = stats.value.taskStatusCounts || []
-  const total = counts.reduce((sum, item) => sum + Number(item.count || 0), 0)
+  const total = counts.reduce((sum: number, item: PmStatusCount) => sum + Number(item.count || 0), 0)
   if (!total) return 0
-  const completed = counts.find((item) => item.code === 'COMPLETED')?.count || 0
+  const completed = counts.find((item: PmStatusCount) => item.code === 'COMPLETED')?.count || 0
   return (Number(completed) / total) * 100
 })
 
@@ -77,7 +77,7 @@ const todoTasks = computed<PmTask[]>(() => stats.value.myTodoTasks || [])
 const milestones = computed(() => stats.value.upcomingMilestones || [])
 
 const statusChips = computed(() =>
-  (stats.value.projectStatusCounts || []).filter((item) => Number(item.count || 0) > 0),
+  (stats.value.projectStatusCounts || []).filter((item: PmStatusCount) => Number(item.count || 0) > 0),
 )
 
 const kpiCards = computed(() => [

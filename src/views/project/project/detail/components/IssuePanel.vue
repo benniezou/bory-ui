@@ -31,7 +31,7 @@ function load() {
 }
 
 const filtered = computed(() =>
-  statusFilter.value ? issues.value.filter((item) => item.status === statusFilter.value) : issues.value,
+  statusFilter.value ? issues.value.filter((item: PmIssue) => item.status === statusFilter.value) : issues.value,
 )
 
 const severityTone: Record<string, string> = { SEVERE: 'danger', HIGH: 'warning', MEDIUM: 'primary', LOW: 'info' }

@@ -866,7 +866,7 @@ function handleImportNational() {
     .catch(() => undefined)
 }
 
-watch(activeTab, (tab) => {
+watch(activeTab, (tab: string) => {
   if (tab === 'usage' && mode.value === 'view' && selected.value?.id) {
     loadUsage(selected.value.id)
   }

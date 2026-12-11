@@ -75,9 +75,9 @@ const queryParams = reactive<NumberLogQueryParams>({
 })
 
 const statCards = computed(() => {
-  const totalCount = statistics.value.reduce((sum, item) => sum + Number(item.total || 0), 0)
-  const bizCount = new Set(statistics.value.map(item => item.businessType)).size
-  const maxRow = statistics.value.slice().sort((a, b) => Number(b.total) - Number(a.total))[0]
+  const totalCount = statistics.value.reduce((sum: number, item: NumberLogStat) => sum + Number(item.total || 0), 0)
+  const bizCount = new Set(statistics.value.map((item: NumberLogStat) => item.businessType)).size
+  const maxRow = statistics.value.slice().sort((a: NumberLogStat, b: NumberLogStat) => Number(b.total) - Number(a.total))[0]
   return [
     { label: '生成总数', value: totalCount },
     { label: '业务类型数', value: bizCount },

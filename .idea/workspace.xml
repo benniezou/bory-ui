@@ -4,8 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1700396c-ad9e-406a-89d6-1a086a60427a" name="更改" comment="Merge remote-tracking branch 'main'">
+    <list default="true" id="1700396c-ad9e-406a-89d6-1a086a60427a" name="更改" comment="修正逻辑性bug">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/asset/category/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/asset/category/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/asset/info/components/AssetFormDrawer.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/asset/info/components/AssetFormDrawer.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/asset/info/components/ItExtensionPanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/asset/info/components/ItExtensionPanel.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/asset/it/components/ItImportDialog.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/asset/it/components/ItImportDialog.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/system/number/log/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/number/log/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/system/number/rule/designer.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/number/rule/designer.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/system/number/rule/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/number/rule/index.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,6 +59,7 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "npm.dev.executor": "Run",
+    "settings.editor.selected.configurable": "http.proxy",
     "ts.external.directory.path": "/Users/bennie.zou/Desktop/bory/bory-ui/node_modules/typescript/lib"
   }
 }]]></component>
@@ -95,7 +103,7 @@
       <updated>1796863334476</updated>
       <workItem from="1796863335480" duration="10388000" />
       <workItem from="1796903965419" duration="5000" />
-      <workItem from="1796947595864" duration="345000" />
+      <workItem from="1796947595864" duration="11224000" />
     </task>
     <task id="LOCAL-00001" summary="Merge pull request #1 from benniezou/feature/eam-frontend&#10;&#10;Feature/eam frontend">
       <option name="closed" value="true" />
@@ -161,7 +169,71 @@
       <option name="project" value="LOCAL" />
       <updated>1796892185583</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="Merge remote-tracking branch 'main'">
+      <option name="closed" value="true" />
+      <created>1796976261537</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1796976261537</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Merge remote-tracking branch 'main'">
+      <option name="closed" value="true" />
+      <created>1796976380625</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1796976380625</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Merge remote-tracking branch 'main'">
+      <option name="closed" value="true" />
+      <created>1796976433738</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1796976433738</updated>
+    </task>
+    <task id="LOCAL-00012" summary="修正项目，初始功能完善">
+      <option name="closed" value="true" />
+      <created>1796976499473</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1796976499473</updated>
+    </task>
+    <task id="LOCAL-00013" summary="Merge remote-tracking branch 'main'">
+      <option name="closed" value="true" />
+      <created>1796976656690</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1796976656690</updated>
+    </task>
+    <task id="LOCAL-00014" summary="Merge remote-tracking branch 'main'">
+      <option name="closed" value="true" />
+      <created>1796976684662</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1796976684662</updated>
+    </task>
+    <task id="LOCAL-00015" summary="修正项目，初始功能完善">
+      <option name="closed" value="true" />
+      <created>1796976715177</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1796976715177</updated>
+    </task>
+    <task id="LOCAL-00016" summary="修正逻辑性bug">
+      <option name="closed" value="true" />
+      <created>1796976783338</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1796976783338</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -171,6 +243,8 @@
     <MESSAGE value="Merge pull request #1 from benniezou/feature/eam-frontend&#10;&#10;Feature/eam frontend" />
     <MESSAGE value="Merge remote-tracking branch 'origin/main'" />
     <MESSAGE value="Merge remote-tracking branch 'main'" />
-    <option name="LAST_COMMIT_MESSAGE" value="Merge remote-tracking branch 'main'" />
+    <MESSAGE value="修正项目，初始功能完善" />
+    <MESSAGE value="修正逻辑性bug" />
+    <option name="LAST_COMMIT_MESSAGE" value="修正逻辑性bug" />
   </component>
 </project>

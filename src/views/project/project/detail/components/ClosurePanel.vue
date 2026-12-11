@@ -82,7 +82,7 @@ function handleReopen() {
     inputType: 'textarea',
     inputValidator: (value: string) => (value && value.trim() ? true : '原因不能为空'),
   })
-    .then(({ value }) => reopenProject(props.projectId, value))
+    .then(({ value }: { value: string }) => reopenProject(props.projectId, value))
     .then(() => {
       ElMessage.success('项目已重开')
       load()

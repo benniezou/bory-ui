@@ -118,7 +118,7 @@
 <script setup lang="ts" name="NumberRule">
 import { copyRule, delRule, disableRule, getRuleStatuses, getResetTypes, getSequenceScopes,
          listRule, listVersions, previewNumber, publishRule } from '@/api/system/number'
-import type { NumberOption, NumberRuleQueryParams, SysNumberRule } from '@/types'
+import type { AjaxResult, NumberOption, NumberRuleQueryParams, SysNumberRule } from '@/types'
 import { RULE_STATUS } from '@/types'
 import useUserStore from '@/store/modules/user'
 
@@ -187,7 +187,7 @@ function handleEdit(row: SysNumberRule) {
 
 function handleCopy(row: SysNumberRule) {
   proxy.$modal.confirm(`确认复制规则「${row.ruleCode}」为新版本草稿？`).then(() => copyRule(row.id!))
-    .then(response => {
+    .then((response: AjaxResult<string>) => {
       proxy.$modal.msgSuccess('已复制为新版本草稿')
       getList()
       if (response.data) {

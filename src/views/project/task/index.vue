@@ -154,19 +154,19 @@ function loadAll() {
   if (viewMode.value === 'list') loadList()
 }
 
-watch(projectId, (val) => {
+watch(projectId, (val: string | undefined) => {
   query.pageNum = 1
   router.replace({ query: { ...route.query, projectId: val } })
   loadAll()
 })
 
-watch(viewMode, (val) => {
+watch(viewMode, (val: 'list' | 'kanban') => {
   if (val === 'kanban' && projectId.value) loadProjectTasks()
 })
 
 function phaseName(phaseId?: string): string {
   if (!phaseId) return '项目级'
-  return phases.value.find((item) => item.id === phaseId)?.phaseName || '-'
+  return phases.value.find((item: PmPhase) => item.id === phaseId)?.phaseName || '-'
 }
 
 function projectName(pid?: string): string {
@@ -180,7 +180,7 @@ const kanbanColumns = computed(() =>
   ['TODO', 'IN_PROGRESS', 'BLOCKED', 'COMPLETED'].map((status) => ({
     status,
     label: dictLabel(erp_pm_task_status.value, status),
-    tasks: projectTasks.value.filter((item) => item.status === status),
+    tasks: projectTasks.value.filter((item: PmTask) => item.status === status),
   })),
 )
 
@@ -236,7 +236,7 @@ function handleMemberAction(member: PmTaskMember, status: string) {
     inputType: 'textarea',
     inputValidator: () => true,
   })
-    .then(({ value }) =>
+    .then(({ value }: { value: string }) =>
       updateTaskMemberStatus(detail.value.task!.id!, member.id!, status, value || undefined),
     )
     .then(() => {
@@ -304,7 +304,7 @@ function handleDeleteDependency(id: string) {
 }
 
 function taskNameOf(id?: string): string {
-  return projectTasks.value.find((item) => item.id === id)?.taskName || id || '-'
+  return projectTasks.value.find((item: PmTask) => item.id === id)?.taskName || id || '-'
 }
 
 /* ==================== 其它 ==================== */

@@ -54,7 +54,7 @@ const rules = {
   reviewerUserId: [{ required: true, message: '请选择评审人', trigger: 'change' }],
 }
 
-watch(projectId, (val) => {
+watch(projectId, (val: string | undefined) => {
   router.replace({ query: { ...route.query, projectId: val } })
   load()
 })
@@ -80,7 +80,7 @@ function load() {
 }
 
 function phaseName(id?: string): string {
-  return phases.value.find((item) => item.id === id)?.phaseName || '-'
+  return phases.value.find((item: PmPhase) => item.id === id)?.phaseName || '-'
 }
 
 function openDialog(phase: PmPhase) {

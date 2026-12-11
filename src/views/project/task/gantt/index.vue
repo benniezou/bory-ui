@@ -33,7 +33,7 @@ const phases = ref<PmPhase[]>([])
 const dependencies = ref<PmTaskDependency[]>([])
 const scroller = ref<HTMLElement>()
 
-watch(projectId, (val) => {
+watch(projectId, (val: string | undefined) => {
   router.replace({ query: { ...route.query, projectId: val } })
   load()
 })
@@ -66,7 +66,7 @@ function diffDays(from: Date, to: Date): number {
 
 const range = computed(() => {
   const dates: Date[] = []
-  tasks.value.forEach((task) => {
+  tasks.value.forEach((task: PmTask) => {
     const start = toDate(task.plannedStartAt)
     const end = toDate(task.plannedEndAt)
     if (start) dates.push(start)
@@ -87,6 +87,14 @@ const range = computed(() => {
   return { start: addDays(min, -3), end: addDays(max, 3) }
 })
 
+interface DayCell {
+  key: string
+  dayText: string
+  monthText: string
+  isWeekend: boolean
+  isToday: boolean
+}
+
 const days = computed(() => {
   const total = diffDays(range.value.start, range.value.end) + 1
   const todayKey = dateKey(new Date())
@@ -105,7 +113,7 @@ const days = computed(() => {
 
 const months = computed(() => {
   const groups: { label: string; count: number }[] = []
-  days.value.forEach((day) => {
+  days.value.forEach((day: DayCell) => {
     const last = groups[groups.length - 1]
     if (last && last.label === day.monthText) {
       last.count += 1
@@ -140,7 +148,7 @@ const statusColors: Record<string, string> = {
 
 const rows = computed<GanttRow[]>(() => {
   const result: GanttRow[] = []
-  const phaseOrder = phases.value.map((phase) => phase.id)
+  const phaseOrder = phases.value.map((phase: PmPhase) => phase.id)
   const sorted = [...tasks.value].sort((a, b) => {
     const pa = phaseOrder.indexOf(a.phaseId || '')
     const pb = phaseOrder.indexOf(b.phaseId || '')
@@ -154,7 +162,7 @@ const rows = computed<GanttRow[]>(() => {
     groups.get(key)!.push(task)
   })
   groups.forEach((groupTasks, phaseId) => {
-    const phase = phases.value.find((item) => item.id === phaseId)
+    const phase = phases.value.find((item: PmPhase) => item.id === phaseId)
     result.push({
       type: 'phase',
       key: 'phase-' + (phaseId || 'none'),
@@ -186,10 +194,10 @@ const rows = computed<GanttRow[]>(() => {
   return result
 })
 
-const unscheduled = computed(() => tasks.value.filter((task) => !toDate(task.plannedStartAt)))
+const unscheduled = computed(() => tasks.value.filter((task: PmTask) => !toDate(task.plannedStartAt)))
 
 function depText(id?: string): string {
-  return tasks.value.find((task) => task.id === id)?.taskName || id || '-'
+  return tasks.value.find((task: PmTask) => task.id === id)?.taskName || id || '-'
 }
 
 function scrollToToday() {

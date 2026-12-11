@@ -40,7 +40,7 @@ const rules = {
   roleCode: [{ required: true, message: '请选择项目角色', trigger: 'change' }],
 }
 
-watch(projectId, (val) => {
+watch(projectId, (val: string | undefined) => {
   router.replace({ query: { ...route.query, projectId: val } })
   load()
 })

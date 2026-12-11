@@ -65,7 +65,7 @@ export async function runTaskAction(task: PmTask, value: string): Promise<boolea
       const { value: text } = await ElMessageBox.prompt('请输入完成说明（可选）', title, {
         inputType: 'textarea',
         inputValidator: () => true,
-      }).catch((err) => {
+      }).catch((err: any) => {
         if (err === 'cancel' || err === 'close') throw err
         return { value: '' }
       })

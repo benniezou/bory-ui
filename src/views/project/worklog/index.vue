@@ -98,7 +98,7 @@ function loadTasks(pid?: string) {
 
 watch(
   () => searchForm.projectId,
-  (val) => {
+  (val: string | undefined) => {
     searchForm.taskId = undefined
     loadTasks(val)
   },
@@ -192,7 +192,7 @@ function handleVoid(row: PmWorklog) {
     inputType: 'textarea',
     inputValidator: (value: string) => (value && value.trim() ? true : '冲销原因不能为空'),
   })
-    .then(({ value }) => voidWorklog(row.id!, value))
+    .then(({ value }: { value: string }) => voidWorklog(row.id!, value))
     .then(() => {
       ElMessage.success('工时已冲销')
       load()
@@ -213,7 +213,7 @@ function handleDelete(row: PmWorklog) {
 
 function taskName(id?: string): string {
   if (!id) return '-'
-  return projectTasks.value.find((item) => item.id === id)?.taskName || '…'
+  return projectTasks.value.find((item: PmTask) => item.id === id)?.taskName || '…'
 }
 
 function projectName(id?: string): string {

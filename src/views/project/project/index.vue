@@ -129,7 +129,7 @@ function handleCustomerChange(customer?: Customer) {
 }
 
 function handleProductChange(productId?: string) {
-  const hit = productOptions.value.find((item) => item.id === productId)
+  const hit = productOptions.value.find((item: MaterialOption) => item.id === productId)
   form.productCode = hit?.materialCode
   form.productName = hit?.materialName
 }
@@ -240,7 +240,7 @@ function handleStatusCommand(command: string, row: PmProject) {
       inputPlaceholder: '原因将写入项目状态履历',
       inputValidator: (value: string) => (value && value.trim() ? true : '原因不能为空'),
     })
-      .then(({ value }) => submit(value))
+      .then(({ value }: { value: string }) => submit(value))
       .catch(() => {})
   } else {
     proxy?.$modal

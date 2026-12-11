@@ -81,7 +81,7 @@ function removeMember(index: number) {
 /** 主联系人互斥：勾选当前行时清除其他行 */
 function onPrimaryChange(index: number, checked: boolean) {
   if (!checked) return
-  members.value.forEach((item, idx) => {
+  members.value.forEach((item: PmTaskMemberForm, idx: number) => {
     if (idx !== index) item.isPrimary = 0
   })
 }
@@ -92,7 +92,7 @@ function submit() {
     .catch(() => false)
     .then((valid: boolean) => {
       if (!valid) return
-      const filled = members.value.filter((item) => item.userId)
+      const filled = members.value.filter((item: PmTaskMemberForm) => item.userId)
       if (filled.length !== members.value.length) {
         ElMessage.warning('成员行存在未选择的用户，请补全或删除该行')
         return

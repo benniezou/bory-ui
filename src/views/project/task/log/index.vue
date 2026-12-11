@@ -33,7 +33,7 @@ const tasks = ref<PmTask[]>([])
 const logs = ref<PmTaskLog[]>([])
 const loading = ref(false)
 
-watch(projectId, (val) => {
+watch(projectId, (val: string | undefined) => {
   taskId.value = undefined
   logs.value = []
   router.replace({ query: { projectId: val } })
@@ -46,7 +46,7 @@ watch(projectId, (val) => {
     .catch(() => {})
 })
 
-watch(taskId, (val) => {
+watch(taskId, (val: string | undefined) => {
   if (!val) {
     logs.value = []
     return

@@ -29,7 +29,7 @@ const phases = ref<PmPhase[]>([])
 const selectedId = ref<string>()
 const phaseDialog = ref<InstanceType<typeof PhaseFormDialog>>()
 
-const selected = computed(() => phases.value.find((item) => item.id === selectedId.value))
+const selected = computed(() => phases.value.find((item: PmPhase) => item.id === selectedId.value))
 
 /** 评审履历（右侧展示选中阶段） */
 const reviewsLoading = ref(false)
@@ -45,7 +45,7 @@ function loadPhases() {
   listProjectPhases(projectId.value)
     .then((res) => {
       phases.value = res.data || []
-      if (!selectedId.value || !phases.value.some((item) => item.id === selectedId.value)) {
+      if (!selectedId.value || !phases.value.some((item: PmPhase) => item.id === selectedId.value)) {
         selectedId.value = phases.value[0]?.id
       }
       loadReviews()
@@ -70,7 +70,7 @@ function loadReviews() {
     })
 }
 
-watch(projectId, (val) => {
+watch(projectId, (val: string | undefined) => {
   selectedId.value = undefined
   router.replace({ query: { ...route.query, projectId: val } })
   loadPhases()
