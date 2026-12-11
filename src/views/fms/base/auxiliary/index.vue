@@ -30,7 +30,7 @@ const typeSaving = ref(false)
 const typeFormRef = ref()
 const typeForm = reactive<Record<string, any>>({})
 const isTypeEdit = computed(() => Boolean(typeForm.id))
-const activeType = computed(() => types.value.find((item) => String(item.id) === activeTypeId.value))
+const activeType = computed(() => types.value.find((item: FmAuxiliaryType) => String(item.id) === activeTypeId.value))
 
 function loadTypes(): void {
   typeLoading.value = true

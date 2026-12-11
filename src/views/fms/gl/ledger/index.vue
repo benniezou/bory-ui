@@ -21,20 +21,20 @@ const currencyOptions = ref<MdCurrency[]>([])
 const query = reactive<FmGlLedgerQuery>({ pageNum: 1, pageSize: 20 })
 
 const periodOptions = computed(() =>
-  periods.value.map((period) => ({
+  periods.value.map((period: FmGlPeriod) => ({
     label: `${period.fiscalYear}-${String(period.periodNo).padStart(2, '0')}`,
     value: String(period.id)
   }))
 )
 
 const subjectOptions = computed(() =>
-  subjects.value.map((subject) => ({
+  subjects.value.map((subject: { id?: string; subjectCode?: string; subjectName?: string }) => ({
     label: `${subject.subjectCode} ${subject.subjectName}`,
     value: String(subject.id)
   }))
 )
 
-const currencySelectOptions = computed(() => currencyOptions.value.map((item) => ({ label: item.currencyCode, value: item.currencyCode })))
+const currencySelectOptions = computed(() => currencyOptions.value.map((item: MdCurrency) => ({ label: item.currencyCode, value: item.currencyCode })))
 
 const filterFields = computed<ErpFilterField[]>(() => [
   { prop: 'periodId', label: '会计期间', type: 'select', primary: true, width: 140, options: periodOptions.value },

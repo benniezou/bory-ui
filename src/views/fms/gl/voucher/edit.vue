@@ -92,21 +92,21 @@ const subjectMap = computed(() => {
 })
 
 const subjectOptions = computed(() =>
-  subjects.value.map((subject) => ({
+  subjects.value.map((subject: FmGlSubject) => ({
     label: `${subject.subjectCode} ${subject.subjectName}`,
     value: String(subject.id)
   }))
 )
 
 const currencySelectOptions = computed(() =>
-  currencyOptions.value.map((item) => ({
+  currencyOptions.value.map((item: MdCurrency) => ({
     label: `${item.currencyCode} ${item.currencyNameCn ?? ''}`.trim(),
     value: item.currencyCode
   }))
 )
 
 const cashFlowSelectOptions = computed(() =>
-  cashFlowOptions.value.map((item) => ({
+  cashFlowOptions.value.map((item: FmCashFlowItem) => ({
     label: `${item.itemCode} ${item.itemName}`,
     value: String(item.id)
   }))
@@ -363,7 +363,7 @@ function firstInvalidMessage(): string | null {
 }
 
 function buildPayload(): VoucherSaveRequest {
-  const payloadLines: VoucherLinePayload[] = lines.value.map((line, index) => ({
+  const payloadLines: VoucherLinePayload[] = lines.value.map((line: LineModel, index: number) => ({
     lineNo: index + 1,
     subjectId: line.subjectId,
     summary: line.summary,
@@ -373,11 +373,11 @@ function buildPayload(): VoucherSaveRequest {
     creditAmount: Number(line.creditAmount ?? 0),
     cashFlowItemId: line.cashFlowItemId,
     auxList: line.auxRules
-      .map((rule) => ({
+      .map((rule: FmGlSubjectAuxRule) => ({
         auxiliaryTypeId: rule.auxiliaryTypeId,
         auxiliaryItemId: line.auxValues[String(rule.auxiliaryTypeId)]
       }))
-      .filter((aux) => Boolean(aux.auxiliaryItemId))
+      .filter((aux: { auxiliaryTypeId?: string; auxiliaryItemId?: string }) => Boolean(aux.auxiliaryItemId))
   }))
   return {
     id: isEdit.value ? voucherId.value : undefined,

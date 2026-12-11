@@ -29,20 +29,20 @@ const filter = reactive<{ periodId?: string; subjectId?: string; currencyCode?: 
 })
 
 const periodOptions = computed(() =>
-  periods.value.map((period) => ({
+  periods.value.map((period: FmGlPeriod) => ({
     label: `${period.fiscalYear}-${String(period.periodNo).padStart(2, '0')}`,
     value: String(period.id)
   }))
 )
 
 const subjectOptions = computed(() =>
-  subjects.value.map((subject) => ({
+  subjects.value.map((subject: { id?: string; subjectCode?: string; subjectName?: string }) => ({
     label: `${subject.subjectCode} ${subject.subjectName}`,
     value: String(subject.id)
   }))
 )
 
-const currencySelectOptions = computed(() => currencyOptions.value.map((item) => ({ label: item.currencyCode, value: item.currencyCode })))
+const currencySelectOptions = computed(() => currencyOptions.value.map((item: MdCurrency) => ({ label: item.currencyCode, value: item.currencyCode })))
 
 function fmtAmount(value?: number): string {
   if (value === undefined || value === null) return '—'
@@ -57,7 +57,7 @@ function loadReferences(): void {
       currencyOptions.value = currencyRes.data ?? []
       if (!filter.periodId && periods.value.length > 0) {
         const today = parseTime(new Date(), '{y}-{m}-{d}') as string
-        const hit = periods.value.find((period) => period.startDate && period.endDate
+        const hit = periods.value.find((period: FmGlPeriod) => period.startDate && period.endDate
           && String(period.startDate).slice(0, 10) <= today && today <= String(period.endDate).slice(0, 10))
         filter.periodId = String((hit ?? periods.value[0]).id)
       }

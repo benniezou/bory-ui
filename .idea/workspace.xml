@@ -4,7 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1700396c-ad9e-406a-89d6-1a086a60427a" name="更改" comment="Merge remote-tracking branch 'origin/main'" />
+    <list default="true" id="1700396c-ad9e-406a-89d6-1a086a60427a" name="更改" comment="Merge remote-tracking branch 'origin/main'">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/fms/base/auxiliary/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/base/auxiliary/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/fms/dashboard/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/dashboard/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/fms/gl/balance/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/gl/balance/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/fms/gl/ledger/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/gl/ledger/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/fms/gl/subject/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/gl/subject/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/fms/gl/template/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/gl/template/index.vue" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -94,7 +102,7 @@
       <updated>1796863334476</updated>
       <workItem from="1796863335480" duration="10388000" />
       <workItem from="1796903965419" duration="5000" />
-      <workItem from="1796947595864" duration="11600000" />
+      <workItem from="1796947595864" duration="12554000" />
     </task>
     <task id="LOCAL-00001" summary="Merge pull request #1 from benniezou/feature/eam-frontend&#10;&#10;Feature/eam frontend">
       <option name="closed" value="true" />
@@ -248,7 +256,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796977572147</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL-00020" summary="Merge remote-tracking branch 'origin/main'">
+      <option name="closed" value="true" />
+      <created>1796979598516</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1796979598516</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

@@ -43,7 +43,7 @@ const rules = ref<RuleRow[]>([])
 const isEdit = computed(() => Boolean(form.id))
 
 const subjectOptions = computed(() =>
-  subjects.value.map((subject) => ({
+  subjects.value.map((subject: FmGlSubject) => ({
     label: `${subject.subjectCode} ${subject.subjectName}`,
     value: String(subject.id)
   }))
@@ -191,7 +191,7 @@ function handleSubmit(): void {
       sourceType: form.sourceType || undefined,
       enabled: form.enabled,
       remark: form.remark,
-      rules: rules.value.map((rule, index) => ({
+      rules: rules.value.map((rule: RuleRow, index: number) => ({
         lineNo: index + 1,
         subjectId: rule.subjectId,
         direction: rule.direction,

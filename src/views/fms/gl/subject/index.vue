@@ -230,8 +230,8 @@ function handleAuxSubmit(): void {
   if (!auxSubject.value) return
   auxSaving.value = true
   const rules = auxTypes.value
-    .filter((type) => auxRules.value[String(type.id)] !== undefined)
-    .map((type) => ({
+    .filter((type: FmAuxiliaryType) => auxRules.value[String(type.id)] !== undefined)
+    .map((type: FmAuxiliaryType) => ({
       auxiliaryTypeId: type.id,
       requiredFlag: auxRules.value[String(type.id)] ? 1 : 0
     }))
@@ -383,14 +383,14 @@ loadTree()
         <div class="aux-rule-flags">
           <el-checkbox
             :model-value="auxRules[String(type.id)] !== undefined"
-            @update:model-value="(val) => toggleAuxType(String(type.id), Boolean(val))"
+            @update:model-value="(val: string | number | boolean) => toggleAuxType(String(type.id), Boolean(val))"
           >
             启用
           </el-checkbox>
           <el-checkbox
             :model-value="auxRules[String(type.id)] === true"
             :disabled="auxRules[String(type.id)] === undefined"
-            @update:model-value="(val) => toggleAuxRequired(String(type.id), Boolean(val))"
+            @update:model-value="(val: string | number | boolean) => toggleAuxRequired(String(type.id), Boolean(val))"
           >
             必填
           </el-checkbox>

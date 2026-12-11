@@ -32,13 +32,13 @@ const CLOSE_STATUS_LABEL: Record<string, string> = {
 }
 
 const periodOptions = computed(() =>
-  periods.value.map((period) => ({
+  periods.value.map((period: FmGlPeriod) => ({
     label: `${period.fiscalYear}年${String(period.periodNo).padStart(2, '0')}期`,
     value: String(period.id)
   }))
 )
 
-const currentPeriod = computed(() => periods.value.find((period) => String(period.id) === selectedPeriodId.value))
+const currentPeriod = computed(() => periods.value.find((period: FmGlPeriod) => String(period.id) === selectedPeriodId.value))
 
 function formatAmount(value?: number | null): string {
   const num = Number(value ?? 0)
@@ -74,9 +74,9 @@ function loadPeriods(): void {
         .sort((a, b) => (Number(b.fiscalYear) * 100 + Number(b.periodNo)) - (Number(a.fiscalYear) * 100 + Number(a.periodNo)))
       if (!selectedPeriodId.value && periods.value.length > 0) {
         const today = parseTime(new Date(), '{y}-{m}-{d}') as string
-        const hit = periods.value.find((period) => period.startDate && period.endDate
+        const hit = periods.value.find((period: FmGlPeriod) => period.startDate && period.endDate
           && String(period.startDate).slice(0, 10) <= today && today <= String(period.endDate).slice(0, 10))
-        const fallback = periods.value.find((period) => period.periodStatus === 'OPEN') ?? periods.value[0]
+        const fallback = periods.value.find((period: FmGlPeriod) => period.periodStatus === 'OPEN') ?? periods.value[0]
         selectedPeriodId.value = String((hit ?? fallback).id)
       }
       loadSummary()

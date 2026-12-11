@@ -57,7 +57,7 @@ const detailLoading = ref(false)
 const detail = ref<VoucherDetail>()
 
 const periodOptions = computed(() =>
-  periods.value.map((period) => ({
+  periods.value.map((period: FmGlPeriod) => ({
     label: `${period.fiscalYear}-${String(period.periodNo).padStart(2, '0')}`,
     value: String(period.id)
   }))
