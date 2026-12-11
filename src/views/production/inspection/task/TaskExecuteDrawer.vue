@@ -11,8 +11,8 @@ import type { ProdInspTaskDetailVO, ProdInspTaskItem, ProdInspTaskSubmitDTO } fr
 import { getInspTask, saveInspTaskDraft, submitInspTask } from '@/api/production/inspection'
 
 const { proxy } = getCurrentInstance()
-const { prod_insp_task_status, prod_insp_biz_result, prod_insp_qualitative_val, prod_insp_item_result, qc_defect_level } =
-  useDict('prod_insp_task_status', 'prod_insp_biz_result', 'prod_insp_qualitative_val', 'prod_insp_item_result', 'qc_defect_level')
+const { prod_insp_task_status, prod_insp_biz_result, prod_insp_qualitative_val, prod_insp_item_result, qms_defect_level } =
+  useDict('prod_insp_task_status', 'prod_insp_biz_result', 'prod_insp_qualitative_val', 'prod_insp_item_result', 'qms_defect_level')
 
 const emit = defineEmits<{ (e: 'success'): void }>()
 
@@ -226,7 +226,7 @@ defineExpose({ open })
         </el-form-item>
         <el-form-item v-if="hasFail && !readonly" label="缺陷等级">
           <el-select v-model="defectLevel" style="width: 180px">
-            <el-option v-for="item in qc_defect_level" :key="item.value" :label="item.label" :value="item.value" />
+            <el-option v-for="item in qms_defect_level" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
         <el-form-item v-if="hasFail && !readonly" label="不合格描述">
