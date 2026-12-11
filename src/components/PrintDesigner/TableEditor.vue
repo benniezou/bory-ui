@@ -42,7 +42,7 @@ function itemToken(key: string): string {
 
 watch(
   () => props.modelValue,
-  (open) => {
+  (open: boolean) => {
     if (!open) return
     const src = props.table
     draft.rows = src?.rows ?? 2
@@ -51,10 +51,10 @@ watch(
     draft.loop = src?.loop ?? false
     draft.cells = normalize(src?.cells, draft.rows, draft.cols)
     draft.cellPaddingMm = src?.cellPaddingMm ?? 1
-    draft.summaryRows = (src?.summaryRows ?? []).map((row) => [...row])
+    draft.summaryRows = (src?.summaryRows ?? []).map((row: string[]) => [...row])
     const widths = src?.colWidths
     draft.colWidths =
-      widths && widths.length === draft.cols && widths.every((w) => w > 0) ? [...widths] : evenWidths(draft.cols)
+      widths && widths.length === draft.cols && widths.every((w: number) => w > 0) ? [...widths] : evenWidths(draft.cols)
   }
 )
 
@@ -68,16 +68,16 @@ function normalize(cells: string[][] | undefined, rows: number, cols: number): s
 
 watch(
   () => [draft.rows, draft.cols] as const,
-  ([rows, cols]) => {
+  ([rows, cols]: readonly [number, number]) => {
     draft.cells = normalize(draft.cells, rows, cols)
   }
 )
 
 watch(
   () => draft.cols,
-  (cols) => {
+  (cols: number) => {
     if (draft.colWidths.length !== cols) draft.colWidths = evenWidths(cols)
-    draft.summaryRows = draft.summaryRows.map((row) => Array.from({ length: cols }, (_, c) => row[c] ?? ''))
+    draft.summaryRows = draft.summaryRows.map((row: string[]) => Array.from({ length: cols }, (_, c) => row[c] ?? ''))
   }
 )
 
@@ -100,8 +100,8 @@ function close(): void {
 function apply(): void {
   const summary = draft.loop
     ? draft.summaryRows
-        .map((row) => Array.from({ length: draft.cols }, (_, c) => row[c] ?? ''))
-        .filter((row) => row.some((cell) => cell.trim() !== ''))
+        .map((row: string[]) => Array.from({ length: draft.cols }, (_, c) => row[c] ?? ''))
+        .filter((row: string[]) => row.some((cell: string) => cell.trim() !== ''))
     : []
   emit('apply', {
     rows: draft.rows,
@@ -109,7 +109,7 @@ function apply(): void {
     header: draft.header,
     loop: draft.loop,
     cells: normalize(draft.cells, draft.rows, draft.cols),
-    colWidths: draft.colWidths.every((w) => w > 0) ? [...draft.colWidths] : undefined,
+    colWidths: draft.colWidths.every((w: number) => w > 0) ? [...draft.colWidths] : undefined,
     cellPaddingMm: Math.min(Math.max(draft.cellPaddingMm ?? 1, 0.2), 4),
     summaryRows: summary.length ? summary : undefined
   })
@@ -162,7 +162,7 @@ defineExpose({ visible })
           size="small"
           controls-position="right"
           style="width: 92px"
-          @update:model-value="(v) => (draft.colWidths[c - 1] = Number(v) || 0)"
+          @update:model-value="(v: number | undefined) => (draft.colWidths[c - 1] = Number(v) || 0)"
         />
       </div>
       <el-button size="small" @click="draft.colWidths = evenWidths(draft.cols)">均分</el-button>
@@ -193,7 +193,7 @@ defineExpose({ visible })
             size="small"
             class="te-cell is-summary"
             placeholder="合计"
-            @update:model-value="(v) => (draft.summaryRows[si][c - 1] = v)"
+            @update:model-value="(v: string) => (draft.summaryRows[si][c - 1] = v)"
           />
           <el-button size="small" text type="danger" icon="Delete" @click="removeSummaryRow(si)" />
         </div>
@@ -208,7 +208,7 @@ defineExpose({ visible })
           size="small"
           class="te-cell"
           :class="{ 'is-header': draft.header && r === 1 }"
-          @update:model-value="(v) => (draft.cells[r - 1][c - 1] = v)"
+          @update:model-value="(v: string) => (draft.cells[r - 1][c - 1] = v)"
         />
       </template>
     </div>

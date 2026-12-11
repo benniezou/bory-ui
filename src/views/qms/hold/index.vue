@@ -149,7 +149,7 @@ function submitRelease() {
 /* ---------- 取消 ---------- */
 function handleCancel(row: QmsQualityHold) {
   proxy.$prompt('请输入取消原因', '取消冻结', { inputPattern: /\S+/, inputErrorMessage: '原因不能为空' })
-    .then(({ value }) => cancelHold(row.id!, value))
+    .then(({ value }: { value: string }) => cancelHold(row.id!, value))
     .then(() => {
       proxy.$modal.msgSuccess('冻结已取消')
       reloadDetail()

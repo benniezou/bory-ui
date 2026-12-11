@@ -15,14 +15,14 @@ const copies = ref(1)
 
 watch(
   () => props.modelValue,
-  (open) => {
+  (open: boolean) => {
     if (!open) return
     printerCode.value = undefined
     copies.value = 1
     printerOptions()
       .then((res) => {
         printers.value = res.data || []
-        const preferred = printers.value.find((item) => item.isDefault === '1' && item.status === '0')
+        const preferred = printers.value.find((item: PrintPrinter) => item.isDefault === '1' && item.status === '0')
         printerCode.value = preferred?.printerCode
       })
       .catch(() => {})

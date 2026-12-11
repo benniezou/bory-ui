@@ -163,7 +163,7 @@ function openPickItem() {
 }
 
 function confirmPickItem() {
-  const master = masterItems.value.find((m) => m.id === itemPickId.value)
+  const master = masterItems.value.find((m: QmsInspectionItem) => m.id === itemPickId.value)
   if (!master) {
     proxy.$modal.msgWarning('请选择检验项目')
     return
@@ -215,7 +215,7 @@ function openOptions(row: QmsInspectionPlanItem) {
 }
 
 function saveOptions() {
-  if (optionRows.value.some((o) => !o.value || !o.label)) {
+  if (optionRows.value.some((o: { value: string; label: string; pass: boolean }) => !o.value || !o.label)) {
     proxy.$modal.msgWarning('选项值与标签不能为空')
     return
   }
@@ -233,8 +233,8 @@ function submitForm() {
     }
     const payload: QmsPlanSaveDTO = {
       plan: { ...form },
-      scopes: scopes.value.map((s) => ({ ...s })),
-      items: items.value.map((i) => ({ ...i }))
+      scopes: scopes.value.map((s: QmsInspectionPlanScope) => ({ ...s })),
+      items: items.value.map((i: QmsInspectionPlanItem) => ({ ...i }))
     }
     const fn = form.id ? updatePlan(form.id, payload) : addPlan(payload)
     fn.then(() => {

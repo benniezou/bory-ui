@@ -6,6 +6,7 @@
  * - 任务状态：0待打印 → 1已发送 → 2成功 / 3失败；4已取消
  * - 上报/重打由打印代理或管理员操作；页面提供手动入口
  */
+import type { AjaxResult } from '@/types/api/common'
 import type { PrintJob, PrintJobQueryParams } from '@/types/api/print/job'
 import type { PrintTemplate } from '@/types/api/print/template'
 import { PRINT_BIZ_TYPES } from '@/types/api/print/template'
@@ -79,7 +80,7 @@ const filterFields = computed<ErpFilterField[]>(() => [
     label: '打印机',
     type: 'select',
     width: 160,
-    options: printers.value.map((item) => ({
+    options: printers.value.map((item: PrintPrinter) => ({
       label: item.printerName ?? item.printerCode ?? '-',
       value: item.printerCode ?? ''
     }))
@@ -160,7 +161,7 @@ function handleAdd(): void {
 }
 
 function handleTemplateChange(templateId: string): void {
-  const template = activeTemplates.value.find((item) => item.id === templateId)
+  const template = activeTemplates.value.find((item: PrintTemplate) => item.id === templateId)
   if (template) {
     createForm.bizType = template.bizType
   }
@@ -231,7 +232,7 @@ function handleReprint(row: PrintJob): void {
   proxy.$modal
     .confirm(`是否重打任务「${row.jobNo}」？将生成一条新任务并回指原任务。`)
     .then(() => reprintJob(row.id!))
-    .then((res) => {
+    .then((res: AjaxResult<PrintJob>) => {
       proxy.$modal.msgSuccess(`已生成重打任务${res.data?.jobNo ? '：' + res.data.jobNo : ''}`)
       getList()
     })

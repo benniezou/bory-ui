@@ -9,6 +9,7 @@
 import type {
   QmsDefectCode,
   QmsDefectEntryDTO,
+  QmsInspectionDefect,
   QmsInspectionOrder,
   QmsInspectionResult,
   QmsInspectionTaskItem,
@@ -196,7 +197,7 @@ function hasValue(e?: QmsResultEntry): boolean {
 }
 
 function resultOf(item: QmsInspectionTaskItem, sampleNo: number): QmsInspectionResult | undefined {
-  return (exec.value?.results || []).find((r) => r.taskItemId === item.id && r.sampleNo === sampleNo)
+  return (exec.value?.results || []).find((r: QmsInspectionResult) => r.taskItemId === item.id && r.sampleNo === sampleNo)
 }
 
 const editable = computed(() => exec.value?.order.orderStatus === 'IN_PROGRESS')
@@ -324,7 +325,7 @@ function doReinspect() {
 /* ---------- 取消 ---------- */
 function handleCancel(row: QmsInspectionOrder) {
   proxy.$prompt('请输入取消原因', '取消执行单', { inputPattern: /\S+/, inputErrorMessage: '原因不能为空' })
-    .then(({ value }) => cancelOrder(row.id!, value))
+    .then(({ value }: { value: string }) => cancelOrder(row.id!, value))
     .then(() => {
       proxy.$modal.msgSuccess('执行单已取消')
       getList()
@@ -333,7 +334,7 @@ function handleCancel(row: QmsInspectionOrder) {
 }
 
 function itemDefectCount(itemId?: string): number {
-  return (exec.value?.defects || []).filter((d) => d.taskItemId === itemId).length
+  return (exec.value?.defects || []).filter((d: QmsInspectionDefect) => d.taskItemId === itemId).length
 }
 
 function defectSampleTag(item: QmsInspectionTaskItem): string {

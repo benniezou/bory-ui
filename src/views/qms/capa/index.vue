@@ -254,7 +254,7 @@ function submitVerify() {
 /* ---------- 取消 ---------- */
 function handleCancel() {
   proxy.$prompt('请输入取消原因', '取消 CAPA', { inputPattern: /\S+/, inputErrorMessage: '原因不能为空' })
-    .then(({ value }) => cancelCapa(detail.value!.capa.id!, value))
+    .then(({ value }: { value: string }) => cancelCapa(detail.value!.capa.id!, value))
     .then(() => {
       proxy.$modal.msgSuccess('CAPA 已取消')
       reloadDetail()

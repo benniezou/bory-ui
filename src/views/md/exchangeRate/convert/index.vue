@@ -29,7 +29,7 @@ const form = reactive({
 })
 
 /** 当前所选币种档案（取符号/中文名/minorUnit） */
-const selectedCurrency = computed(() => currencyOptions.value.find((item) => item.currencyCode === form.currencyCode))
+const selectedCurrency = computed(() => currencyOptions.value.find((item: MdCurrency) => item.currencyCode === form.currencyCode))
 
 const rules = {
   currencyCode: [{ required: true, message: '请选择币种', trigger: 'change' }],

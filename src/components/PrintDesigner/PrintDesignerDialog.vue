@@ -42,7 +42,7 @@ const tableEditorVisible = ref(false)
 
 const fields = computed(() => fieldsOf(template.value?.bizType))
 const itemFields = computed(() => itemFieldsOf(template.value?.bizType))
-const selectedElement = computed(() => design.elements.find((item) => item.id === selectedId.value) ?? null)
+const selectedElement = computed(() => design.elements.find((item: PrintDesignElement) => item.id === selectedId.value) ?? null)
 const selectedTable = computed<PrintTableModel | null>(() =>
   selectedElement.value?.type === 'table' ? selectedElement.value.props.table ?? null : null
 )
@@ -129,7 +129,7 @@ function addElement(type: PrintElementType): void {
 type ElementPatch = Partial<PrintDesignElement> & { props?: Partial<PrintElementProps> }
 
 function applyPatch(payload: { id: string; patch: ElementPatch }): void {
-  const element = design.elements.find((item) => item.id === payload.id)
+  const element = design.elements.find((item: PrintDesignElement) => item.id === payload.id)
   if (!element) return
   const { props: propsPatch, ...rest } = payload.patch
   Object.assign(element, rest)
@@ -141,7 +141,7 @@ function onPropertyUpdate(patch: ElementPatch): void {
 }
 
 function removeSelected(): void {
-  design.elements = design.elements.filter((item) => item.id !== selectedId.value)
+  design.elements = design.elements.filter((item: PrintDesignElement) => item.id !== selectedId.value)
   selectedId.value = null
 }
 

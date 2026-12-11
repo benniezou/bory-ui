@@ -57,7 +57,7 @@ function parseBinding(binding: DirectiveBinding<EnterNextBindingValue>): EnterNe
 const handlerMap = new WeakMap<HTMLElement, (e: KeyboardEvent) => void>();
 
 export const vEnterNext: ObjectDirective<HTMLElement, EnterNextBindingValue> = {
-  mounted(el, binding) {
+  mounted(el: HTMLElement, binding: DirectiveBinding<EnterNextBindingValue>) {
     const onKeydown = (event: KeyboardEvent) => {
       if (event.key !== 'Enter' || event.isComposing) return;
       const opts = parseBinding(binding);
@@ -96,7 +96,7 @@ export const vEnterNext: ObjectDirective<HTMLElement, EnterNextBindingValue> = {
     el.addEventListener('keydown', onKeydown, true);
   },
 
-  unmounted(el) {
+  unmounted(el: HTMLElement) {
     const fn = handlerMap.get(el);
     if (fn) {
       el.removeEventListener('keydown', fn, true);

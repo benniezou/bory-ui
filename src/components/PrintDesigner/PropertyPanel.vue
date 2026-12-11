@@ -161,14 +161,14 @@ function setProp(patch: Partial<PrintElementProps>): void {
             :model-value="element.props.bold"
             size="small"
             active-text="加粗"
-            @update:model-value="(v) => setProp({ bold: Boolean(v) })"
+            @update:model-value="(v: string | number | boolean) => setProp({ bold: Boolean(v) })"
           />
         </div>
         <div class="pd-row" style="margin-top: 8px">
           <el-radio-group
             :model-value="element.props.align ?? 'left'"
             size="small"
-            @update:model-value="(v) => setProp({ align: v as 'left' | 'center' | 'right' })"
+            @update:model-value="(v: string | number | boolean) => setProp({ align: v as 'left' | 'center' | 'right' })"
           >
             <el-radio-button value="left">左</el-radio-button>
             <el-radio-button value="center">中</el-radio-button>

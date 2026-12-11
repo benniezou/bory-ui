@@ -176,7 +176,7 @@ const ncrEditable = computed(() => {
 })
 
 function actionsOf(dispositionId?: string): QmsDispositionAction[] {
-  return (detail.value?.actions || []).filter((a) => a.dispositionId === dispositionId)
+  return (detail.value?.actions || []).filter((a: QmsDispositionAction) => a.dispositionId === dispositionId)
 }
 
 function fmt(value?: number | string): string {
@@ -278,7 +278,7 @@ function handleClose() {
 
 function handleCancel() {
   proxy.$prompt('请输入取消原因', '取消不合格单', { inputPattern: /\S+/, inputErrorMessage: '原因不能为空' })
-    .then(({ value }) => cancelNcr(detail.value!.ncr.id!, value))
+    .then(({ value }: { value: string }) => cancelNcr(detail.value!.ncr.id!, value))
     .then(() => {
       proxy.$modal.msgSuccess('已取消')
       reloadDetail()
@@ -309,7 +309,7 @@ function submitRelease() {
 
 function cancelHoldRow(hold: any) {
   proxy.$prompt('请输入取消原因', '取消冻结', { inputPattern: /\S+/, inputErrorMessage: '原因不能为空' })
-    .then(({ value }) => cancelHold(hold.id, value))
+    .then(({ value }: { value: string }) => cancelHold(hold.id, value))
     .then(() => {
       proxy.$modal.msgSuccess('冻结已取消')
       reloadDetail()

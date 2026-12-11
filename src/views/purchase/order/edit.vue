@@ -80,7 +80,7 @@ const headerFields = computed<ErpHeaderField[]>(() => [
     type: 'select',
     span: 1,
     required: true,
-    options: supplierOptions.value.map((s) => ({
+    options: supplierOptions.value.map((s: Supplier) => ({
       label: s.supplierName ?? s.supplierCode ?? '-',
       value: s.id ?? ''
     }))
@@ -94,11 +94,11 @@ const headerFields = computed<ErpHeaderField[]>(() => [
 ])
 
 const unitSelectOptions = computed<ErpSelectOption[]>(() =>
-  unitOptions.value.map((item) => ({ label: item.label, value: item.value }))
+  unitOptions.value.map((item: PurchaseUnitOption) => ({ label: item.label, value: item.value }))
 )
 
 const assetCategoryOptions = computed<ErpSelectOption[]>(() =>
-  (erp_asset_category.value ?? []).map((item) => ({ label: item.label, value: item.value }))
+  (erp_asset_category.value ?? []).map((item: any) => ({ label: item.label, value: item.value }))
 )
 
 const lineColumns = computed<ErpEditableColumn[]>(() => {
@@ -193,7 +193,7 @@ function mapMaterialToRow(material: ErpMaterialItem, currentRow: ErpDetailRow): 
 
 watch(
   lines,
-  (rows) => {
+  (rows: ErpDetailRow[]) => {
     for (const row of rows) {
       if (row.assetFlag !== '1' && row.assetCategory) row.assetCategory = undefined
     }
@@ -265,7 +265,7 @@ function toPayload(): PurchaseOrder {
     taxRate: form.value.taxRate ?? 13,
     paymentDays: form.value.paymentDays ?? 30,
     remark: form.value.remark,
-    items: lines.value.map((row, index) => ({
+    items: lines.value.map((row: ErpDetailRow, index: number) => ({
       id: row.id as string | undefined,
       lineNo: (index + 1) * 10,
       materialId: row.materialId as string | undefined,

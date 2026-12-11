@@ -129,7 +129,7 @@ function submitForm() {
       proxy.$modal.msgWarning('至少配置一条抽样规则')
       return
     }
-    const payload = { plan: { ...form }, rules: rules.value.map((r) => ({ ...r })) }
+    const payload = { plan: { ...form }, rules: rules.value.map((r: QmsSamplingRule) => ({ ...r })) }
     const fn = form.id ? updateSampling(form.id, payload) : addSampling(payload)
     fn.then(() => {
       proxy.$modal.msgSuccess(form.id ? '修改成功' : '新增成功')

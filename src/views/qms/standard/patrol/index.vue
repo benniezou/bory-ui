@@ -5,7 +5,9 @@
  * - 规则定义巡检间隔/首检偏移/宽限时间与生产对象
  * - 排程按（规则+生产对象+计划时间）幂等生成；派发到期后生成巡检检验任务，失败项标记 SKIPPED 并留原因
  */
+import type { AjaxResult } from '@/types/api/common'
 import type {
+  QmsDispatchResult,
   QmsInspectionPlan,
   QmsPatrolGenerateDTO,
   QmsPatrolRule,
@@ -186,7 +188,7 @@ function handleDispatch() {
   proxy.$modal
     .confirm('将派发所有未生成任务且已到期的排程，是否继续？')
     .then(() => dispatchDueSchedules())
-    .then((res) => {
+    .then((res: AjaxResult<QmsDispatchResult>) => {
       const d = res.data
       proxy.$modal.msgSuccess(`派发完成：生成 ${d?.dispatched ?? 0}，跳过 ${d?.skipped ?? 0}，过期 ${d?.overdue ?? 0}`)
       getScheduleList()
@@ -196,7 +198,7 @@ function handleDispatch() {
 
 function handleSkip(row: QmsPatrolSchedule) {
   proxy.$prompt('请输入跳过原因', '跳过排程', { inputPattern: /\S+/, inputErrorMessage: '原因不能为空' })
-    .then(({ value }) => skipSchedule(row.id!, value))
+    .then(({ value }: { value: string }) => skipSchedule(row.id!, value))
     .then(() => {
       proxy.$modal.msgSuccess('已跳过')
       getScheduleList()

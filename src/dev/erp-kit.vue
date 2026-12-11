@@ -22,7 +22,13 @@ import type {
   ErpBatchStockResult
 } from '@/components/Erp/types/editable-table'
 import type { ErpApprovalNode, ErpAuditLogItem } from '@/components/Erp/types/audit-timeline'
-import type { ErpDashboardPayload, ErpQuickActionItem } from '@/components/Erp/types/role-dashboard'
+import type {
+  ErpDashboardPayload,
+  ErpDeliveryAlertItem,
+  ErpQuickActionItem,
+  ErpStockAlertItem,
+  ErpTodoItem
+} from '@/components/Erp/types/role-dashboard'
 
 const settingsStore = useSettingsStore()
 const fontTier = ref<'large' | 'default' | 'small'>('default')
@@ -253,7 +259,7 @@ onBeforeUnmount(() => applyFontSize(useAppStore().size))
         :total-count="mockRows.length"
         :show-action-column="false"
         :open-drawer-on-doc-click="false"
-        @doc-click="(row) => ElMessage.info(`打开单据：${row.poNo}`)"
+        @doc-click="(row: MockOrder) => ElMessage.info(`打开单据：${row.poNo}`)"
       />
     </section>
 
@@ -293,7 +299,7 @@ onBeforeUnmount(() => applyFontSize(useAppStore().size))
         v-model="materialDialogVisible"
         :fetch-materials="mockFetchMaterials"
         :show-stock="true"
-        @confirm="(items) => ElMessage.success(`已选择 ${items.length} 条物料`)"
+        @confirm="(items: ErpMaterialItem[]) => ElMessage.success(`已选择 ${items.length} 条物料`)"
       />
     </section>
 
@@ -307,11 +313,11 @@ onBeforeUnmount(() => applyFontSize(useAppStore().size))
       <ErpRoleDashboard
         :quick-actions="quickActions"
         :dashboard-data="dashboardData"
-        @quick-create="(action) => ElMessage.info(`快速新建：${action.label}`)"
-        @todo-open="(row) => ElMessage.info(`打开待办：${row.docNo}`)"
-        @todo-approve="(row) => ElMessage.success(`审批：${row.docNo}`)"
-        @stock-replenish="(row) => ElMessage.info(`补货：${row.materialCode}`)"
-        @delivery-open="(row) => ElMessage.info(`打开交期：${row.docNo}`)"
+        @quick-create="(action: ErpQuickActionItem) => ElMessage.info(`快速新建：${action.label}`)"
+        @todo-open="(row: ErpTodoItem) => ElMessage.info(`打开待办：${row.docNo}`)"
+        @todo-approve="(row: ErpTodoItem) => ElMessage.success(`审批：${row.docNo}`)"
+        @stock-replenish="(row: ErpStockAlertItem) => ElMessage.info(`补货：${row.materialCode}`)"
+        @delivery-open="(row: ErpDeliveryAlertItem) => ElMessage.info(`打开交期：${row.docNo}`)"
       />
     </section>
   </div>

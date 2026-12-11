@@ -40,7 +40,7 @@ const filterFields = computed<ErpFilterField[]>(() => [
     type: 'select',
     primary: true,
     width: 200,
-    options: supplierOptions.value.map((s) => ({
+    options: supplierOptions.value.map((s: Supplier) => ({
       label: s.supplierName ?? s.supplierCode ?? '-',
       value: s.id ?? ''
     }))
@@ -51,7 +51,7 @@ const filterFields = computed<ErpFilterField[]>(() => [
     type: 'select',
     primary: true,
     width: 130,
-    options: (erp_doc_audit_status.value ?? []).map((item) => ({ label: item.label, value: item.value }))
+    options: (erp_doc_audit_status.value ?? []).map((item: any) => ({ label: item.label, value: item.value }))
   },
   {
     prop: 'poStatus',
@@ -59,7 +59,7 @@ const filterFields = computed<ErpFilterField[]>(() => [
     type: 'select',
     primary: true,
     width: 130,
-    options: (erp_po_status.value ?? []).map((item) => ({ label: item.label, value: item.value }))
+    options: (erp_po_status.value ?? []).map((item: any) => ({ label: item.label, value: item.value }))
   }
 ])
 

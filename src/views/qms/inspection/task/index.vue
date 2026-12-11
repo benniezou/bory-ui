@@ -77,7 +77,7 @@ function searchMaterials(keyword: string) {
     })
 }
 function onMaterialChange(id: string | undefined) {
-  const material = materialOptions.value.find((m) => m.id === id)
+  const material = materialOptions.value.find((m: MaterialOption) => m.id === id)
   createForm.materialCodeSnapshot = material?.materialCode
   createForm.materialNameSnapshot = material?.materialName
 }
@@ -178,7 +178,7 @@ function submitAssign() {
 /* ---------- 取消 ---------- */
 function handleCancel(row: QmsInspectionTask) {
   proxy.$prompt('请输入取消原因', '取消检验任务', { inputPattern: /\S+/, inputErrorMessage: '原因不能为空' })
-    .then(({ value }) => cancelTask(row.id!, value))
+    .then(({ value }: { value: string }) => cancelTask(row.id!, value))
     .then(() => {
       proxy.$modal.msgSuccess('任务已取消')
       getList()
