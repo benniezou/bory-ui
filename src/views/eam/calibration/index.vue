@@ -60,12 +60,12 @@ function useEquipSearch() {
   }
 
   function onChange(id?: string) {
-    selected.value = id ? options.value.find((item) => item.id === id) : undefined
+    selected.value = id ? options.value.find((item: Equipment) => item.id === id) : undefined
   }
 
   /** 选项渲染列表：搜索重置结果集后，仍保留当前选中设备用于回显 label */
   const displayOptions = computed(() => {
-    if (!selected.value || options.value.some((item) => item.id === selected.value!.id)) {
+    if (!selected.value || options.value.some((item: Equipment) => item.id === selected.value!.id)) {
       return options.value
     }
     return [selected.value, ...options.value]

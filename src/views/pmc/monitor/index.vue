@@ -11,7 +11,7 @@
  * - 生成快照 / 预警扫描同挂 pmc:monitor:snapshot 权限，返回 data 为写入行数
  */
 import * as echarts from 'echarts'
-import type { PmcMonitorAlert, PmcMonitorAlertQuery, PmcMonitorOverview, PmcMonitorTrend } from '@/types/api/pmc/monitor'
+import type { PmcMonitorAlert, PmcMonitorAlertQuery, PmcMonitorFunnelStat, PmcMonitorOverview, PmcMonitorTrend } from '@/types/api/pmc/monitor'
 import {
   ackMonitorAlert,
   closeMonitorAlert,
@@ -78,8 +78,8 @@ function renderFunnel() {
   funnelChart?.dispose()
   funnelChart = echarts.init(funnelChartRef.value)
   const data = (overview.value?.taskFunnel || [])
-    .map((item) => ({ name: dictLabel(erp_pmc_schedule_task_status.value, item.taskStatus), value: Number(item.taskCount) || 0 }))
-    .sort((a, b) => b.value - a.value)
+    .map((item: PmcMonitorFunnelStat) => ({ name: dictLabel(erp_pmc_schedule_task_status.value, item.taskStatus), value: Number(item.taskCount) || 0 }))
+    .sort((a: { name: string; value: number }, b: { name: string; value: number }) => b.value - a.value)
   funnelChart.setOption({
     tooltip: { trigger: 'item', formatter: '{b}: {c}' },
     series: [
@@ -143,12 +143,12 @@ function renderTrend() {
     tooltip: { trigger: 'axis' },
     legend: { data: ['完工任务', '延期任务', '新增预警'], top: 0 },
     grid: { left: 48, right: 24, top: 32, bottom: 28 },
-    xAxis: { type: 'category', data: trend.value.map((p) => p.snapshotDate || '-') },
+    xAxis: { type: 'category', data: trend.value.map((p: PmcMonitorTrend) => p.snapshotDate || '-') },
     yAxis: { type: 'value', minInterval: 1 },
     series: [
-      { name: '完工任务', type: 'line', smooth: true, data: trend.value.map((p) => pointValue(p.taskCompleted)) },
-      { name: '延期任务', type: 'line', smooth: true, itemStyle: { color: '#e6a23c' }, data: trend.value.map((p) => pointValue(p.taskDelayed)) },
-      { name: '新增预警', type: 'line', smooth: true, itemStyle: { color: '#f56c6c' }, data: trend.value.map((p) => pointValue(p.alertNewCount)) },
+      { name: '完工任务', type: 'line', smooth: true, data: trend.value.map((p: PmcMonitorTrend) => pointValue(p.taskCompleted)) },
+      { name: '延期任务', type: 'line', smooth: true, itemStyle: { color: '#e6a23c' }, data: trend.value.map((p: PmcMonitorTrend) => pointValue(p.taskDelayed)) },
+      { name: '新增预警', type: 'line', smooth: true, itemStyle: { color: '#f56c6c' }, data: trend.value.map((p: PmcMonitorTrend) => pointValue(p.alertNewCount)) },
     ],
   })
 }

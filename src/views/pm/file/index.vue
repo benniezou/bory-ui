@@ -138,13 +138,13 @@ function getList() {
 /** 补齐列表版本号：逐行查 meta（列表接口无 versionNo），无 query 权限时保持 '-' */
 function loadVersionNos() {
   if (!hasQueryPermi) return
-  const target = list.value.filter((row) => !!row.id)
+  const target = list.value.filter((row: PmFileObject) => !!row.id)
   if (!target.length) {
     versionNoMap.value = {}
     return
   }
   const map: Record<string, number> = {}
-  const tasks = target.map((row) =>
+  const tasks = target.map((row: PmFileObject) =>
     getFileMeta(row.id!)
       .then((res) => {
         const latest = res.data?.versions?.[0]
@@ -264,13 +264,13 @@ function loadRelations() {
 
 const relationMap = computed<Record<string, PmFileRelation>>(() => {
   const map: Record<string, PmFileRelation> = {}
-  relations.value.forEach((item) => {
+  relations.value.forEach((item: PmFileRelation) => {
     if (item.fileId && !map[item.fileId]) map[item.fileId] = item
   })
   return map
 })
 
-const fileRelations = computed(() => relations.value.filter((item) => item.fileId === currentFile.value.id))
+const fileRelations = computed(() => relations.value.filter((item: PmFileRelation) => item.fileId === currentFile.value.id))
 
 // ==================== 新建 / 重命名目录 ====================
 
@@ -488,7 +488,7 @@ function handleDownload(row: PmFileObject) {
 // ==================== 批量删除 ====================
 
 function handleBatchDelete() {
-  const ids = selectedRows.value.map((row) => row.id).filter((id): id is string => !!id)
+  const ids = selectedRows.value.map((row: PmFileObject) => row.id).filter((id: string | undefined): id is string => !!id)
   if (!ids.length) {
     proxy?.$modal.msgWarning('请先勾选要删除的文件')
     return
@@ -576,13 +576,13 @@ function loadPermissions() {
 
 /** 抽屉：当前文件的授权（permission/list 只按项目过滤，这里按资源再过滤） */
 const filePermissions = computed(() =>
-  permissions.value.filter((item) => item.resourceType === 'FILE' && item.resourceId === detailFile.value.id),
+  permissions.value.filter((item: PmFilePermission) => item.resourceType === 'FILE' && item.resourceId === detailFile.value.id),
 )
 
 /** 弹窗：按弹窗资源条件过滤 */
 const dialogPermissions = computed(() =>
   permissions.value.filter(
-    (item) =>
+    (item: PmFilePermission) =>
       item.resourceType === permissionForm.resourceType &&
       String(item.resourceId ?? '') === String(permissionForm.resourceId ?? '').trim(),
   ),

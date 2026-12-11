@@ -9,7 +9,7 @@
  * - 空数据图表显示 el-empty；指标数值为 0 而非空白
  */
 import * as echarts from 'echarts'
-import type { StatisticsSummary } from '@/types/api/eam/statistics'
+import type { DistributionItem, MaintenanceCompletionItem, StatisticsSummary, StatisticsWorkshopItem } from '@/types/api/eam/statistics'
 import { getStatisticsSummary } from '@/api/eam/statistics'
 
 const loading = ref(false)
@@ -49,12 +49,12 @@ const kpiCards = computed<KpiCard[]>(() => {
 function faultLabel(value: string): string {
   if (!value) return '未分类'
   if (value === 'OTHER') return '其他'
-  const hit = erp_eam_fault_type.value?.find((item) => item.value === value)
+  const hit = erp_eam_fault_type.value?.find((item: any) => item.value === value)
   return hit?.label || value
 }
 
 const faultPieData = computed(() =>
-  (summary.value?.faultTypeDistribution || []).map((row) => ({ name: faultLabel(row.name), value: row.value })),
+  (summary.value?.faultTypeDistribution || []).map((row: DistributionItem) => ({ name: faultLabel(row.name), value: row.value })),
 )
 
 const calibrationPieData = computed(() => {
@@ -62,10 +62,10 @@ const calibrationPieData = computed(() => {
   const colorOf = (label: string) =>
     label === '有效' ? '#16a34a' : label === '临期' ? '#d97706' : label === '已过期' ? '#cf222e' : '#8b949e'
   return (summary.value?.calibrationDistribution || [])
-    .map((row) => ({ name: CAL_STATUS_LABEL[row.name] || row.name, value: row.value }))
+    .map((row: DistributionItem) => ({ name: CAL_STATUS_LABEL[row.name] || row.name, value: row.value }))
     // 后端仅返回出现过的状态，过滤 0 值为防御兜底
-    .filter((row) => row.value > 0)
-    .map((row) => ({ ...row, itemStyle: { color: colorOf(row.name) } }))
+    .filter((row: DistributionItem) => row.value > 0)
+    .map((row: DistributionItem) => ({ ...row, itemStyle: { color: colorOf(row.name) } }))
 })
 
 const workshopRows = computed(() => summary.value?.workshopStats || [])
@@ -74,7 +74,7 @@ const completionRows = computed(() => summary.value?.maintenanceCompletion || []
 // 车间统计为设备 LEFT JOIN 维修，无设备或区间内零故障时图表无意义，走空态
 const workshopEmpty = computed(() => {
   const rows = workshopRows.value
-  return rows.length === 0 || rows.every((row) => !row.faultCount && !row.downtimeMinutes)
+  return rows.length === 0 || rows.every((row: StatisticsWorkshopItem) => !row.faultCount && !row.downtimeMinutes)
 })
 
 const faultPieRef = ref<HTMLElement>()
@@ -134,14 +134,14 @@ function renderWorkshopChart() {
     tooltip: { trigger: 'axis' },
     legend: { top: 0 },
     grid: { left: 48, right: 56, top: 36, bottom: 28 },
-    xAxis: { type: 'category', data: workshopRows.value.map((row) => row.workshop) },
+    xAxis: { type: 'category', data: workshopRows.value.map((row: StatisticsWorkshopItem) => row.workshop) },
     yAxis: [
       { type: 'value', name: '故障(次)', minInterval: 1 },
       { type: 'value', name: '停机(min)' },
     ],
     series: [
-      { name: '故障次数', type: 'bar', barWidth: 16, itemStyle: { color: '#d97706' }, data: workshopRows.value.map((row) => row.faultCount) },
-      { name: '停机分钟', type: 'bar', barWidth: 16, yAxisIndex: 1, itemStyle: { color: '#1f5ca8' }, data: workshopRows.value.map((row) => row.downtimeMinutes) },
+      { name: '故障次数', type: 'bar', barWidth: 16, itemStyle: { color: '#d97706' }, data: workshopRows.value.map((row: StatisticsWorkshopItem) => row.faultCount) },
+      { name: '停机分钟', type: 'bar', barWidth: 16, yAxisIndex: 1, itemStyle: { color: '#1f5ca8' }, data: workshopRows.value.map((row: StatisticsWorkshopItem) => row.downtimeMinutes) },
     ],
   })
 }
@@ -157,14 +157,14 @@ function renderCompletionChart() {
     tooltip: { trigger: 'axis' },
     legend: { top: 0 },
     grid: { left: 44, right: 56, top: 36, bottom: 28 },
-    xAxis: { type: 'category', data: rows.map((row) => row.month) },
+    xAxis: { type: 'category', data: rows.map((row: MaintenanceCompletionItem) => row.month) },
     yAxis: [
       { type: 'value', name: '任务数', minInterval: 1 },
       { type: 'value', name: '完成率(%)', min: 0, max: 100 },
     ],
     series: [
-      { name: '计划任务', type: 'bar', barWidth: 14, itemStyle: { color: '#8b949e' }, data: rows.map((row) => row.total) },
-      { name: '已完成', type: 'bar', barWidth: 14, itemStyle: { color: '#16a34a' }, data: rows.map((row) => row.completed) },
+      { name: '计划任务', type: 'bar', barWidth: 14, itemStyle: { color: '#8b949e' }, data: rows.map((row: MaintenanceCompletionItem) => row.total) },
+      { name: '已完成', type: 'bar', barWidth: 14, itemStyle: { color: '#16a34a' }, data: rows.map((row: MaintenanceCompletionItem) => row.completed) },
       {
         name: '完成率',
         type: 'line',
@@ -172,7 +172,7 @@ function renderCompletionChart() {
         smooth: true,
         itemStyle: { color: '#cf222e' },
         tooltip: { valueFormatter: (value: number) => `${value}%` },
-        data: rows.map((row) => Number(rateOf(row.total, row.completed).toFixed(1))),
+        data: rows.map((row: MaintenanceCompletionItem) => Number(rateOf(row.total, row.completed).toFixed(1))),
       },
     ],
   })

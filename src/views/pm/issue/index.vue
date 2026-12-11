@@ -10,6 +10,7 @@
  * - 状态动作按钮按 issueTransitions（与服务端 ISSUE_TRANSITIONS 对齐）动态渲染，避免提交非法流转
  */
 import type { PmIssue, PmIssueForm, PmIssueQuery } from '@/types/api/pm/issue'
+import type { SysUser } from '@/types/api/system/user'
 import { addIssue, changeIssueStatus, delIssue, getIssue, listIssue, updateIssue } from '@/api/pm/issue'
 import { listProject } from '@/api/pm/project'
 import { listUser } from '@/api/system/user'
@@ -71,7 +72,7 @@ function projectLabel(projectId?: string): string {
 
 function userName(userId?: string): string {
   if (!userId) return '-'
-  const hit = userOptions.value.find((item) => String(item.userId) === String(userId))
+  const hit = userOptions.value.find((item: SysUser) => String(item.userId) === String(userId))
   return hit ? hit.cnName || hit.userName : userId
 }
 

@@ -35,7 +35,7 @@ loadItemOptions()
 
 const itemMap = computed(() => {
   const map = new Map<string, InspectionItem>()
-  itemOptions.value.forEach((item) => {
+  itemOptions.value.forEach((item: InspectionItem) => {
     if (item.id) map.set(item.id, item)
   })
   return map

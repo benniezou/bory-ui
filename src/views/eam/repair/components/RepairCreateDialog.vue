@@ -51,14 +51,14 @@ function searchEquips(keyword: string) {
 }
 
 const displayOptions = computed(() => {
-  if (!selectedEquip.value || equipOptions.value.some((item) => item.id === selectedEquip.value!.id)) {
+  if (!selectedEquip.value || equipOptions.value.some((item: Equipment) => item.id === selectedEquip.value!.id)) {
     return equipOptions.value
   }
   return [selectedEquip.value, ...equipOptions.value]
 })
 
 function handleEquipChange(equipId?: string) {
-  selectedEquip.value = equipId ? equipOptions.value.find((item) => item.id === equipId) : undefined
+  selectedEquip.value = equipId ? equipOptions.value.find((item: Equipment) => item.id === equipId) : undefined
 }
 
 function open() {

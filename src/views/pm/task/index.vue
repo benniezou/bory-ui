@@ -23,6 +23,7 @@ import type {
   PmTaskDetail,
   PmTaskForm,
   PmTaskMember,
+  PmTaskMemberForm,
   PmTaskQuery,
 } from '@/types/api/pm/task'
 import type { PmWorklog, PmWorklogQuery } from '@/types/api/pm/worklog'
@@ -516,7 +517,7 @@ function submitTaskForm() {
         return
       }
       const isEdit = taskFormMode.value === 'edit'
-      const members = taskForm.members.map((member) => ({
+      const members = taskForm.members.map((member: PmTaskMemberForm) => ({
         userId: member.userId?.trim(),
         roleCode: member.roleCode,
         isPrimary: member.isPrimary === 1 ? 1 : 0,
@@ -582,7 +583,7 @@ const taskCache = reactive<Record<string, PmTask>>({})
 
 const detailTask = computed<PmTask>(() => detail.value.task || {})
 const dependencyCandidates = computed(() =>
-  detailProjectTasks.value.filter((item) => item.id && item.id !== detailTask.value.id),
+  detailProjectTasks.value.filter((item: PmTask) => item.id && item.id !== detailTask.value.id),
 )
 
 function cacheTasks(tasks: PmTask[]) {
@@ -767,7 +768,7 @@ function ensureWorklogLoaded() {
   }
 }
 
-watch(activeTab, (tab) => {
+watch(activeTab, (tab: string) => {
   if (tab === 'worklog') ensureWorklogLoaded()
 })
 
@@ -815,7 +816,7 @@ const worklogFormRules = {
 const worklogTaskDisplayOptions = computed<PmTask[]>(() => {
   const options = worklogTaskOptions.value
   const currentId = worklogForm.taskId
-  if (!currentId || options.some((item) => item.id === currentId)) return options
+  if (!currentId || options.some((item: PmTask) => item.id === currentId)) return options
   return [taskCache[currentId] || { id: currentId, taskName: `任务 #${currentId}` }, ...options]
 })
 

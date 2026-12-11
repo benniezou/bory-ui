@@ -132,7 +132,7 @@ function submitForm() {
       if (!validateItems()) return
       submitting.value = true
       // 仅提交持久化字段，剔除项目库展示回填字段
-      const items: InspectionTemplateItem[] = (form.items || []).map((row, index) => ({
+      const items: InspectionTemplateItem[] = (form.items || []).map((row: InspectionTemplateItem, index: number) => ({
         itemId: row.itemId,
         sortOrder: index + 1,
         requiredFlag: row.requiredFlag ?? 1,

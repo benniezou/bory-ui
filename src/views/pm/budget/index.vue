@@ -141,7 +141,7 @@ function getList() {
     .then((res) => {
       list.value = res.rows || []
       total.value = res.total || 0
-      list.value.forEach((row) => ensureProject(row.projectId))
+      list.value.forEach((row: PmBudget) => ensureProject(row.projectId))
     })
     .catch(() => {})
     .finally(() => {
@@ -423,21 +423,21 @@ function phaseLabel(phase?: PmPhase): string {
 
 function phaseName(id?: string): string {
   if (!id) return '-'
-  const phase = detailPhases.value.find((item) => item.id === id)
+  const phase = detailPhases.value.find((item: PmPhase) => item.id === id)
   return phase ? phaseLabel(phase) : String(id)
 }
 
 function detailItemLabel(id?: string): string {
-  const item = (detail.value.items || []).find((row) => row.id === id)
+  const item = (detail.value.items || []).find((row: PmBudgetItem) => row.id === id)
   return item ? `${item.itemNo}. ${item.itemName}` : '-'
 }
 
 const detailTotalAmount = computed(() =>
-  (detail.value.items || []).reduce((sum, item) => sum + Number(item.budgetAmount || 0), 0),
+  (detail.value.items || []).reduce((sum: number, item: PmBudgetItem) => sum + Number(item.budgetAmount || 0), 0),
 )
 
 const detailAllocationTotal = computed(() =>
-  (detail.value.allocations || []).reduce((sum, item) => sum + Number(item.allocationAmount || 0), 0),
+  (detail.value.allocations || []).reduce((sum: number, item: PmBudgetAllocation) => sum + Number(item.allocationAmount || 0), 0),
 )
 
 function loadDetail(id: string) {
@@ -493,7 +493,7 @@ const allocItemId = ref<string | undefined>(undefined)
 const allocLines = ref<AllocLineRow[]>([])
 
 const selectedAllocItem = computed<PmBudgetItem | undefined>(() =>
-  allocItems.value.find((item) => item.id === allocItemId.value),
+  allocItems.value.find((item: PmBudgetItem) => item.id === allocItemId.value),
 )
 
 const allocTotal = computed(() =>
@@ -547,8 +547,8 @@ function openAllocation(row: PmBudget) {
 /** 切换明细：用服务端快照回填该明细已有的分配切片 */
 function selectAllocItem(id?: string) {
   allocItemId.value = id
-  const existing = allocAllocations.value.filter((row) => row.budgetItemId === id)
-  allocLines.value = existing.map((line) => ({
+  const existing = allocAllocations.value.filter((row: PmBudgetAllocation) => row.budgetItemId === id)
+  allocLines.value = existing.map((line: PmBudgetAllocation) => ({
     key: nextRowKey(),
     dim: line.phaseId ? 'PHASE' : 'MONTH',
     phaseId: line.phaseId,
@@ -703,7 +703,7 @@ function handleFreeze(row: PmBudget) {
       type: 'warning',
     },
   )
-    .then(({ value }) => freezeBudget(row.id!, String(value).trim()))
+    .then(({ value }: { value: string }) => freezeBudget(row.id!, String(value).trim()))
     .then(() => {
       proxy?.$modal.msgSuccess('预算已冻结')
       getList()

@@ -123,7 +123,7 @@ const currencyOptions = ['CNY', 'USD', 'EUR', 'HKD', 'JPY', 'GBP'].map((value) =
 /* ==================== 用户选项（负责人/成员） ==================== */
 
 const userOptions = ref<SysUser[]>([])
-const userSelectOptions = computed(() => userOptions.value.filter((item) => item.userId != null))
+const userSelectOptions = computed(() => userOptions.value.filter((item: SysUser) => item.userId != null))
 
 function loadUsers() {
   listUser({ pageNum: 1, pageSize: 200, status: '0' }).then((res) => {
@@ -133,7 +133,7 @@ function loadUsers() {
 
 function userLabel(userId?: number | string): string {
   if (userId == null || userId === '') return '-'
-  const hit = userOptions.value.find((item) => String(item.userId) === String(userId))
+  const hit = userOptions.value.find((item: SysUser) => String(item.userId) === String(userId))
   return hit?.cnName || hit?.userName || String(userId)
 }
 
@@ -285,7 +285,7 @@ let productSeq = 0
 
 function ensureProductOption() {
   if (!form.productId) return
-  if (productOptions.value.some((item) => item.id === form.productId)) return
+  if (productOptions.value.some((item: MaterialOption) => item.id === form.productId)) return
   productOptions.value.unshift({ id: form.productId, materialCode: form.productCode, materialName: form.productName })
 }
 
@@ -323,7 +323,7 @@ function handleCustomerChange(customer?: Customer) {
 }
 
 function handleProductChange(productId?: string) {
-  const hit = productOptions.value.find((item) => item.id === productId)
+  const hit = productOptions.value.find((item: MaterialOption) => item.id === productId)
   form.productCode = hit?.materialCode
   form.productName = hit?.materialName
 }
@@ -540,7 +540,7 @@ function loadReviews() {
 
 function phaseName(phaseId?: string): string {
   if (!phaseId) return '-'
-  return phases.value.find((item) => item.id === phaseId)?.phaseName || phaseId
+  return phases.value.find((item: PmPhase) => item.id === phaseId)?.phaseName || phaseId
 }
 
 function canEditPhase(row: PmPhase): boolean {

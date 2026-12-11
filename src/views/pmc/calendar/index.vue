@@ -95,7 +95,7 @@ function onCellClick(date: string, ev: MouseEvent) {
   }
   lastPicked.value = date
   if (isSelected(date)) {
-    selected.value = selected.value.filter((d) => d !== date)
+    selected.value = selected.value.filter((d: string) => d !== date)
   } else {
     selected.value = [...selected.value, date].sort()
   }
@@ -248,7 +248,7 @@ const dayRows = ref<DayRowEdit[]>([])
 function openDay(date: string) {
   dayDate.value = date
   const rows = dayMap.value.get(date) || []
-  dayRows.value = rows.map((r) => ({
+  dayRows.value = rows.map((r: PmcWorkCalendar) => ({
     id: r.id,
     shiftCode: r.shiftCode || 'DAY',
     dayType: r.dayType || 'WORK',
@@ -282,9 +282,9 @@ function removeDayRow(index: number) {
 function submitDay() {
   if (!siteId.value) return
   daySaving.value = true
-  const existing = dayRows.value.filter((r) => r.id)
-  const fresh = dayRows.value.filter((r) => !r.id)
-  const reqs: Array<Promise<any>> = existing.map((r) =>
+  const existing = dayRows.value.filter((r: DayRowEdit) => r.id)
+  const fresh = dayRows.value.filter((r: DayRowEdit) => !r.id)
+  const reqs: Array<Promise<any>> = existing.map((r: DayRowEdit) =>
     updateCalendarDay({
       id: r.id,
       siteId: siteId.value,

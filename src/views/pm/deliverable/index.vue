@@ -27,6 +27,7 @@ import {
 } from '@/api/pm/deliverable'
 import { listProject } from '@/api/pm/project'
 import { listUser } from '@/api/system/user'
+import type { SysUser } from '@/types/api/system/user'
 import ProjectSelect from '@/views/pm/shared/ProjectSelect.vue'
 import { useRoute } from 'vue-router'
 
@@ -90,7 +91,7 @@ function projectLabel(projectId?: string): string {
 
 function userName(userId?: string): string {
   if (!userId) return '-'
-  const hit = userOptions.value.find((item) => String(item.userId) === String(userId))
+  const hit = userOptions.value.find((item: SysUser) => String(item.userId) === String(userId))
   return hit ? hit.cnName || hit.userName : userId
 }
 
@@ -114,14 +115,14 @@ function ensurePhases(projectId?: string): Promise<PmPhaseOption[]> {
 function phaseLabel(row: PmDeliverable): string {
   if (!row.phaseId) return '-'
   const options = row.projectId ? phaseCache[row.projectId] : undefined
-  const hit = options?.find((item) => item.id === row.phaseId)
+  const hit = options?.find((item: PmPhaseOption) => item.id === row.phaseId)
   return hit ? [hit.phaseCode, hit.phaseName].filter(Boolean).join(' - ') || hit.phaseName || row.phaseId : row.phaseId
 }
 
 /** 切换项目时清空阶段过滤并加载该项目的阶段 */
 watch(
   () => query.projectId,
-  (projectId, oldProjectId) => {
+  (projectId: string | undefined, oldProjectId: string | undefined) => {
     if (projectId === oldProjectId) return
     query.phaseId = undefined
     queryPhaseOptions.value = []
@@ -144,7 +145,7 @@ function getList() {
       total.value = res.total || 0
       // 阶段名映射：为当前页涉及的少量项目补齐阶段缓存
       const projectIds = Array.from(
-        new Set(list.value.map((item) => item.projectId).filter(Boolean) as string[]),
+        new Set(list.value.map((item: PmDeliverable) => item.projectId).filter(Boolean) as string[]),
       ).slice(0, 10)
       projectIds.forEach((projectId) => {
         ensurePhases(projectId)

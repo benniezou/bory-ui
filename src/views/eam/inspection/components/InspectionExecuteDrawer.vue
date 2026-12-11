@@ -57,7 +57,7 @@ function open() {
   visible.value = true
 }
 
-watch(visible, (value) => {
+watch(visible, (value: boolean) => {
   if (!value) resetState()
 })
 
@@ -177,7 +177,7 @@ function submitForm() {
     proxy?.$modal.msgWarning('请选择点检模板')
     return
   }
-  const template = templates.value.find((item) => item.id === form.templateId)
+  const template = templates.value.find((item: InspectionTemplate) => item.id === form.templateId)
   if (!template) {
     proxy?.$modal.msgWarning('点检模板不存在，请重新选择')
     return
@@ -192,7 +192,7 @@ function submitForm() {
     return
   }
 
-  const details: InspectionRecordDetail[] = execRows.value.map((row) => {
+  const details: InspectionRecordDetail[] = execRows.value.map((row: ExecRow) => {
     const abnormal = rowAbnormal(row)
     return {
       itemId: row.itemId,
@@ -334,7 +334,7 @@ defineExpose({ open })
             <el-radio-group
               :model-value="isOutOfRange(scope.row) ? 'NG' : scope.row.result"
               :disabled="isOutOfRange(scope.row)"
-              @update:model-value="(value) => (scope.row.result = value as 'OK' | 'NG')"
+              @update:model-value="(value: string) => (scope.row.result = value as 'OK' | 'NG')"
             >
               <el-radio value="OK">正常</el-radio>
               <el-radio value="NG">异常</el-radio>

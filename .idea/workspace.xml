@@ -4,16 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1700396c-ad9e-406a-89d6-1a086a60427a" name="更改" comment="修正逻辑性bug">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/asset/category/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/asset/category/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/asset/info/components/AssetFormDrawer.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/asset/info/components/AssetFormDrawer.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/asset/info/components/ItExtensionPanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/asset/info/components/ItExtensionPanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/asset/it/components/ItImportDialog.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/asset/it/components/ItImportDialog.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/number/log/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/number/log/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/number/rule/designer.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/number/rule/designer.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/number/rule/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/number/rule/index.vue" afterDir="false" />
-    </list>
+    <list default="true" id="1700396c-ad9e-406a-89d6-1a086a60427a" name="更改" comment="Merge remote-tracking branch 'origin/main'" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -103,7 +94,7 @@
       <updated>1796863334476</updated>
       <workItem from="1796863335480" duration="10388000" />
       <workItem from="1796903965419" duration="5000" />
-      <workItem from="1796947595864" duration="11224000" />
+      <workItem from="1796947595864" duration="11600000" />
     </task>
     <task id="LOCAL-00001" summary="Merge pull request #1 from benniezou/feature/eam-frontend&#10;&#10;Feature/eam frontend">
       <option name="closed" value="true" />
@@ -233,7 +224,31 @@
       <option name="project" value="LOCAL" />
       <updated>1796976783338</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="修正逻辑性bug">
+      <option name="closed" value="true" />
+      <created>1796977439476</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1796977439476</updated>
+    </task>
+    <task id="LOCAL-00018" summary="修正逻辑性bug">
+      <option name="closed" value="true" />
+      <created>1796977499313</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1796977499313</updated>
+    </task>
+    <task id="LOCAL-00019" summary="Merge remote-tracking branch 'origin/main'">
+      <option name="closed" value="true" />
+      <created>1796977572147</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1796977572147</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -241,10 +256,10 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Merge pull request #1 from benniezou/feature/eam-frontend&#10;&#10;Feature/eam frontend" />
-    <MESSAGE value="Merge remote-tracking branch 'origin/main'" />
-    <MESSAGE value="Merge remote-tracking branch 'main'" />
     <MESSAGE value="修正项目，初始功能完善" />
+    <MESSAGE value="Merge remote-tracking branch 'main'" />
     <MESSAGE value="修正逻辑性bug" />
-    <option name="LAST_COMMIT_MESSAGE" value="修正逻辑性bug" />
+    <MESSAGE value="Merge remote-tracking branch 'origin/main'" />
+    <option name="LAST_COMMIT_MESSAGE" value="Merge remote-tracking branch 'origin/main'" />
   </component>
 </project>

@@ -11,6 +11,7 @@
  * - effectiveAt 为 LocalDateTime 且无 @JsonFormat，下发为 ISO（含 T），表格展示与回填前统一归一化
  */
 import type { PmChange, PmChangeForm, PmChangeQuery } from '@/types/api/pm/change'
+import type { SysUser } from '@/types/api/system/user'
 import { addChange, changeChangeStatus, delChange, getChange, listChange, updateChange } from '@/api/pm/change'
 import { listProject } from '@/api/pm/project'
 import { listUser } from '@/api/system/user'
@@ -65,7 +66,7 @@ function projectLabel(projectId?: string): string {
 
 function userName(userId?: string): string {
   if (!userId) return '-'
-  const hit = userOptions.value.find((item) => String(item.userId) === String(userId))
+  const hit = userOptions.value.find((item: SysUser) => String(item.userId) === String(userId))
   return hit ? hit.cnName || hit.userName : userId
 }
 

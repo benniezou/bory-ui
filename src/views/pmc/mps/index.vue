@@ -8,6 +8,7 @@
  *   仅 DRAFT 行可改计划数量与备注；pegging 列回显本行挂钩的需求单号
  * - 审核前拉取明细行：存在净需求>0 的行时给二次确认，全部行计划量为 0 时提示将被后端拒绝
  */
+import type { AjaxResult } from '@/types/api/common'
 import type { PmcMpsCalcResult, PmcMpsLine, PmcMpsPlan } from '@/types/api/pmc/mps'
 import {
   addMpsPlan,
@@ -179,7 +180,7 @@ function handleCalc(row: PmcMpsPlan) {
       calcId.value = row.id
       return calcMpsPlan(row.id!)
     })
-    .then((res) => {
+    .then((res: AjaxResult<PmcMpsCalcResult>) => {
       calcResult.value = res.data || null
       calcResultVisible.value = true
       proxy?.$modal.msgSuccess('净需求运算完成')

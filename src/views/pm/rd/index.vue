@@ -20,6 +20,7 @@ import {
 } from '@/api/pm/rd'
 import { listProject } from '@/api/pm/project'
 import { listUser } from '@/api/system/user'
+import type { SysUser } from '@/types/api/system/user'
 import ProjectSelect from '@/views/pm/shared/ProjectSelect.vue'
 
 const { proxy } = getCurrentInstance() as any
@@ -70,7 +71,7 @@ function projectLabel(projectId?: string): string {
 
 function userName(userId?: string): string {
   if (!userId) return '-'
-  const hit = userOptions.value.find((item) => String(item.userId) === String(userId))
+  const hit = userOptions.value.find((item: SysUser) => String(item.userId) === String(userId))
   return hit ? hit.cnName || hit.userName : userId
 }
 
@@ -195,7 +196,7 @@ function handleUpdate(row: PmRdProfile) {
 /** 新增模式下探测项目是否已有档案，尽早提示（失败不阻断） */
 watch(
   () => form.projectId,
-  (projectId) => {
+  (projectId: string | undefined) => {
     duplicateProfile.value = false
     if (!formVisible.value || form.id || !projectId) return
     getRdDetail(projectId)

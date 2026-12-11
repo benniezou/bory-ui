@@ -213,7 +213,7 @@ const queryParams = reactive<EquipmentQuery>({
 const categoryTree = ref<AssetCategoryNode[]>([])
 /** 设备只能从 B 设备门类引入：分类树仅保留 B 根节点子树 */
 const bCategoryTree = computed<AssetCategoryNode[]>(() =>
-  categoryTree.value.filter((n) =>
+  categoryTree.value.filter((n: AssetCategoryNode) =>
     n.categoryLevel === 1 ? (n.categoryCode?.startsWith('B') ?? false) : true
   )
 )
@@ -280,7 +280,7 @@ const syncing = ref(false)
 const editForm = reactive<Partial<Equipment>>({})
 
 function handleUpdate(row?: Equipment) {
-  const target = row ?? equipmentList.value.find((r) => r.id === ids.value[0])
+  const target = row ?? equipmentList.value.find((r: Equipment) => r.id === ids.value[0])
   if (!target) return
   Object.keys(editForm).forEach((key) => delete (editForm as any)[key])
   Object.assign(editForm, target)

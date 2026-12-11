@@ -22,6 +22,7 @@ import type {
   PmcChangeLineSave,
   PmcChangeSaveRequest,
 } from '@/types/api/pmc/change'
+import type { AjaxResult } from '@/types/api/common'
 import type { PmcMpsLine, PmcMpsPlan } from '@/types/api/pmc/mps'
 import type { PmcSchedulePlan, PmcScheduleTask } from '@/types/api/pmc/schedule'
 import {
@@ -67,7 +68,7 @@ loadFields(true)
 /** bizType → bizLabel（来源接口返回，绝不硬编码）；接口失败时查询区回退技术码值 */
 const bizLabelMap = computed<Record<string, string>>(() => {
   const map: Record<string, string> = {}
-  fieldGroups.value.forEach((g) => (map[g.bizType] = g.bizLabel))
+  fieldGroups.value.forEach((g: PmcChangeFieldGroup) => (map[g.bizType] = g.bizLabel))
   return map
 })
 function bizLabel(v?: string): string {
@@ -75,7 +76,7 @@ function bizLabel(v?: string): string {
 }
 const sourceTypeOptions = computed(() =>
   fieldGroups.value.length
-    ? fieldGroups.value.map((g) => ({ value: g.bizType, label: g.bizLabel }))
+    ? fieldGroups.value.map((g: PmcChangeFieldGroup) => ({ value: g.bizType, label: g.bizLabel }))
     : [
         { value: 'MPS_LINE', label: 'MPS_LINE' },
         { value: 'SCHEDULE_TASK', label: 'SCHEDULE_TASK' },
@@ -251,7 +252,7 @@ function handleApply(row: PmcChangeOrder) {
       applySubmitting.value = true
       return applyChange(row.id!)
     })
-    .then((res) => {
+    .then((res: AjaxResult<PmcChangeApplyResult>) => {
       applyResult.value = res.data ?? {}
       applyResultVisible.value = true
       getList()
@@ -337,7 +338,7 @@ function onMpsPlanChange(planId: string) {
 }
 
 const selectedMpsLine = computed<PmcMpsLine | undefined>(() =>
-  mpsLines.value.find((l) => l.id === pickedMpsLineId.value),
+  mpsLines.value.find((l: PmcMpsLine) => l.id === pickedMpsLineId.value),
 )
 /** DRAFT/CLOSED 行选了就必被服务端拒绝 → 禁用并给出原因；取消类（CANCEL）额外拒绝已建单行 */
 function mpsLineDisabledReason(line: PmcMpsLine): string {
@@ -385,7 +386,7 @@ function onSchedulePlanChange(planId: string) {
 }
 
 const selectedTask = computed<PmcScheduleTask | undefined>(() =>
-  scheduleTasks.value.find((t) => t.id === pickedTaskId.value),
+  scheduleTasks.value.find((t: PmcScheduleTask) => t.id === pickedTaskId.value),
 )
 function taskDisabledReason(task: PmcScheduleTask): string {
   if (task.taskStatus === 'CANCELLED') return isCancel.value ? '任务已取消，不能重复取消' : '任务已取消，不允许变更'
@@ -411,7 +412,7 @@ function onBizTypeChange(next: string) {
   mpsLines.value = []
   scheduleTasks.value = []
   // 白名单随类型不同，已填行作废
-  form.lines.forEach((row) => {
+  form.lines.forEach((row: ChangeLineRow) => {
     row.fieldName = ''
     row.value = undefined
   })
@@ -462,26 +463,26 @@ const targetSnapshot = computed<{ label: string; value: string }[]>(() => {
 
 // ----- 变更行：字段白名单（按目标状态二次过滤） -----
 const currentGroup = computed<PmcChangeFieldGroup | undefined>(() =>
-  fieldGroups.value.find((g) => g.bizType === form.bizType),
+  fieldGroups.value.find((g: PmcChangeFieldGroup) => g.bizType === form.bizType),
 )
 const availableFields = computed<PmcChangeFieldMeta[]>(() => {
   let fields = currentGroup.value?.fields ?? []
   const line = selectedMpsLine.value
   if (form.bizType === 'MPS_LINE' && line && (line.lineStatus === 'SCHEDULED' || line.lineStatus === 'ORDERED')) {
     // 服务端守卫：已排程/已建单行禁改 planQty（数量调整走排程切片）
-    fields = fields.filter((f) => f.fieldName !== 'planQty')
+    fields = fields.filter((f: PmcChangeFieldMeta) => f.fieldName !== 'planQty')
   }
   if (taskBeyondOrdered.value) {
-    fields = fields.filter((f) => f.fieldName === 'remark')
+    fields = fields.filter((f: PmcChangeFieldMeta) => f.fieldName === 'remark')
   }
   return fields
 })
 function fieldMeta(name: string): PmcChangeFieldMeta | undefined {
-  return availableFields.value.find((f) => f.fieldName === name)
+  return availableFields.value.find((f: PmcChangeFieldMeta) => f.fieldName === name)
 }
 /** 同一字段一行只能出现一次：其它行已选的字段在本行下拉里禁用 */
 function fieldDisabled(fieldName: string, index: number): boolean {
-  return form.lines.some((row, i) => i !== index && row.fieldName === fieldName)
+  return form.lines.some((row: ChangeLineRow, i: number) => i !== index && row.fieldName === fieldName)
 }
 function addLineRow() {
   if (form.lines.length >= availableFields.value.length) {
@@ -645,7 +646,7 @@ function submitForm() {
 /** 编辑回填：明细值按 valueType 转成控件类型；old 值不回传（服务端重新快照） */
 function prefillLines(order: PmcChangeOrder) {
   form.lines = (order.lines ?? []).map((line) => {
-    const meta = fieldGroups.value.find((g) => g.bizType === order.sourceDocType)?.fields.find((f) => f.fieldName === line.fieldName)
+    const meta = fieldGroups.value.find((g: PmcChangeFieldGroup) => g.bizType === order.sourceDocType)?.fields.find((f: PmcChangeFieldMeta) => f.fieldName === line.fieldName)
     let value: any = line.newValue ?? ''
     if (meta && (meta.valueType === 'DECIMAL' || meta.valueType === 'INTEGER')) {
       const num = line.newValue == null ? NaN : Number(line.newValue)

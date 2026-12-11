@@ -9,7 +9,7 @@
  */
 import { useRouter } from 'vue-router'
 import * as echarts from 'echarts'
-import type { DashboardSummary, WorkshopStat } from '@/types/api/eam/dashboard'
+import type { DashboardSummary, TrendPoint, WorkshopStat } from '@/types/api/eam/dashboard'
 import { getDashboardSummary } from '@/api/eam/dashboard'
 
 const router = useRouter()
@@ -79,7 +79,7 @@ function renderChart() {
   chartInstance.setOption({
     tooltip: { trigger: 'axis' },
     grid: { left: 48, right: 24, top: 32, bottom: 28 },
-    xAxis: { type: 'category', data: summary.value.trend.map((point) => point.month) },
+    xAxis: { type: 'category', data: summary.value.trend.map((point: TrendPoint) => point.month) },
     yAxis: { type: 'value', name: '故障(次)', minInterval: 1 },
     series: [
       {
@@ -87,7 +87,7 @@ function renderChart() {
         type: 'bar',
         barWidth: 22,
         itemStyle: { color: '#d97706' },
-        data: summary.value.trend.map((point) => point.faultCount),
+        data: summary.value.trend.map((point: TrendPoint) => point.faultCount),
         label: { show: true, position: 'top', fontSize: 11 },
       },
     ],

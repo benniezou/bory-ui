@@ -9,6 +9,7 @@
  * - 生成工单只会创建 DRAFT 工单，下达锁库由计划员在工单侧决定
  */
 import type { PmcSchedulePlan, PmcScheduleTask, WorkshopLoadRow, MpsPlanOption } from '@/types/api/pmc/schedule'
+import type { AjaxResult } from '@/types/api/common'
 import type { AutoScheduleResult, CreateOrderResult, ManualScheduleLine } from '@/types/api/pmc/schedule'
 import type { MaterialOption } from '@/types/api/material/info'
 import {
@@ -192,7 +193,7 @@ function formatQty(qty?: number | null): string {
 
 /* ---------------- 负荷矩阵 ---------------- */
 const loadView = computed(() => {
-  const dateSet = new Set<string>(loadRows.value.map((r) => String(r.loadDate)))
+  const dateSet = new Set<string>(loadRows.value.map((r: WorkshopLoadRow) => String(r.loadDate)))
   const dates = Array.from(dateSet).sort()
   const truncated = dates.length > MAX_GANTT_DAYS
   const cols: string[] = dates.slice(0, MAX_GANTT_DAYS)
@@ -239,7 +240,7 @@ function getList() {
     .then((res) => {
       planList.value = res.rows || []
       total.value = res.total
-      const still = currentPlan.value && planList.value.find((p) => p.id === currentPlan.value!.id)
+      const still = currentPlan.value && planList.value.find((p: PmcSchedulePlan) => p.id === currentPlan.value!.id)
       if (currentPlan.value && !still) {
         clearCurrent()
       } else if (still) {
@@ -435,8 +436,8 @@ function submitAuto() {
   if (!plan?.id) return
   const isStandalone = !plan.mpsPlanId
   const manualLines = autoForm.manualLines
-    .filter((l) => l.materialId && l.scheduleQty && Number(l.scheduleQty) > 0)
-    .map((l) => ({
+    .filter((l: ManualScheduleLine) => l.materialId && l.scheduleQty && Number(l.scheduleQty) > 0)
+    .map((l: ManualScheduleLine) => ({
       materialId: l.materialId,
       scheduleQty: l.scheduleQty,
       priority: l.priority,
@@ -550,7 +551,7 @@ function refreshLoad() {
 
 /* ---------------- 生成工单 ---------------- */
 function pendingTaskCount(): number {
-  return tasks.value.filter((t) => t.taskStatus === 'PENDING' && !t.productionOrderId).length
+  return tasks.value.filter((t: PmcScheduleTask) => t.taskStatus === 'PENDING' && !t.productionOrderId).length
 }
 
 function handleCreateOrders() {
@@ -562,7 +563,7 @@ function handleCreateOrders() {
       `将为计划「${plan.planNo}」${scoped} 生成生产工单。注意：只创建 DRAFT（草稿）工单，不会自动下达，也不会锁定库存；下达时机请在生产工单页决定。是否继续？`
     )
     .then(() => createScheduleOrders(plan.id!, selectedTaskIds.value.length ? selectedTaskIds.value : undefined))
-    .then((res) => {
+    .then((res: AjaxResult<CreateOrderResult>) => {
       orderResult.value = res.data || null
       orderResultVisible.value = true
       selectedTaskIds.value = []

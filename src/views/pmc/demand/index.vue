@@ -251,7 +251,7 @@ function onMaterialsPicked(items: ErpMaterialItem[]) {
     materialTargetIndex.value = -1
     return
   }
-  const existing = new Set(lineRows.value.map((l) => l.materialId))
+  const existing = new Set(lineRows.value.map((l: DemandLineRow) => l.materialId))
   let appended = 0
   for (const m of items) {
     const id = String(m.id)
@@ -297,7 +297,7 @@ function buildPayload(): PmcDemandSaveParams {
     sourceDocId: form.sourceType === 'PROJECT' ? form.sourceDocId : undefined,
     priority: form.priority,
     remark: form.remark,
-    lines: lineRows.value.map((l) => ({
+    lines: lineRows.value.map((l: DemandLineRow) => ({
       materialId: l.materialId,
       demandQty: l.demandQty,
       requiredDate: l.requiredDate,
@@ -385,7 +385,7 @@ const importDateRange = ref<string[]>([])
 const importPriority = ref<number>()
 const importRemark = ref<string>()
 
-const importNetQtySum = computed(() => importSelection.value.reduce((sum, l) => sum + Number(l.netQty ?? 0), 0))
+const importNetQtySum = computed(() => importSelection.value.reduce((sum: number, l: PmcSalesOrderLine) => sum + Number(l.netQty ?? 0), 0))
 
 function openImport() {
   importVisible.value = true
@@ -423,7 +423,7 @@ function handleImportSelection(selection: PmcSalesOrderLine[]) {
 }
 
 function confirmImport() {
-  const lineIds = importSelection.value.map((l) => l.lineId!).filter(Boolean)
+  const lineIds = importSelection.value.map((l: PmcSalesOrderLine) => l.lineId!).filter(Boolean)
   if (!lineIds.length) {
     proxy?.$modal.msgWarning('请先勾选要导入的销售订单行')
     return
