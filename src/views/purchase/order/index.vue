@@ -79,7 +79,7 @@ function editable(row: PurchaseOrder): boolean {
 }
 
 function closable(row: PurchaseOrder): boolean {
-  return row.poStatus !== '3'
+  return row.auditStatus === '2' && (row.poStatus === '0' || row.poStatus === '1')
 }
 
 function getList(): void {
