@@ -187,7 +187,7 @@ defineExpose({ open })
           </span>
         </div>
         <div class="summary-right">
-          <el-button size="small" @click="toggleUnmask" v-hasPermi="['customer:info:query']">
+          <el-button size="small" @click="toggleUnmask" v-hasPermi="['customer:info:unmask']">
             {{ unmask ? '隐藏敏感明文' : '查看手机号明文' }}
           </el-button>
         </div>

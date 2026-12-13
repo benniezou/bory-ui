@@ -4,14 +4,14 @@ import type { SupplierContact } from '@/types/api/supplier/info'
 
 // ==================== 供应商联系人 ====================
 
-/** 查询指定供应商的联系人列表（不分页） */
-export function listContact(supplierId: string): Promise<TableDataInfo<SupplierContact[]>> {
-  return request({ url: '/supplier/contact/list', method: 'get', params: { supplierId } })
+/** 查询指定供应商的联系人列表（不分页；默认脱敏，明文需 supplier:contact:unmask） */
+export function listContact(supplierId: string, unmask = false): Promise<TableDataInfo<SupplierContact[]>> {
+  return request({ url: '/supplier/contact/list', method: 'get', params: { supplierId, unmask: unmask ? 1 : 0 } })
 }
 
-/** 查询联系人详情 */
-export function getContact(id: string): Promise<AjaxResult<SupplierContact>> {
-  return request({ url: '/supplier/contact/' + id, method: 'get' })
+/** 查询联系人详情（默认脱敏，明文需 supplier:contact:unmask） */
+export function getContact(id: string, unmask = false): Promise<AjaxResult<SupplierContact>> {
+  return request({ url: '/supplier/contact/' + id, method: 'get', params: { unmask: unmask ? 1 : 0 } })
 }
 
 /** 新增联系人（设为主要联系人时自动降级其他联系人） */

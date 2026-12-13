@@ -18,10 +18,13 @@ import {
 
 const props = defineProps<{ supplierId: string }>()
 const emit = defineEmits<{ change: [] }>()
-const { proxy } = getCurrentInstance()
+const { proxy } = getCurrentInstance() as any
 
 const list = ref<SupplierContact[]>([])
 const loading = ref(false)
+/** 是否持有联系方式明文权限：列表默认脱敏；编辑弹窗仅对有权限者取明文，避免掩码回写 */
+const canUnmask = proxy?.$auth?.hasPermi('supplier:contact:unmask') ?? false
+const unmask = ref(false)
 
 const visible = ref(false)
 const title = ref('')
@@ -29,15 +32,15 @@ const submitting = ref(false)
 const form = ref<SupplierContact>({})
 const formRef = ref()
 
-/** 手机号：空值放行，有值则校验格式 */
+/** 手机号：空值与掩码占位放行，有值则校验格式 */
 function mobileValidator(_rule: any, value: string, callback: any) {
-  if (!value || /^1[3-9]\d{9}$/.test(value)) return callback()
+  if (!value || value.includes('***') || /^1[3-9]\d{9}$/.test(value)) return callback()
   callback(new Error('手机号格式不正确'))
 }
 
-/** 邮箱：空值放行，有值则校验格式 */
+/** 邮箱：空值与掩码占位放行，有值则校验格式 */
 function emailValidator(_rule: any, value: string, callback: any) {
-  if (!value || /^[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,}$/.test(value)) return callback()
+  if (!value || value.includes('***') || /^[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,}$/.test(value)) return callback()
   callback(new Error('邮箱格式不正确'))
 }
 
@@ -50,7 +53,7 @@ const rules = {
 function getList() {
   if (!props.supplierId) return
   loading.value = true
-  listContact(props.supplierId)
+  listContact(props.supplierId, unmask.value)
     .then((res) => {
       list.value = res.rows || []
     })
@@ -59,10 +62,16 @@ function getList() {
     })
 }
 
+/** 切换联系方式明文显示：重新拉取列表（后端另校验 supplier:contact:unmask 并落审计） */
+function toggleUnmask() {
+  unmask.value = !unmask.value
+  getList()
+}
+
 /** 打开新增/修改弹窗 */
 function openDialog(row?: SupplierContact) {
   if (row?.id) {
-    getContact(row.id).then((res) => {
+    getContact(row.id, canUnmask).then((res) => {
       form.value = res.data || {}
       title.value = '修改联系人'
       visible.value = true
@@ -115,6 +124,11 @@ getList()
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Plus" @click="openDialog()" v-hasPermi="['supplier:contact:add']">新增联系人</el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="info" plain icon="View" @click="toggleUnmask" v-hasPermi="['supplier:contact:unmask']">
+          {{ unmask ? '隐藏联系方式' : '查看联系方式明文' }}
+        </el-button>
       </el-col>
       <el-col :span="12" class="tab-tip">每个供应商最多一个启用的主要联系人，设为主要后其他联系人自动降级。</el-col>
     </el-row>
@@ -180,12 +194,12 @@ getList()
           </el-col>
           <el-col :span="12">
             <el-form-item label="手机号码" prop="mobile">
-              <el-input v-model="form.mobile" placeholder="请输入手机号码" maxlength="30" />
+              <el-input v-model="form.mobile" placeholder="请输入手机号码" maxlength="30" :disabled="!canUnmask" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="电子邮箱" prop="email">
-              <el-input v-model="form.email" placeholder="请输入电子邮箱" maxlength="120" />
+              <el-input v-model="form.email" placeholder="请输入电子邮箱" maxlength="120" :disabled="!canUnmask" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
