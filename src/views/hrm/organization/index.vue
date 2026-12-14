@@ -3,9 +3,11 @@
  * HRM 组织架构
  *
  * - 左侧组织树（treeOrg）+ 右侧节点详情；公司根组织仅允许在空树时创建（POST /root）
- * - 所有结构写操作（新增/修改/移动/启停）回传 structureVersion 乐观锁；版本冲突（后端 500
- *   文案含「版本冲突」）提示并自动刷新树 + 版本
+ * - 所有结构写操作（新增/修改/移动/启停/删除）回传/前置校验 structureVersion 乐观锁：
+ *   版本初始为 null，写前未就绪则就地重取，仍取不到则中止提交（禁止以 0 兜底）；
+ *   版本冲突（后端 500 文案含「版本冲突」）提示并刷新树 + 版本
  * - 移动目标父节点选择器排除自身子树；orgCode 由服务端生成，只读展示
+ * - 组织类型 orgType 仅在新建时可选，编辑态只读（后端 update 冻结该字段）
  * - 停用（INACTIVE）与删除（逻辑删除）是两件事，按钮按行状态显示
  */
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -40,7 +42,8 @@ const orgTree = ref<HrmOrg[]>([])
 const loading = ref(false)
 const treeVisible = ref(true)
 const filterText = ref('')
-const structureVersion = ref(0)
+/** 结构版本（乐观锁）：初始与获取失败时均为 null，写操作禁止以 0 兜底提交 */
+const structureVersion = ref<number | null>(null)
 const selected = ref<HrmOrg | null>(null)
 const orgTreeRef = ref()
 
@@ -97,10 +100,37 @@ function loadTree() {
     })
 }
 
+/** 拉取结构版本；失败或无数据时置 null（区别于合法的版本号 0） */
 function loadVersion() {
-  return getOrgVersion().then((res) => {
-    structureVersion.value = Number(res.data ?? 0)
-  })
+  return getOrgVersion()
+    .then((res) => {
+      const version = res.data == null ? NaN : Number(res.data)
+      if (!Number.isFinite(version)) {
+        structureVersion.value = null
+        throw new Error('组织结构版本为空')
+      }
+      structureVersion.value = version
+    })
+    .catch((err) => {
+      structureVersion.value = null
+      throw err
+    })
+}
+
+/**
+ * 写操作前置校验：版本未就绪时就地重取，仍取不到（无权限/失败）则提示并中止提交。
+ * 返回可用版本号；返回 null 表示调用方必须放弃本次提交。
+ */
+async function ensureStructureVersion(): Promise<number | null> {
+  if (structureVersion.value === null) {
+    // 失败提示由请求拦截器统一弹出，这里只负责把值置 null 并在下方中止提交
+    await loadVersion().catch(() => {})
+  }
+  if (structureVersion.value === null) {
+    ElMessage.error('无法获取组织架构版本，请刷新页面后重试')
+    return null
+  }
+  return structureVersion.value
 }
 
 function refreshAll() {
@@ -123,7 +153,7 @@ function handleNodeClick(data: HrmOrg) {
   selected.value = data
 }
 
-/** 版本冲突统一处理：提示并刷新树 + 版本 */
+/** 版本冲突统一恢复链路：提示一次并刷新树 + 版本一次（后端文案含「版本冲突」时触发） */
 function handleVersionConflict(err: any) {
   const msg = String(err?.message || err || '')
   if (msg.includes('版本冲突')) {
@@ -235,32 +265,34 @@ function openEdit() {
 }
 
 function submitForm() {
-  orgFormRef.value?.validate((valid: boolean) => {
+  orgFormRef.value?.validate(async (valid: boolean) => {
     if (!valid) return
-    const payload: HrmOrgSaveDTO = {
-      id: form.id,
-      parentId: form.parentId,
-      orgName: form.orgName.trim(),
-      orgType: form.orgType,
-      managerEmployeeId: form.managerEmployeeId || null,
-      sortOrder: form.sortOrder,
-      effectiveStart: form.effectiveStart,
-      effectiveEnd: form.effectiveEnd || null,
-      remark: form.remark || null,
-      structureVersion: structureVersion.value
-    }
     submitting.value = true
-    const action = dialogMode.value === 'create' ? addOrg(payload) : updateOrg(payload)
-    action
-      .then(() => {
-        proxy.$modal.msgSuccess(dialogMode.value === 'create' ? '组织已创建' : '组织已更新')
-        dialogVisible.value = false
-        return refreshAll()
-      })
-      .catch(handleVersionConflict)
-      .finally(() => {
-        submitting.value = false
-      })
+    try {
+      const version = await ensureStructureVersion()
+      if (version === null) return
+      const payload: HrmOrgSaveDTO = {
+        id: form.id,
+        parentId: form.parentId,
+        orgName: form.orgName.trim(),
+        // orgType 编辑态不可变：下拉已禁用（表单模型不会被用户改动），后端 update 也冻结该字段沿用库中原值
+        orgType: form.orgType,
+        managerEmployeeId: form.managerEmployeeId || null,
+        sortOrder: form.sortOrder,
+        effectiveStart: form.effectiveStart,
+        effectiveEnd: form.effectiveEnd || null,
+        remark: form.remark || null,
+        structureVersion: version
+      }
+      await (dialogMode.value === 'create' ? addOrg(payload) : updateOrg(payload))
+      proxy.$modal.msgSuccess(dialogMode.value === 'create' ? '组织已创建' : '组织已更新')
+      dialogVisible.value = false
+      await refreshAll()
+    } catch (err) {
+      handleVersionConflict(err)
+    } finally {
+      submitting.value = false
+    }
   })
 }
 
@@ -315,7 +347,7 @@ function openMove() {
   moveVisible.value = true
 }
 
-function submitMove() {
+async function submitMove() {
   const org = selected.value
   if (!org) return
   if (!moveTargetId.value) {
@@ -326,17 +358,19 @@ function submitMove() {
     proxy.$modal.msgWarning('目标上级与当前上级相同')
     return
   }
+  const version = await ensureStructureVersion()
+  if (version === null) return
   moving.value = true
-  moveOrg({ orgId: org.id, newParentId: moveTargetId.value, structureVersion: structureVersion.value })
-    .then(() => {
-      proxy.$modal.msgSuccess('组织已移动')
-      moveVisible.value = false
-      return refreshAll()
-    })
-    .catch(handleVersionConflict)
-    .finally(() => {
-      moving.value = false
-    })
+  try {
+    await moveOrg({ orgId: org.id, newParentId: moveTargetId.value, structureVersion: version })
+    proxy.$modal.msgSuccess('组织已移动')
+    moveVisible.value = false
+    await refreshAll()
+  } catch (err) {
+    handleVersionConflict(err)
+  } finally {
+    moving.value = false
+  }
 }
 
 /* ==================== 启停 / 删除 ==================== */
@@ -344,51 +378,61 @@ function submitMove() {
 const statusChanging = ref(false)
 const deleting = ref(false)
 
-function handleToggleStatus() {
+async function handleToggleStatus() {
   const org = selected.value
   if (!org) return
   const target = org.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE'
   const actionText = target === 'ACTIVE' ? '启用' : '停用'
-  ElMessageBox.confirm(`确认${actionText}组织「${org.orgName}」？`, `${actionText}组织`, {
-    type: 'warning',
-    confirmButtonText: '确定',
-    cancelButtonText: '取消'
-  })
-    .then(() => {
-      statusChanging.value = true
-      return changeOrgStatus({ orgId: org.id, status: target, structureVersion: structureVersion.value })
+  try {
+    await ElMessageBox.confirm(`确认${actionText}组织「${org.orgName}」？`, `${actionText}组织`, {
+      type: 'warning',
+      confirmButtonText: '确定',
+      cancelButtonText: '取消'
     })
-    .then(() => {
-      proxy.$modal.msgSuccess(`组织已${actionText}`)
-      return refreshAll()
-    })
-    .catch(handleVersionConflict)
-    .finally(() => {
-      statusChanging.value = false
-    })
+  } catch {
+    return
+  }
+  const version = await ensureStructureVersion()
+  if (version === null) return
+  statusChanging.value = true
+  try {
+    await changeOrgStatus({ orgId: org.id, status: target, structureVersion: version })
+    proxy.$modal.msgSuccess(`组织已${actionText}`)
+    await refreshAll()
+  } catch (err) {
+    handleVersionConflict(err)
+  } finally {
+    statusChanging.value = false
+  }
 }
 
-function handleDelete() {
+async function handleDelete() {
   const org = selected.value
   if (!org) return
-  ElMessageBox.confirm(`确认删除组织「${org.orgName}」？删除后不可恢复。`, '删除组织', {
-    type: 'warning',
-    confirmButtonText: '确定',
-    cancelButtonText: '取消'
-  })
-    .then(() => {
-      deleting.value = true
-      return delOrg(org.id)
+  try {
+    await ElMessageBox.confirm(`确认删除组织「${org.orgName}」？删除后不可恢复。`, '删除组织', {
+      type: 'warning',
+      confirmButtonText: '确定',
+      cancelButtonText: '取消'
     })
-    .then(() => {
-      proxy.$modal.msgSuccess('组织已删除')
-      selected.value = null
-      return refreshAll()
-    })
-    .catch(handleVersionConflict)
-    .finally(() => {
-      deleting.value = false
-    })
+  } catch {
+    return
+  }
+  // 删除接口本身不回传 structureVersion，但仍要求版本已就绪后再执行：
+  // 避免在版本无法获取（无权限/失败）的会话里产生新的结构变更，保证删除后的统一刷新链路可用
+  const versionReady = await ensureStructureVersion()
+  if (versionReady === null) return
+  deleting.value = true
+  try {
+    await delOrg(org.id)
+    proxy.$modal.msgSuccess('组织已删除')
+    selected.value = null
+    await refreshAll()
+  } catch (err) {
+    handleVersionConflict(err)
+  } finally {
+    deleting.value = false
+  }
 }
 
 /* ==================== 详情展示 ==================== */
@@ -423,7 +467,7 @@ onMounted(() => {
             <div class="hrm-panel-head">
               <span class="hrm-panel-title">组织结构</span>
               <div class="hrm-panel-actions">
-                <span class="hrm-version">结构版本 v{{ structureVersion }}</span>
+                <span class="hrm-version">{{ structureVersion === null ? '结构版本未知' : `结构版本 v${structureVersion}` }}</span>
                 <el-button
                   v-if="orgTree.length === 0"
                   type="primary"
@@ -576,7 +620,13 @@ onMounted(() => {
           </el-col>
           <el-col :span="12">
             <el-form-item label="组织类型" prop="orgType">
-              <el-select v-model="form.orgType" placeholder="请选择组织类型" style="width: 100%">
+              <!-- 仅新建时可选；后端 update 冻结组织类型（OrganizationServiceImpl.update 沿用库中原值） -->
+              <el-select
+                v-model="form.orgType"
+                placeholder="请选择组织类型"
+                style="width: 100%"
+                :disabled="dialogMode === 'edit'"
+              >
                 <el-option v-for="t in ORG_TYPES" :key="t.value" :label="t.label" :value="t.value" />
               </el-select>
             </el-form-item>
