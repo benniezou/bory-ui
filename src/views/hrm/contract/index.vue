@@ -98,6 +98,14 @@ const rules: FormRules = {
 
 const dialogTitle = computed(() => (dialogMode.value === 'create' ? '新增劳动合同' : '编辑劳动合同'))
 
+/**
+ * 结束日期提示：编辑态后端 update 为稀疏补丁（null endDate 被忽略），
+ * 实际无法清空结束日期，避免「留空=长期」误导。
+ */
+const endDatePlaceholder = computed(() =>
+  dialogMode.value === 'create' ? '留空表示长期有效' : '不填=不修改；清空结束日期 V1 不支持'
+)
+
 function resetForm() {
   form.id = undefined
   form.employeeId = null
@@ -313,7 +321,7 @@ onMounted(getList)
           </el-col>
           <el-col :span="12">
             <el-form-item label="结束日期">
-              <el-date-picker v-model="form.endDate" type="date" placeholder="留空表示长期" value-format="YYYY-MM-DD" style="width: 100%" />
+              <el-date-picker v-model="form.endDate" type="date" :placeholder="endDatePlaceholder" value-format="YYYY-MM-DD" style="width: 100%" />
             </el-form-item>
           </el-col>
           <el-col :span="12">

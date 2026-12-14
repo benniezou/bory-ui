@@ -96,6 +96,14 @@ const rules: FormRules = {
 
 const dialogTitle = computed(() => (dialogMode.value === 'create' ? '新增班组派工' : '修改班组派工'))
 
+/**
+ * 结束日期提示：编辑态后端 update 为稀疏补丁（null endDate 被忽略），
+ * 实际无法清空结束日期，避免「留空=长期」误导。
+ */
+const endDatePlaceholder = computed(() =>
+  dialogMode.value === 'create' ? '留空表示长期有效' : '不填=不修改；清空结束日期 V1 不支持'
+)
+
 // 新增时切换员工后需清空用工关系（编辑时员工冻结，不触发清空）
 watch(
   () => form.employeeId,
@@ -298,7 +306,7 @@ onMounted(getList)
           </el-col>
           <el-col :span="12">
             <el-form-item label="结束日期">
-              <el-date-picker v-model="form.endDate" type="date" value-format="YYYY-MM-DD" placeholder="留空表示长期" style="width: 100%" />
+              <el-date-picker v-model="form.endDate" type="date" :placeholder="endDatePlaceholder" value-format="YYYY-MM-DD" style="width: 100%" />
             </el-form-item>
           </el-col>
           <el-col :span="12">

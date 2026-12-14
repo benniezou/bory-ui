@@ -11,6 +11,7 @@
 import type { FormInstance, FormRules } from 'element-plus'
 import type { HrmExtension, HrmExtensionSaveDTO } from '@/types/api/hrm'
 import { getEmployeeExtension, saveEmployeeExtension } from '@/api/hrm/employeeExtension'
+import { maskBankAccount } from '../utils'
 import EmployeeSelect from '../components/EmployeeSelect.vue'
 
 const { proxy } = getCurrentInstance() as any
@@ -170,7 +171,7 @@ function submitForm() {
         <el-descriptions-item label="紧急联系人">{{ record.emergencyContact || '-' }}</el-descriptions-item>
         <el-descriptions-item label="紧急联系电话">{{ record.emergencyPhone || '-' }}</el-descriptions-item>
         <el-descriptions-item label="开户银行">{{ record.bankName || '-' }}</el-descriptions-item>
-        <el-descriptions-item label="银行账号">{{ record.bankAccountEncrypted || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="银行账号">{{ maskBankAccount(record.bankAccountEncrypted) }}</el-descriptions-item>
         <el-descriptions-item label="备注" :span="2">{{ record.remark || '-' }}</el-descriptions-item>
       </el-descriptions>
       <el-empty v-else description="请选择员工后查询扩展信息" />

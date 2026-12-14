@@ -31,6 +31,7 @@ import { addContract, listContract } from '@/api/hrm/contract'
 import { addSkill, listSkill } from '@/api/hrm/skill'
 import { addAttachment, listAttachment } from '@/api/hrm/attachment'
 import { addTeamAssignment, listTeamAssignment } from '@/api/hrm/teamAssignment'
+import { maskBankAccount } from '../utils'
 import EmploymentSelect from '../components/EmploymentSelect.vue'
 
 const { proxy } = getCurrentInstance() as any
@@ -605,7 +606,7 @@ onMounted(() => {
               <el-descriptions-item label="紧急联系人">{{ extensionRecord.emergencyContact || '-' }}</el-descriptions-item>
               <el-descriptions-item label="紧急联系电话">{{ extensionRecord.emergencyPhone || '-' }}</el-descriptions-item>
               <el-descriptions-item label="开户银行">{{ extensionRecord.bankName || '-' }}</el-descriptions-item>
-              <el-descriptions-item label="银行账号">{{ extensionRecord.bankAccountEncrypted || '-' }}</el-descriptions-item>
+              <el-descriptions-item label="银行账号">{{ maskBankAccount(extensionRecord.bankAccountEncrypted) }}</el-descriptions-item>
               <el-descriptions-item label="备注" :span="2">{{ extensionRecord.remark || '-' }}</el-descriptions-item>
             </el-descriptions>
             <el-empty v-else description="尚未登记扩展信息" :image-size="60" />
@@ -818,7 +819,7 @@ onMounted(() => {
         <el-row>
           <el-col :span="12">
             <el-form-item label="用工关系" prop="employmentId">
-              <EmploymentSelect v-model="contractForm.employmentId" :employee-id="employeeId" employment-status="" />
+              <EmploymentSelect v-model="contractForm.employmentId" :employee-id="employeeId" active-only />
             </el-form-item>
           </el-col>
           <el-col :span="12">
