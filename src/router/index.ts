@@ -203,6 +203,21 @@ export const dynamicRoutes = [
         meta: { title: '会计凭证编辑', activeMenu: '/fms/voucher', noCache: true }
       }
     ]
+  },
+  {
+    // 员工聚合详情（后端菜单仅下发列表页，详情页在此注册隐藏路由供列表跳转）
+    path: '/hrm/employee-detail',
+    component: Layout,
+    hidden: true,
+    permissions: ['hrm:employee:list'],
+    children: [
+      {
+        path: '',
+        component: () => import('@/views/hrm/employee/detail.vue'),
+        name: 'HrmEmployeeDetail',
+        meta: { title: '员工详情', activeMenu: '/hrm/employee', noCache: true }
+      }
+    ]
   }
 ]
 
