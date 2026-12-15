@@ -151,7 +151,7 @@ const bgLoaded = ref(false)
 
 const loginForm = ref<LoginForm>({
   username: "admin",
-  password: "admin123",
+  password: "5fe2394296670282e75a",
   rememberMe: false,
   code: "",
   uuid: ""

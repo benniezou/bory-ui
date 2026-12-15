@@ -30,12 +30,6 @@ export interface SysDept extends BaseEntity {
   deptCode?: string;
   /** 显示顺序 */
   orderNum?: number;
-  /** 负责人 */
-  leader?: string;
-  /** 联系电话 */
-  phone?: string;
-  /** 邮箱 */
-  email?: string;
   /** 状态（0正常 1停用） */
   status?: '0' | '1';
   /** 子部门 */

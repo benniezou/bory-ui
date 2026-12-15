@@ -15,11 +15,25 @@ export interface HrmOrg {
   companyId?: string
   /** 父组织ID；null = 公司根组织 */
   parentId: string | null
-  /** 组织编码（orgType + "-" + id，服务端生成，创建后不可变更） */
+  /** 组织编码（创建时可输入；未输入由服务端生成 orgType + "-" + id，创建后不可变更） */
   orgCode: string
   orgName: string
-  /** COMPANY/FACTORY/DEPT/TEAM/WORKSHOP */
+  /** COMPANY/FACTORY/DIVISION/DEPARTMENT/WORKSHOP/TEAM/PRODUCTION_LINE/OTHER */
   orgType: string
+  /** 组织简称 */
+  shortName?: string | null
+  /** 组织别名 */
+  alias?: string | null
+  /** 旧 CodeInfo 分类值 */
+  orgCategory?: string | null
+  /** 是否在组织图展示：1是 0否 */
+  showInOrg?: number
+  /** 是否核算组织：1是 0否 */
+  isAccountingOrg?: number
+  /** 组织负责人用户ID */
+  ownerUserId?: string | null
+  /** 展示层级 */
+  displayLevel?: string | null
   /** 负责人员工ID */
   managerEmployeeId: string | null
   sortOrder: number
@@ -49,8 +63,24 @@ export interface HrmOrgSaveDTO {
   id?: string
   /** 父组织ID（新增时必填） */
   parentId?: string | null
+  /** 组织编码（D2：创建时可选，非空须满足 [A-Za-z0-9_-]{1,64} 且公司内唯一；创建后不可变更） */
+  orgCode?: string
   orgName: string
   orgType: string
+  /** 组织简称 */
+  shortName?: string | null
+  /** 组织别名 */
+  alias?: string | null
+  /** 旧 CodeInfo 分类值 */
+  orgCategory?: string | null
+  /** 是否在组织图展示：1是 0否 */
+  showInOrg?: number
+  /** 是否核算组织：1是 0否 */
+  isAccountingOrg?: number
+  /** 组织负责人用户ID */
+  ownerUserId?: string | null
+  /** 展示层级 */
+  displayLevel?: string | null
   managerEmployeeId?: string | null
   sortOrder?: number
   /** 生效日期（含），DB NOT NULL */

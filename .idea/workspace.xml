@@ -4,8 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1700396c-ad9e-406a-89d6-1a086a60427a" name="更改" comment="Merge remote-tracking branch 'origin/main'">
+    <list default="true" id="1700396c-ad9e-406a-89d6-1a086a60427a" name="更改" comment="feat(hrm-ui): 人事域 13 个视图页面与聚合详情">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/types/api/hrm.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/hrm.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/types/api/system/dept.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/system/dept.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/hrm/organization/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/organization/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/login.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/login.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/system/dept/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/dept/index.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,7 +58,7 @@
     "nodejs_package_manager_path": "npm",
     "npm.dev.executor": "Run",
     "settings.editor.selected.configurable": "http.proxy",
-    "ts.external.directory.path": "/Users/bennie.zou/Desktop/bory/bory-ui/node_modules/typescript/lib"
+    "ts.external.directory.path": "/Applications/WebStorm.app/Contents/plugins/javascript-plugin/jsLanguageServicesImpl/external"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -96,7 +101,8 @@
       <updated>1796863334476</updated>
       <workItem from="1796863335480" duration="10388000" />
       <workItem from="1796903965419" duration="5000" />
-      <workItem from="1796947595864" duration="19366000" />
+      <workItem from="1796947595864" duration="26448000" />
+      <workItem from="1797071608074" duration="27605000" />
     </task>
     <task id="LOCAL-00001" summary="Merge pull request #1 from benniezou/feature/eam-frontend&#10;&#10;Feature/eam frontend">
       <option name="closed" value="true" />
@@ -282,11 +288,54 @@
       <option name="project" value="LOCAL" />
       <updated>1796984252439</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="Merge remote-tracking branch 'origin/main'">
+      <option name="closed" value="true" />
+      <created>1797000345090</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1797000345090</updated>
+    </task>
+    <task id="LOCAL-00025" summary="Merge remote-tracking branch 'origin/main'">
+      <option name="closed" value="true" />
+      <created>1797087365280</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1797087365281</updated>
+    </task>
+    <task id="LOCAL-00026" summary="Merge remote-tracking branch 'origin/main'">
+      <option name="closed" value="true" />
+      <created>1797092524559</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1797092524559</updated>
+    </task>
+    <task id="LOCAL-00027" summary="feat(hrm-ui): 人事域 13 个视图页面与聚合详情">
+      <option name="closed" value="true" />
+      <created>1797256230624</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1797256230624</updated>
+    </task>
+    <option name="localTasksCounter" value="28" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Merge pull request #1 from benniezou/feature/eam-frontend&#10;&#10;Feature/eam frontend" />
@@ -294,6 +343,7 @@
     <MESSAGE value="Merge remote-tracking branch 'main'" />
     <MESSAGE value="修正逻辑性bug" />
     <MESSAGE value="Merge remote-tracking branch 'origin/main'" />
-    <option name="LAST_COMMIT_MESSAGE" value="Merge remote-tracking branch 'origin/main'" />
+    <MESSAGE value="feat(hrm-ui): 人事域 13 个视图页面与聚合详情" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(hrm-ui): 人事域 13 个视图页面与聚合详情" />
   </component>
 </project>

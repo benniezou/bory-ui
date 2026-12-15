@@ -6,7 +6,7 @@
  * - 所有结构写操作（新增/修改/移动/启停/删除）回传/前置校验 structureVersion 乐观锁：
  *   版本初始为 null，写前未就绪则就地重取，仍取不到则中止提交（禁止以 0 兜底）；
  *   版本冲突（后端 500 文案含「版本冲突」）提示并刷新树 + 版本
- * - 移动目标父节点选择器排除自身子树；orgCode 由服务端生成，只读展示
+ * - 移动目标父节点选择器排除自身子树；orgCode 创建时可选（留空由服务端生成），创建后不可变更
  * - 组织类型 orgType 仅在新建时可选，编辑态只读（后端 update 冻结该字段）
  * - 停用（INACTIVE）与删除（逻辑删除）是两件事，按钮按行状态显示
  */
@@ -31,9 +31,12 @@ const { proxy } = getCurrentInstance() as any
 const ORG_TYPES = [
   { value: 'COMPANY', label: '公司' },
   { value: 'FACTORY', label: '工厂' },
-  { value: 'DEPT', label: '部门' },
+  { value: 'DIVISION', label: '事业部' },
+  { value: 'DEPARTMENT', label: '部门' },
+  { value: 'WORKSHOP', label: '车间' },
   { value: 'TEAM', label: '班组' },
-  { value: 'WORKSHOP', label: '车间' }
+  { value: 'PRODUCTION_LINE', label: '产线' },
+  { value: 'OTHER', label: '其他' }
 ]
 
 const treeProps = { label: 'orgName', children: 'children' }
@@ -192,7 +195,14 @@ const form = reactive({
   parentId: null as string | null,
   orgCode: '',
   orgName: '',
-  orgType: 'DEPT',
+  orgType: 'DEPARTMENT',
+  shortName: '',
+  alias: '',
+  orgCategory: '',
+  showInOrg: 1,
+  isAccountingOrg: 0,
+  ownerUserId: '',
+  displayLevel: '',
   managerEmployeeId: null as string | null,
   sortOrder: 0,
   effectiveStart: today(),
@@ -201,11 +211,23 @@ const form = reactive({
 })
 
 const rules: FormRules = {
+  orgCode: [
+    { max: 64, message: '组织编码长度不能超过64个字符', trigger: 'blur' },
+    {
+      pattern: /^[A-Za-z0-9_-]*$/,
+      message: '组织编码只能包含字母、数字、下划线和中划线',
+      trigger: 'blur'
+    }
+  ],
   orgName: [
     { required: true, message: '组织名称不能为空', trigger: 'blur' },
     { max: 64, message: '组织名称长度不能超过64个字符', trigger: 'blur' }
   ],
   orgType: [{ required: true, message: '组织类型不能为空', trigger: 'change' }],
+  shortName: [{ max: 64, message: '组织简称长度不能超过64个字符', trigger: 'blur' }],
+  alias: [{ max: 128, message: '组织别名长度不能超过128个字符', trigger: 'blur' }],
+  orgCategory: [{ max: 64, message: '组织分类长度不能超过64个字符', trigger: 'blur' }],
+  displayLevel: [{ max: 64, message: '展示层级长度不能超过64个字符', trigger: 'blur' }],
   effectiveStart: [{ required: true, message: '生效日期不能为空', trigger: 'change' }]
 }
 
@@ -223,7 +245,14 @@ function resetForm() {
   form.parentId = null
   form.orgCode = ''
   form.orgName = ''
-  form.orgType = 'DEPT'
+  form.orgType = 'DEPARTMENT'
+  form.shortName = ''
+  form.alias = ''
+  form.orgCategory = ''
+  form.showInOrg = 1
+  form.isAccountingOrg = 0
+  form.ownerUserId = ''
+  form.displayLevel = ''
   form.managerEmployeeId = null
   form.sortOrder = 0
   form.effectiveStart = today()
@@ -253,6 +282,13 @@ function openEdit() {
   form.orgCode = org.orgCode
   form.orgName = org.orgName
   form.orgType = org.orgType
+  form.shortName = org.shortName || ''
+  form.alias = org.alias || ''
+  form.orgCategory = org.orgCategory || ''
+  form.showInOrg = org.showInOrg ?? 1
+  form.isAccountingOrg = org.isAccountingOrg ?? 0
+  form.ownerUserId = org.ownerUserId || ''
+  form.displayLevel = org.displayLevel || ''
   form.managerEmployeeId = org.managerEmployeeId
   form.sortOrder = org.sortOrder ?? 0
   form.effectiveStart = org.effectiveStart || today()
@@ -274,9 +310,18 @@ function submitForm() {
       const payload: HrmOrgSaveDTO = {
         id: form.id,
         parentId: form.parentId,
+        // orgCode 仅新建时可填；留空由服务端生成 orgType + "-" + id，创建后不可变更
+        orgCode: dialogMode.value === 'create' ? form.orgCode.trim() || undefined : undefined,
         orgName: form.orgName.trim(),
         // orgType 编辑态不可变：下拉已禁用（表单模型不会被用户改动），后端 update 也冻结该字段沿用库中原值
         orgType: form.orgType,
+        shortName: form.shortName.trim() || null,
+        alias: form.alias.trim() || null,
+        orgCategory: form.orgCategory.trim() || null,
+        showInOrg: form.showInOrg,
+        isAccountingOrg: form.isAccountingOrg,
+        ownerUserId: form.ownerUserId.trim() || null,
+        displayLevel: form.displayLevel.trim() || null,
         managerEmployeeId: form.managerEmployeeId || null,
         sortOrder: form.sortOrder,
         effectiveStart: form.effectiveStart,
@@ -581,8 +626,15 @@ onMounted(() => {
                   {{ selected.status === 'ACTIVE' ? '启用' : '停用' }}
                 </el-tag>
               </el-descriptions-item>
+              <el-descriptions-item label="组织简称">{{ selected.shortName || '-' }}</el-descriptions-item>
+              <el-descriptions-item label="组织别名">{{ selected.alias || '-' }}</el-descriptions-item>
+              <el-descriptions-item label="组织分类">{{ selected.orgCategory || '-' }}</el-descriptions-item>
+              <el-descriptions-item label="展示层级">{{ selected.displayLevel || '-' }}</el-descriptions-item>
+              <el-descriptions-item label="组织图展示">{{ selected.showInOrg === 0 ? '否' : '是' }}</el-descriptions-item>
+              <el-descriptions-item label="核算组织">{{ selected.isAccountingOrg === 1 ? '是' : '否' }}</el-descriptions-item>
+              <el-descriptions-item label="组织负责人">{{ selected.ownerUserId || '未设置' }}</el-descriptions-item>
               <el-descriptions-item label="上级组织">{{ parentOrgLabel }}</el-descriptions-item>
-              <el-descriptions-item label="负责人">{{ managerLabel }}</el-descriptions-item>
+              <el-descriptions-item label="负责人员工">{{ managerLabel }}</el-descriptions-item>
               <el-descriptions-item label="同级排序">{{ selected.sortOrder }}</el-descriptions-item>
               <el-descriptions-item label="生效期间">
                 {{ selected.effectiveStart }} ~ {{ selected.effectiveEnd || '长期' }}
@@ -609,8 +661,13 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="组织编码">
-              <el-input :model-value="form.orgCode" placeholder="保存后由系统生成" disabled />
+            <el-form-item label="组织编码" prop="orgCode">
+              <el-input
+                v-model="form.orgCode"
+                :placeholder="dialogMode === 'create' ? '留空由系统生成' : '创建后不可变更'"
+                :disabled="dialogMode === 'edit'"
+                maxlength="64"
+              />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -632,7 +689,42 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="负责人">
+            <el-form-item label="组织简称" prop="shortName">
+              <el-input v-model="form.shortName" placeholder="请输入组织简称" maxlength="64" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="组织别名" prop="alias">
+              <el-input v-model="form.alias" placeholder="请输入组织别名" maxlength="128" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="组织分类" prop="orgCategory">
+              <el-input v-model="form.orgCategory" placeholder="旧 CodeInfo 分类值" maxlength="64" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="展示层级" prop="displayLevel">
+              <el-input v-model="form.displayLevel" placeholder="请输入展示层级" maxlength="64" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="组织图展示">
+              <el-switch v-model="form.showInOrg" :active-value="1" :inactive-value="0" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="核算组织">
+              <el-switch v-model="form.isAccountingOrg" :active-value="1" :inactive-value="0" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="组织负责人">
+              <el-input v-model="form.ownerUserId" placeholder="负责人用户ID（可空）" maxlength="32" clearable />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="负责人员工">
               <el-select
                 v-model="form.managerEmployeeId"
                 placeholder="输入姓名搜索员工"
