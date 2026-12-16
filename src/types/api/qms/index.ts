@@ -24,7 +24,6 @@ export interface QmsInspectionTask {
   batchNo?: string
   lotQty?: number
   inspectionPlanId?: string
-  patrolScheduleId?: string
   /** 字典 qms_priority */
   priority?: string
   /** 字典 qms_task_status */
@@ -459,51 +458,6 @@ export interface QmsInspectionPlanScope {
   createdAt?: string
 }
 
-/** 巡检规则（表 md_equipment_patrol_rule） */
-export interface QmsPatrolRule {
-  id?: string
-  ruleCode?: string
-  ruleName?: string
-  inspectionPlanId?: string
-  intervalMinutes?: number
-  /** 字典 qms_patrol_anchor */
-  anchorType?: string
-  firstDueOffsetMin?: number
-  graceMinutes?: number
-  productionLineId?: string
-  workCenterId?: string
-  processId?: string
-  equipmentId?: string
-  productId?: string
-  enabled?: number
-  effectiveFrom?: string
-  effectiveTo?: string
-  createdBy?: string
-  createdAt?: string
-  updatedBy?: string
-  updatedAt?: string
-}
-
-/** 巡检排程实例（表 md_equipment_patrol_schedule） */
-export interface QmsPatrolSchedule {
-  id?: string
-  scheduleKey?: string
-  patrolRuleId?: string
-  productionOrderId?: string
-  productionOperationId?: string
-  equipmentId?: string
-  scheduledAt?: string
-  dueAt?: string
-  /** 字典 qms_patrol_status */
-  scheduleStatus?: string
-  inspectionTaskId?: string
-  generatedAt?: string
-  completedAt?: string
-  skipReason?: string
-  createdAt?: string
-  updatedAt?: string
-}
-
 /** 质量追溯关系（表 qm_quality_trace_link） */
 export interface QmsTraceLink {
   id?: string
@@ -589,18 +543,6 @@ export interface QmsPlanQueryParams extends PageDomain {
   status?: string
 }
 
-export interface QmsPatrolRuleQueryParams extends PageDomain {
-  ruleCode?: string
-  ruleName?: string
-  enabled?: number
-}
-
-export interface QmsPatrolScheduleQueryParams extends PageDomain {
-  patrolRuleId?: string
-  scheduleStatus?: string
-  productionOrderId?: string
-}
-
 /** ============ DTO ============ */
 
 export interface QmsTaskCreateDTO {
@@ -623,7 +565,6 @@ export interface QmsTaskCreateDTO {
   batchNo?: string
   lotQty: number
   planId?: string
-  patrolScheduleId?: string
   priority?: string
   plannedAt?: string
   dueAt?: string
@@ -784,15 +725,6 @@ export interface QmsPlanSaveDTO {
   items: QmsInspectionPlanItem[]
 }
 
-export interface QmsPatrolGenerateDTO {
-  ruleId: string
-  productionOrderId?: string
-  productionOperationId?: string
-  equipmentId?: string
-  anchorAt?: string
-  horizonHours?: number
-}
-
 /** ============ 详情/看板聚合 ============ */
 
 export interface QmsTaskDetail {
@@ -848,12 +780,6 @@ export interface QmsSamplingPreview {
   rejectQty: number
 }
 
-export interface QmsDispatchResult {
-  dispatched: number
-  skipped: number
-  overdue: number
-}
-
 export interface QmsBatchTraceResult {
   batchNo: string
   links: QmsTraceLink[]
@@ -878,7 +804,6 @@ export interface QmsWorkbenchOverview {
   totalNcrCount: number
   activeHoldCount: number
   activeCapaCount: number
-  pendingPatrolCount: number
   urgentTasks: QmsInspectionTask[]
   recentNcrs: QmsNonconformance[]
 }

@@ -2,7 +2,7 @@
 /**
  * 质量工作台
  *
- * - 顶部 7 项关键指标：待检验 / 检验中 / 今日完成 / 未关闭 NCR / 活动冻结 / 活动 CAPA / 待派巡检
+ * - 顶部 6 项关键指标：待检验 / 检验中 / 今日完成 / 未关闭 NCR / 活动冻结 / 活动 CAPA
  * - 紧急任务（到期最近）与最近不合格单两个工作队列，均支持直达处理页面
  */
 import type { QmsWorkbenchOverview } from '@/types/api/qms'
@@ -26,7 +26,6 @@ const data = reactive<QmsWorkbenchOverview>({
   totalNcrCount: 0,
   activeHoldCount: 0,
   activeCapaCount: 0,
-  pendingPatrolCount: 0,
   urgentTasks: [],
   recentNcrs: []
 })
@@ -118,13 +117,6 @@ load()
           <div class="stat-title">活动 CAPA</div>
           <div class="stat-value text-warning">{{ data.activeCapaCount }}</div>
           <div class="stat-desc">未关闭改善单</div>
-        </el-card>
-      </el-col>
-      <el-col :xs="12" :sm="8" :md="6" :lg="3">
-        <el-card shadow="never" class="stat-card" @click="go('/qms/standard/patrol')">
-          <div class="stat-title">待派巡检</div>
-          <div class="stat-value">{{ data.pendingPatrolCount }}</div>
-          <div class="stat-desc">未生成任务的排程</div>
         </el-card>
       </el-col>
     </el-row>
