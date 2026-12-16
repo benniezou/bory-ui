@@ -113,7 +113,9 @@ service.interceptors.response.use((res: any) => {
       return Promise.reject(new Error(msg))
     } else if (code !== 200) {
       ElNotification.error({ title: msg })
-      return Promise.reject('error')
+      // 拒绝值带原始文案：此前 reject('error') 让调用方拿不到后端 msg（如乐观锁冲突、唯一性冲突），
+      // 页面只能显示兜底文案；仓库内无任何代码比较 'error' 字面量，改为 Error(msg) 不破坏既有分支。
+      return Promise.reject(new Error(msg))
     } else {
       return  Promise.resolve(res.data)
     }
