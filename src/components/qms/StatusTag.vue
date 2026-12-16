@@ -1,10 +1,10 @@
 <template>
   <dict-tag v-if="options && options.length" :options="options" :value="value" />
   <el-tag v-else-if="value" disable-transitions type="info">{{ value }}</el-tag>
-  <span v-else class="qm-status-empty">-</span>
+  <span v-else class="status-empty">-</span>
 </template>
 
-<script setup lang="ts" name="QmStatusTag">
+<script setup lang="ts" name="StatusTag">
 interface DictOption {
   label: string
   value: string
@@ -22,7 +22,7 @@ defineProps<{
 </script>
 
 <style scoped>
-.qm-status-empty {
+.status-empty {
   color: var(--erp-text-4);
 }
 </style>
