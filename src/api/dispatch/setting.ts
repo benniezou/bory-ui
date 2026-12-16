@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 import type {AjaxResult} from '@/types'
-import type {SysJob} from '@/types/api/monitor/job'
+import type {ScheduleJob} from '@/types/api/monitor/job'
 import type {DispatchSettingConfig} from '@/types/api/dispatch/setting'
 
 // ==================== 配置中心 ====================
@@ -14,7 +14,7 @@ export function updateDispatchConfig(data: Record<string, string>): Promise<Ajax
   return request({ url: '/dispatch/setting/config', method: 'put', data })
 }
 /** 列出 DI 相关 Quartz 定时任务运行态 */
-export function listDispatchJobs(): Promise<AjaxResult<SysJob[]>> {
+export function listDispatchJobs(): Promise<AjaxResult<ScheduleJob[]>> {
   return request({ url: '/dispatch/setting/jobs', method: 'get' })
 }
 /** 暂停/恢复 DI 定时任务(status: 0=正常 1=暂停) */

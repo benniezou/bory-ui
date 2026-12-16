@@ -7,9 +7,9 @@
  */
 import { ElMessage, ElMessageBox } from 'element-plus'
 import useUserStore from '@/store/modules/user'
-import type { PmProject } from '@/types/api/pm/project'
-import type { PmTask } from '@/types/api/pm/task'
-import type { PmWorklog, PmWorklogQuery } from '@/types/api/pm/worklog'
+import type { Project } from '@/types/api/pm/project'
+import type { ProjectTask } from '@/types/api/pm/task'
+import type { ProjectWorklog, ProjectWorklogQuery } from '@/types/api/pm/worklog'
 import {
   addWorklog,
   confirmWorklog,
@@ -34,9 +34,9 @@ const { erp_pm_worklog_status, erp_pm_worklog_type, erp_pm_worklog_source } = us
 )
 
 const loading = ref(false)
-const list = ref<PmWorklog[]>([])
+const list = ref<ProjectWorklog[]>([])
 const total = ref(0)
-const query = reactive<PmWorklogQuery>({ pageNum: 1, pageSize: 10 })
+const query = reactive<ProjectWorklogQuery>({ pageNum: 1, pageSize: 10 })
 
 const searchForm = reactive({
   projectId: undefined as string | undefined,
@@ -47,13 +47,13 @@ const searchForm = reactive({
 })
 
 const projectNames = ref<Record<string, string>>({})
-const projectTasks = ref<PmTask[]>([])
+const projectTasks = ref<ProjectTask[]>([])
 
 const dialogVisible = ref(false)
 const dialogTitle = ref('新增工时')
 const submitting = ref(false)
 const formRef = ref()
-const form = reactive<PmWorklog>({
+const form = reactive<ProjectWorklog>({
   projectId: undefined,
   taskId: undefined,
   userId: String(userStore.id ?? ''),
@@ -74,7 +74,7 @@ function loadProjectNames() {
   listProject({ pageNum: 1, pageSize: 500 })
     .then((res) => {
       const map: Record<string, string> = {}
-      ;(res.rows || []).forEach((item: PmProject) => {
+      ;(res.rows || []).forEach((item: Project) => {
         if (item.id) map[item.id] = [item.projectNo, item.projectName].filter(Boolean).join(' - ')
       })
       projectNames.value = map
@@ -138,7 +138,7 @@ function resetQuery() {
   handleQuery()
 }
 
-function openDialog(row?: PmWorklog) {
+function openDialog(row?: ProjectWorklog) {
   dialogTitle.value = row ? '编辑工时' : '新增工时'
   Object.assign(form, {
     id: row?.id,
@@ -176,7 +176,7 @@ function submit() {
     })
 }
 
-function handleConfirm(row: PmWorklog) {
+function handleConfirm(row: ProjectWorklog) {
   proxy?.$modal
     .confirm(`确认工时 ${row.workDate} · ${row.workHours} 小时？确认后将回写任务实际工时。`)
     .then(() => confirmWorklog(row.id!))
@@ -187,7 +187,7 @@ function handleConfirm(row: PmWorklog) {
     .catch(() => {})
 }
 
-function handleVoid(row: PmWorklog) {
+function handleVoid(row: ProjectWorklog) {
   ElMessageBox.prompt('请输入冲销原因', '冲销工时', {
     inputType: 'textarea',
     inputValidator: (value: string) => (value && value.trim() ? true : '冲销原因不能为空'),
@@ -200,7 +200,7 @@ function handleVoid(row: PmWorklog) {
     .catch(() => {})
 }
 
-function handleDelete(row: PmWorklog) {
+function handleDelete(row: ProjectWorklog) {
   proxy?.$modal
     .confirm('确认删除该工时草稿？')
     .then(() => delWorklog(row.id!))
@@ -213,7 +213,7 @@ function handleDelete(row: PmWorklog) {
 
 function taskName(id?: string): string {
   if (!id) return '-'
-  return projectTasks.value.find((item: PmTask) => item.id === id)?.taskName || '…'
+  return projectTasks.value.find((item: ProjectTask) => item.id === id)?.taskName || '…'
 }
 
 function projectName(id?: string): string {

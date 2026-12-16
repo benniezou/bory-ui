@@ -8,7 +8,7 @@
  * - 解除关联：DELETE /pm/rd/bom/{projectId}，服务端写一条「取消BOM关联」履历
  * - BOM 主档ID / 版本ID 服务端仅校验正整数（不跨模块校验），故以数字ID录入，避免猜测主档口径
  */
-import type { PmBomLinkForm, PmRdDetail, PmRdProfile, PmRdProfileForm, PmRdQuery } from '@/types/api/pm/rd'
+import type { ProjectBomLinkForm, ProjectRdDetail, ProjectRdProfile, ProjectRdProfileForm, ProjectRdQuery } from '@/types/api/pm/rd'
 import {
   addRdProfile,
   delRdProfile,
@@ -20,7 +20,7 @@ import {
 } from '@/api/pm/rd'
 import { listProject } from '@/api/pm/project'
 import { listUser } from '@/api/system/user'
-import type { SysUser } from '@/types/api/system/user'
+import type { User } from '@/types/api/system/user'
 import ProjectSelect from '@/views/pm/shared/ProjectSelect.vue'
 
 const { proxy } = getCurrentInstance() as any
@@ -31,10 +31,10 @@ const { erp_pm_bom_relation_status, erp_pm_customer_feedback_status } = useDict(
 
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmRdProfile[]>([])
+const list = ref<ProjectRdProfile[]>([])
 const total = ref(0)
 
-const query = reactive<PmRdQuery>({
+const query = reactive<ProjectRdQuery>({
   pageNum: 1,
   pageSize: 10,
   projectId: undefined,
@@ -71,7 +71,7 @@ function projectLabel(projectId?: string): string {
 
 function userName(userId?: string): string {
   if (!userId) return '-'
-  const hit = userOptions.value.find((item: SysUser) => String(item.userId) === String(userId))
+  const hit = userOptions.value.find((item: User) => String(item.userId) === String(userId))
   return hit ? hit.cnName || hit.userName : userId
 }
 
@@ -110,7 +110,7 @@ const formTitle = ref('新增研发档案')
 /** 新增时检测到项目已有档案的提示（服务端同样会拒绝重复新增） */
 const duplicateProfile = ref(false)
 
-const form = reactive<PmRdProfileForm>({
+const form = reactive<ProjectRdProfileForm>({
   id: undefined,
   version: undefined,
   projectId: undefined,
@@ -166,7 +166,7 @@ function handleAdd() {
   nextTick(() => formRef.value?.clearValidate())
 }
 
-function handleUpdate(row: PmRdProfile) {
+function handleUpdate(row: ProjectRdProfile) {
   resetFormModel()
   Object.assign(form, {
     id: row.id,
@@ -236,9 +236,9 @@ async function submitForm() {
 const detailVisible = ref(false)
 const detailLoading = ref(false)
 const detailProjectId = ref<string>()
-const detail = ref<PmRdDetail>({})
+const detail = ref<ProjectRdDetail>({})
 
-function openDetail(row: PmRdProfile) {
+function openDetail(row: ProjectRdProfile) {
   detailProjectId.value = row.projectId
   loadDetail(row.projectId!)
 }
@@ -263,7 +263,7 @@ const bomProjectId = ref<string>()
 const bomProjectLabel = ref('')
 const bomExisting = ref(false)
 
-const bomForm = reactive<PmBomLinkForm>({
+const bomForm = reactive<ProjectBomLinkForm>({
   projectId: undefined,
   bomId: undefined,
   bomVersionId: undefined,
@@ -292,7 +292,7 @@ const bomRules = computed(() => ({
     : [],
 }))
 
-function openBomLink(row: PmRdProfile) {
+function openBomLink(row: ProjectRdProfile) {
   bomProjectId.value = row.projectId
   bomProjectLabel.value = projectLabel(row.projectId)
   bomExisting.value = false
@@ -337,7 +337,7 @@ async function submitBomLink() {
   }
 }
 
-function handleUnlink(row: PmRdProfile) {
+function handleUnlink(row: ProjectRdProfile) {
   proxy?.$modal
     .confirm(
       `是否解除项目「${projectLabel(row.projectId)}」的BOM关联？服务端将写一条「取消BOM关联」履历，试制新增将无法自动取用BOM版本。`,
@@ -352,7 +352,7 @@ function handleUnlink(row: PmRdProfile) {
 }
 
 // ===== 删除研发档案 =====
-function handleDelete(row: PmRdProfile) {
+function handleDelete(row: ProjectRdProfile) {
   proxy?.$modal
     .confirm(`是否确认删除项目「${projectLabel(row.projectId)}」的研发档案？`)
     .then(() => delRdProfile(row.projectId!))

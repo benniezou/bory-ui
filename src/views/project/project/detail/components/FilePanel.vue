@@ -1,7 +1,7 @@
 <script setup lang="ts" name="ProjectFilePanel">
 /** 工作台-文件中心：项目文件最近上传与快速下载（完整管理跳转文件中心） */
 import { useRouter } from 'vue-router'
-import type { PmFileObject } from '@/types/api/pm/file'
+import type { ProjectFileObject } from '@/types/api/pm/file'
 import { downloadFile, listFile } from '@/api/pm/file'
 import { dictLabel, toDateText } from '../../../shared/utils'
 
@@ -10,7 +10,7 @@ const router = useRouter()
 const { erp_pm_file_scan_status, erp_pm_file_status } = useDict('erp_pm_file_scan_status', 'erp_pm_file_status')
 
 const loading = ref(false)
-const rows = ref<PmFileObject[]>([])
+const rows = ref<ProjectFileObject[]>([])
 
 function load() {
   loading.value = true
@@ -31,7 +31,7 @@ function fmtSize(size?: string): string {
   return `${(num / 1024 / 1024).toFixed(1)} MB`
 }
 
-function handleDownload(row: PmFileObject) {
+function handleDownload(row: ProjectFileObject) {
   downloadFile(row.id!, row.fileName)
 }
 

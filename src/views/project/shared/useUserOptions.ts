@@ -1,7 +1,7 @@
-import type { SysUser } from '@/types/api/system/user'
+import type { User } from '@/types/api/system/user'
 import { listUser } from '@/api/system/user'
 
-const users = ref<SysUser[]>([])
+const users = ref<User[]>([])
 let requested = false
 
 function ensureUsers() {
@@ -25,7 +25,7 @@ export function useUserOptions() {
 
   function userName(userId?: string | number | null): string {
     if (userId === undefined || userId === null || userId === '') return '-'
-    const hit = users.value.find((item: SysUser) => String(item.userId) === String(userId))
+    const hit = users.value.find((item: User) => String(item.userId) === String(userId))
     return hit ? hit.cnName || hit.userName || String(userId) : String(userId)
   }
 

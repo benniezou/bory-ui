@@ -1,4 +1,4 @@
-<script setup lang="ts" name="HrmAssignment">
+<script setup lang="ts" name="Assignment">
 /**
  * HRM 组织任职（只读）
  *
@@ -6,7 +6,7 @@
  * 因此本页无新增/编辑/删除动作（Ruling AI：不虚构写端点）。
  */
 import type { FormInstance } from 'element-plus'
-import type { HrmAssignment, HrmAssignmentQuery } from '@/types/api/hrm'
+import type { Assignment, AssignmentQuery } from '@/types/api/hrm'
 import { listAssignment } from '@/api/hrm/assignment'
 import EmployeeSelect from '../components/EmployeeSelect.vue'
 import { useEmployeeName } from '../useEmployeeName'
@@ -21,11 +21,11 @@ const ASSIGNMENT_TYPES = [
 
 const assignmentTypeLabel = (v?: string) => ASSIGNMENT_TYPES.find((t) => t.value === v)?.label || v || '-'
 
-const list = ref<HrmAssignment[]>([])
+const list = ref<Assignment[]>([])
 const loading = ref(false)
 const total = ref(0)
 const queryRef = ref<FormInstance>()
-const query = reactive<HrmAssignmentQuery>({
+const query = reactive<AssignmentQuery>({
   pageNum: 1,
   pageSize: 10,
   employeeId: undefined,
@@ -40,7 +40,7 @@ function getList() {
     .then((res) => {
       list.value = res.rows || []
       total.value = res.total || 0
-      ensureEmployeeNames(list.value.map((row: HrmAssignment) => row.employeeId))
+      ensureEmployeeNames(list.value.map((row: Assignment) => row.employeeId))
     })
     .finally(() => {
       loading.value = false

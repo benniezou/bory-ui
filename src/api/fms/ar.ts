@@ -5,16 +5,16 @@ import type {
   ArReceiptDetail,
   ArReceiptSaveRequest,
   ArWriteoffRequest,
-  FmArInvoice,
-  FmArInvoiceQuery,
-  FmArReceipt,
-  FmArReceiptQuery
+  ArInvoice,
+  ArInvoiceQuery,
+  ArReceipt,
+  ArReceiptQuery
 } from '@/types/api/fms/ar'
 import request from '@/utils/request'
 
 // ---- 应收发票 ----
 
-export function listInvoice(query: FmArInvoiceQuery): Promise<TableDataInfo<FmArInvoice>> {
+export function listInvoice(query: ArInvoiceQuery): Promise<TableDataInfo<ArInvoice>> {
   return request({ url: '/fms/ar/invoice/list', method: 'get', params: query })
 }
 
@@ -48,7 +48,7 @@ export function reverseInvoice(id: string, reason?: string): Promise<AjaxResult<
 
 // ---- 应收收款单 ----
 
-export function listReceipt(query: FmArReceiptQuery): Promise<TableDataInfo<FmArReceipt>> {
+export function listReceipt(query: ArReceiptQuery): Promise<TableDataInfo<ArReceipt>> {
   return request({ url: '/fms/ar/receipt/list', method: 'get', params: query })
 }
 

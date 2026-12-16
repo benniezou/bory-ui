@@ -1,32 +1,32 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import request from '@/utils/request'
 import type {
-  QmsCapa,
-  QmsCapaActionCompleteDTO,
-  QmsCapaActionDTO,
-  QmsCapaCreateDTO,
-  QmsCapaDetail,
-  QmsCapaQueryParams,
-  QmsCapaVerifyDTO
+  Capa,
+  CapaActionCompleteDTO,
+  CapaActionDTO,
+  CapaCreateDTO,
+  CapaDetail,
+  CapaQueryParams,
+  CapaVerifyDTO
 } from '@/types/api/qms'
 
 /** 查询 CAPA 分页列表 */
-export function listCapa(query: QmsCapaQueryParams): Promise<TableDataInfo<QmsCapa[]>> {
+export function listCapa(query: CapaQueryParams): Promise<TableDataInfo<Capa[]>> {
   return request({ url: '/qms/capa/list', method: 'get', params: query })
 }
 
 /** 查询 CAPA 详情（含措施与验证） */
-export function getCapa(id: string): Promise<AjaxResult<QmsCapaDetail>> {
+export function getCapa(id: string): Promise<AjaxResult<CapaDetail>> {
   return request({ url: '/qms/capa/' + id, method: 'get' })
 }
 
 /** 创建 CAPA */
-export function addCapa(data: QmsCapaCreateDTO): Promise<AjaxResult> {
+export function addCapa(data: CapaCreateDTO): Promise<AjaxResult> {
   return request({ url: '/qms/capa', method: 'post', data })
 }
 
 /** 修改 CAPA */
-export function updateCapa(id: string, data: QmsCapaCreateDTO): Promise<AjaxResult> {
+export function updateCapa(id: string, data: CapaCreateDTO): Promise<AjaxResult> {
   return request({ url: '/qms/capa/' + id, method: 'put', data })
 }
 
@@ -36,17 +36,17 @@ export function analyzeCapa(id: string, rootCauseMethod: string, rootCauseDescri
 }
 
 /** 新增措施 */
-export function addCapaAction(data: QmsCapaActionDTO): Promise<AjaxResult> {
+export function addCapaAction(data: CapaActionDTO): Promise<AjaxResult> {
   return request({ url: '/qms/capa/actions', method: 'post', data })
 }
 
 /** 完成措施 */
-export function completeCapaAction(data: QmsCapaActionCompleteDTO): Promise<AjaxResult> {
+export function completeCapaAction(data: CapaActionCompleteDTO): Promise<AjaxResult> {
   return request({ url: '/qms/capa/actions/complete', method: 'post', data })
 }
 
 /** 效果验证 */
-export function verifyCapa(id: string, data: QmsCapaVerifyDTO): Promise<AjaxResult> {
+export function verifyCapa(id: string, data: CapaVerifyDTO): Promise<AjaxResult> {
   return request({ url: '/qms/capa/' + id + '/verify', method: 'post', data })
 }
 

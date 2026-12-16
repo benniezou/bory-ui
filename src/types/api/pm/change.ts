@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /** 项目变更（表 pm_project_change） */
-export interface PmChange extends BaseEntity {
+export interface ProjectChange extends BaseEntity {
   id?: string
   projectId?: string
   /** 变更编号（创建时由编码中心发号） */
@@ -31,7 +31,7 @@ export interface PmChange extends BaseEntity {
 }
 
 /** 变更分页查询参数（服务端仅消费以下字段） */
-export interface PmChangeQuery extends PageDomain {
+export interface ProjectChangeQuery extends PageDomain {
   projectId?: string
   applicantUserId?: string
   changeType?: string
@@ -41,7 +41,7 @@ export interface PmChangeQuery extends PageDomain {
 }
 
 /** 变更新增/修改表单（新增必填：projectId/changeType/changeReason；快照须为合法 JSON 文本） */
-export interface PmChangeForm {
+export interface ProjectChangeForm {
   id?: string
   /** 编辑时必填（乐观锁） */
   version?: number
@@ -61,7 +61,7 @@ export interface PmChangeForm {
 }
 
 /** 变更状态流转表单（目标状态须在 DRAFT/SUBMITTED/APPROVED/REJECTED/CANCELLED 内且满足状态机） */
-export interface PmChangeStatusForm {
+export interface ProjectChangeStatusForm {
   approvalStatus: string
   /** 审核意见 */
   reviewRemark?: string

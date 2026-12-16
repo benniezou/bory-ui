@@ -6,7 +6,7 @@ import type { BaseEntity, PageDomain } from '../common'
  * 交付状态只能经「审核 / 交付」动作推进：新增固定 PLANNED，
  * 审核通过后可交付（服务端写 DELIVERED + deliveredAt），终态 DELIVERED/ACCEPTED 不可删除。
  */
-export interface PmDeliverable extends BaseEntity {
+export interface ProjectDeliverable extends BaseEntity {
   id?: string
   projectId?: string
   /** 所属阶段（须属于同一项目） */
@@ -35,7 +35,7 @@ export interface PmDeliverable extends BaseEntity {
 }
 
 /** 交付物分页查询参数（服务端仅消费以下字段） */
-export interface PmDeliverableQuery extends PageDomain {
+export interface ProjectDeliverableQuery extends PageDomain {
   projectId?: string
   phaseId?: string
   deliverableType?: string
@@ -53,7 +53,7 @@ export interface PmDeliverableQuery extends PageDomain {
  * 新增时交付状态只能为 PLANNED（服务端强制，可不传）；
  * 审核状态由审核动作推进，前端不在保存时提交。
  */
-export interface PmDeliverableForm {
+export interface ProjectDeliverableForm {
   /** 编辑时必填 */
   id?: string
   /** 编辑时必填（乐观锁） */
@@ -70,7 +70,7 @@ export interface PmDeliverableForm {
 }
 
 /** 交付物审核表单（驳回原因前端必填） */
-export interface PmDeliverableReviewForm {
+export interface ProjectDeliverableReviewForm {
   /** 必填（乐观锁） */
   version?: number
   /** APPROVED/REJECTED */
@@ -80,14 +80,14 @@ export interface PmDeliverableReviewForm {
 }
 
 /** 交付物交付确认表单 */
-export interface PmDeliverableDeliverForm {
+export interface ProjectDeliverableDeliverForm {
   /** 必填（乐观锁） */
   version?: number
   remark?: string
 }
 
 /** 阶段下拉项（复用 pm_project_phase，仅本页展示/选择用） */
-export interface PmPhaseOption {
+export interface ProjectPhaseOption {
   id?: string
   projectId?: string
   phaseCode?: string

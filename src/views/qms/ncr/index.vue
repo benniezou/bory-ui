@@ -7,16 +7,16 @@
  * - 关闭前置：处置完成数量等于不良数量，且无活动冻结
  */
 import type {
-  QmsActionCompleteDTO,
-  QmsDisposition,
-  QmsDispositionAction,
-  QmsDispositionApproveDTO,
-  QmsDispositionCreateDTO,
-  QmsHoldReleaseDTO,
-  QmsNcrCreateDTO,
-  QmsNcrDetail,
-  QmsNcrQueryParams,
-  QmsNonconformance
+  ActionCompleteDTO,
+  Disposition,
+  DispositionAction,
+  DispositionApproveDTO,
+  DispositionCreateDTO,
+  HoldReleaseDTO,
+  NcrCreateDTO,
+  NcrDetail,
+  NcrQueryParams,
+  Nonconformance
 } from '@/types/api/qms'
 import {
   addDisposition,
@@ -55,7 +55,7 @@ const {
   'qms_inventory_ref_type'
 )
 
-const list = ref<QmsNonconformance[]>([])
+const list = ref<Nonconformance[]>([])
 const loading = ref(false)
 const total = ref(0)
 const showSearch = ref(true)
@@ -69,7 +69,7 @@ const query = reactive({
   batchNo: undefined,
   sourceType: undefined,
   defectLevel: undefined
-} as QmsNcrQueryParams)
+} as NcrQueryParams)
 
 function getList() {
   loading.value = true
@@ -96,7 +96,7 @@ function resetQuery() {
 /* ---------- 手工登记 ---------- */
 const createVisible = ref(false)
 const createRef = ref()
-const createForm = reactive<QmsNcrCreateDTO>({
+const createForm = reactive<NcrCreateDTO>({
   sourceType: 'MANUAL',
   affectedQty: 1,
   defectQty: 1,
@@ -148,9 +148,9 @@ function submitCreate() {
 /* ==================== 详情 ==================== */
 const detailVisible = ref(false)
 const detailLoading = ref(false)
-const detail = ref<QmsNcrDetail>()
+const detail = ref<NcrDetail>()
 
-function openDetail(row: QmsNonconformance) {
+function openDetail(row: Nonconformance) {
   detailVisible.value = true
   detailLoading.value = true
   getNcr(row.id!)
@@ -175,8 +175,8 @@ const ncrEditable = computed(() => {
   return s !== 'CLOSED' && s !== 'CANCELLED'
 })
 
-function actionsOf(dispositionId?: string): QmsDispositionAction[] {
-  return (detail.value?.actions || []).filter((a: QmsDispositionAction) => a.dispositionId === dispositionId)
+function actionsOf(dispositionId?: string): DispositionAction[] {
+  return (detail.value?.actions || []).filter((a: DispositionAction) => a.dispositionId === dispositionId)
 }
 
 function fmt(value?: number | string): string {
@@ -186,7 +186,7 @@ function fmt(value?: number | string): string {
 
 /* ---------- 处置申报 ---------- */
 const dispVisible = ref(false)
-const dispForm = reactive<QmsDispositionCreateDTO>({ dispositionType: 'REWORK', dispositionQty: 1, decisionReason: '' })
+const dispForm = reactive<DispositionCreateDTO>({ dispositionType: 'REWORK', dispositionQty: 1, decisionReason: '' })
 
 function openDisposition() {
   dispForm.dispositionType = 'REWORK'
@@ -205,10 +205,10 @@ function submitDisposition() {
 
 /* ---------- 处置审批 ---------- */
 const approveVisible = ref(false)
-const approveForm = reactive<QmsDispositionApproveDTO>({ dispositionId: '', approved: true, remark: '' })
-const approveTarget = ref<QmsDisposition>()
+const approveForm = reactive<DispositionApproveDTO>({ dispositionId: '', approved: true, remark: '' })
+const approveTarget = ref<Disposition>()
 
-function openApprove(row: QmsDisposition, approved: boolean) {
+function openApprove(row: Disposition, approved: boolean) {
   approveTarget.value = row
   approveForm.dispositionId = row.id!
   approveForm.approved = approved
@@ -225,7 +225,7 @@ function submitApprove() {
 }
 
 /* ---------- 创建执行 ---------- */
-function createAction(row: QmsDisposition) {
+function createAction(row: Disposition) {
   addDispositionAction(row.id!).then(() => {
     proxy.$modal.msgSuccess('处置执行单已创建')
     reloadDetail()
@@ -235,7 +235,7 @@ function createAction(row: QmsDisposition) {
 /* ---------- 完成执行 ---------- */
 const actionVisible = ref(false)
 const actionRef = ref()
-const actionForm = reactive<QmsActionCompleteDTO>({
+const actionForm = reactive<ActionCompleteDTO>({
   actionId: '',
   handledQty: 0,
   goodQty: 0,
@@ -243,9 +243,9 @@ const actionForm = reactive<QmsActionCompleteDTO>({
   actionResult: '',
   needVerify: false
 })
-const actionTarget = ref<QmsDispositionAction>()
+const actionTarget = ref<DispositionAction>()
 
-function openActionComplete(row: QmsDispositionAction) {
+function openActionComplete(row: DispositionAction) {
   actionTarget.value = row
   actionForm.actionId = row.id!
   actionForm.handledQty = Number(row.handledQty || 0)
@@ -288,7 +288,7 @@ function handleCancel() {
 
 /* ---------- 冻结释放 ---------- */
 const releaseVisible = ref(false)
-const releaseForm = reactive<QmsHoldReleaseDTO>({ releaseQty: 0, reason: '' })
+const releaseForm = reactive<HoldReleaseDTO>({ releaseQty: 0, reason: '' })
 
 function openRelease(hold: any) {
   releaseForm.releaseQty = Number(hold.holdQty || 0) - Number(hold.releasedQty || 0)

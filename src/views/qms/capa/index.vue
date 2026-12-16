@@ -1,4 +1,4 @@
-<script setup lang="ts" name="QmsCapa">
+<script setup lang="ts" name="Capa">
 /**
  * CAPA 纠正预防
  *
@@ -6,14 +6,14 @@
  * - 措施分围堵/纠正/预防三类，完成必须填写证据；验证留痕（QMS_VERIFY 编号）
  */
 import type {
-  QmsCapa,
-  QmsCapaAction,
-  QmsCapaActionCompleteDTO,
-  QmsCapaActionDTO,
-  QmsCapaCreateDTO,
-  QmsCapaDetail,
-  QmsCapaQueryParams,
-  QmsCapaVerifyDTO
+  Capa,
+  CapaAction,
+  CapaActionCompleteDTO,
+  CapaActionDTO,
+  CapaCreateDTO,
+  CapaDetail,
+  CapaQueryParams,
+  CapaVerifyDTO
 } from '@/types/api/qms'
 import {
   addCapa,
@@ -48,7 +48,7 @@ const {
   'qms_verify_result'
 )
 
-const list = ref<QmsCapa[]>([])
+const list = ref<Capa[]>([])
 const loading = ref(false)
 const total = ref(0)
 const showSearch = ref(true)
@@ -60,7 +60,7 @@ const query = reactive({
   capaStatus: undefined,
   capaType: undefined,
   priority: undefined
-} as QmsCapaQueryParams)
+} as CapaQueryParams)
 
 function getList() {
   loading.value = true
@@ -87,7 +87,7 @@ function resetQuery() {
 /* ---------- 新建 ---------- */
 const createVisible = ref(false)
 const createRef = ref()
-const createForm = reactive<QmsCapaCreateDTO>({
+const createForm = reactive<CapaCreateDTO>({
   capaType: 'CORRECTIVE',
   sourceType: 'MANUAL',
   title: '',
@@ -127,9 +127,9 @@ function submitCreate() {
 /* ---------- 详情 ---------- */
 const detailVisible = ref(false)
 const detailLoading = ref(false)
-const detail = ref<QmsCapaDetail>()
+const detail = ref<CapaDetail>()
 
-function openDetail(row: QmsCapa) {
+function openDetail(row: Capa) {
   detailVisible.value = true
   detailLoading.value = true
   getCapa(row.id!)
@@ -175,7 +175,7 @@ function submitAnalyze() {
 
 /* ---------- 措施 ---------- */
 const actionVisible = ref(false)
-const actionForm = reactive<QmsCapaActionDTO>({ capaId: '', actionType: 'CORRECTIVE', actionDescription: '', plannedDate: undefined })
+const actionForm = reactive<CapaActionDTO>({ capaId: '', actionType: 'CORRECTIVE', actionDescription: '', plannedDate: undefined })
 
 function openAddAction() {
   actionForm.capaId = detail.value!.capa.id!
@@ -198,10 +198,10 @@ function submitAddAction() {
 }
 
 const completeVisible = ref(false)
-const completeForm = reactive<QmsCapaActionCompleteDTO>({ capaActionId: '', completionEvidence: '' })
-const completeTarget = ref<QmsCapaAction>()
+const completeForm = reactive<CapaActionCompleteDTO>({ capaActionId: '', completionEvidence: '' })
+const completeTarget = ref<CapaAction>()
 
-function openComplete(row: QmsCapaAction) {
+function openComplete(row: CapaAction) {
   completeTarget.value = row
   completeForm.capaActionId = row.id!
   completeForm.completionEvidence = ''
@@ -222,7 +222,7 @@ function submitComplete() {
 
 /* ---------- 验证 ---------- */
 const verifyVisible = ref(false)
-const verifyForm = reactive<QmsCapaVerifyDTO>({
+const verifyForm = reactive<CapaVerifyDTO>({
   verificationMethod: '',
   verificationCriteria: '',
   verificationResult: 'PASS',

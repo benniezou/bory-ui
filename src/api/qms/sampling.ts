@@ -1,35 +1,35 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import request from '@/utils/request'
 import type {
-  QmsSamplingDetail,
-  QmsSamplingPlan,
-  QmsSamplingPreview,
-  QmsSamplingQueryParams,
-  QmsSamplingSaveDTO
+  SamplingDetail,
+  SamplingPlan,
+  SamplingPreview,
+  SamplingQueryParams,
+  SamplingSaveDTO
 } from '@/types/api/qms'
 
 /** 查询抽样方案分页列表 */
-export function listSampling(query: QmsSamplingQueryParams): Promise<TableDataInfo<QmsSamplingPlan[]>> {
+export function listSampling(query: SamplingQueryParams): Promise<TableDataInfo<SamplingPlan[]>> {
   return request({ url: '/qms/sampling/list', method: 'get', params: query })
 }
 
 /** 已发布方案下拉 */
-export function publishedSampling(): Promise<AjaxResult<QmsSamplingPlan[]>> {
+export function publishedSampling(): Promise<AjaxResult<SamplingPlan[]>> {
   return request({ url: '/qms/sampling/published', method: 'get' })
 }
 
 /** 方案详情（含规则集） */
-export function getSampling(id: string): Promise<AjaxResult<QmsSamplingDetail>> {
+export function getSampling(id: string): Promise<AjaxResult<SamplingDetail>> {
   return request({ url: '/qms/sampling/' + id, method: 'get' })
 }
 
 /** 新建方案（主表 + 规则） */
-export function addSampling(data: QmsSamplingSaveDTO): Promise<AjaxResult> {
+export function addSampling(data: SamplingSaveDTO): Promise<AjaxResult> {
   return request({ url: '/qms/sampling', method: 'post', data })
 }
 
 /** 修改方案（草稿可改） */
-export function updateSampling(id: string, data: QmsSamplingSaveDTO): Promise<AjaxResult> {
+export function updateSampling(id: string, data: SamplingSaveDTO): Promise<AjaxResult> {
   return request({ url: '/qms/sampling/' + id, method: 'put', data })
 }
 
@@ -54,6 +54,6 @@ export function newSamplingVersion(id: string): Promise<AjaxResult> {
 }
 
 /** 按批量试算样本数 */
-export function previewSampling(id: string, lotQty: number): Promise<AjaxResult<QmsSamplingPreview>> {
+export function previewSampling(id: string, lotQty: number): Promise<AjaxResult<SamplingPreview>> {
   return request({ url: '/qms/sampling/' + id + '/preview', method: 'get', params: { lotQty } })
 }

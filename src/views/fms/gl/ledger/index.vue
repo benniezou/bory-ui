@@ -7,21 +7,21 @@
  */
 import type { ErpFilterField, ErpListColumn, ErpListQueryParams } from '@/components/Erp/types/query-list'
 import type { MdCurrency } from '@/types/api/exchangeRate'
-import type { FmGlLedger, FmGlLedgerQuery, FmGlPeriod } from '@/types/api/fms/gl'
-import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
+import type { GlLedger, GlLedgerQuery, GlPeriod } from '@/types/api/fms/gl'
+import QueryListPage from '@/components/Erp/QueryListPage.vue'
 import { listCurrencyOptions } from '@/api/exchangeRate'
 import { listLedger, listPeriod, listSubject } from '@/api/fms/gl'
 
 const loading = ref(false)
-const list = ref<FmGlLedger[]>([])
+const list = ref<GlLedger[]>([])
 const total = ref(0)
-const periods = ref<FmGlPeriod[]>([])
+const periods = ref<GlPeriod[]>([])
 const subjects = ref<{ id?: string; subjectCode?: string; subjectName?: string }[]>([])
 const currencyOptions = ref<MdCurrency[]>([])
-const query = reactive<FmGlLedgerQuery>({ pageNum: 1, pageSize: 20 })
+const query = reactive<GlLedgerQuery>({ pageNum: 1, pageSize: 20 })
 
 const periodOptions = computed(() =>
-  periods.value.map((period: FmGlPeriod) => ({
+  periods.value.map((period: GlPeriod) => ({
     label: `${period.fiscalYear}-${String(period.periodNo).padStart(2, '0')}`,
     value: String(period.id)
   }))
@@ -98,7 +98,7 @@ getList()
 
 <template>
   <div class="app-container">
-    <ErpQueryListPage
+    <QueryListPage
       title="明细账"
       storage-key="fms-ledger-list"
       :filter-fields="filterFields"

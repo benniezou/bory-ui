@@ -113,11 +113,11 @@
 
 <script setup lang="ts">
 const { proxy } = getCurrentInstance()
-import type { SysOperLog } from '@/types/api/monitor/operlog'
+import type { OperLog } from '@/types/api/monitor/operlog'
 
 const props = defineProps<{
   visible: boolean
-  row: SysOperLog
+  row: OperLog
 }>()
 
 const emit = defineEmits<{(e: 'update:visible', val: boolean): void}>()
@@ -129,7 +129,7 @@ const dialogVisible = computed({
 
 const { sys_oper_type } = useDict('sys_oper_type')
 
-const form = computed<SysOperLog>(() => props.row || {})
+const form = computed<OperLog>(() => props.row || {})
 const typeLabel = computed<string>(() => selectDictLabel(sys_oper_type.value, form.value.businessType) || '-')
 
 function formatJson(str?: string): string {

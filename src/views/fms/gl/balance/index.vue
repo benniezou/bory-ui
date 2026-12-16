@@ -7,7 +7,7 @@
  * - 重算按期间从明细账聚合（后端幂等）
  */
 import type { MdCurrency } from '@/types/api/exchangeRate'
-import type { FmGlBalance, FmGlPeriod } from '@/types/api/fms/gl'
+import type { GlBalance, GlPeriod } from '@/types/api/fms/gl'
 import { listCurrencyOptions } from '@/api/exchangeRate'
 import { listBalance, listPeriod, listSubject, recalcBalance } from '@/api/fms/gl'
 import { parseTime } from '@/utils/ruoyi'
@@ -16,8 +16,8 @@ const { proxy } = getCurrentInstance()!
 
 const loading = ref(false)
 const recalcLoading = ref(false)
-const rows = ref<FmGlBalance[]>([])
-const periods = ref<FmGlPeriod[]>([])
+const rows = ref<GlBalance[]>([])
+const periods = ref<GlPeriod[]>([])
 const subjects = ref<{ id?: string; subjectCode?: string; subjectName?: string }[]>([])
 const currencyOptions = ref<MdCurrency[]>([])
 
@@ -29,7 +29,7 @@ const filter = reactive<{ periodId?: string; subjectId?: string; currencyCode?: 
 })
 
 const periodOptions = computed(() =>
-  periods.value.map((period: FmGlPeriod) => ({
+  periods.value.map((period: GlPeriod) => ({
     label: `${period.fiscalYear}-${String(period.periodNo).padStart(2, '0')}`,
     value: String(period.id)
   }))
@@ -57,7 +57,7 @@ function loadReferences(): void {
       currencyOptions.value = currencyRes.data ?? []
       if (!filter.periodId && periods.value.length > 0) {
         const today = parseTime(new Date(), '{y}-{m}-{d}') as string
-        const hit = periods.value.find((period: FmGlPeriod) => period.startDate && period.endDate
+        const hit = periods.value.find((period: GlPeriod) => period.startDate && period.endDate
           && String(period.startDate).slice(0, 10) <= today && today <= String(period.endDate).slice(0, 10))
         filter.periodId = String((hit ?? periods.value[0]).id)
       }

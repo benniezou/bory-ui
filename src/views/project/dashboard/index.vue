@@ -8,9 +8,9 @@
  * 数据来源：/pm/workbench/stats + /pm/project/list + /pm/project/my
  */
 import { useRouter } from 'vue-router'
-import type { PmProject } from '@/types/api/pm/project'
-import type { PmStatusCount, PmWorkbenchStats } from '@/types/api/pm/workbench'
-import type { PmTask } from '@/types/api/pm/task'
+import type { Project } from '@/types/api/pm/project'
+import type { ProjectStatusCount, ProjectWorkbenchStats } from '@/types/api/pm/workbench'
+import type { ProjectTask } from '@/types/api/pm/task'
 import { listMyProject, listProject } from '@/api/pm/project'
 import { getWorkbenchStats } from '@/api/pm/workbench'
 import { dictLabel, fmtNum, fmtPercent, isProjectDelayed, todayStr, toDateText } from '../shared/utils'
@@ -26,10 +26,10 @@ const { erp_pm_project_status, erp_pm_task_status, erp_pm_closure_status, erp_pm
 )
 
 const loading = ref(false)
-const stats = ref<PmWorkbenchStats>({})
-const activeProjects = ref<PmProject[]>([])
-const allProjects = ref<PmProject[]>([])
-const myProjects = ref<PmProject[]>([])
+const stats = ref<ProjectWorkbenchStats>({})
+const activeProjects = ref<Project[]>([])
+const allProjects = ref<Project[]>([])
+const myProjects = ref<Project[]>([])
 
 function loadAll() {
   loading.value = true
@@ -52,20 +52,20 @@ function loadAll() {
 }
 
 const totalProjects = computed(() =>
-  (stats.value.projectStatusCounts || []).reduce((sum: number, item: PmStatusCount) => sum + Number(item.count || 0), 0),
+  (stats.value.projectStatusCounts || []).reduce((sum: number, item: ProjectStatusCount) => sum + Number(item.count || 0), 0),
 )
 
-const delayedProjects = computed(() => activeProjects.value.filter((item: PmProject) => isProjectDelayed(item)))
+const delayedProjects = computed(() => activeProjects.value.filter((item: Project) => isProjectDelayed(item)))
 
 const pendingClosure = computed(() =>
-  allProjects.value.filter((item: PmProject) => ['CHECKING', 'READY'].includes(String(item.closureStatus))),
+  allProjects.value.filter((item: Project) => ['CHECKING', 'READY'].includes(String(item.closureStatus))),
 )
 
 const taskCompletionRate = computed(() => {
   const counts = stats.value.taskStatusCounts || []
-  const total = counts.reduce((sum: number, item: PmStatusCount) => sum + Number(item.count || 0), 0)
+  const total = counts.reduce((sum: number, item: ProjectStatusCount) => sum + Number(item.count || 0), 0)
   if (!total) return 0
-  const completed = counts.find((item: PmStatusCount) => item.code === 'COMPLETED')?.count || 0
+  const completed = counts.find((item: ProjectStatusCount) => item.code === 'COMPLETED')?.count || 0
   return (Number(completed) / total) * 100
 })
 
@@ -73,11 +73,11 @@ const progressProjects = computed(() =>
   [...activeProjects.value].sort((a, b) => Number(b.progressPercent || 0) - Number(a.progressPercent || 0)).slice(0, 8),
 )
 
-const todoTasks = computed<PmTask[]>(() => stats.value.myTodoTasks || [])
+const todoTasks = computed<ProjectTask[]>(() => stats.value.myTodoTasks || [])
 const milestones = computed(() => stats.value.upcomingMilestones || [])
 
 const statusChips = computed(() =>
-  (stats.value.projectStatusCounts || []).filter((item: PmStatusCount) => Number(item.count || 0) > 0),
+  (stats.value.projectStatusCounts || []).filter((item: ProjectStatusCount) => Number(item.count || 0) > 0),
 )
 
 const kpiCards = computed(() => [
@@ -95,7 +95,7 @@ const kpiCards = computed(() => [
   },
 ])
 
-function openProject(project?: PmProject) {
+function openProject(project?: Project) {
   if (project?.id) router.push(`/project/detail/${project.id}`)
 }
 

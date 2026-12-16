@@ -16,7 +16,7 @@ export interface LogininforQueryParams extends PageDomain {
 }
 
 /** 登录日志信息 */
-export interface SysLogininfor extends BaseEntity {
+export interface Logininfor extends BaseEntity {
   /** 登录日志编号 */
   infoId?: number;
   /** 用户账号 */

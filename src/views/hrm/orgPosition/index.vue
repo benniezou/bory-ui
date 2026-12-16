@@ -1,4 +1,4 @@
-<script setup lang="ts" name="HrmOrgPosition">
+<script setup lang="ts" name="OrgPosition">
 /**
  * HRM 组织岗位编制
  *
@@ -8,18 +8,18 @@
  */
 import { ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
-import type { HrmOrg, HrmOrgPosition, HrmOrgPositionQuery, HrmOrgPositionSaveDTO, HrmPosition } from '@/types/api/hrm'
+import type { Org, OrgPosition, OrgPositionQuery, OrgPositionSaveDTO, Position } from '@/types/api/hrm'
 import { addOrgPosition, delOrgPosition, listOrgPosition, updateOrgPosition } from '@/api/hrm/orgPosition'
 import { treeOrg } from '@/api/hrm/organization'
 import { listPosition } from '@/api/hrm/position'
 
 const { proxy } = getCurrentInstance() as any
 
-const list = ref<HrmOrgPosition[]>([])
+const list = ref<OrgPosition[]>([])
 const loading = ref(false)
 const total = ref(0)
 const queryRef = ref<FormInstance>()
-const query = reactive<HrmOrgPositionQuery>({
+const query = reactive<OrgPositionQuery>({
   pageNum: 1,
   pageSize: 10,
   orgId: undefined,
@@ -27,10 +27,10 @@ const query = reactive<HrmOrgPositionQuery>({
   status: undefined
 })
 
-const orgTree = ref<HrmOrg[]>([])
-const positionOptions = ref<HrmPosition[]>([])
+const orgTree = ref<Org[]>([])
+const positionOptions = ref<Position[]>([])
 
-function flattenOrg(nodes: HrmOrg[], out: HrmOrg[] = []): HrmOrg[] {
+function flattenOrg(nodes: Org[], out: Org[] = []): Org[] {
   for (const node of nodes) {
     out.push(node)
     if (node.children && node.children.length) {
@@ -44,13 +44,13 @@ const orgOptions = computed(() => flattenOrg(orgTree.value))
 
 function orgLabel(id?: string | null): string {
   if (!id) return '-'
-  const hit = orgOptions.value.find((o: HrmOrg) => o.id === id)
+  const hit = orgOptions.value.find((o: Org) => o.id === id)
   return hit ? hit.orgName : id
 }
 
 function positionLabel(id?: string | null): string {
   if (!id) return '-'
-  const hit = positionOptions.value.find((p: HrmPosition) => p.id === id)
+  const hit = positionOptions.value.find((p: Position) => p.id === id)
   return hit ? hit.positionName : id
 }
 
@@ -145,7 +145,7 @@ function openCreate() {
   dialogVisible.value = true
 }
 
-function openEdit(row: HrmOrgPosition) {
+function openEdit(row: OrgPosition) {
   dialogMode.value = 'edit'
   resetForm()
   form.id = row.id
@@ -163,7 +163,7 @@ function submitForm() {
   formRef.value?.validate((valid: boolean) => {
     if (!valid) return
     submitting.value = true
-    const payload: HrmOrgPositionSaveDTO = {
+    const payload: OrgPositionSaveDTO = {
       id: form.id,
       orgId: form.orgId as string,
       positionId: form.positionId as string,
@@ -186,7 +186,7 @@ function submitForm() {
   })
 }
 
-function handleDelete(row: HrmOrgPosition) {
+function handleDelete(row: OrgPosition) {
   ElMessageBox.confirm(
     `确认删除「${orgLabel(row.orgId)} · ${positionLabel(row.positionId)}」的编制记录？删除后不可恢复。`,
     '删除组织编制',

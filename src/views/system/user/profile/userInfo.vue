@@ -24,17 +24,17 @@
 
 <script setup lang="ts">
 import { updateUserProfile } from "@/api/system/user"
-import type { SysUser } from '@/types/api/system/user'
+import type { User } from '@/types/api/system/user'
 
 interface Props {
-  user?: SysUser
+  user?: User
 }
 
 const props = defineProps<Props>()
 
 const { proxy } = getCurrentInstance()
 
-const form = ref<SysUser>({})
+const form = ref<User>({})
 const rules = {
   cnName: [{ required: true, message: "中文名不能为空", trigger: "blur" }],
   email: [{ required: true, message: "邮箱地址不能为空", trigger: "blur" }, { type: "email", message: "请输入正确的邮箱地址", trigger: ["blur", "change"] }],
@@ -62,7 +62,7 @@ function close() {
 }
 
 // 回显当前登录用户信息
-watch(() => props.user, (user: SysUser) => {
+watch(() => props.user, (user: User) => {
   if (user) {
     form.value = { cnName: user.cnName, phoneNumber: user.phoneNumber, email: user.email, sex: user.sex }
   }

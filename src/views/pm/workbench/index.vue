@@ -8,8 +8,8 @@
  * - 项目/任务状态分布（字典驱动计数）
  */
 import { useRouter } from 'vue-router'
-import type { PmWorkbenchStats } from '@/types/api/pm/workbench'
-import type { PmTask } from '@/types/api/pm/task'
+import type { ProjectWorkbenchStats } from '@/types/api/pm/workbench'
+import type { ProjectTask } from '@/types/api/pm/task'
 import { getWorkbenchStats } from '@/api/pm/workbench'
 
 const router = useRouter()
@@ -20,7 +20,7 @@ const { erp_pm_project_status, erp_pm_task_status, erp_pm_milestone_status } = u
 )
 
 const loading = ref(false)
-const stats = ref<PmWorkbenchStats>({})
+const stats = ref<ProjectWorkbenchStats>({})
 
 const statCards = computed(() => [
   { label: '进行中项目', value: String(stats.value.activeProjectCount ?? 0), cls: 'is-primary' },
@@ -31,7 +31,7 @@ const statCards = computed(() => [
   { label: '本月已确认工时', value: `${Number(stats.value.myMonthWorklogHours ?? 0).toFixed(1)} h`, cls: 'is-info' },
 ])
 
-const todoTasks = computed<PmTask[]>(() => stats.value.myTodoTasks || [])
+const todoTasks = computed<ProjectTask[]>(() => stats.value.myTodoTasks || [])
 const milestones = computed(() => stats.value.upcomingMilestones || [])
 
 function loadStats() {
@@ -54,7 +54,7 @@ function countList(list?: { code?: string; count?: number }[]) {
   return (list || []).filter((item) => (item.count ?? 0) > 0)
 }
 
-function openTask(task: PmTask) {
+function openTask(task: ProjectTask) {
   router.push({ path: '/pm/task', query: { projectId: task.projectId } })
 }
 

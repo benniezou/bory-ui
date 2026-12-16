@@ -165,13 +165,13 @@
 </template>
 
 <script setup lang="ts" name="Config">
-import type { SysConfig, ConfigQueryParams } from '@/types/api/system/config'
+import type { Config, ConfigQueryParams } from '@/types/api/system/config'
 import { listConfig, getConfig, delConfig, addConfig, updateConfig, refreshCache } from "@/api/system/config"
 
 const { proxy } = getCurrentInstance()
 const { sys_yes_no } = useDict("sys_yes_no")
 
-const configList = ref<SysConfig[]>([])
+const configList = ref<Config[]>([])
 const open = ref<boolean>(false)
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
@@ -183,7 +183,7 @@ const title = ref<string>("")
 const dateRange = ref<string[]>([])
 
 const data = reactive({
-  form: {} as SysConfig,
+  form: {} as Config,
   queryParams: {
     pageNum: 1,
     pageSize: 10,
@@ -243,7 +243,7 @@ function resetQuery() {
 }
 
 /** 多选框选中数据 */
-function handleSelectionChange(selection: SysConfig[]) {
+function handleSelectionChange(selection: Config[]) {
   ids.value = selection.map(item => item.configId!)
   single.value = selection.length != 1
   multiple.value = !selection.length
@@ -257,7 +257,7 @@ function handleAdd() {
 }
 
 /** 修改按钮操作 */
-function handleUpdate(row: SysConfig) {
+function handleUpdate(row: Config) {
   reset()
   const configId = row.configId || ids.value[0]
   getConfig(configId).then(response => {
@@ -289,7 +289,7 @@ function submitForm() {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row: SysConfig) {
+function handleDelete(row: Config) {
   const configIds = row.configId || ids.value
   proxy.$modal.confirm('是否确认删除参数编号为"' + configIds + '"的数据项？').then(function () {
     return delConfig(configIds)

@@ -1,4 +1,4 @@
-<script setup lang="ts" name="PmChange">
+<script setup lang="ts" name="ProjectChange">
 /**
  * 项目变更管理
  *
@@ -10,8 +10,8 @@
  * - 库内无 impact_scope 列，影响分析统一写入 impactAnalysis
  * - effectiveAt 为 LocalDateTime 且无 @JsonFormat，下发为 ISO（含 T），表格展示与回填前统一归一化
  */
-import type { PmChange, PmChangeForm, PmChangeQuery } from '@/types/api/pm/change'
-import type { SysUser } from '@/types/api/system/user'
+import type { ProjectChange, ProjectChangeForm, ProjectChangeQuery } from '@/types/api/pm/change'
+import type { User } from '@/types/api/system/user'
 import { addChange, changeChangeStatus, delChange, getChange, listChange, updateChange } from '@/api/pm/change'
 import { listProject } from '@/api/pm/project'
 import { listUser } from '@/api/system/user'
@@ -25,10 +25,10 @@ const { erp_pm_change_type, erp_pm_change_status } = useDict('erp_pm_change_type
 
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmChange[]>([])
+const list = ref<ProjectChange[]>([])
 const total = ref(0)
 
-const query = reactive<PmChangeQuery>({
+const query = reactive<ProjectChangeQuery>({
   pageNum: 1,
   pageSize: 10,
   projectId: initialProjectId,
@@ -66,7 +66,7 @@ function projectLabel(projectId?: string): string {
 
 function userName(userId?: string): string {
   if (!userId) return '-'
-  const hit = userOptions.value.find((item: SysUser) => String(item.userId) === String(userId))
+  const hit = userOptions.value.find((item: User) => String(item.userId) === String(userId))
   return hit ? hit.cnName || hit.userName : userId
 }
 
@@ -158,12 +158,12 @@ function actionsOf(approvalStatus?: string): string[] {
 }
 
 /** 仅草稿/已驳回可编辑（服务端同口径） */
-function canEdit(row: PmChange): boolean {
+function canEdit(row: ProjectChange): boolean {
   return row.approvalStatus === 'DRAFT' || row.approvalStatus === 'REJECTED'
 }
 
 /** 仅草稿/已取消可删除（服务端同口径） */
-function canDelete(row: PmChange): boolean {
+function canDelete(row: ProjectChange): boolean {
   return row.approvalStatus === 'DRAFT' || row.approvalStatus === 'CANCELLED'
 }
 
@@ -176,7 +176,7 @@ function needReviewRemark(target: string): boolean {
 const statusVisible = ref(false)
 const statusSubmitting = ref(false)
 const statusTarget = ref('')
-const statusRow = ref<PmChange>({})
+const statusRow = ref<ProjectChange>({})
 const statusRemark = ref('')
 
 const statusMeta = computed<ChangeActionMeta | undefined>(() => changeActions[statusTarget.value])
@@ -185,7 +185,7 @@ const statusTitle = computed(() => {
   return statusMeta.value ? `变更${statusMeta.value.label}` : '变更状态流转'
 })
 
-function openStatus(row: PmChange, target: string) {
+function openStatus(row: ProjectChange, target: string) {
   statusRow.value = row
   statusTarget.value = target
   statusRemark.value = ''
@@ -215,7 +215,7 @@ const formSubmitting = ref(false)
 const formRef = ref()
 const formTitle = ref('新增变更')
 
-const form = reactive<PmChangeForm>({
+const form = reactive<ProjectChangeForm>({
   id: undefined,
   version: undefined,
   projectId: undefined,
@@ -264,7 +264,7 @@ function handleAdd() {
   nextTick(() => formRef.value?.clearValidate())
 }
 
-function handleUpdate(row: PmChange) {
+function handleUpdate(row: ProjectChange) {
   resetFormModel()
   formTitle.value = `编辑变更（${row.changeNo || '-'}）`
   formVisible.value = true
@@ -318,7 +318,7 @@ function submitForm() {
         return
       }
       formSubmitting.value = true
-      const payload: PmChangeForm = {
+      const payload: ProjectChangeForm = {
         id: form.id,
         version: form.version,
         projectId: form.projectId,
@@ -348,7 +348,7 @@ function submitForm() {
 }
 
 // ===== 删除 =====
-function handleDelete(row: PmChange) {
+function handleDelete(row: ProjectChange) {
   proxy?.$modal
     .confirm(`是否确认删除变更「${row.changeNo}」？仅草稿/已取消的变更允许删除。`)
     .then(() => delChange(row.id!))

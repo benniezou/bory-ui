@@ -3,7 +3,7 @@
  * 任务操作记录：选择项目与任务后查看该任务的执行履历（创建/开始/进展/阻塞/恢复/完成/重开/编辑等）。
  */
 import { useRoute, useRouter } from 'vue-router'
-import type { PmTask, PmTaskLog } from '@/types/api/pm/task'
+import type { ProjectTask, ProjectTaskLog } from '@/types/api/pm/task'
 import { getTask, listProjectTasks } from '@/api/pm/task'
 import ProjectSelect from '../../shared/ProjectSelect.vue'
 import { useUserOptions } from '../../shared/useUserOptions'
@@ -29,8 +29,8 @@ const actionLabels: Record<string, string> = {
 
 const projectId = ref<string>(typeof route.query.projectId === 'string' ? route.query.projectId : undefined)
 const taskId = ref<string>(typeof route.query.taskId === 'string' ? route.query.taskId : undefined)
-const tasks = ref<PmTask[]>([])
-const logs = ref<PmTaskLog[]>([])
+const tasks = ref<ProjectTask[]>([])
+const logs = ref<ProjectTaskLog[]>([])
 const loading = ref(false)
 
 watch(projectId, (val: string | undefined) => {

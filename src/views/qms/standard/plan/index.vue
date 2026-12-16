@@ -6,13 +6,13 @@
  * - 已发布方案不可修改；调整走新版本；任务创建按适用范围匹配并快照
  */
 import type {
-  QmsInspectionItem,
-  QmsInspectionPlan,
-  QmsInspectionPlanItem,
-  QmsInspectionPlanScope,
-  QmsPlanQueryParams,
-  QmsPlanSaveDTO,
-  QmsSamplingPlan
+  QualityInspectionItem,
+  InspectionPlan,
+  InspectionPlanItem,
+  InspectionPlanScope,
+  PlanQueryParams,
+  PlanSaveDTO,
+  SamplingPlan
 } from '@/types/api/qms'
 import {
   addPlan,
@@ -44,7 +44,7 @@ const {
   'qms_data_type'
 )
 
-const list = ref<QmsInspectionPlan[]>([])
+const list = ref<InspectionPlan[]>([])
 const loading = ref(false)
 const total = ref(0)
 const showSearch = ref(true)
@@ -56,7 +56,7 @@ const query = reactive({
   planName: undefined,
   inspectionType: undefined,
   status: undefined
-} as QmsPlanQueryParams)
+} as PlanQueryParams)
 
 function getList() {
   loading.value = true
@@ -84,11 +84,11 @@ function resetQuery() {
 const open = ref(false)
 const editRef = ref()
 const title = ref('')
-const form = reactive<QmsInspectionPlan>({ versionNo: 1, status: 'DRAFT', inspectionType: 'IQC', triggerMode: 'MANUAL' })
-const scopes = ref<QmsInspectionPlanScope[]>([])
-const items = ref<QmsInspectionPlanItem[]>([])
-const masterItems = ref<QmsInspectionItem[]>([])
-const samplingPlans = ref<QmsSamplingPlan[]>([])
+const form = reactive<InspectionPlan>({ versionNo: 1, status: 'DRAFT', inspectionType: 'IQC', triggerMode: 'MANUAL' })
+const scopes = ref<InspectionPlanScope[]>([])
+const items = ref<InspectionPlanItem[]>([])
+const masterItems = ref<QualityInspectionItem[]>([])
+const samplingPlans = ref<SamplingPlan[]>([])
 const editRules = {
   planCode: [{ required: true, message: '请输入方案编码', trigger: 'blur' }],
   planName: [{ required: true, message: '请输入方案名称', trigger: 'blur' }],
@@ -132,7 +132,7 @@ function handleAdd() {
   open.value = true
 }
 
-function handleUpdate(row: QmsInspectionPlan) {
+function handleUpdate(row: InspectionPlan) {
   reset()
   loadRefs()
   getPlan(row.id!).then((res) => {
@@ -146,7 +146,7 @@ function handleUpdate(row: QmsInspectionPlan) {
 
 /* ---------- 范围 ---------- */
 function addScope() {
-  scopes.value.push({ scopeType: 'MATERIAL', scopeRefId: undefined, priorityNo: scopes.value.length + 1 } as QmsInspectionPlanScope)
+  scopes.value.push({ scopeType: 'MATERIAL', scopeRefId: undefined, priorityNo: scopes.value.length + 1 } as InspectionPlanScope)
 }
 
 function removeScope(index: number) {
@@ -163,7 +163,7 @@ function openPickItem() {
 }
 
 function confirmPickItem() {
-  const master = masterItems.value.find((m: QmsInspectionItem) => m.id === itemPickId.value)
+  const master = masterItems.value.find((m: QualityInspectionItem) => m.id === itemPickId.value)
   if (!master) {
     proxy.$modal.msgWarning('请选择检验项目')
     return
@@ -194,9 +194,9 @@ function removeItem(index: number) {
 /* ---------- 选项配置 ---------- */
 const optionVisible = ref(false)
 const optionRows = ref<Array<{ value: string; label: string; pass: boolean }>>([])
-const optionTarget = ref<QmsInspectionPlanItem>()
+const optionTarget = ref<InspectionPlanItem>()
 
-function openOptions(row: QmsInspectionPlanItem) {
+function openOptions(row: InspectionPlanItem) {
   optionTarget.value = row
   optionRows.value = []
   try {
@@ -231,10 +231,10 @@ function submitForm() {
       proxy.$modal.msgWarning('至少添加一个检验项目')
       return
     }
-    const payload: QmsPlanSaveDTO = {
+    const payload: PlanSaveDTO = {
       plan: { ...form },
-      scopes: scopes.value.map((s: QmsInspectionPlanScope) => ({ ...s })),
-      items: items.value.map((i: QmsInspectionPlanItem) => ({ ...i }))
+      scopes: scopes.value.map((s: InspectionPlanScope) => ({ ...s })),
+      items: items.value.map((i: InspectionPlanItem) => ({ ...i }))
     }
     const fn = form.id ? updatePlan(form.id, payload) : addPlan(payload)
     fn.then(() => {
@@ -246,7 +246,7 @@ function submitForm() {
 }
 
 /* ---------- 状态流转 ---------- */
-function handlePublish(row: QmsInspectionPlan) {
+function handlePublish(row: InspectionPlan) {
   proxy.$modal
     .confirm(`发布后方案不可修改，是否发布「${row.planName}」v${row.versionNo}？`)
     .then(() => publishPlan(row.id!))
@@ -257,7 +257,7 @@ function handlePublish(row: QmsInspectionPlan) {
     .catch(() => {})
 }
 
-function handleObsolete(row: QmsInspectionPlan) {
+function handleObsolete(row: InspectionPlan) {
   proxy.$modal
     .confirm(`是否停用「${row.planName}」v${row.versionNo}？`)
     .then(() => obsoletePlan(row.id!))
@@ -268,14 +268,14 @@ function handleObsolete(row: QmsInspectionPlan) {
     .catch(() => {})
 }
 
-function handleNewVersion(row: QmsInspectionPlan) {
+function handleNewVersion(row: InspectionPlan) {
   newPlanVersion(row.id!).then(() => {
     proxy.$modal.msgSuccess('已创建新版本草稿')
     getList()
   })
 }
 
-function handleDelete(row: QmsInspectionPlan) {
+function handleDelete(row: InspectionPlan) {
   proxy.$modal
     .confirm(`是否删除草稿「${row.planName}」v${row.versionNo}？`)
     .then(() => delPlan(row.id!))

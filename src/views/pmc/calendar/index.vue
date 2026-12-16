@@ -9,7 +9,7 @@
  * - 双击/「编辑」单日：已有行逐条 PUT 修改或删除，新增班次行走 /batch 单日 upsert
  * - 未维护的日期后端按「标准工作日」兜底，单元格给灰字提示
  */
-import type { PmcWorkCalendar, WorkshopOption } from '@/types/api/pmc/calendar'
+import type { WorkCalendar, WorkshopOption } from '@/types/api/pmc/calendar'
 import { batchSaveCalendar, delCalendarDay, listCalendarDays, listWorkshops, updateCalendarDay } from '@/api/pmc/calendar'
 
 const { proxy } = getCurrentInstance()
@@ -23,7 +23,7 @@ const siteId = ref<string>()
 /* ---------------- 月份与网格 ---------------- */
 const anchor = ref(currentMonth())
 const loading = ref(false)
-const dayMap = ref<Map<string, PmcWorkCalendar[]>>(new Map())
+const dayMap = ref<Map<string, WorkCalendar[]>>(new Map())
 
 function currentMonth(): string {
   const now = new Date()
@@ -135,7 +135,7 @@ function loadDays() {
   const { start, end } = gridRange.value
   listCalendarDays({ siteId: siteId.value, startDate: start, endDate: end })
     .then((res) => {
-      const map = new Map<string, PmcWorkCalendar[]>()
+      const map = new Map<string, WorkCalendar[]>()
       for (const row of res.data || []) {
         const key = row.calendarDate!
         if (!map.has(key)) map.set(key, [])
@@ -248,7 +248,7 @@ const dayRows = ref<DayRowEdit[]>([])
 function openDay(date: string) {
   dayDate.value = date
   const rows = dayMap.value.get(date) || []
-  dayRows.value = rows.map((r: PmcWorkCalendar) => ({
+  dayRows.value = rows.map((r: WorkCalendar) => ({
     id: r.id,
     shiftCode: r.shiftCode || 'DAY',
     dayType: r.dayType || 'WORK',

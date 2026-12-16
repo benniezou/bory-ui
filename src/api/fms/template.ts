@@ -1,16 +1,16 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import type {
-  FmGlVoucherTemplate,
-  FmGlVoucherTemplateQuery,
+  GlVoucherTemplate,
+  GlVoucherTemplateQuery,
   VoucherTemplateSaveRequest
 } from '@/types/api/fms/gl'
 import request from '@/utils/request'
 
-export function listTemplate(query: FmGlVoucherTemplateQuery): Promise<TableDataInfo<FmGlVoucherTemplate[]>> {
+export function listTemplate(query: GlVoucherTemplateQuery): Promise<TableDataInfo<GlVoucherTemplate[]>> {
   return request({ url: '/fms/gl/template/list', method: 'get', params: query })
 }
 
-export function getTemplate(id: string): Promise<AjaxResult<FmGlVoucherTemplate>> {
+export function getTemplate(id: string): Promise<AjaxResult<GlVoucherTemplate>> {
   return request({ url: '/fms/gl/template/' + id, method: 'get' })
 }
 

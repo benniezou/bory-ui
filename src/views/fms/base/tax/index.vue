@@ -2,13 +2,13 @@
 /**
  * 税码档案
  *
- * - 列表/筛选/分页由 ErpQueryListPage 承载
+ * - 列表/筛选/分页由 QueryListPage 承载
  * - 税率按百分比录入（0-100），保存时换算为小数（0.13 = 13%）
  * - 同一税码 + 生效日期唯一（后端校验）
  */
 import type { ErpFilterField, ErpListColumn, ErpListQueryParams } from '@/components/Erp/types/query-list'
-import type { FmTaxCode, FmTaxCodeQuery } from '@/types/api/fms/base'
-import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
+import type { TaxCode, TaxCodeQuery } from '@/types/api/fms/base'
+import QueryListPage from '@/components/Erp/QueryListPage.vue'
 import { addTaxCode, delTaxCode, listTaxCode, updateTaxCode } from '@/api/fms/base'
 import { parseTime } from '@/utils/ruoyi'
 
@@ -25,9 +25,9 @@ const ENABLED_OPTIONS = [
 ]
 
 const loading = ref(false)
-const list = ref<FmTaxCode[]>([])
+const list = ref<TaxCode[]>([])
 const total = ref(0)
-const query = reactive<FmTaxCodeQuery>({ pageNum: 1, pageSize: 20 })
+const query = reactive<TaxCodeQuery>({ pageNum: 1, pageSize: 20 })
 
 const dialogVisible = ref(false)
 const saving = ref(false)
@@ -98,7 +98,7 @@ function handleAdd(): void {
   dialogVisible.value = true
 }
 
-function handleEdit(row: FmTaxCode): void {
+function handleEdit(row: TaxCode): void {
   resetForm()
   Object.assign(form, row)
   taxRatePercent: row.taxRate === undefined || row.taxRate === null ? undefined : Number(row.taxRate) * 100
@@ -108,7 +108,7 @@ function handleEdit(row: FmTaxCode): void {
 function handleSubmit(): void {
   formRef.value?.validate().then(() => {
     saving.value = true
-    const payload: FmTaxCode = {
+    const payload: TaxCode = {
       id: form.id,
       taxCode: form.taxCode,
       taxName: form.taxName,
@@ -135,7 +135,7 @@ function handleSubmit(): void {
   }).catch(() => {})
 }
 
-function handleDelete(row: FmTaxCode): void {
+function handleDelete(row: TaxCode): void {
   proxy.$modal
     .confirm(`是否确认删除税码「${row.taxCode} ${row.taxName}」？`)
     .then(() => delTaxCode(row.id!))
@@ -151,7 +151,7 @@ getList()
 
 <template>
   <div class="app-container">
-    <ErpQueryListPage
+    <QueryListPage
       title="税码档案"
       storage-key="fms-tax-list"
       :filter-fields="filterFields"
@@ -190,7 +190,7 @@ getList()
         <el-button link type="primary" icon="Edit" v-hasPermi="['fms:tax:edit']" @click="handleEdit(row)">编辑</el-button>
         <el-button link type="danger" icon="Delete" v-hasPermi="['fms:tax:remove']" @click="handleDelete(row)">删除</el-button>
       </template>
-    </ErpQueryListPage>
+    </QueryListPage>
 
     <el-dialog v-model="dialogVisible" :title="isEdit ? '编辑税码' : '新增税码'" width="560px" append-to-body destroy-on-close>
       <el-form ref="formRef" :model="form" label-width="96px">

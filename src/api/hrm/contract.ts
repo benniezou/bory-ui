@@ -1,24 +1,24 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import request from '@/utils/request'
-import type { HrmContract, HrmContractQuery, HrmContractSaveDTO, HrmContractUpdateDTO } from '@/types/api/hrm'
+import type { Contract, ContractQuery, ContractSaveDTO, ContractUpdateDTO } from '@/types/api/hrm'
 
 /** 查询劳动合同分页列表 */
-export function listContract(query: HrmContractQuery): Promise<TableDataInfo<HrmContract[]>> {
+export function listContract(query: ContractQuery): Promise<TableDataInfo<Contract[]>> {
   return request({ url: '/hrm/employee-contract/list', method: 'get', params: query })
 }
 
 /** 查询劳动合同详情 */
-export function getContract(id: string): Promise<AjaxResult<HrmContract>> {
+export function getContract(id: string): Promise<AjaxResult<Contract>> {
   return request({ url: '/hrm/employee-contract/' + id, method: 'get' })
 }
 
 /** 新增劳动合同（合同号服务端取号 "HT"+雪花ID） */
-export function addContract(data: HrmContractSaveDTO): Promise<AjaxResult<HrmContract>> {
+export function addContract(data: ContractSaveDTO): Promise<AjaxResult<Contract>> {
   return request({ url: '/hrm/employee-contract', method: 'post', data })
 }
 
 /** 修改劳动合同（合同号/员工/用工关系冻结） */
-export function updateContract(data: HrmContractUpdateDTO): Promise<AjaxResult<HrmContract>> {
+export function updateContract(data: ContractUpdateDTO): Promise<AjaxResult<Contract>> {
   return request({ url: '/hrm/employee-contract', method: 'put', data })
 }
 

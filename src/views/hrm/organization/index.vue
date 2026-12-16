@@ -12,7 +12,7 @@
  */
 import { ElMessage, ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
-import type { HrmEmployeeVo, HrmOrg, HrmOrgSaveDTO } from '@/types/api/hrm'
+import type { EmployeeVo, Org, OrgSaveDTO } from '@/types/api/hrm'
 import {
   addOrg,
   addOrgRoot,
@@ -41,13 +41,13 @@ const ORG_TYPES = [
 
 const treeProps = { label: 'orgName', children: 'children' }
 
-const orgTree = ref<HrmOrg[]>([])
+const orgTree = ref<Org[]>([])
 const loading = ref(false)
 const treeVisible = ref(true)
 const filterText = ref('')
 /** 结构版本（乐观锁）：初始与获取失败时均为 null，写操作禁止以 0 兜底提交 */
 const structureVersion = ref<number | null>(null)
-const selected = ref<HrmOrg | null>(null)
+const selected = ref<Org | null>(null)
 const orgTreeRef = ref()
 
 const orgTypeLabel = (type?: string) => ORG_TYPES.find((t) => t.value === type)?.label || type || '-'
@@ -60,7 +60,7 @@ function today(): string {
   return `${d.getFullYear()}-${m}-${day}`
 }
 
-function findOrg(list: HrmOrg[], id: string): HrmOrg | undefined {
+function findOrg(list: Org[], id: string): Org | undefined {
   for (const item of list) {
     if (item.id === id) return item
     const hit = item.children && item.children.length ? findOrg(item.children, id) : undefined
@@ -70,7 +70,7 @@ function findOrg(list: HrmOrg[], id: string): HrmOrg | undefined {
 }
 
 /** 排除指定节点的整棵子树（移动时目标父节点不能是自身或其后代） */
-function pruneOrg(list: HrmOrg[], excludeId: string): HrmOrg[] {
+function pruneOrg(list: Org[], excludeId: string): Org[] {
   return list
     .filter((item) => item.id !== excludeId)
     .map((item) => ({
@@ -144,7 +144,7 @@ watch(filterText, (val: string) => {
   orgTreeRef.value?.filter(val)
 })
 
-function filterNode(value: string, data: HrmOrg): boolean {
+function filterNode(value: string, data: Org): boolean {
   if (!value) return true
   const kw = value.trim().toLowerCase()
   return (
@@ -152,7 +152,7 @@ function filterNode(value: string, data: HrmOrg): boolean {
   )
 }
 
-function handleNodeClick(data: HrmOrg) {
+function handleNodeClick(data: Org) {
   selected.value = data
 }
 
@@ -307,7 +307,7 @@ function submitForm() {
     try {
       const version = await ensureStructureVersion()
       if (version === null) return
-      const payload: HrmOrgSaveDTO = {
+      const payload: OrgSaveDTO = {
         id: form.id,
         parentId: form.parentId,
         // orgCode 仅新建时可填；留空由服务端生成 orgType + "-" + id，创建后不可变更
@@ -343,7 +343,7 @@ function submitForm() {
 
 /* ==================== 负责人（员工远程搜索） ==================== */
 
-const employeeOptions = ref<HrmEmployeeVo[]>([])
+const employeeOptions = ref<EmployeeVo[]>([])
 const employeeLoading = ref(false)
 
 function remoteSearchEmployee(keyword: string) {
@@ -358,7 +358,7 @@ function remoteSearchEmployee(keyword: string) {
 }
 
 function ensureEmployeeOption(id: string) {
-  if (employeeOptions.value.some((e: HrmEmployeeVo) => e.id === id)) return
+  if (employeeOptions.value.some((e: EmployeeVo) => e.id === id)) return
   getEmployee(id)
     .then((res) => {
       if (res.data) {
@@ -382,7 +382,7 @@ const moveVisible = ref(false)
 const moving = ref(false)
 const moveTargetId = ref<string | undefined>(undefined)
 
-const moveTreeData = computed<HrmOrg[]>(() =>
+const moveTreeData = computed<Org[]>(() =>
   selected.value ? pruneOrg(orgTree.value, selected.value.id) : orgTree.value
 )
 
@@ -485,7 +485,7 @@ async function handleDelete() {
 const managerLabel = computed(() => {
   const id = selected.value?.managerEmployeeId
   if (!id) return '未设置'
-  const emp = employeeOptions.value.find((e: HrmEmployeeVo) => e.id === id)
+  const emp = employeeOptions.value.find((e: EmployeeVo) => e.id === id)
   return emp ? `${emp.employeeName}（${emp.employeeNo}）` : id
 })
 

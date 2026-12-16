@@ -10,13 +10,13 @@ import type { ErpFilterField, ErpListColumn, ErpListQueryParams } from '@/compon
 import type {
   ApPaymentDetail,
   ApPaymentSaveRequest,
-  FmApInvoice,
-  FmApPayment,
-  FmApPaymentQuery,
-  FmApWriteoff
+  ApInvoice,
+  ApPayment,
+  ApPaymentQuery,
+  ApWriteoff
 } from '@/types/api/fms/ap'
 import type { Supplier } from '@/types/api/supplier/info'
-import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
+import QueryListPage from '@/components/Erp/QueryListPage.vue'
 import { useErpHotkeys } from '@/composables/useErpHotkeys'
 import { checkPermi } from '@/utils/permission'
 import { listSupplierOptions } from '@/api/supplier/info'
@@ -58,9 +58,9 @@ const WRITEOFF_STATUS_MAP: Record<string, { label: string; type: 'success' | 'in
 const PAYMENT_METHOD_OPTIONS = ['银行转账', '现金', '银行承兑汇票', '商业承兑汇票', '其他']
 
 const loading = ref(false)
-const list = ref<FmApPayment[]>([])
+const list = ref<ApPayment[]>([])
 const total = ref(0)
-const query = reactive<FmApPaymentQuery>({ pageNum: 1, pageSize: 20 })
+const query = reactive<ApPaymentQuery>({ pageNum: 1, pageSize: 20 })
 
 const filterFields = computed<ErpFilterField[]>(() => [
   { prop: 'paymentNo', label: '付款单号', type: 'text', primary: true, width: 180 },
@@ -184,7 +184,7 @@ function openAdd(): void {
   editVisible.value = true
 }
 
-function openEdit(row: FmApPayment): void {
+function openEdit(row: ApPayment): void {
   editVisible.value = true
   editLoading.value = true
   getPayment(row.id!)
@@ -268,7 +268,7 @@ function loadDetail(id: string): void {
     })
 }
 
-function openDetail(row: FmApPayment): void {
+function openDetail(row: ApPayment): void {
   detailVisible.value = true
   detail.value = undefined
   loadDetail(row.id!)
@@ -276,7 +276,7 @@ function openDetail(row: FmApPayment): void {
 
 // ---- 状态动作 ----
 
-function handleReview(row: FmApPayment): void {
+function handleReview(row: ApPayment): void {
   proxy.$modal
     .confirm(`是否确认审核付款单「${row.paymentNo}」？审核后不可修改，可继续过账。`)
     .then(() => reviewPayment(row.id!))
@@ -287,7 +287,7 @@ function handleReview(row: FmApPayment): void {
     .catch(() => {})
 }
 
-function handlePost(row: FmApPayment): void {
+function handlePost(row: ApPayment): void {
   proxy.$modal
     .confirm(`是否确认过账付款单「${row.paymentNo}」？过账后将生成并过账 GL 凭证。`)
     .then(() => postPayment(row.id!))
@@ -298,7 +298,7 @@ function handlePost(row: FmApPayment): void {
     .catch(() => {})
 }
 
-function handleReverse(row: FmApPayment): void {
+function handleReverse(row: ApPayment): void {
   proxy.$prompt('请输入红冲原因', `红冲 - ${row.paymentNo}`, {
     confirmButtonText: '红冲',
     cancelButtonText: '取消',
@@ -312,7 +312,7 @@ function handleReverse(row: FmApPayment): void {
     .catch(() => {})
 }
 
-function handleDelete(row: FmApPayment): void {
+function handleDelete(row: ApPayment): void {
   proxy.$modal
     .confirm(`是否确认删除草稿付款单「${row.paymentNo}」？`)
     .then(() => delPayment(row.id!))
@@ -323,7 +323,7 @@ function handleDelete(row: FmApPayment): void {
     .catch(() => {})
 }
 
-function handleReverseWriteoff(row: FmApWriteoff): void {
+function handleReverseWriteoff(row: ApWriteoff): void {
   proxy.$prompt('请输入反核销原因', `反核销 - ${row.invoiceNo ?? ''}`, {
     confirmButtonText: '反核销',
     cancelButtonText: '取消',
@@ -343,8 +343,8 @@ function handleReverseWriteoff(row: FmApWriteoff): void {
 const writeoffVisible = ref(false)
 const writeoffLoading = ref(false)
 const writeoffSaving = ref(false)
-const writeoffPayment = ref<FmApPayment>()
-const writeoffInvoices = ref<FmApInvoice[]>([])
+const writeoffPayment = ref<ApPayment>()
+const writeoffInvoices = ref<ApInvoice[]>([])
 const writeoffForm = reactive<{ invoiceId?: string; amount?: number; writeOffDate: string }>({
   invoiceId: undefined,
   amount: undefined,
@@ -352,7 +352,7 @@ const writeoffForm = reactive<{ invoiceId?: string; amount?: number; writeOffDat
 })
 
 const selectedInvoice = computed(() =>
-  writeoffInvoices.value.find((item: FmApInvoice) => String(item.id) === String(writeoffForm.invoiceId))
+  writeoffInvoices.value.find((item: ApInvoice) => String(item.id) === String(writeoffForm.invoiceId))
 )
 
 const writeoffMax = computed(() => {
@@ -365,13 +365,13 @@ const writeoffMax = computed(() => {
 })
 
 const invoiceOptions = computed(() =>
-  writeoffInvoices.value.map((invoice: FmApInvoice) => ({
+  writeoffInvoices.value.map((invoice: ApInvoice) => ({
     label: `${invoice.invoiceNo}（未付 ${fmtAmount(Number(invoice.outstandingAmount ?? 0))}）`,
     value: String(invoice.id)
   }))
 )
 
-function openWriteoff(row: FmApPayment): void {
+function openWriteoff(row: ApPayment): void {
   writeoffPayment.value = row
   writeoffInvoices.value = []
   writeoffForm.invoiceId = undefined
@@ -453,7 +453,7 @@ useErpHotkeys({
 
 <template>
   <div class="app-container">
-    <ErpQueryListPage
+    <QueryListPage
       title="付款单"
       storage-key="fms-ap-payment-list"
       :filter-fields="filterFields"
@@ -538,7 +538,7 @@ useErpHotkeys({
           删除
         </el-button>
       </template>
-    </ErpQueryListPage>
+    </QueryListPage>
 
     <!-- 编辑抽屉 -->
     <el-drawer v-model="editVisible" :title="editTitle" size="52%" append-to-body destroy-on-close>

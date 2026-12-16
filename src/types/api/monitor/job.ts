@@ -11,7 +11,7 @@ export interface JobQueryParams extends PageDomain {
 }
 
 /** 定时任务信息 */
-export interface SysJob extends BaseEntity {
+export interface ScheduleJob extends BaseEntity {
   /** 任务编号 */
   jobId?: number;
   /** 任务名称 */

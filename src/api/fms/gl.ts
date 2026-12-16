@@ -1,13 +1,13 @@
 import type { AjaxResult } from '@/types'
 import type {
   ClosePrecheckResult,
-  FmGlBalance,
-  FmGlCloseLog,
-  FmGlLedger,
-  FmGlLedgerQuery,
-  FmGlPeriod,
-  FmGlSubject,
-  FmGlSubjectAuxRule,
+  GlBalance,
+  GlCloseLog,
+  GlLedger,
+  GlLedgerQuery,
+  GlPeriod,
+  GlSubject,
+  GlSubjectAuxRule,
   SubjectAuxRulePayload
 } from '@/types/api/fms/gl'
 import type { TableDataInfo } from '@/types'
@@ -15,23 +15,23 @@ import request from '@/utils/request'
 
 /* ---------------- 会计科目 ---------------- */
 
-export function subjectTree(enabledOnly = true): Promise<AjaxResult<FmGlSubject[]>> {
+export function subjectTree(enabledOnly = true): Promise<AjaxResult<GlSubject[]>> {
   return request({ url: '/fms/gl/subject/tree', method: 'get', params: { enabledOnly } })
 }
 
-export function listSubject(enabledOnly = false): Promise<AjaxResult<FmGlSubject[]>> {
+export function listSubject(enabledOnly = false): Promise<AjaxResult<GlSubject[]>> {
   return request({ url: '/fms/gl/subject/list', method: 'get', params: { enabledOnly } })
 }
 
-export function getSubject(id: string): Promise<AjaxResult<FmGlSubject>> {
+export function getSubject(id: string): Promise<AjaxResult<GlSubject>> {
   return request({ url: '/fms/gl/subject/' + id, method: 'get' })
 }
 
-export function addSubject(data: FmGlSubject): Promise<AjaxResult<string>> {
+export function addSubject(data: GlSubject): Promise<AjaxResult<string>> {
   return request({ url: '/fms/gl/subject', method: 'post', data })
 }
 
-export function updateSubject(data: FmGlSubject): Promise<AjaxResult> {
+export function updateSubject(data: GlSubject): Promise<AjaxResult> {
   return request({ url: '/fms/gl/subject', method: 'put', data })
 }
 
@@ -43,7 +43,7 @@ export function delSubject(id: string): Promise<AjaxResult> {
   return request({ url: '/fms/gl/subject/' + id, method: 'delete' })
 }
 
-export function getSubjectAuxRules(id: string): Promise<AjaxResult<FmGlSubjectAuxRule[]>> {
+export function getSubjectAuxRules(id: string): Promise<AjaxResult<GlSubjectAuxRule[]>> {
   return request({ url: `/fms/gl/subject/${id}/aux-rules`, method: 'get' })
 }
 
@@ -53,11 +53,11 @@ export function saveSubjectAuxRules(id: string, rules: SubjectAuxRulePayload[]):
 
 /* ---------------- 会计期间 ---------------- */
 
-export function listPeriod(fiscalYear?: number): Promise<AjaxResult<FmGlPeriod[]>> {
+export function listPeriod(fiscalYear?: number): Promise<AjaxResult<GlPeriod[]>> {
   return request({ url: '/fms/gl/period/list', method: 'get', params: { fiscalYear } })
 }
 
-export function pagePeriod(query: { pageNum?: number; pageSize?: number; fiscalYear?: number; periodStatus?: string }): Promise<TableDataInfo<FmGlPeriod[]>> {
+export function pagePeriod(query: { pageNum?: number; pageSize?: number; fiscalYear?: number; periodStatus?: string }): Promise<TableDataInfo<GlPeriod[]>> {
   return request({ url: '/fms/gl/period/page', method: 'get', params: query })
 }
 
@@ -67,7 +67,7 @@ export function generatePeriod(fiscalYear: number): Promise<AjaxResult<number[]>
 
 /* ---------------- 明细账 / 余额 ---------------- */
 
-export function listLedger(query: FmGlLedgerQuery): Promise<TableDataInfo<FmGlLedger[]>> {
+export function listLedger(query: GlLedgerQuery): Promise<TableDataInfo<GlLedger[]>> {
   return request({ url: '/fms/gl/ledger/list', method: 'get', params: query })
 }
 
@@ -76,7 +76,7 @@ export function listBalance(params: {
   subjectId?: string
   currencyCode?: string
   onlyNonZero?: boolean
-}): Promise<AjaxResult<FmGlBalance[]>> {
+}): Promise<AjaxResult<GlBalance[]>> {
   return request({ url: '/fms/gl/balance/list', method: 'get', params })
 }
 
@@ -98,6 +98,6 @@ export function reopenClose(periodId: string, reason?: string): Promise<AjaxResu
   return request({ url: '/fms/gl/close/reopen', method: 'post', data: { periodId, reason } })
 }
 
-export function listCloseLogs(periodId?: string): Promise<AjaxResult<FmGlCloseLog[]>> {
+export function listCloseLogs(periodId?: string): Promise<AjaxResult<GlCloseLog[]>> {
   return request({ url: '/fms/gl/close/logs', method: 'get', params: { periodId } })
 }

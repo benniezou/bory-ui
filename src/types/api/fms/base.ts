@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /** 税码档案（表 fm_tax_code） */
-export interface FmTaxCode extends BaseEntity {
+export interface TaxCode extends BaseEntity {
   id?: string
   taxCode?: string
   taxName?: string
@@ -15,7 +15,7 @@ export interface FmTaxCode extends BaseEntity {
   version?: number
 }
 
-export interface FmTaxCodeQuery extends PageDomain {
+export interface TaxCodeQuery extends PageDomain {
   taxCode?: string
   taxName?: string
   taxCategory?: string
@@ -23,7 +23,7 @@ export interface FmTaxCodeQuery extends PageDomain {
 }
 
 /** 辅助核算类型（表 fm_auxiliary_type） */
-export interface FmAuxiliaryType extends BaseEntity {
+export interface AuxiliaryType extends BaseEntity {
   id?: string
   typeCode?: string
   typeName?: string
@@ -32,7 +32,7 @@ export interface FmAuxiliaryType extends BaseEntity {
 }
 
 /** 辅助核算档案（表 fm_auxiliary_item） */
-export interface FmAuxiliaryItem extends BaseEntity {
+export interface AuxiliaryItem extends BaseEntity {
   id?: string
   typeId?: string
   itemCode?: string
@@ -43,14 +43,14 @@ export interface FmAuxiliaryItem extends BaseEntity {
   version?: number
 }
 
-export interface FmAuxiliaryItemQuery extends PageDomain {
+export interface AuxiliaryItemQuery extends PageDomain {
   typeId?: string
   /** 按档案编码/名称模糊匹配 */
   keyword?: string
 }
 
 /** 现金流量项目（表 fm_cash_flow_item） */
-export interface FmCashFlowItem extends BaseEntity {
+export interface CashFlowItem extends BaseEntity {
   id?: string
   itemCode?: string
   itemName?: string
@@ -62,7 +62,7 @@ export interface FmCashFlowItem extends BaseEntity {
   version?: number
 }
 
-export interface FmCashFlowItemQuery extends PageDomain {
+export interface CashFlowItemQuery extends PageDomain {
   itemCode?: string
   itemName?: string
   cashFlowCategory?: string
@@ -71,7 +71,7 @@ export interface FmCashFlowItemQuery extends PageDomain {
 }
 
 /** 核算政策（表 fm_accounting_policy） */
-export interface FmAccountingPolicy extends BaseEntity {
+export interface AccountingPolicy extends BaseEntity {
   id?: string
   policyCode?: string
   policyName?: string
@@ -82,7 +82,7 @@ export interface FmAccountingPolicy extends BaseEntity {
   version?: number
 }
 
-export interface FmAccountingPolicyQuery extends PageDomain {
+export interface AccountingPolicyQuery extends PageDomain {
   policyCode?: string
   policyName?: string
   enabled?: number

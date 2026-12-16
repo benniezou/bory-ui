@@ -27,7 +27,7 @@ export interface NumberLogQueryParams extends PageDomain {
 }
 
 /** 编码规则（sys_number_rule，同一 ruleCode 每个版本一行） */
-export interface SysNumberRule {
+export interface NumberRule {
   /** 规则主键（雪花 id 按字符串下发，避免 JS 精度丢失） */
   id?: string;
   /** 规则标识（业务侧取号用的键） */
@@ -77,7 +77,7 @@ export interface SysNumberRule {
 }
 
 /** 规则片段（sys_number_rule_segment） */
-export interface SysNumberRuleSegment {
+export interface NumberRuleSegment {
   /** 片段主键（雪花 id 按字符串下发） */
   id?: string;
   /** 规则版本主键 */
@@ -108,25 +108,25 @@ export interface SysNumberRuleSegment {
 
 /** 规则保存/校验请求体（rule + segments） */
 export interface NumberRuleDesign {
-  rule: SysNumberRule;
-  segments: SysNumberRuleSegment[];
+  rule: NumberRule;
+  segments: NumberRuleSegment[];
 }
 
 /** 规则详情响应：data 为规则本体，segments 由后端平铺在响应顶层 */
 export interface NumberRuleSegments {
-  segments?: SysNumberRuleSegment[];
+  segments?: NumberRuleSegment[];
 }
 
 /** 预览请求：设计器预览带 rule+segments；已保存规则预览只带 ruleCode */
 export interface NumberPreviewRequest {
   ruleCode?: string;
-  rule?: SysNumberRule;
-  segments?: SysNumberRuleSegment[];
+  rule?: NumberRule;
+  segments?: NumberRuleSegment[];
   context?: Record<string, unknown>;
 }
 
 /** 生成日志（sys_number_log） */
-export interface SysNumberLog {
+export interface NumberLog {
   /** 日志主键（雪花 id 按字符串下发） */
   id?: string;
   /** 使用的规则版本主键 */

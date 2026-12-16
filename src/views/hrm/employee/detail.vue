@@ -11,18 +11,18 @@
 import { ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
 import type {
-  HrmAssignment,
-  HrmAttachment,
-  HrmAttachmentSaveDTO,
-  HrmContract,
-  HrmContractSaveDTO,
-  HrmEmployeeVo,
-  HrmExtension,
-  HrmExtensionSaveDTO,
-  HrmSkill,
-  HrmSkillSaveDTO,
-  HrmTeamAssignment,
-  HrmTeamAssignmentSaveDTO
+  Assignment,
+  Attachment,
+  AttachmentSaveDTO,
+  Contract,
+  ContractSaveDTO,
+  EmployeeVo,
+  Extension,
+  ExtensionSaveDTO,
+  Skill,
+  SkillSaveDTO,
+  TeamAssignment,
+  TeamAssignmentSaveDTO
 } from '@/types/api/hrm'
 import { getEmployee } from '@/api/hrm/employee'
 import { getEmployeeExtension, saveEmployeeExtension } from '@/api/hrm/employeeExtension'
@@ -42,7 +42,7 @@ const employeeId = computed(() => (route.query.id ? String(route.query.id) : '')
 
 /* ==================== 员工头信息 ==================== */
 
-const employee = ref<HrmEmployeeVo | null>(null)
+const employee = ref<EmployeeVo | null>(null)
 const loading = ref(false)
 
 function loadEmployee() {
@@ -106,12 +106,12 @@ const labelOf = (options: Array<{ value: string; label: string }>, v?: string | 
 const activeTab = ref('extension')
 const tabLoaded = reactive<Record<string, boolean>>({})
 
-const assignments = ref<HrmAssignment[]>([])
-const contracts = ref<HrmContract[]>([])
-const skills = ref<HrmSkill[]>([])
-const attachments = ref<HrmAttachment[]>([])
-const teamAssignments = ref<HrmTeamAssignment[]>([])
-const extensionRecord = ref<HrmExtension | null>(null)
+const assignments = ref<Assignment[]>([])
+const contracts = ref<Contract[]>([])
+const skills = ref<Skill[]>([])
+const attachments = ref<Attachment[]>([])
+const teamAssignments = ref<TeamAssignment[]>([])
+const extensionRecord = ref<Extension | null>(null)
 
 const tabLoading = reactive<Record<string, boolean>>({})
 
@@ -248,7 +248,7 @@ function submitExtForm() {
     if (!valid) return
     extSubmitting.value = true
     const bank = extForm.bankAccountEncrypted.trim() ? extForm.bankAccountEncrypted.trim() : originalBankAccount.value
-    const payload: HrmExtensionSaveDTO = {
+    const payload: ExtensionSaveDTO = {
       employeeId: employeeId.value,
       educationLevel: extForm.educationLevel || null,
       graduateSchool: extForm.graduateSchool || null,
@@ -317,7 +317,7 @@ function submitContractForm() {
   contractFormRef.value?.validate((valid: boolean) => {
     if (!valid) return
     contractSubmitting.value = true
-    const payload: HrmContractSaveDTO = {
+    const payload: ContractSaveDTO = {
       employeeId: employeeId.value,
       employmentId: contractForm.employmentId as string,
       contractType: contractForm.contractType.trim(),
@@ -382,7 +382,7 @@ function submitSkillForm() {
   skillFormRef.value?.validate((valid: boolean) => {
     if (!valid) return
     skillSubmitting.value = true
-    const payload: HrmSkillSaveDTO = {
+    const payload: SkillSaveDTO = {
       employeeId: employeeId.value,
       skillCode: skillForm.skillCode.trim(),
       skillName: skillForm.skillName.trim(),
@@ -453,7 +453,7 @@ function submitAttachForm() {
   attachFormRef.value?.validate((valid: boolean) => {
     if (!valid) return
     attachSubmitting.value = true
-    const payload: HrmAttachmentSaveDTO = {
+    const payload: AttachmentSaveDTO = {
       employeeId: employeeId.value,
       employmentId: attachForm.employmentId || null,
       attachmentType: attachForm.attachmentType.trim(),
@@ -516,7 +516,7 @@ function submitTeamForm() {
       return
     }
     teamSubmitting.value = true
-    const payload: HrmTeamAssignmentSaveDTO = {
+    const payload: TeamAssignmentSaveDTO = {
       employeeId: employeeId.value,
       employmentId: teamForm.employmentId as string,
       productionTeamId: teamForm.productionTeamId.trim(),

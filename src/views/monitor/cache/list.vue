@@ -156,7 +156,7 @@
 
 <script setup lang="ts" name="CacheList">
 import { listCacheName, listCacheKey, getCacheValue, clearCacheName, clearCacheKey, clearCacheAll } from "@/api/monitor/cache"
-import type { SysCache } from '@/types/api/monitor/cache'
+import type { Cache } from '@/types/api/monitor/cache'
 
 interface CacheName {
   cacheName: string
@@ -195,7 +195,7 @@ function refreshCacheNames(): void {
 }
 
 /** 清理指定名称缓存 */
-function handleClearCacheName(row: SysCache): void {
+function handleClearCacheName(row: Cache): void {
   clearCacheName(row.cacheName as string).then(() => {
     proxy.$modal.msgSuccess("清理缓存名称[" + row.cacheName + "]成功")
     getCacheKeys()
@@ -203,7 +203,7 @@ function handleClearCacheName(row: SysCache): void {
 }
 
 /** 查询缓存键名列表 */
-function getCacheKeys(row?: SysCache): void {
+function getCacheKeys(row?: Cache): void {
   const cacheName = row !== undefined ? row.cacheName : nowCacheName.value
   if (cacheName === "") {
     return
@@ -231,7 +231,7 @@ function handleClearCacheKey(cacheKey: string): void {
 }
 
 /** 列表前缀去除 */
-function nameFormatter(row: SysCache): string {
+function nameFormatter(row: Cache): string {
   if (!row?.cacheName) return ''
   return row.cacheName.replace(":", "")
 }

@@ -10,9 +10,9 @@
 import * as echarts from 'echarts'
 import { ElMessage } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
-import type { PmBudgetAllocation, PmBudgetDetail, PmBudgetItem } from '@/types/api/pm/budget'
-import type { PmCost } from '@/types/api/pm/cost'
-import type { PmProjectOverview } from '@/types/api/pm/project'
+import type { ProjectBudgetAllocation, ProjectBudgetDetail, ProjectBudgetItem } from '@/types/api/pm/budget'
+import type { ProjectCost } from '@/types/api/pm/cost'
+import type { ProjectOverview } from '@/types/api/pm/project'
 import { getBudget, listBudget } from '@/api/pm/budget'
 import { listCost } from '@/api/pm/cost'
 import { getProjectOverview } from '@/api/pm/project'
@@ -25,9 +25,9 @@ const { erp_pm_cost_category, erp_pm_budget_status } = useDict('erp_pm_cost_cate
 
 const projectId = ref<string>(typeof route.query.projectId === 'string' ? route.query.projectId : undefined)
 const loading = ref(false)
-const overview = ref<PmProjectOverview>({})
-const budgetDetail = ref<PmBudgetDetail>({})
-const costs = ref<PmCost[]>([])
+const overview = ref<ProjectOverview>({})
+const budgetDetail = ref<ProjectBudgetDetail>({})
+const costs = ref<ProjectCost[]>([])
 const hasBudget = computed(() => !!budgetDetail.value.budget?.id)
 
 const categoryChartRef = ref<HTMLElement>()
@@ -57,12 +57,12 @@ interface MonthRow {
 
 const categoryRows = computed(() => {
   const budgetMap = new Map<string, number>()
-  ;(budgetDetail.value.items || []).forEach((item: PmBudgetItem) => {
+  ;(budgetDetail.value.items || []).forEach((item: ProjectBudgetItem) => {
     const key = item.costCategory || 'OTHER'
     budgetMap.set(key, (budgetMap.get(key) || 0) + Number(item.budgetAmount || 0))
   })
   const costMap = new Map<string, number>()
-  costs.value.forEach((cost: PmCost) => {
+  costs.value.forEach((cost: ProjectCost) => {
     const key = cost.costCategory || 'OTHER'
     costMap.set(key, (costMap.get(key) || 0) + Number(cost.baseAmount ?? cost.amount ?? 0))
   })
@@ -83,14 +83,14 @@ const categoryRows = computed(() => {
 
 const monthRows = computed(() => {
   const budgetMap = new Map<string, number>()
-  ;(budgetDetail.value.allocations || []).forEach((line: PmBudgetAllocation) => {
+  ;(budgetDetail.value.allocations || []).forEach((line: ProjectBudgetAllocation) => {
     if (!line.periodMonth || line.periodMonth.startsWith('PHASE')) return
     // 阶段分配与月度分配二选一；仅统计形如 yyyy-MM 的切片，避免重复
     if (!/^\d{4}-\d{2}$/.test(line.periodMonth)) return
     budgetMap.set(line.periodMonth, (budgetMap.get(line.periodMonth) || 0) + Number(line.allocationAmount || 0))
   })
   const costMap = new Map<string, number>()
-  costs.value.forEach((cost: PmCost) => {
+  costs.value.forEach((cost: ProjectCost) => {
     const month = (cost.costDate || '').slice(0, 7)
     if (!month) return
     costMap.set(month, (costMap.get(month) || 0) + Number(cost.baseAmount ?? cost.amount ?? 0))

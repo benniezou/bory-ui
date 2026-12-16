@@ -11,7 +11,7 @@ export interface CodeRuleQueryParams extends PageDomain {
 }
 
 /** 业务编码规则信息 */
-export interface SysCodeRule {
+export interface CodeRule {
   /** 规则主键（雪花 id 按字符串下发，19 位数字放进 JS Number 会丢精度） */
   id?: string;
   /** 规则标识（业务侧取号用的键） */

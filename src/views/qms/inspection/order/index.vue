@@ -1,4 +1,4 @@
-<script setup lang="ts" name="QmsInspectionOrder">
+<script setup lang="ts" name="InspectionOrder">
 /**
  * 检验执行单
  *
@@ -7,15 +7,15 @@
  * - FAIL 确认自动创建 NCR 并冻结（同事务），可发起复检新开一轮
  */
 import type {
-  QmsDefectCode,
-  QmsDefectEntryDTO,
-  QmsInspectionDefect,
-  QmsInspectionOrder,
-  QmsInspectionResult,
-  QmsInspectionTaskItem,
-  QmsOrderDetail,
-  QmsOrderQueryParams,
-  QmsResultEntry
+  DefectCode,
+  DefectEntryDTO,
+  InspectionDefect,
+  InspectionOrder,
+  InspectionResult,
+  InspectionTaskItem,
+  OrderDetail,
+  OrderQueryParams,
+  ResultEntry
 } from '@/types/api/qms'
 import {
   addDefect,
@@ -49,7 +49,7 @@ const {
   'qms_defect_level'
 )
 
-const list = ref<QmsInspectionOrder[]>([])
+const list = ref<InspectionOrder[]>([])
 const loading = ref(false)
 const total = ref(0)
 const showSearch = ref(true)
@@ -60,7 +60,7 @@ const query = reactive({
   inspectionNo: undefined,
   orderStatus: undefined,
   overallResult: undefined
-} as QmsOrderQueryParams)
+} as OrderQueryParams)
 
 function getList() {
   loading.value = true
@@ -87,15 +87,15 @@ function resetQuery() {
 /* ==================== 执行抽屉 ==================== */
 const execVisible = ref(false)
 const execLoading = ref(false)
-const exec = ref<QmsOrderDetail>()
-const edits = ref<Record<string, QmsResultEntry>>({})
+const exec = ref<OrderDetail>()
+const edits = ref<Record<string, ResultEntry>>({})
 const optionCache = reactive<Record<string, Array<{ value: string; label: string; pass?: boolean }>>>({})
 
 function keyOf(taskItemId?: string, sampleNo?: number): string {
   return `${taskItemId}:${sampleNo}`
 }
 
-function parseOptions(item: QmsInspectionTaskItem): Array<{ value: string; label: string; pass?: boolean }> {
+function parseOptions(item: InspectionTaskItem): Array<{ value: string; label: string; pass?: boolean }> {
   const id = item.id || ''
   if (optionCache[id]) return optionCache[id]
   let parsed: Array<{ value: string; label: string; pass?: boolean }> = []
@@ -114,7 +114,7 @@ function parseOptions(item: QmsInspectionTaskItem): Array<{ value: string; label
 }
 
 /** 输入控件形态：优先按判定方式，其次按数据类型 */
-function inputKind(item: QmsInspectionTaskItem): 'number' | 'text' | 'option' | 'boolean' {
+function inputKind(item: InspectionTaskItem): 'number' | 'text' | 'option' | 'boolean' {
   if (item.judgementType === 'RANGE' || item.judgementType === 'EXACT') return 'number'
   if (item.judgementType === 'OPTIONS') return 'option'
   if (item.judgementType === 'BOOLEAN') return 'boolean'
@@ -122,9 +122,9 @@ function inputKind(item: QmsInspectionTaskItem): 'number' | 'text' | 'option' | 
   return 'text'
 }
 
-function initEdits(detail: QmsOrderDetail) {
+function initEdits(detail: OrderDetail) {
   Object.keys(optionCache).forEach((k) => delete optionCache[k])
-  const map: Record<string, QmsResultEntry> = {}
+  const map: Record<string, ResultEntry> = {}
   for (const item of detail.items) {
     const samples = item.sampleQty && item.sampleQty > 0 ? item.sampleQty : 1
     for (let n = 1; n <= samples; n++) {
@@ -157,7 +157,7 @@ function initEdits(detail: QmsOrderDetail) {
   edits.value = map
 }
 
-function openExec(row: QmsInspectionOrder) {
+function openExec(row: InspectionOrder) {
   execVisible.value = true
   execLoading.value = true
   getOrder(row.id!)
@@ -178,7 +178,7 @@ function reloadExec() {
   })
 }
 
-function rowsOf(item: QmsInspectionTaskItem): Array<{ sampleNo: number; entry: QmsResultEntry }> {
+function rowsOf(item: InspectionTaskItem): Array<{ sampleNo: number; entry: ResultEntry }> {
   const n = item.sampleQty && item.sampleQty > 0 ? item.sampleQty : 1
   return Array.from({ length: n }, (_, i) => {
     const sampleNo = i + 1
@@ -186,7 +186,7 @@ function rowsOf(item: QmsInspectionTaskItem): Array<{ sampleNo: number; entry: Q
   })
 }
 
-function hasValue(e?: QmsResultEntry): boolean {
+function hasValue(e?: ResultEntry): boolean {
   if (!e) return false
   return (
     (e.resultNumeric !== null && e.resultNumeric !== undefined) ||
@@ -196,8 +196,8 @@ function hasValue(e?: QmsResultEntry): boolean {
   )
 }
 
-function resultOf(item: QmsInspectionTaskItem, sampleNo: number): QmsInspectionResult | undefined {
-  return (exec.value?.results || []).find((r: QmsInspectionResult) => r.taskItemId === item.id && r.sampleNo === sampleNo)
+function resultOf(item: InspectionTaskItem, sampleNo: number): InspectionResult | undefined {
+  return (exec.value?.results || []).find((r: InspectionResult) => r.taskItemId === item.id && r.sampleNo === sampleNo)
 }
 
 const editable = computed(() => exec.value?.order.orderStatus === 'IN_PROGRESS')
@@ -205,8 +205,8 @@ const editable = computed(() => exec.value?.order.orderStatus === 'IN_PROGRESS')
 /* ---------- 保存结果 ---------- */
 function save() {
   if (!exec.value) return
-  const entries = Object.values(edits.value) as QmsResultEntry[]
-  const results: QmsResultEntry[] = entries
+  const entries = Object.values(edits.value) as ResultEntry[]
+  const results: ResultEntry[] = entries
     .filter((e) => hasValue(e))
     .map((e) => ({
       ...e,
@@ -227,8 +227,8 @@ function save() {
 
 /* ---------- 登记缺陷 ---------- */
 const defectVisible = ref(false)
-const defectOptionsList = ref<QmsDefectCode[]>([])
-const defectForm = reactive<QmsDefectEntryDTO>({ orderId: '', taskItemId: undefined, defectCodeId: '', defectQty: 1, description: undefined })
+const defectOptionsList = ref<DefectCode[]>([])
+const defectForm = reactive<DefectEntryDTO>({ orderId: '', taskItemId: undefined, defectCodeId: '', defectQty: 1, description: undefined })
 
 function openDefect() {
   if (!exec.value) return
@@ -304,7 +304,7 @@ function doConfirm() {
 const reinspectVisible = ref(false)
 const reinspectForm = reactive({ taskId: '', reason: '' })
 
-function openReinspect(row: QmsInspectionOrder) {
+function openReinspect(row: InspectionOrder) {
   reinspectForm.taskId = row.taskId!
   reinspectForm.reason = ''
   reinspectVisible.value = true
@@ -323,7 +323,7 @@ function doReinspect() {
 }
 
 /* ---------- 取消 ---------- */
-function handleCancel(row: QmsInspectionOrder) {
+function handleCancel(row: InspectionOrder) {
   proxy.$prompt('请输入取消原因', '取消执行单', { inputPattern: /\S+/, inputErrorMessage: '原因不能为空' })
     .then(({ value }: { value: string }) => cancelOrder(row.id!, value))
     .then(() => {
@@ -334,10 +334,10 @@ function handleCancel(row: QmsInspectionOrder) {
 }
 
 function itemDefectCount(itemId?: string): number {
-  return (exec.value?.defects || []).filter((d: QmsInspectionDefect) => d.taskItemId === itemId).length
+  return (exec.value?.defects || []).filter((d: InspectionDefect) => d.taskItemId === itemId).length
 }
 
-function defectSampleTag(item: QmsInspectionTaskItem): string {
+function defectSampleTag(item: InspectionTaskItem): string {
   const cnt = itemDefectCount(item.id)
   return cnt > 0 ? `缺陷 ${cnt}` : ''
 }

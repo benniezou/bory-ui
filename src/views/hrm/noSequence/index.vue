@@ -1,4 +1,4 @@
-<script setup lang="ts" name="HrmNoSequence">
+<script setup lang="ts" name="NoSequence">
 /**
  * HRM 分类工号序列
  *
@@ -6,7 +6,7 @@
  * - currentValue 不可编辑，只能由取号（发号）推进
  */
 import type { FormInstance, FormRules } from 'element-plus'
-import type { HrmNoSequence, HrmNoSequenceQuery, HrmNoSequenceUpdateDTO } from '@/types/api/hrm'
+import type { NoSequence, NoSequenceQuery, NoSequenceUpdateDTO } from '@/types/api/hrm'
 import { listNoSequence, updateNoSequence } from '@/api/hrm/noSequence'
 
 const { proxy } = getCurrentInstance() as any
@@ -17,11 +17,11 @@ const STATUSES = [
 ]
 const statusLabel = (v?: string | null) => STATUSES.find((s) => s.value === v)?.label || v || '-'
 
-const list = ref<HrmNoSequence[]>([])
+const list = ref<NoSequence[]>([])
 const loading = ref(false)
 const total = ref(0)
 const queryRef = ref<FormInstance>()
-const query = reactive<HrmNoSequenceQuery>({
+const query = reactive<NoSequenceQuery>({
   pageNum: 1,
   pageSize: 10,
   numberType: undefined,
@@ -74,7 +74,7 @@ const rules: FormRules = {
   status: [{ required: true, message: '状态不能为空', trigger: 'change' }]
 }
 
-function openEdit(row: HrmNoSequence) {
+function openEdit(row: NoSequence) {
   form.id = row.id
   form.numberType = row.numberType
   form.numberPrefix = row.numberPrefix
@@ -88,7 +88,7 @@ function submitForm() {
   formRef.value?.validate((valid: boolean) => {
     if (!valid) return
     submitting.value = true
-    const payload: HrmNoSequenceUpdateDTO = {
+    const payload: NoSequenceUpdateDTO = {
       id: form.id,
       numberPrefix: form.numberPrefix.trim(),
       numberWidth: form.numberWidth,

@@ -7,7 +7,7 @@
  * - 部门/保管人/地点选填，折旧规则必填（默认值与资产建档一致）
  */
 import type { SiteNode } from '@/types/api/site'
-import type { SysUser, TreeSelect } from '@/types'
+import type { User, TreeSelect } from '@/types'
 import type {
   AssetCapitalization,
   AssetCapitalizationConfirmForm,
@@ -33,7 +33,7 @@ const current = ref<AssetCapitalization>({})
 const detail = ref<AssetCapitalizationDetail>({})
 const siteOptions = ref<SiteNode[]>([])
 const deptOptions = ref<TreeSelect[]>([])
-const userOptions = ref<SysUser[]>([])
+const userOptions = ref<User[]>([])
 
 const form = reactive<AssetCapitalizationConfirmForm>({})
 

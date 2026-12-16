@@ -12,13 +12,13 @@
  * - 明细行的供应来源 items / 预计齐套日 earliestCoverDate 由后端从 remark 还原，可能为空
  */
 import type {
-  PmcKitCheck,
-  PmcKitCheckLine,
-  PmcKitCheckQuery,
-  PmcKitLineQuery,
-  PmcKitRunForm,
-  PmcKitRunResult,
-  PmcSchedulePlanOption,
+  KitCheck,
+  KitCheckLine,
+  KitCheckQuery,
+  KitLineQuery,
+  KitRunForm,
+  KitRunResult,
+  SchedulePlanOption,
 } from '@/types/api/pmc/kit'
 import { getKitCheck, listKitCheck, listKitLines, listSchedulePlanOption, runKitCheck } from '@/api/pmc/kit'
 
@@ -33,11 +33,11 @@ const { erp_pmc_kit_check_status, erp_pmc_kit_check_type, erp_pmc_kit_line_statu
 // ===== 查询与列表 =====
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmcKitCheck[]>([])
+const list = ref<KitCheck[]>([])
 const total = ref(0)
 const dateRange = ref<string[]>([])
 
-const query = reactive<PmcKitCheckQuery>({
+const query = reactive<KitCheckQuery>({
   pageNum: 1,
   pageSize: 10,
   checkNo: undefined,
@@ -46,7 +46,7 @@ const query = reactive<PmcKitCheckQuery>({
 
 function getList() {
   loading.value = true
-  const params: PmcKitCheckQuery = { ...query }
+  const params: KitCheckQuery = { ...query }
   if (dateRange.value && dateRange.value.length === 2) {
     params.beginTime = dateRange.value[0]
     params.endTime = dateRange.value[1]
@@ -86,11 +86,11 @@ const runForm = reactive<{ scopeType: string; scopeRefId?: string; checkType: 'S
   checkType: 'SIMULATION',
 })
 /** 检查完成后的回显统计（null 表示尚未提交成功） */
-const runResult = ref<PmcKitRunResult | null>(null)
+const runResult = ref<KitRunResult | null>(null)
 const isRelease = computed(() => runForm.checkType === 'RELEASE')
 
 // 排程计划下拉（只读调用 /pmc/schedule/list；无权限或失败时留空，不阻断其它范围执行）
-const planOptions = ref<PmcSchedulePlanOption[]>([])
+const planOptions = ref<SchedulePlanOption[]>([])
 let planOptionsLoaded = false
 
 function loadPlanOptions() {
@@ -115,7 +115,7 @@ function openRun(checkType: 'SIMULATION' | 'RELEASE' = 'SIMULATION') {
 }
 
 function onRunScopeTypeChange(value: any) {
-  runForm.scopeType = value as PmcKitRunForm['scopeType']
+  runForm.scopeType = value as KitRunForm['scopeType']
   runForm.scopeRefId = undefined
   if (runForm.scopeType === 'SCHEDULE') loadPlanOptions()
 }
@@ -134,7 +134,7 @@ function submitRun() {
   }
   runSubmitting.value = true
   runKitCheck({
-    scopeType: runForm.scopeType as PmcKitRunForm['scopeType'],
+    scopeType: runForm.scopeType as KitRunForm['scopeType'],
     scopeRefId: runForm.scopeRefId || undefined,
     checkType: runForm.checkType,
   })
@@ -150,13 +150,13 @@ function submitRun() {
 // ===== 检查单详情（头部指标 + 缺料明细子表） =====
 const detailVisible = ref(false)
 const detailLoading = ref(false)
-const detail = ref<PmcKitCheck>({})
+const detail = ref<KitCheck>({})
 const lineLoading = ref(false)
-const lineList = ref<PmcKitCheckLine[]>([])
+const lineList = ref<KitCheckLine[]>([])
 const lineTotal = ref(0)
-const lineQuery = reactive<PmcKitLineQuery>({ pageNum: 1, pageSize: 10, lineStatus: undefined, materialKeyword: undefined })
+const lineQuery = reactive<KitLineQuery>({ pageNum: 1, pageSize: 10, lineStatus: undefined, materialKeyword: undefined })
 
-function openDetail(row: PmcKitCheck) {
+function openDetail(row: KitCheck) {
   if (!row.id) return
   detail.value = {}
   lineList.value = []
@@ -195,12 +195,12 @@ function handleLineQuery() {
 }
 
 /** 缺口>0 整行数值标红 */
-function shortageClass({ row }: { row: PmcKitCheckLine }): string {
+function shortageClass({ row }: { row: KitCheckLine }): string {
   return Number(row.shortageQty) > 0 ? 'kit-line-shortage' : ''
 }
 
 /** 建议动作为前端按行结果推导的提示文案，非后端字段 */
-function suggestAction(row: PmcKitCheckLine): string {
+function suggestAction(row: KitCheckLine): string {
   if (Number(row.shortageQty) <= 0) return '可齐套，可正常下达'
   if (row.earliestCoverDate) return `关注 ${row.earliestCoverDate} 到货供应，必要时催料或调整开工顺序`
   return '当前供应总量不足，建议补采购/外协或调整计划'

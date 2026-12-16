@@ -6,7 +6,7 @@
  * - 统计卡数据来自 /fms/workbench/summary：凭证状态计数、本期借贷发生额、科目数量
  * - 快捷入口跳转凭证新增/查询与期末结账
  */
-import type { FmGlPeriod, FmsDashboardSummary } from '@/types/api/fms/gl'
+import type { GlPeriod, DashboardSummary } from '@/types/api/fms/gl'
 import { getWorkbenchSummary } from '@/api/fms/dashboard'
 import { listPeriod } from '@/api/fms/gl'
 import { parseTime } from '@/utils/ruoyi'
@@ -14,9 +14,9 @@ import { parseTime } from '@/utils/ruoyi'
 const router = useRouter()
 
 const loading = ref(false)
-const periods = ref<FmGlPeriod[]>([])
+const periods = ref<GlPeriod[]>([])
 const selectedPeriodId = ref<string>()
-const summary = ref<FmsDashboardSummary>()
+const summary = ref<DashboardSummary>()
 
 const PERIOD_STATUS_LABEL: Record<string, string> = {
   OPEN: '打开',
@@ -32,13 +32,13 @@ const CLOSE_STATUS_LABEL: Record<string, string> = {
 }
 
 const periodOptions = computed(() =>
-  periods.value.map((period: FmGlPeriod) => ({
+  periods.value.map((period: GlPeriod) => ({
     label: `${period.fiscalYear}年${String(period.periodNo).padStart(2, '0')}期`,
     value: String(period.id)
   }))
 )
 
-const currentPeriod = computed(() => periods.value.find((period: FmGlPeriod) => String(period.id) === selectedPeriodId.value))
+const currentPeriod = computed(() => periods.value.find((period: GlPeriod) => String(period.id) === selectedPeriodId.value))
 
 function formatAmount(value?: number | null): string {
   const num = Number(value ?? 0)
@@ -74,9 +74,9 @@ function loadPeriods(): void {
         .sort((a, b) => (Number(b.fiscalYear) * 100 + Number(b.periodNo)) - (Number(a.fiscalYear) * 100 + Number(a.periodNo)))
       if (!selectedPeriodId.value && periods.value.length > 0) {
         const today = parseTime(new Date(), '{y}-{m}-{d}') as string
-        const hit = periods.value.find((period: FmGlPeriod) => period.startDate && period.endDate
+        const hit = periods.value.find((period: GlPeriod) => period.startDate && period.endDate
           && String(period.startDate).slice(0, 10) <= today && today <= String(period.endDate).slice(0, 10))
-        const fallback = periods.value.find((period: FmGlPeriod) => period.periodStatus === 'OPEN') ?? periods.value[0]
+        const fallback = periods.value.find((period: GlPeriod) => period.periodStatus === 'OPEN') ?? periods.value[0]
         selectedPeriodId.value = String((hit ?? fallback).id)
       }
       loadSummary()

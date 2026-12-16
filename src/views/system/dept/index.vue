@@ -118,7 +118,7 @@ import DataTable from '@/components/DataTable/index.vue'
 import { listDept, getDept, delDept, addDept, updateDept, updateDeptSort, listDeptExcludeChild } from "@/api/system/dept"
 import { dictToStatusMap } from '@/components/DataTable/dict'
 import { parseTime } from '@/utils/ruoyi'
-import type { SysDept, DeptQueryParams } from '@/types/api/system/dept'
+import type { Dept, DeptQueryParams } from '@/types/api/system/dept'
 import type { TreeSelect } from '@/types/api/common'
 import type { ErpColumn } from '@/components/DataTable/types'
 
@@ -136,7 +136,7 @@ const refreshTable = ref<boolean>(true)
 const originalOrders = ref<Record<number, number>>({})
 
 const data = reactive({
-  form: {} as SysDept,
+  form: {} as Dept,
   queryParams: {
     deptName: undefined,
     deptCode: undefined,
@@ -154,7 +154,7 @@ const { queryParams, form, rules } = toRefs(data)
 const statusMap = computed(() => dictToStatusMap(sys_normal_disable.value))
 
 /** 表格列：部门名称是树列，不参与隐藏（字典异步加载，列需随 statusMap 重算） */
-const tableColumns = computed<ErpColumn<SysDept>[]>(() => [
+const tableColumns = computed<ErpColumn<Dept>[]>(() => [
   { prop: 'deptName', label: '部门名称', width: 260 },
   { prop: 'deptCode', label: '部门编号', width: 160 },
   { prop: 'orderNum', label: '排序', width: 200 },
@@ -171,7 +171,7 @@ const tableColumns = computed<ErpColumn<SysDept>[]>(() => [
 /** 部门总数（含子部门） */
 const deptCount = computed(() => {
   let count = 0
-  const walk = (list: SysDept[]) => {
+  const walk = (list: Dept[]) => {
     list.forEach(item => {
       count++
       if (item.children && item.children.length) {
@@ -229,7 +229,7 @@ function resetQuery() {
 }
 
 /** 新增按钮操作 */
-function handleAdd(row?: SysDept) {
+function handleAdd(row?: Dept) {
   reset()
   listDept().then(response => {
     deptOptions.value = proxy.handleTree(response.data, "deptId")
@@ -251,7 +251,7 @@ function toggleExpandAll() {
 }
 
 /** 修改按钮操作 */
-function handleUpdate(row: SysDept) {
+function handleUpdate(row: Dept) {
   reset()
   listDeptExcludeChild(row.deptId!).then(response => {
     deptOptions.value = proxy.handleTree(response.data, "deptId")
@@ -285,7 +285,7 @@ function submitForm() {
 }
 
 /** 递归记录原始排序 */
-function recordOriginalOrders(list: SysDept[]) {
+function recordOriginalOrders(list: Dept[]) {
   list.forEach(item => {
     originalOrders.value[item.deptId!] = item.orderNum
     if (item.children && item.children.length) {
@@ -298,7 +298,7 @@ function recordOriginalOrders(list: SysDept[]) {
 function handleSaveSort() {
   const changedDeptIds: number[] = []
   const changedOrderNums: number[] = []
-  const collectChanged = (list: SysDept[]) => {
+  const collectChanged = (list: Dept[]) => {
     list.forEach(item => {
       if (String(originalOrders.value[item.deptId!]) !== String(item.orderNum)) {
         changedDeptIds.push(item.deptId!)
@@ -321,7 +321,7 @@ function handleSaveSort() {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row: SysDept) {
+function handleDelete(row: Dept) {
   proxy.$modal.confirm('是否确认删除名称为"' + row.deptName + '"的数据项?').then(function() {
     return delDept(row.deptId!)
   }).then(() => {

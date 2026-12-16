@@ -48,7 +48,7 @@
 <script setup lang="ts" name="ReadUsers">
 import { Search } from "@element-plus/icons-vue"
 import { listNoticeReadUsers } from "@/api/system/notice"
-import type { NoticeReadUser, NoticeReadUserQueryParams, SysNotice } from "@/types/api/system/notice"
+import type { NoticeReadUser, NoticeReadUserQueryParams, Notice } from "@/types/api/system/notice"
 
 const { proxy } = getCurrentInstance()
 
@@ -65,7 +65,7 @@ const queryParams = reactive<NoticeReadUserQueryParams>({
   searchValue: undefined
 })
 
-function open(row: SysNotice) {
+function open(row: Notice) {
   queryParams.noticeId = row.noticeId
   noticeTitle.value = row.noticeTitle ?? ""
   queryParams.searchValue = undefined

@@ -62,7 +62,7 @@
 
 <script setup lang="ts" name="SelectUser">
 import { authUserSelectAll, unallocatedUserList } from "@/api/system/role"
-import type { SysUser, UserQueryParams } from '@/types/api/system/user'
+import type { User, UserQueryParams } from '@/types/api/system/user'
 
 const props = defineProps({
   roleId: {
@@ -73,7 +73,7 @@ const props = defineProps({
 const { proxy } = getCurrentInstance()
 const { sys_normal_disable } = useDict("sys_normal_disable")
 
-const userList = ref<SysUser[]>([])
+const userList = ref<User[]>([])
 const visible = ref<boolean>(false)
 const total = ref<number>(0)
 const userIds = ref<number[]>([])
@@ -94,12 +94,12 @@ function show() {
 }
 
 /**选择行 */
-function clickRow(row: SysUser) {
+function clickRow(row: User) {
   proxy.$refs["refTable"].toggleRowSelection(row)
 }
 
 // 多选框选中数据
-function handleSelectionChange(selection: SysUser[]) {
+function handleSelectionChange(selection: User[]) {
   userIds.value = selection.map(item => item.userId!)
 }
 

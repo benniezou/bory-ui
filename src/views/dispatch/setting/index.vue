@@ -62,7 +62,7 @@
 
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { CaretRight } from '@element-plus/icons-vue'
-import type { SysJob } from '@/types/api/monitor/job'
+import type { ScheduleJob } from '@/types/api/monitor/job'
 import { getDispatchConfig, updateDispatchConfig, listDispatchJobs, changeDispatchJobStatus, runDispatchJob } from '@/api/dispatch/setting'
 
 const configLoading = ref(false)
@@ -84,7 +84,7 @@ const syncThreads = computed({
   set: (v: number) => { configForm['di.sync.threads'] = String(v) }
 })
 
-const jobs = ref<SysJob[]>([])
+const jobs = ref<ScheduleJob[]>([])
 const jobsLoading = ref(false)
 
 onMounted(() => {
@@ -129,7 +129,7 @@ async function loadJobs() {
   }
 }
 
-async function onStatusChange(row: SysJob) {
+async function onStatusChange(row: ScheduleJob) {
   try {
     await changeDispatchJobStatus(row.jobId!, row.status!)
     ElMessage.success(row.status === '0' ? '已恢复' : '已暂停')
@@ -139,7 +139,7 @@ async function onStatusChange(row: SysJob) {
   }
 }
 
-async function runOnce(row: SysJob) {
+async function runOnce(row: ScheduleJob) {
   try {
     await ElMessageBox.confirm(`确认立即执行一次任务 "${row.jobName}"？`, '提示', { type: 'warning' })
   } catch { return }

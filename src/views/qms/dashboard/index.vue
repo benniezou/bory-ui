@@ -5,7 +5,7 @@
  * - 顶部 6 项关键指标：待检验 / 检验中 / 今日完成 / 未关闭 NCR / 活动冻结 / 活动 CAPA
  * - 紧急任务（到期最近）与最近不合格单两个工作队列，均支持直达处理页面
  */
-import type { QmsWorkbenchOverview } from '@/types/api/qms'
+import type { WorkbenchOverview } from '@/types/api/qms'
 import { getWorkbenchOverview } from '@/api/qms/workbench'
 
 const router = useRouter()
@@ -18,7 +18,7 @@ const { qms_inspection_type, qms_priority, qms_ncr_status, qms_defect_level } = 
 )
 
 const loading = ref(false)
-const data = reactive<QmsWorkbenchOverview>({
+const data = reactive<WorkbenchOverview>({
   pendingTaskCount: 0,
   inProgressTaskCount: 0,
   completedTodayCount: 0,

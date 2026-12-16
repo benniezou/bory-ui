@@ -1,4 +1,4 @@
-<script setup lang="ts" name="HrmAttachment">
+<script setup lang="ts" name="Attachment">
 /**
  * HRM 员工附件（仅元数据登记）
  *
@@ -8,7 +8,7 @@
  */
 import { ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
-import type { HrmAttachment, HrmAttachmentQuery, HrmAttachmentSaveDTO, HrmAttachmentUpdateDTO } from '@/types/api/hrm'
+import type { Attachment, AttachmentQuery, AttachmentSaveDTO, AttachmentUpdateDTO } from '@/types/api/hrm'
 import { addAttachment, delAttachment, listAttachment, updateAttachment } from '@/api/hrm/attachment'
 import EmployeeSelect from '../components/EmployeeSelect.vue'
 
@@ -22,11 +22,11 @@ const SECURITY_LEVELS = [
 
 const securityLevelLabel = (v?: string | null) => SECURITY_LEVELS.find((s) => s.value === v)?.label || v || '-'
 
-const list = ref<HrmAttachment[]>([])
+const list = ref<Attachment[]>([])
 const loading = ref(false)
 const total = ref(0)
 const queryRef = ref<FormInstance>()
-const query = reactive<HrmAttachmentQuery>({
+const query = reactive<AttachmentQuery>({
   pageNum: 1,
   pageSize: 10,
   employeeId: undefined,
@@ -115,7 +115,7 @@ function openCreate() {
   dialogVisible.value = true
 }
 
-function openEdit(row: HrmAttachment) {
+function openEdit(row: Attachment) {
   dialogMode.value = 'edit'
   resetForm()
   form.id = row.id
@@ -136,7 +136,7 @@ function submitForm() {
     if (!valid) return
     submitting.value = true
     if (dialogMode.value === 'create') {
-      const payload: HrmAttachmentSaveDTO = {
+      const payload: AttachmentSaveDTO = {
         employeeId: form.employeeId as string,
         employmentId: form.employmentId || null,
         attachmentType: form.attachmentType.trim(),
@@ -149,7 +149,7 @@ function submitForm() {
       }
       addAttachment(payload).then(onSaved).finally(() => (submitting.value = false))
     } else {
-      const payload: HrmAttachmentUpdateDTO = {
+      const payload: AttachmentUpdateDTO = {
         id: form.id as string,
         fileName: form.fileName.trim(),
         securityLevel: form.securityLevel,
@@ -166,7 +166,7 @@ function onSaved() {
   getList()
 }
 
-function handleDelete(row: HrmAttachment) {
+function handleDelete(row: Attachment) {
   ElMessageBox.confirm(`确认删除附件「${row.fileName}」？该操作为物理删除（仅元数据行）。`, '删除附件', {
     type: 'warning',
     confirmButtonText: '确定',

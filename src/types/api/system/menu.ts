@@ -9,7 +9,7 @@ export interface MenuQueryParams {
 }
 
 /** 菜单信息 */
-export interface SysMenu extends BaseEntity {
+export interface Menu extends BaseEntity {
   /** 菜单编号 */
   menuId?: number;
   /** 父菜单ID */
@@ -41,7 +41,7 @@ export interface SysMenu extends BaseEntity {
   /** 状态（0正常 1停用） */
   status?: '0' | '1';
   /** 子菜单 */
-  children?: SysMenu[];
+  children?: Menu[];
 }
 
 /** 保存菜单排序参数 */

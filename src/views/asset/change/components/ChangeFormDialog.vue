@@ -11,7 +11,7 @@ import { ElMessage } from 'element-plus'
 import type { AssetChangeForm } from '@/types/api/asset/change'
 import type { AssetInfo } from '@/types/api/asset/info'
 import type { SiteNode } from '@/types/api/site'
-import type { SysUser, TreeSelect } from '@/types'
+import type { User, TreeSelect } from '@/types'
 import { addChange } from '@/api/asset/change'
 import { listAssetOptions } from '@/api/asset/info'
 import { querySelectableSites } from '@/api/site'
@@ -28,7 +28,7 @@ const assetLoading = ref(false)
 const assetOptions = ref<AssetInfo[]>([])
 const siteOptions = ref<SiteNode[]>([])
 const deptOptions = ref<TreeSelect[]>([])
-const userOptions = ref<SysUser[]>([])
+const userOptions = ref<User[]>([])
 
 const form = reactive<AssetChangeForm>({
   assetId: undefined,

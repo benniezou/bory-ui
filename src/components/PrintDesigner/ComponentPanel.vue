@@ -1,13 +1,13 @@
 <script setup lang="ts" name="PrintDesignerComponentPanel">
-import type { PrintElementType } from './types'
+import type { ElementType } from './types'
 
 const emit = defineEmits<{
-  (e: 'add', type: PrintElementType): void
+  (e: 'add', type: ElementType): void
 }>()
 
 const groups: Array<{
   title: string
-  items: Array<{ type: PrintElementType; label: string; icon: string; desc: string }>
+  items: Array<{ type: ElementType; label: string; icon: string; desc: string }>
 }> = [
   {
     title: '内容',

@@ -7,37 +7,37 @@
  * - 上报/重打由打印代理或管理员操作；页面提供手动入口
  */
 import type { AjaxResult } from '@/types/api/common'
-import type { PrintJob, PrintJobQueryParams } from '@/types/api/print/job'
-import type { PrintTemplate } from '@/types/api/print/template'
+import type { Job, JobQuery } from '@/types/api/print/job'
+import type { Template } from '@/types/api/print/template'
 import { PRINT_BIZ_TYPES } from '@/types/api/print/template'
-import type { PrintPrinter } from '@/types/api/print/printer'
+import type { Printer } from '@/types/api/print/printer'
 import type { ErpFilterField, ErpListColumn, ErpListQueryParams, ErpStatusTagConfig } from '@/components/Erp/types/query-list'
 import { addJob, cancelJob, downloadJobPdf, getJob, listJob, renderJob, reprintJob, reportJob } from '@/api/print/job'
 import { listTemplate } from '@/api/print/template'
 import { printerOptions } from '@/api/print/printer'
 import { checkPermi } from '@/utils/permission'
 import { useErpHotkeys } from '@/composables/useErpHotkeys'
-import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
+import QueryListPage from '@/components/Erp/QueryListPage.vue'
 
 const { proxy } = getCurrentInstance()
 
-const list = ref<PrintJob[]>([])
+const list = ref<Job[]>([])
 const loading = ref(false)
 const total = ref(0)
-const query = reactive<PrintJobQueryParams>({
+const query = reactive<JobQuery>({
   pageNum: 1,
   pageSize: 20
 })
 
-const activeTemplates = ref<PrintTemplate[]>([])
-const printers = ref<PrintPrinter[]>([])
+const activeTemplates = ref<Template[]>([])
+const printers = ref<Printer[]>([])
 
 const createVisible = ref(false)
 const creating = ref(false)
-const createForm = reactive<PrintJob>({ copies: 1 })
+const createForm = reactive<Job>({ copies: 1 })
 
 const detailVisible = ref(false)
-const detail = ref<PrintJob>({})
+const detail = ref<Job>({})
 
 const STATUS_MAP: Record<string, ErpStatusTagConfig> = {
   '0': { label: '待打印', theme: 'pending' },
@@ -80,7 +80,7 @@ const filterFields = computed<ErpFilterField[]>(() => [
     label: '打印机',
     type: 'select',
     width: 160,
-    options: printers.value.map((item: PrintPrinter) => ({
+    options: printers.value.map((item: Printer) => ({
       label: item.printerName ?? item.printerCode ?? '-',
       value: item.printerCode ?? ''
     }))
@@ -161,7 +161,7 @@ function handleAdd(): void {
 }
 
 function handleTemplateChange(templateId: string): void {
-  const template = activeTemplates.value.find((item: PrintTemplate) => item.id === templateId)
+  const template = activeTemplates.value.find((item: Template) => item.id === templateId)
   if (template) {
     createForm.bizType = template.bizType
   }
@@ -192,7 +192,7 @@ function submitCreate(): void {
     })
 }
 
-function openDetail(row: PrintJob): void {
+function openDetail(row: Job): void {
   detail.value = { ...row }
   detailVisible.value = true
   getJob(row.id!)
@@ -202,7 +202,7 @@ function openDetail(row: PrintJob): void {
     .catch(() => {})
 }
 
-function handleCancel(row: PrintJob): void {
+function handleCancel(row: Job): void {
   proxy.$modal
     .prompt('请输入取消原因（可留空）')
     .then((res: { value?: string }) => {
@@ -217,7 +217,7 @@ function handleCancel(row: PrintJob): void {
     .catch(() => {})
 }
 
-function handleReportSuccess(row: PrintJob): void {
+function handleReportSuccess(row: Job): void {
   proxy.$modal
     .confirm(`确认任务「${row.jobNo}」已打印成功？上报后将归档为成功状态，不可再修改。`)
     .then(() => reportJob(row.id!, { status: '2' }))
@@ -228,18 +228,18 @@ function handleReportSuccess(row: PrintJob): void {
     .catch(() => {})
 }
 
-function handleReprint(row: PrintJob): void {
+function handleReprint(row: Job): void {
   proxy.$modal
     .confirm(`是否重打任务「${row.jobNo}」？将生成一条新任务并回指原任务。`)
     .then(() => reprintJob(row.id!))
-    .then((res: AjaxResult<PrintJob>) => {
+    .then((res: AjaxResult<Job>) => {
       proxy.$modal.msgSuccess(`已生成重打任务${res.data?.jobNo ? '：' + res.data.jobNo : ''}`)
       getList()
     })
     .catch(() => {})
 }
 
-function handleRender(row: PrintJob): void {
+function handleRender(row: Job): void {
   renderJob(row.id!)
     .then((res) => {
       proxy.$modal.msgSuccess(`PDF 已生成${res.data?.pdfPath ? '：' + res.data.pdfPath : ''}`)
@@ -248,7 +248,7 @@ function handleRender(row: PrintJob): void {
     .catch(() => {})
 }
 
-function handleDownloadPdf(row: PrintJob): void {
+function handleDownloadPdf(row: Job): void {
   downloadJobPdf(row.id!, `${row.jobNo || 'print-job'}.pdf`)
 }
 
@@ -267,7 +267,7 @@ useErpHotkeys({
 
 <template>
   <div class="app-container">
-    <ErpQueryListPage
+    <QueryListPage
       title="打印任务"
       storage-key="print-job-list"
       :filter-fields="filterFields"
@@ -326,7 +326,7 @@ useErpHotkeys({
           重打
         </el-button>
       </template>
-    </ErpQueryListPage>
+    </QueryListPage>
 
     <el-dialog v-model="createVisible" title="新建打印任务" width="680px" append-to-body :close-on-click-modal="false">
       <el-form :model="createForm" label-width="100px">

@@ -2,7 +2,7 @@
 /**
  * 采购订单列表页
  *
- * - 查询/列配置/分页由 ErpQueryListPage 统一承载（内部复用 DataTable + Pagination）
+ * - 查询/列配置/分页由 QueryListPage 统一承载（内部复用 DataTable + Pagination）
  * - 新增/修改跳转全页编辑路由，保存返回后 onActivated 刷新
  * - 审批/关闭/删除保持原有后端契约与按钮权限
  */
@@ -14,8 +14,8 @@ import { printPurchaseOrder } from '@/api/print/biz'
 import { listPurchaseSupplierOptions } from '@/api/purchase/option'
 import { checkPermi } from '@/utils/permission'
 import { useErpHotkeys } from '@/composables/useErpHotkeys'
-import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
-import PrintSendDialog from '@/components/Print/PrintSendDialog.vue'
+import QueryListPage from '@/components/Erp/QueryListPage.vue'
+import SendDialog from '@/components/Print/SendDialog.vue'
 import OrderDetailDrawer from './OrderDetailDrawer.vue'
 
 const { proxy } = getCurrentInstance()
@@ -197,7 +197,7 @@ useErpHotkeys({
 
 <template>
   <div class="app-container">
-    <ErpQueryListPage
+    <QueryListPage
       title="采购订单"
       storage-key="purchase-order-list"
       :filter-fields="filterFields"
@@ -279,9 +279,9 @@ useErpHotkeys({
           删除
         </el-button>
       </template>
-    </ErpQueryListPage>
+    </QueryListPage>
 
     <OrderDetailDrawer ref="detailDrawerRef" />
-    <PrintSendDialog v-model="printVisible" :subject="printSubject" @confirm="handlePrintConfirm" />
+    <SendDialog v-model="printVisible" :subject="printSubject" @confirm="handlePrintConfirm" />
   </div>
 </template>

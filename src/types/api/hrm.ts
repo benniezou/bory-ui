@@ -10,7 +10,7 @@ import type { PageDomain } from './common'
 /* ==================== 组织架构（hr_org） ==================== */
 
 /** 组织树节点（列表/树/详情同构） */
-export interface HrmOrg {
+export interface Org {
   id: string
   companyId?: string
   /** 父组织ID；null = 公司根组织 */
@@ -46,11 +46,11 @@ export interface HrmOrg {
   remark?: string | null
   gmtCreate?: string
   gmtModified?: string
-  children?: HrmOrg[]
+  children?: Org[]
 }
 
 /** 组织分页查询参数 */
-export interface HrmOrgQuery extends PageDomain {
+export interface OrgQuery extends PageDomain {
   orgCode?: string
   orgName?: string
   orgType?: string
@@ -58,7 +58,7 @@ export interface HrmOrgQuery extends PageDomain {
 }
 
 /** 组织新增/修改入参（parentId 仅新增生效；修改忽略、移动走 /move） */
-export interface HrmOrgSaveDTO {
+export interface OrgSaveDTO {
   /** 修改时必填，新增时忽略 */
   id?: string
   /** 父组织ID（新增时必填） */
@@ -94,14 +94,14 @@ export interface HrmOrgSaveDTO {
 }
 
 /** 组织移动入参 */
-export interface HrmOrgMoveDTO {
+export interface OrgMoveDTO {
   orgId: string
   newParentId: string
   structureVersion: number
 }
 
 /** 组织启停入参（启停同样校验版本） */
-export interface HrmOrgStatusDTO {
+export interface OrgStatusDTO {
   orgId: string
   /** ACTIVE/INACTIVE */
   status: string
@@ -111,7 +111,7 @@ export interface HrmOrgStatusDTO {
 /* ==================== 员工主档（hr_employee，出参一律 EmployeeVo） ==================== */
 
 /** 员工出参 VO（无账号字段、无证件号原文，仅掩码） */
-export interface HrmEmployeeVo {
+export interface EmployeeVo {
   id: string
   employeeNo: string
   employeeName: string
@@ -131,7 +131,7 @@ export interface HrmEmployeeVo {
 }
 
 /** 员工分页查询参数 */
-export interface HrmEmployeeQuery extends PageDomain {
+export interface EmployeeQuery extends PageDomain {
   employeeNo?: string
   employeeName?: string
   personCategory?: string
@@ -139,7 +139,7 @@ export interface HrmEmployeeQuery extends PageDomain {
 }
 
 /** 员工新增/修改入参（工号由服务端按 personCategory 取号） */
-export interface HrmEmployeeSaveDTO {
+export interface EmployeeSaveDTO {
   /** 修改时必填，新增时忽略 */
   id?: string
   employeeName: string
@@ -160,7 +160,7 @@ export interface HrmEmployeeSaveDTO {
 /* ==================== 员工扩展信息（hr_employee_extension，一员工至多一行） ==================== */
 
 /** 员工扩展信息（GET 不存在时 data 为 null） */
-export interface HrmExtension {
+export interface Extension {
   id: string
   companyId?: string
   employeeId: string
@@ -179,7 +179,7 @@ export interface HrmExtension {
 }
 
 /** 员工扩展信息保存入参（按 employeeId upsert） */
-export interface HrmExtensionSaveDTO {
+export interface ExtensionSaveDTO {
   employeeId: string
   educationLevel?: string | null
   graduateSchool?: string | null
@@ -194,7 +194,7 @@ export interface HrmExtensionSaveDTO {
 
 /* ==================== 用工关系（hr_employment） ==================== */
 
-export interface HrmEmployment {
+export interface Employment {
   id: string
   companyId?: string
   employeeId: string
@@ -219,7 +219,7 @@ export interface HrmEmployment {
 }
 
 /** 用工关系分页查询参数 */
-export interface HrmEmploymentQuery extends PageDomain {
+export interface EmploymentQuery extends PageDomain {
   employeeId?: string
   employmentType?: string
   sourceType?: string
@@ -228,7 +228,7 @@ export interface HrmEmploymentQuery extends PageDomain {
 }
 
 /** 用工关系新增/修改入参 */
-export interface HrmEmploymentSaveDTO {
+export interface EmploymentSaveDTO {
   id?: string
   employeeId: string
   employmentType: string
@@ -241,7 +241,7 @@ export interface HrmEmploymentSaveDTO {
 }
 
 /** 用工关系结束入参（只置 ENDED，不做物理删除） */
-export interface HrmEmploymentEndDTO {
+export interface EmploymentEndDTO {
   employmentId: string
   /** 结束日期（不含），必须晚于开始日期 */
   endDate: string
@@ -250,7 +250,7 @@ export interface HrmEmploymentEndDTO {
 
 /* ==================== 组织任职（hr_employee_assignment，只读查询面） ==================== */
 
-export interface HrmAssignment {
+export interface Assignment {
   id: string
   companyId?: string
   employeeId: string
@@ -270,7 +270,7 @@ export interface HrmAssignment {
 }
 
 /** 组织任职分页查询参数 */
-export interface HrmAssignmentQuery extends PageDomain {
+export interface AssignmentQuery extends PageDomain {
   employeeId?: string
   employmentId?: string
   orgId?: string
@@ -281,7 +281,7 @@ export interface HrmAssignmentQuery extends PageDomain {
 
 /* ==================== 人事异动（hr_employee_change，审批/执行双轨） ==================== */
 
-export interface HrmChange {
+export interface Change {
   id: string
   companyId?: string
   changeNo: string
@@ -306,7 +306,7 @@ export interface HrmChange {
 }
 
 /** 人事异动分页查询参数 */
-export interface HrmChangeQuery extends PageDomain {
+export interface ChangeQuery extends PageDomain {
   employeeId?: string
   changeType?: string
   approvalStatus?: string
@@ -314,7 +314,7 @@ export interface HrmChangeQuery extends PageDomain {
 }
 
 /** 人事异动新增入参（create 落 DRAFT + PENDING，审批/执行走专用 PUT 路由） */
-export interface HrmChangeSaveDTO {
+export interface ChangeSaveDTO {
   employeeId: string
   employmentId?: string | null
   changeType: string
@@ -325,7 +325,7 @@ export interface HrmChangeSaveDTO {
 
 /* ==================== 劳动合同（hr_employee_contract） ==================== */
 
-export interface HrmContract {
+export interface Contract {
   id: string
   companyId?: string
   /** 合同号（服务端 "HT"+雪花ID） */
@@ -350,7 +350,7 @@ export interface HrmContract {
 }
 
 /** 劳动合同分页查询参数 */
-export interface HrmContractQuery extends PageDomain {
+export interface ContractQuery extends PageDomain {
   employeeId?: string
   employmentId?: string
   contractNo?: string
@@ -359,7 +359,7 @@ export interface HrmContractQuery extends PageDomain {
 }
 
 /** 劳动合同新增入参 */
-export interface HrmContractSaveDTO {
+export interface ContractSaveDTO {
   employeeId: string
   employmentId: string
   contractType: string
@@ -376,7 +376,7 @@ export interface HrmContractSaveDTO {
 }
 
 /** 劳动合同修改入参（合同号/员工/用工关系冻结） */
-export interface HrmContractUpdateDTO {
+export interface ContractUpdateDTO {
   id: string
   startDate?: string | null
   endDate?: string | null
@@ -392,7 +392,7 @@ export interface HrmContractUpdateDTO {
 /* ==================== 员工附件（hr_employee_attachment，仅元数据） ==================== */
 
 /** 员工附件（remove 为物理删除） */
-export interface HrmAttachment {
+export interface Attachment {
   id: string
   companyId?: string
   employeeId: string
@@ -410,7 +410,7 @@ export interface HrmAttachment {
 }
 
 /** 员工附件分页查询参数 */
-export interface HrmAttachmentQuery extends PageDomain {
+export interface AttachmentQuery extends PageDomain {
   employeeId?: string
   employmentId?: string
   attachmentType?: string
@@ -418,7 +418,7 @@ export interface HrmAttachmentQuery extends PageDomain {
 }
 
 /** 员工附件登记入参（上传走系统通用上传，本接口只登记元数据） */
-export interface HrmAttachmentSaveDTO {
+export interface AttachmentSaveDTO {
   employeeId: string
   employmentId?: string | null
   attachmentType: string
@@ -432,7 +432,7 @@ export interface HrmAttachmentSaveDTO {
 }
 
 /** 员工附件修改入参（仅文件名/密级/备注可改） */
-export interface HrmAttachmentUpdateDTO {
+export interface AttachmentUpdateDTO {
   id: string
   fileName?: string | null
   securityLevel?: string | null
@@ -441,7 +441,7 @@ export interface HrmAttachmentUpdateDTO {
 
 /* ==================== 员工技能（hr_employee_skill，核验结果服务端盖章） ==================== */
 
-export interface HrmSkill {
+export interface Skill {
   id: string
   companyId?: string
   employeeId: string
@@ -462,7 +462,7 @@ export interface HrmSkill {
 }
 
 /** 员工技能分页查询参数 */
-export interface HrmSkillQuery extends PageDomain {
+export interface SkillQuery extends PageDomain {
   employeeId?: string
   skillCode?: string
   skillName?: string
@@ -471,7 +471,7 @@ export interface HrmSkillQuery extends PageDomain {
 }
 
 /** 员工技能新增入参 */
-export interface HrmSkillSaveDTO {
+export interface SkillSaveDTO {
   employeeId: string
   skillCode: string
   skillName: string
@@ -483,7 +483,7 @@ export interface HrmSkillSaveDTO {
 }
 
 /** 员工技能修改入参（不含核验列） */
-export interface HrmSkillUpdateDTO {
+export interface SkillUpdateDTO {
   id: string
   skillName?: string | null
   skillLevel?: string | null
@@ -495,7 +495,7 @@ export interface HrmSkillUpdateDTO {
 
 /* ==================== 班组派工（hr_employee_team_assignment） ==================== */
 
-export interface HrmTeamAssignment {
+export interface TeamAssignment {
   id: string
   companyId?: string
   employeeId: string
@@ -514,7 +514,7 @@ export interface HrmTeamAssignment {
 }
 
 /** 班组派工分页查询参数 */
-export interface HrmTeamAssignmentQuery extends PageDomain {
+export interface TeamAssignmentQuery extends PageDomain {
   employeeId?: string
   employmentId?: string
   productionTeamId?: string
@@ -522,7 +522,7 @@ export interface HrmTeamAssignmentQuery extends PageDomain {
 }
 
 /** 班组派工新增入参 */
-export interface HrmTeamAssignmentSaveDTO {
+export interface TeamAssignmentSaveDTO {
   employeeId: string
   employmentId: string
   productionTeamId: string
@@ -534,7 +534,7 @@ export interface HrmTeamAssignmentSaveDTO {
 }
 
 /** 班组派工修改入参（员工/用工关系冻结） */
-export interface HrmTeamAssignmentUpdateDTO {
+export interface TeamAssignmentUpdateDTO {
   id: string
   productionTeamId?: string | null
   startDate?: string | null
@@ -545,7 +545,7 @@ export interface HrmTeamAssignmentUpdateDTO {
 /* ==================== 分类工号序列（hr_employee_no_sequence） ==================== */
 
 /** 工号序列（currentValue 不开放编辑，只能由取号推进） */
-export interface HrmNoSequence {
+export interface NoSequence {
   id: string
   companyId?: string
   /** 序列类型（建行后不可变更） */
@@ -559,13 +559,13 @@ export interface HrmNoSequence {
 }
 
 /** 工号序列分页查询参数 */
-export interface HrmNoSequenceQuery extends PageDomain {
+export interface NoSequenceQuery extends PageDomain {
   numberType?: string
   status?: string
 }
 
 /** 工号序列修改入参（稀疏补丁：仅改前缀/宽度/状态） */
-export interface HrmNoSequenceUpdateDTO {
+export interface NoSequenceUpdateDTO {
   id: string
   numberPrefix: string
   numberWidth: number
@@ -574,7 +574,7 @@ export interface HrmNoSequenceUpdateDTO {
 
 /* ==================== 职级（hr_job_level） ==================== */
 
-export interface HrmJobLevel {
+export interface JobLevel {
   id: string
   companyId?: string
   /** 职级编码（修改时服务端沿用原值） */
@@ -589,14 +589,14 @@ export interface HrmJobLevel {
 }
 
 /** 职级分页查询参数 */
-export interface HrmJobLevelQuery extends PageDomain {
+export interface JobLevelQuery extends PageDomain {
   levelCode?: string
   levelName?: string
   status?: string
 }
 
 /** 职级新增/修改入参 */
-export interface HrmJobLevelSaveDTO {
+export interface JobLevelSaveDTO {
   id?: string
   levelCode: string
   levelName: string
@@ -607,7 +607,7 @@ export interface HrmJobLevelSaveDTO {
 
 /* ==================== 岗位（hr_position） ==================== */
 
-export interface HrmPosition {
+export interface Position {
   id: string
   companyId?: string
   /** 岗位编码（修改时服务端沿用原值） */
@@ -626,7 +626,7 @@ export interface HrmPosition {
 }
 
 /** 岗位分页查询参数 */
-export interface HrmPositionQuery extends PageDomain {
+export interface PositionQuery extends PageDomain {
   positionCode?: string
   positionName?: string
   positionCategory?: string
@@ -635,7 +635,7 @@ export interface HrmPositionQuery extends PageDomain {
 }
 
 /** 岗位新增/修改入参 */
-export interface HrmPositionSaveDTO {
+export interface PositionSaveDTO {
   id?: string
   positionCode: string
   positionName: string
@@ -650,7 +650,7 @@ export interface HrmPositionSaveDTO {
 
 /* ==================== 组织岗位编制（hr_org_position） ==================== */
 
-export interface HrmOrgPosition {
+export interface OrgPosition {
   id: string
   companyId?: string
   orgId: string
@@ -667,14 +667,14 @@ export interface HrmOrgPosition {
 }
 
 /** 组织编制分页查询参数 */
-export interface HrmOrgPositionQuery extends PageDomain {
+export interface OrgPositionQuery extends PageDomain {
   orgId?: string
   positionId?: string
   status?: string
 }
 
 /** 组织编制新增/修改入参（org/position/effectiveStart 修改时冻结） */
-export interface HrmOrgPositionSaveDTO {
+export interface OrgPositionSaveDTO {
   id?: string
   orgId: string
   positionId: string

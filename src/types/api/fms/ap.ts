@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /** 应付发票明细行（表 fm_ap_invoice_line，expense_subject_id 为行级借方科目） */
-export interface FmApInvoiceLine extends BaseEntity {
+export interface ApInvoiceLine extends BaseEntity {
   id?: string
   invoiceId?: string
   lineNo?: number
@@ -18,7 +18,7 @@ export interface FmApInvoiceLine extends BaseEntity {
 }
 
 /** 应付发票（表 fm_ap_invoice，金额由行汇总派生，paid/outstanding 由核销维护） */
-export interface FmApInvoice extends BaseEntity {
+export interface ApInvoice extends BaseEntity {
   id?: string
   invoiceNo?: string
   invoiceDate?: string
@@ -47,7 +47,7 @@ export interface FmApInvoice extends BaseEntity {
   version?: number
 }
 
-export interface FmApInvoiceQuery extends PageDomain {
+export interface ApInvoiceQuery extends PageDomain {
   invoiceNo?: string
   supplierName?: string
   status?: string
@@ -56,7 +56,7 @@ export interface FmApInvoiceQuery extends PageDomain {
 }
 
 /** 应付付款单（表 fm_ap_payment，applied/unapplied 由核销维护） */
-export interface FmApPayment extends BaseEntity {
+export interface ApPayment extends BaseEntity {
   id?: string
   paymentNo?: string
   paymentDate?: string
@@ -78,7 +78,7 @@ export interface FmApPayment extends BaseEntity {
   version?: number
 }
 
-export interface FmApPaymentQuery extends PageDomain {
+export interface ApPaymentQuery extends PageDomain {
   paymentNo?: string
   supplierName?: string
   status?: string
@@ -87,7 +87,7 @@ export interface FmApPaymentQuery extends PageDomain {
 }
 
 /** 应付核销明细（表 fm_ap_writeoff，含单据号快照） */
-export interface FmApWriteoff extends BaseEntity {
+export interface ApWriteoff extends BaseEntity {
   id?: string
   paymentId?: string
   invoiceId?: string
@@ -148,12 +148,12 @@ export interface ApWriteoffRequest {
 }
 
 export interface ApInvoiceDetail {
-  invoice: FmApInvoice
-  lines: FmApInvoiceLine[]
-  writeoffs: FmApWriteoff[]
+  invoice: ApInvoice
+  lines: ApInvoiceLine[]
+  writeoffs: ApWriteoff[]
 }
 
 export interface ApPaymentDetail {
-  payment: FmApPayment
-  writeoffs: FmApWriteoff[]
+  payment: ApPayment
+  writeoffs: ApWriteoff[]
 }

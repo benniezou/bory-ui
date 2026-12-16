@@ -5,7 +5,7 @@
  * 用于维护项目类型 / 任务分类 / 交付物分类等字典项；
  * 修改即时保存到 system_dict_data，对应业务页刷新后生效。
  */
-import type { SysDictData } from '@/types'
+import type { DictData } from '@/types'
 import { addData, delData, listData, updateData } from '@/api/system/dict/data'
 
 const props = defineProps<{
@@ -17,7 +17,7 @@ const props = defineProps<{
 const { proxy } = getCurrentInstance() as any
 
 const loading = ref(false)
-const list = ref<SysDictData[]>([])
+const list = ref<DictData[]>([])
 const total = ref(0)
 const query = reactive({ pageNum: 1, pageSize: 10, dictLabel: '', status: undefined as string | undefined })
 
@@ -25,7 +25,7 @@ const dialogVisible = ref(false)
 const dialogTitle = ref('新增字典项')
 const submitting = ref(false)
 const formRef = ref()
-const form = reactive<SysDictData>({
+const form = reactive<DictData>({
   dictType: props.dictType,
   dictLabel: '',
   dictValue: '',
@@ -56,7 +56,7 @@ function handleQuery() {
   load()
 }
 
-function openDialog(row?: SysDictData) {
+function openDialog(row?: DictData) {
   dialogTitle.value = row ? '编辑字典项' : '新增字典项'
   Object.assign(form, {
     dictCode: row?.dictCode,
@@ -92,7 +92,7 @@ function submit() {
     })
 }
 
-function handleDelete(row: SysDictData) {
+function handleDelete(row: DictData) {
   proxy?.$modal
     .confirm(`确认删除字典项「${row.dictLabel}」？已有业务数据引用该值时会变为未识别编码。`)
     .then(() => delData(row.dictCode!))

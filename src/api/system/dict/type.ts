@@ -1,8 +1,8 @@
 import request from '@/utils/request'
-import type { DictTypeQueryParams, SysDictType, AjaxResult, TableDataInfo } from '@/types'
+import type { DictTypeQueryParams, DictType, AjaxResult, TableDataInfo } from '@/types'
 
 // 查询字典类型列表
-export function listType(query: DictTypeQueryParams): Promise<TableDataInfo<SysDictType[]>> {
+export function listType(query: DictTypeQueryParams): Promise<TableDataInfo<DictType[]>> {
   return request({
     url: '/system/dict/type/list',
     method: 'get',
@@ -11,7 +11,7 @@ export function listType(query: DictTypeQueryParams): Promise<TableDataInfo<SysD
 }
 
 // 查询字典类型详细
-export function getType(dictId: string | number): Promise<AjaxResult<SysDictType>> {
+export function getType(dictId: string | number): Promise<AjaxResult<DictType>> {
   return request({
     url: '/system/dict/type/' + dictId,
     method: 'get'
@@ -19,7 +19,7 @@ export function getType(dictId: string | number): Promise<AjaxResult<SysDictType
 }
 
 // 新增字典类型
-export function addType(data: SysDictType): Promise<AjaxResult> {
+export function addType(data: DictType): Promise<AjaxResult> {
   return request({
     url: '/system/dict/type',
     method: 'post',
@@ -28,7 +28,7 @@ export function addType(data: SysDictType): Promise<AjaxResult> {
 }
 
 // 修改字典类型
-export function updateType(data: SysDictType): Promise<AjaxResult> {
+export function updateType(data: DictType): Promise<AjaxResult> {
   return request({
     url: '/system/dict/type',
     method: 'put',
@@ -53,7 +53,7 @@ export function refreshCache(): Promise<AjaxResult> {
 }
 
 // 获取字典选择框列表
-export function optionselect(): Promise<AjaxResult<SysDictType[]>> {
+export function optionselect(): Promise<AjaxResult<DictType[]>> {
   return request({
     url: '/system/dict/type/optionselect',
     method: 'get'

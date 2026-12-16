@@ -1,9 +1,9 @@
 import request from '@/utils/request'
 import { parseStrEmpty } from "@/utils/ruoyi"
-import type { UserQueryParams, UserFormDataResult, UserProfileResult, UserAuthRoleResult, UserProfileAvatarResult, SysUser, SysUserRole, SysUserRoles, AjaxResult, TableDataInfo, TreeSelect } from '@/types'
+import type { UserQueryParams, UserFormDataResult, UserProfileResult, UserAuthRoleResult, UserProfileAvatarResult, User, UserRole, UserRoles, AjaxResult, TableDataInfo, TreeSelect } from '@/types'
 
 // 查询用户列表
-export function listUser(query: UserQueryParams): Promise<TableDataInfo<SysUser[]>> {
+export function listUser(query: UserQueryParams): Promise<TableDataInfo<User[]>> {
   return request({
     url: '/system/user/list',
     method: 'get',
@@ -20,7 +20,7 @@ export function getUser(userId?: number): Promise<UserFormDataResult> {
 }
 
 // 新增用户
-export function addUser(data: SysUser): Promise<AjaxResult> {
+export function addUser(data: User): Promise<AjaxResult> {
   return request({
     url: '/system/user',
     method: 'post',
@@ -29,7 +29,7 @@ export function addUser(data: SysUser): Promise<AjaxResult> {
 }
 
 // 修改用户
-export function updateUser(data: SysUser): Promise<AjaxResult> {
+export function updateUser(data: User): Promise<AjaxResult> {
   return request({
     url: '/system/user',
     method: 'put',
@@ -80,7 +80,7 @@ export function getUserProfile(): Promise<UserProfileResult> {
 }
 
 // 修改用户个人信息
-export function updateUserProfile(data: SysUser): Promise<AjaxResult> {
+export function updateUserProfile(data: User): Promise<AjaxResult> {
   return request({
     url: '/system/user/profile',
     method: 'put',
@@ -120,7 +120,7 @@ export function getAuthRole(userId: number): Promise<UserAuthRoleResult> {
 }
 
 // 保存授权角色
-export function updateAuthRole(data: SysUserRoles): Promise<AjaxResult> {
+export function updateAuthRole(data: UserRoles): Promise<AjaxResult> {
   return request({
     url: '/system/user/authRole',
     method: 'put',

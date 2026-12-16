@@ -139,16 +139,16 @@ import SearchPanel from '@/components/SearchPanel/index.vue'
 import DataTable from '@/components/DataTable/index.vue'
 import { list, delOperlog, cleanOperlog } from '@/api/monitor/operlog'
 import { parseTime } from '@/utils/ruoyi'
-import type { SysOperLog, OperlogQueryParams } from '@/types/api/monitor/operlog'
+import type { OperLog, OperlogQueryParams } from '@/types/api/monitor/operlog'
 import type { ErpColumn } from '@/components/DataTable/types'
 import { dictToStatusMap } from '@/components/DataTable/dict'
 
 const { proxy } = getCurrentInstance()
 const { sys_oper_type, sys_common_status } = useDict('sys_oper_type', 'sys_common_status')
 
-const operlogList = ref<SysOperLog[]>([])
+const operlogList = ref<OperLog[]>([])
 const detailVisible = ref<boolean>(false)
-const detailRow = ref<SysOperLog>({})
+const detailRow = ref<OperLog>({})
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
 const ids = ref<number[]>([])
@@ -180,7 +180,7 @@ const operTypeMap = computed(() => dictToStatusMap(sys_oper_type.value))
 const operStatusMap = computed(() => dictToStatusMap(sys_common_status.value))
 
 /** 列配置：对齐、格式化、状态标签由 DataTable 统一处理 */
-const columns = computed<ErpColumn<SysOperLog>[]>(() => [
+const columns = computed<ErpColumn<OperLog>[]>(() => [
   { prop: 'operId', label: '日志编号', width: 100, align: 'center' },
   { prop: 'title', label: '系统模块', minWidth: 150 },
   {
@@ -267,7 +267,7 @@ function resetQuery() {
 }
 
 /** 多选框选中数据 */
-function handleSelectionChange(selection: SysOperLog[]) {
+function handleSelectionChange(selection: OperLog[]) {
   ids.value = selection.map(item => item.operId!)
   multiple.value = !selection.length
 }
@@ -283,13 +283,13 @@ function handleSortChange(column: { prop: string; order: string | null }) {
 }
 
 /** 详细按钮操作 */
-function handleDetail(row: SysOperLog) {
+function handleDetail(row: OperLog) {
   detailRow.value = row
   detailVisible.value = true
 }
 
 /** 删除按钮操作 */
-function handleDelete(row?: SysOperLog) {
+function handleDelete(row?: OperLog) {
   const operIds = row?.operId || ids.value
   proxy!.$modal.confirm('是否确认删除日志编号为"' + operIds + '"的数据项?').then(function () {
     return delOperlog(operIds)

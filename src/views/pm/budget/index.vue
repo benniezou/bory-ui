@@ -1,4 +1,4 @@
-<script setup lang="ts" name="PmBudget">
+<script setup lang="ts" name="ProjectBudget">
 /**
  * 项目预算（预算主档 + 明细 + 阶段/月度分配 + 调整）
  *
@@ -12,19 +12,19 @@
  * - 权限与控制器一致：list/query/add/edit/remove + allocation/change（生效、冻结复用 edit）
  */
 import type {
-  PmBudget,
-  PmBudgetAllocation,
-  PmBudgetAllocationLine,
-  PmBudgetChangeQuery,
-  PmBudgetChangeRecord,
-  PmBudgetDetail,
-  PmBudgetForm,
-  PmBudgetItem,
-  PmBudgetItemForm,
-  PmBudgetQuery,
+  ProjectBudget,
+  ProjectBudgetAllocation,
+  ProjectBudgetAllocationLine,
+  ProjectBudgetChangeQuery,
+  ProjectBudgetChangeRecord,
+  ProjectBudgetDetail,
+  ProjectBudgetForm,
+  ProjectBudgetItem,
+  ProjectBudgetItemForm,
+  ProjectBudgetQuery,
 } from '@/types/api/pm/budget'
-import type { PmPhase } from '@/types/api/pm/phase'
-import type { PmProject } from '@/types/api/pm/project'
+import type { ProjectPhase } from '@/types/api/pm/phase'
+import type { Project } from '@/types/api/pm/project'
 import { ElMessageBox } from 'element-plus'
 import { useRoute } from 'vue-router'
 import {
@@ -56,13 +56,13 @@ const { erp_pm_budget_status, erp_pm_cost_category, erp_pm_budget_change_status 
 
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmBudget[]>([])
+const list = ref<ProjectBudget[]>([])
 const total = ref(0)
 
 const queryProjectRef = ref()
 const initialProjectId = typeof route.query.projectId === 'string' ? route.query.projectId : undefined
 
-const query = reactive<PmBudgetQuery>({
+const query = reactive<ProjectBudgetQuery>({
   pageNum: 1,
   pageSize: 10,
   projectId: initialProjectId,
@@ -70,7 +70,7 @@ const query = reactive<PmBudgetQuery>({
 })
 
 /** 项目ID → 项目主档缓存（预算行只落 projectId，名称按需回查） */
-const projectCache = reactive<Record<string, PmProject>>({})
+const projectCache = reactive<Record<string, Project>>({})
 
 function projectLabel(id?: string): string {
   if (!id) return '-'
@@ -117,21 +117,21 @@ function dictLabel(options: any, value?: string | number): string {
   return hit ? hit.label : String(value)
 }
 
-function isDraft(row: PmBudget): boolean {
+function isDraft(row: ProjectBudget): boolean {
   return row.status === 'DRAFT'
 }
 
-function isActive(row: PmBudget): boolean {
+function isActive(row: ProjectBudget): boolean {
   return row.status === 'ACTIVE'
 }
 
-/** 分配：仅草稿或生效可维护（与 PmBudgetServiceImpl.saveAllocations 一致） */
-function canAllocate(row: PmBudget): boolean {
+/** 分配：仅草稿或生效可维护（与 BudgetServiceImpl.saveAllocations 一致） */
+function canAllocate(row: ProjectBudget): boolean {
   return isDraft(row) || isActive(row)
 }
 
 /** 履历：只有发生过调整（budget_version > 1）才有记录 */
-function canShowHistory(row: PmBudget): boolean {
+function canShowHistory(row: ProjectBudget): boolean {
   return Number(row.budgetVersion || 1) > 1
 }
 
@@ -141,7 +141,7 @@ function getList() {
     .then((res) => {
       list.value = res.rows || []
       total.value = res.total || 0
-      list.value.forEach((row: PmBudget) => ensureProject(row.projectId))
+      list.value.forEach((row: ProjectBudget) => ensureProject(row.projectId))
     })
     .catch(() => {})
     .finally(() => {
@@ -163,7 +163,7 @@ function resetQuery() {
 
 /* ================= 新建 / 编辑 / 调整弹窗（复用明细编辑表格） ================= */
 
-interface BudgetItemRow extends PmBudgetItemForm {
+interface BudgetItemRow extends ProjectBudgetItemForm {
   key: number
 }
 
@@ -182,7 +182,7 @@ const form = reactive({
 })
 
 /** 编辑/调整时的预算主档快照（乐观锁 version、budgetVersion、调整前总额都取自详情） */
-const sourceBudget = ref<PmBudget>({})
+const sourceBudget = ref<ProjectBudget>({})
 const rows = ref<BudgetItemRow[]>([])
 
 const formTitle = computed(() =>
@@ -206,7 +206,7 @@ function emptyRow(): BudgetItemRow {
   }
 }
 
-function toItemRow(item: PmBudgetItem): BudgetItemRow {
+function toItemRow(item: ProjectBudgetItem): BudgetItemRow {
   return {
     key: nextRowKey(),
     // phaseId 前端无录入列，但保存时原样带回，避免整表替换丢失默认归属阶段
@@ -260,18 +260,18 @@ function handleAdd() {
   })
 }
 
-function openEdit(row: PmBudget) {
+function openEdit(row: ProjectBudget) {
   formMode.value = 'edit'
   openFormWithBudget(row)
 }
 
-function openChange(row: PmBudget) {
+function openChange(row: ProjectBudget) {
   formMode.value = 'change'
   openFormWithBudget(row)
 }
 
 /** 编辑/调整共用：拉详情回填（version 用最新的，避免列表快照过期） */
-function openFormWithBudget(row: PmBudget) {
+function openFormWithBudget(row: ProjectBudget) {
   formVisible.value = true
   formLoading.value = true
   sourceBudget.value = { ...row }
@@ -284,7 +284,7 @@ function openFormWithBudget(row: PmBudget) {
   rows.value = []
   getBudget(row.id!)
     .then((res) => {
-      const detail: PmBudgetDetail = res.data || {}
+      const detail: ProjectBudgetDetail = res.data || {}
       const budget = detail.budget || {}
       sourceBudget.value = budget
       form.projectId = budget.projectId || row.projectId
@@ -302,12 +302,12 @@ function openFormWithBudget(row: PmBudget) {
 }
 
 /** 明细前端校验并组装提交载荷（服务端会再做金额/期间/阶段归属校验） */
-function buildItemPayload(): PmBudgetItemForm[] | null {
+function buildItemPayload(): ProjectBudgetItemForm[] | null {
   if (rows.value.length === 0) {
     proxy?.$modal.msgWarning('请至少添加一条预算明细')
     return null
   }
-  const items: PmBudgetItemForm[] = []
+  const items: ProjectBudgetItemForm[] = []
   for (let index = 0; index < rows.value.length; index++) {
     const row = rows.value[index]
     const line = index + 1
@@ -385,7 +385,7 @@ function submitForm() {
     proxy?.$modal.msgWarning('预算信息未加载完成，请关闭后重试')
     return
   }
-  const payload: PmBudgetForm = {
+  const payload: ProjectBudgetForm = {
     projectId: form.projectId,
     currency: (form.currency || '').trim() || undefined,
     remark: (form.remark || '').trim() || undefined,
@@ -413,31 +413,31 @@ function submitForm() {
 
 const detailVisible = ref(false)
 const detailLoading = ref(false)
-const detail = ref<PmBudgetDetail>({})
-const detailPhases = ref<PmPhase[]>([])
+const detail = ref<ProjectBudgetDetail>({})
+const detailPhases = ref<ProjectPhase[]>([])
 
-function phaseLabel(phase?: PmPhase): string {
+function phaseLabel(phase?: ProjectPhase): string {
   if (!phase) return ''
   return [phase.phaseCode, phase.phaseName].filter(Boolean).join(' - ')
 }
 
 function phaseName(id?: string): string {
   if (!id) return '-'
-  const phase = detailPhases.value.find((item: PmPhase) => item.id === id)
+  const phase = detailPhases.value.find((item: ProjectPhase) => item.id === id)
   return phase ? phaseLabel(phase) : String(id)
 }
 
 function detailItemLabel(id?: string): string {
-  const item = (detail.value.items || []).find((row: PmBudgetItem) => row.id === id)
+  const item = (detail.value.items || []).find((row: ProjectBudgetItem) => row.id === id)
   return item ? `${item.itemNo}. ${item.itemName}` : '-'
 }
 
 const detailTotalAmount = computed(() =>
-  (detail.value.items || []).reduce((sum: number, item: PmBudgetItem) => sum + Number(item.budgetAmount || 0), 0),
+  (detail.value.items || []).reduce((sum: number, item: ProjectBudgetItem) => sum + Number(item.budgetAmount || 0), 0),
 )
 
 const detailAllocationTotal = computed(() =>
-  (detail.value.allocations || []).reduce((sum: number, item: PmBudgetAllocation) => sum + Number(item.allocationAmount || 0), 0),
+  (detail.value.allocations || []).reduce((sum: number, item: ProjectBudgetAllocation) => sum + Number(item.allocationAmount || 0), 0),
 )
 
 function loadDetail(id: string) {
@@ -463,7 +463,7 @@ function loadDetail(id: string) {
     })
 }
 
-function handleDetail(row: PmBudget) {
+function handleDetail(row: ProjectBudget) {
   detailVisible.value = true
   detail.value = { budget: row }
   detailPhases.value = []
@@ -485,15 +485,15 @@ interface AllocLineRow {
 const allocVisible = ref(false)
 const allocLoading = ref(false)
 const allocSubmitting = ref(false)
-const allocBudgetRow = ref<PmBudget>({})
-const allocItems = ref<PmBudgetItem[]>([])
-const allocPhases = ref<PmPhase[]>([])
-const allocAllocations = ref<PmBudgetAllocation[]>([])
+const allocBudgetRow = ref<ProjectBudget>({})
+const allocItems = ref<ProjectBudgetItem[]>([])
+const allocPhases = ref<ProjectPhase[]>([])
+const allocAllocations = ref<ProjectBudgetAllocation[]>([])
 const allocItemId = ref<string | undefined>(undefined)
 const allocLines = ref<AllocLineRow[]>([])
 
-const selectedAllocItem = computed<PmBudgetItem | undefined>(() =>
-  allocItems.value.find((item: PmBudgetItem) => item.id === allocItemId.value),
+const selectedAllocItem = computed<ProjectBudgetItem | undefined>(() =>
+  allocItems.value.find((item: ProjectBudgetItem) => item.id === allocItemId.value),
 )
 
 const allocTotal = computed(() =>
@@ -517,7 +517,7 @@ function emptyAllocLine(): AllocLineRow {
   return { key: nextRowKey(), dim: 'MONTH', allocationAmount: 0, allocationNote: '' }
 }
 
-function openAllocation(row: PmBudget) {
+function openAllocation(row: ProjectBudget) {
   allocVisible.value = true
   allocLoading.value = true
   allocBudgetRow.value = row
@@ -531,7 +531,7 @@ function openAllocation(row: PmBudget) {
     : Promise.resolve({ data: [] } as any)
   Promise.all([getBudget(row.id!), phaseRequest])
     .then(([detailRes, phaseRes]) => {
-      const detailData: PmBudgetDetail = detailRes.data || {}
+      const detailData: ProjectBudgetDetail = detailRes.data || {}
       allocItems.value = detailData.items || []
       allocAllocations.value = detailData.allocations || []
       allocPhases.value = (phaseRes as any)?.data || []
@@ -547,8 +547,8 @@ function openAllocation(row: PmBudget) {
 /** 切换明细：用服务端快照回填该明细已有的分配切片 */
 function selectAllocItem(id?: string) {
   allocItemId.value = id
-  const existing = allocAllocations.value.filter((row: PmBudgetAllocation) => row.budgetItemId === id)
-  allocLines.value = existing.map((line: PmBudgetAllocation) => ({
+  const existing = allocAllocations.value.filter((row: ProjectBudgetAllocation) => row.budgetItemId === id)
+  allocLines.value = existing.map((line: ProjectBudgetAllocation) => ({
     key: nextRowKey(),
     dim: line.phaseId ? 'PHASE' : 'MONTH',
     phaseId: line.phaseId,
@@ -574,10 +574,10 @@ function removeAllocLine(index: number) {
 }
 
 /** 前端分桶去重（阶段/月份各一桶），其余规则（超预算等）以服务端为准 */
-function buildAllocLines(): PmBudgetAllocationLine[] | null {
+function buildAllocLines(): ProjectBudgetAllocationLine[] | null {
   const phaseIds = new Set<string>()
   const months = new Set<string>()
-  const lines: PmBudgetAllocationLine[] = []
+  const lines: ProjectBudgetAllocationLine[] = []
   for (let index = 0; index < allocLines.value.length; index++) {
     const row = allocLines.value[index]
     const line = index + 1
@@ -641,17 +641,17 @@ function submitAllocation() {
 
 const historyVisible = ref(false)
 const historyLoading = ref(false)
-const historyList = ref<PmBudgetChangeRecord[]>([])
+const historyList = ref<ProjectBudgetChangeRecord[]>([])
 const historyTotal = ref(0)
 const historyScopeLabel = ref('')
-const historyQuery = reactive<PmBudgetChangeQuery>({
+const historyQuery = reactive<ProjectBudgetChangeQuery>({
   pageNum: 1,
   pageSize: 10,
   budgetId: undefined,
   projectId: undefined,
 })
 
-function openHistory(row?: PmBudget) {
+function openHistory(row?: ProjectBudget) {
   historyVisible.value = true
   historyQuery.budgetId = row?.id
   historyQuery.projectId = row ? undefined : query.projectId
@@ -679,7 +679,7 @@ function loadHistory() {
 
 /* ================= 行操作：生效 / 冻结 / 删除 ================= */
 
-function handleActivate(row: PmBudget) {
+function handleActivate(row: ProjectBudget) {
   proxy?.$modal
     .confirm(`确认生效预算「${row.budgetNo || ''}」？生效后明细锁定，只能通过预算调整变更。`)
     .then(() => activateBudget(row.id!))
@@ -690,7 +690,7 @@ function handleActivate(row: PmBudget) {
     .catch(() => {})
 }
 
-function handleFreeze(row: PmBudget) {
+function handleFreeze(row: ProjectBudget) {
   ElMessageBox.prompt(
     `冻结后预算不可再调整，冻结原因将写入预算备注。确认冻结「${row.budgetNo || ''}」？`,
     '预算冻结',
@@ -711,7 +711,7 @@ function handleFreeze(row: PmBudget) {
     .catch(() => {})
 }
 
-function handleDelete(row: PmBudget) {
+function handleDelete(row: ProjectBudget) {
   proxy?.$modal
     .confirm(`确认删除预算「${row.budgetNo || ''}」？仅草稿可删除，删除后不可恢复。`)
     .then(() => delBudget(row.id!))

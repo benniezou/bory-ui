@@ -62,12 +62,12 @@ import SearchPanel from '@/components/SearchPanel/index.vue'
 import DataTable from '@/components/DataTable/index.vue'
 import { forceLogout, list as initData } from "@/api/monitor/online"
 import { parseTime } from '@/utils/ruoyi'
-import type { SysUserOnline, OnlineQueryParams } from '@/types/api/monitor/online'
+import type { UserOnline, OnlineQueryParams } from '@/types/api/monitor/online'
 import type { ErpColumn } from '@/components/DataTable/types'
 
 const { proxy } = getCurrentInstance()
 
-const onlineList = ref<SysUserOnline[]>([])
+const onlineList = ref<UserOnline[]>([])
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
 const total = ref<number>(0)
@@ -85,7 +85,7 @@ const pagedList = computed(() =>
 )
 
 /** 列配置：序号按分页续号，会话编号支持悬停复制 */
-const columns = computed<ErpColumn<SysUserOnline>[]>(() => [
+const columns = computed<ErpColumn<UserOnline>[]>(() => [
   {
     prop: 'index',
     label: '序号',
@@ -136,7 +136,7 @@ function resetQuery() {
 }
 
 /** 强退按钮操作 */
-function handleForceLogout(row: SysUserOnline) {
+function handleForceLogout(row: UserOnline) {
   proxy!.$modal.confirm('是否确认强退名称为"' + row.userName + '"的用户?').then(function () {
     return forceLogout(row.tokenId!)
   }).then(() => {

@@ -6,8 +6,8 @@
  * - 政策编码唯一
  */
 import type { ErpFilterField, ErpListColumn, ErpListQueryParams } from '@/components/Erp/types/query-list'
-import type { FmAccountingPolicy, FmAccountingPolicyQuery } from '@/types/api/fms/base'
-import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
+import type { AccountingPolicy, AccountingPolicyQuery } from '@/types/api/fms/base'
+import QueryListPage from '@/components/Erp/QueryListPage.vue'
 import { addAccountingPolicy, delAccountingPolicy, listAccountingPolicy, updateAccountingPolicy } from '@/api/fms/base'
 import { parseTime } from '@/utils/ruoyi'
 
@@ -19,9 +19,9 @@ const ENABLED_OPTIONS = [
 ]
 
 const loading = ref(false)
-const list = ref<FmAccountingPolicy[]>([])
+const list = ref<AccountingPolicy[]>([])
 const total = ref(0)
-const query = reactive<FmAccountingPolicyQuery>({ pageNum: 1, pageSize: 20 })
+const query = reactive<AccountingPolicyQuery>({ pageNum: 1, pageSize: 20 })
 
 const dialogVisible = ref(false)
 const saving = ref(false)
@@ -76,7 +76,7 @@ function handleAdd(): void {
   dialogVisible.value = true
 }
 
-function handleEdit(row: FmAccountingPolicy): void {
+function handleEdit(row: AccountingPolicy): void {
   resetForm()
   Object.assign(form, row)
   dialogVisible.value = true
@@ -98,7 +98,7 @@ function handleSubmit(): void {
   formRef.value?.validate().then(() => {
     if (!validatePolicyValue()) return
     saving.value = true
-    const payload: FmAccountingPolicy = {
+    const payload: AccountingPolicy = {
       id: form.id,
       policyCode: form.policyCode,
       policyName: form.policyName,
@@ -121,7 +121,7 @@ function handleSubmit(): void {
   }).catch(() => {})
 }
 
-function handleDelete(row: FmAccountingPolicy): void {
+function handleDelete(row: AccountingPolicy): void {
   proxy.$modal
     .confirm(`是否确认删除核算政策「${row.policyCode} ${row.policyName}」？`)
     .then(() => delAccountingPolicy(row.id!))
@@ -137,7 +137,7 @@ getList()
 
 <template>
   <div class="app-container">
-    <ErpQueryListPage
+    <QueryListPage
       title="核算政策"
       storage-key="fms-policy-list"
       :filter-fields="filterFields"
@@ -168,7 +168,7 @@ getList()
         <el-button link type="primary" icon="Edit" v-hasPermi="['fms:policy:edit']" @click="handleEdit(row)">编辑</el-button>
         <el-button link type="danger" icon="Delete" v-hasPermi="['fms:policy:remove']" @click="handleDelete(row)">删除</el-button>
       </template>
-    </ErpQueryListPage>
+    </QueryListPage>
 
     <el-dialog v-model="dialogVisible" :title="isEdit ? '编辑核算政策' : '新增核算政策'" width="600px" append-to-body destroy-on-close>
       <el-form ref="formRef" :model="form" label-width="96px">

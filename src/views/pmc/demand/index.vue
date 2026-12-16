@@ -1,4 +1,4 @@
-<script setup lang="ts" name="PmcDemand">
+<script setup lang="ts" name="Demand">
 /**
  * PMC 需求池页
  *
@@ -9,7 +9,7 @@
  * - 「从销售订单导入」弹选择对话框（可搜索分页 + 多选），确认后一次导入并按
  *   新增单数/新增行数/跳过行数回显结果
  */
-import type { PmcDemand, PmcDemandSaveParams, PmcProjectOption, PmcSalesOrderLine } from '@/types/api/pmc/demand'
+import type { Demand, DemandSaveParams, ProjectOption, PlanSalesOrderLine } from '@/types/api/pmc/demand'
 import type { AjaxResult } from '@/types/api/common'
 import type { ErpMaterialItem } from '@/components/Erp/types/editable-table'
 import {
@@ -39,10 +39,10 @@ const materialFetcher = createMaterialFetcher()
 
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmcDemand[]>([])
+const list = ref<Demand[]>([])
 const total = ref(0)
 const ids = ref<string[]>([])
-const selectedRows = ref<PmcDemand[]>([])
+const selectedRows = ref<Demand[]>([])
 const multiple = ref(true)
 
 /** 查询区：交期区间单独放，避免污染 queryParams 的重置 */
@@ -65,7 +65,7 @@ const formVisible = ref(false)
 const formMode = ref<FormMode>('create')
 const formTitle = ref('新建需求单')
 const submitting = ref(false)
-const form = reactive<PmcDemandSaveParams & { demandNo?: string; status?: string; sourceDocNo?: string }>({})
+const form = reactive<DemandSaveParams & { demandNo?: string; status?: string; sourceDocNo?: string }>({})
 
 const formRules = {
   sourceType: [{ required: true, message: '请选择需求来源', trigger: 'change' }],
@@ -88,7 +88,7 @@ interface DemandLineRow {
 const lineRows = ref<DemandLineRow[]>([])
 
 /** 项目下拉（PROJECT 来源） */
-const projectOptions = ref<PmcProjectOption[]>([])
+const projectOptions = ref<ProjectOption[]>([])
 const projectLoading = ref(false)
 
 /** 行编辑是否可用：查看态与销售来源单据（只能改头字段）不可用 */
@@ -120,7 +120,7 @@ function getList() {
     requiredTo: dateRange.value?.[1] || undefined,
   })
     .then((res) => {
-      list.value = (res.rows ?? []) as unknown as PmcDemand[]
+      list.value = (res.rows ?? []) as unknown as Demand[]
       total.value = res.total ?? 0
     })
     .finally(() => {
@@ -143,7 +143,7 @@ function formRefReset(name: string) {
   proxy?.$refs[name]?.resetFields()
 }
 
-function handleSelectionChange(selection: PmcDemand[]) {
+function handleSelectionChange(selection: Demand[]) {
   selectedRows.value = selection
   ids.value = selection.map((item) => item.id!)
   multiple.value = !selection.length
@@ -169,7 +169,7 @@ function openCreate() {
   loadProjects()
 }
 
-function fillForm(data: PmcDemand) {
+function fillForm(data: Demand) {
   form.id = data.id
   form.demandNo = data.demandNo
   form.status = data.status
@@ -192,24 +192,24 @@ function fillForm(data: PmcDemand) {
   }))
 }
 
-function openEdit(row: PmcDemand) {
+function openEdit(row: Demand) {
   resetForm()
   formMode.value = 'edit'
   formTitle.value = '修改需求单'
   formVisible.value = true
   loadProjects()
   getDemand(row.id!).then((res) => {
-    fillForm((res.data || {}) as PmcDemand)
+    fillForm((res.data || {}) as Demand)
   })
 }
 
-function openView(row: PmcDemand) {
+function openView(row: Demand) {
   resetForm()
   formMode.value = 'view'
   formTitle.value = '需求单详情'
   formVisible.value = true
   getDemand(row.id!).then((res) => {
-    fillForm((res.data || {}) as PmcDemand)
+    fillForm((res.data || {}) as Demand)
   })
 }
 
@@ -286,7 +286,7 @@ function validateLines(): string | null {
   return null
 }
 
-function buildPayload(): PmcDemandSaveParams {
+function buildPayload(): DemandSaveParams {
   if (formMode.value === 'edit' && form.sourceType === 'SALES_ORDER') {
     // 销售来源仅改头字段
     return { id: form.id, priority: form.priority, remark: form.remark }
@@ -329,7 +329,7 @@ function submitForm() {
   })
 }
 
-function handleSubmit(row: PmcDemand) {
+function handleSubmit(row: Demand) {
   proxy?.$modal
     .confirm(`是否确认提交需求单「${row.demandNo}」？提交后进入待计划状态（OPEN），不可再回草稿。`)
     .then(() => submitDemand(row.id!))
@@ -340,7 +340,7 @@ function handleSubmit(row: PmcDemand) {
     .catch(() => {})
 }
 
-function handleClose(row: PmcDemand) {
+function handleClose(row: Demand) {
   proxy?.$modal
     .confirm(`是否确认关闭需求单「${row.demandNo}」？头与行将置为已关闭；已被 MPS 分配的单据会被拒绝，请走计划变更。`)
     .then(() => closeDemand(row.id!))
@@ -351,7 +351,7 @@ function handleClose(row: PmcDemand) {
     .catch(() => {})
 }
 
-function handleDelete(row?: PmcDemand) {
+function handleDelete(row?: Demand) {
   const targetIds = row?.id ? [row.id] : ids.value
   if (!targetIds.length) {
     proxy?.$modal.msgWarning('请先选择要删除的需求单')
@@ -371,9 +371,9 @@ function handleDelete(row?: PmcDemand) {
 const importVisible = ref(false)
 const importLoading = ref(false)
 const importing = ref(false)
-const importList = ref<PmcSalesOrderLine[]>([])
+const importList = ref<PlanSalesOrderLine[]>([])
 const importTotal = ref(0)
-const importSelection = ref<PmcSalesOrderLine[]>([])
+const importSelection = ref<PlanSalesOrderLine[]>([])
 const importQuery = reactive<Record<string, any>>({
   pageNum: 1,
   pageSize: 10,
@@ -385,7 +385,7 @@ const importDateRange = ref<string[]>([])
 const importPriority = ref<number>()
 const importRemark = ref<string>()
 
-const importNetQtySum = computed(() => importSelection.value.reduce((sum: number, l: PmcSalesOrderLine) => sum + Number(l.netQty ?? 0), 0))
+const importNetQtySum = computed(() => importSelection.value.reduce((sum: number, l: PlanSalesOrderLine) => sum + Number(l.netQty ?? 0), 0))
 
 function openImport() {
   importVisible.value = true
@@ -405,7 +405,7 @@ function getImportList() {
     requiredTo: importDateRange.value?.[1] || undefined,
   })
     .then((res) => {
-      importList.value = (res.rows ?? []) as unknown as PmcSalesOrderLine[]
+      importList.value = (res.rows ?? []) as unknown as PlanSalesOrderLine[]
       importTotal.value = res.total ?? 0
     })
     .finally(() => {
@@ -418,12 +418,12 @@ function handleImportQuery() {
   getImportList()
 }
 
-function handleImportSelection(selection: PmcSalesOrderLine[]) {
+function handleImportSelection(selection: PlanSalesOrderLine[]) {
   importSelection.value = selection
 }
 
 function confirmImport() {
-  const lineIds = importSelection.value.map((l: PmcSalesOrderLine) => l.lineId!).filter(Boolean)
+  const lineIds = importSelection.value.map((l: PlanSalesOrderLine) => l.lineId!).filter(Boolean)
   if (!lineIds.length) {
     proxy?.$modal.msgWarning('请先勾选要导入的销售订单行')
     return

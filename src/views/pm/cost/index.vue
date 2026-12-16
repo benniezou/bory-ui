@@ -1,4 +1,4 @@
-<script setup lang="ts" name="PmCost">
+<script setup lang="ts" name="ProjectCost">
 /**
  * 项目成本台账
  *
@@ -7,10 +7,10 @@
  * - 状态机：DRAFT 草稿 → CONFIRMED 已确认 / VOID 已作废；仅草稿可编辑/删除（后端同样拦截），草稿与已确认可作废且原因必填
  * - 来源类型 V1 后端强制 MANUAL，表单只读展示
  * - 日期区间查询参数为 beginDate/endDate（后端按 cost_date 过滤）
- * - 后端 PmCostController 未提供导出端点，故不放置导出按钮
+ * - 后端 CostController 未提供导出端点，故不放置导出按钮
  */
-import type { PmCost, PmCostQuery } from '@/types/api/pm/cost'
-import type { PmProject } from '@/types/api/pm/project'
+import type { ProjectCost, ProjectCostQuery } from '@/types/api/pm/cost'
+import type { Project } from '@/types/api/pm/project'
 import { addCost, confirmCost, delCost, listCost, updateCost, voidCost } from '@/api/pm/cost'
 import { listProject } from '@/api/pm/project'
 import { checkPermi } from '@/utils/permission'
@@ -46,7 +46,7 @@ function loadProjectNames() {
   projectNamesRequested = true
   listProject({ pageNum: 1, pageSize: 500 })
     .then((res) => {
-      (res.rows || []).forEach((item: PmProject) => {
+      (res.rows || []).forEach((item: Project) => {
         if (item.id) projectNames[item.id] = [item.projectNo, item.projectName].filter(Boolean).join(' - ')
       })
     })
@@ -77,11 +77,11 @@ function disabledFutureDate(date: Date): boolean {
 // ===== 查询与列表 =====
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmCost[]>([])
+const list = ref<ProjectCost[]>([])
 const total = ref(0)
 const dateRange = ref<string[]>([])
 
-const query = reactive<PmCostQuery>({
+const query = reactive<ProjectCostQuery>({
   pageNum: 1,
   pageSize: 10,
   projectId: initialProjectId,
@@ -176,7 +176,7 @@ function handleAdd() {
   nextTick(() => formRef.value?.clearValidate())
 }
 
-function handleEdit(row: PmCost) {
+function handleEdit(row: ProjectCost) {
   if (!checkPermi(['pm:cost:edit'])) return
   formMode.value = 'edit'
   editProjectLabel.value = projectLabel(row.projectId)
@@ -204,7 +204,7 @@ function submitForm() {
     .then((valid: boolean) => {
       if (!valid) return
       formSubmitting.value = true
-      const payload: PmCost = {
+      const payload: ProjectCost = {
         costCategory: form.costCategory,
         description: form.description?.trim(),
         amount: form.amount,
@@ -229,7 +229,7 @@ function submitForm() {
 }
 
 // ===== 确认 / 作废 / 删除 =====
-function handleConfirm(row: PmCost) {
+function handleConfirm(row: ProjectCost) {
   proxy?.$modal
     .confirm(`是否确认成本「${row.costNo}」？确认后不可再编辑或删除，如需撤销请作废。`)
     .then(() => confirmCost(row.id!))
@@ -243,13 +243,13 @@ function handleConfirm(row: PmCost) {
 const voidVisible = ref(false)
 const voidSubmitting = ref(false)
 const voidFormRef = ref()
-const voidTarget = ref<PmCost>({})
+const voidTarget = ref<ProjectCost>({})
 const voidForm = reactive({ reason: '' })
 const voidRules = {
   reason: [{ required: true, message: '作废原因不能为空', trigger: 'blur' }],
 }
 
-function handleVoid(row: PmCost) {
+function handleVoid(row: ProjectCost) {
   if (!checkPermi(['pm:cost:void'])) return
   voidTarget.value = row
   voidForm.reason = ''
@@ -276,7 +276,7 @@ function submitVoid() {
     })
 }
 
-function handleDelete(row: PmCost) {
+function handleDelete(row: ProjectCost) {
   proxy?.$modal
     .confirm(`是否删除草稿成本「${row.costNo}」？`)
     .then(() => delCost(row.id!))

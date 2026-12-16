@@ -1,13 +1,13 @@
 import type { BaseEntity } from '../common'
 
 /**
- * PMC 工作日历行（后端 PmcScheduleCalendar / PmcCalendarVO）
+ * PMC 工作日历行（后端 ScheduleCalendar / CalendarVO）
  *
  * - 一行 = 某车间某日某班次的标准产能；capacityQty=0 或 dayType 非 WORK 表示该班不排产
  * - 雪花 id 后端序列化为字符串；未维护的日期后端按「标准工作日」兜底
  * - dayType：字典 erp_pmc_calendar_day_type（WORK/REST/HOLIDAY）；shiftCode：字典 erp_pmc_shift_code（DAY/MID/NIGHT）
  */
-export interface PmcWorkCalendar extends BaseEntity {
+export interface WorkCalendar extends BaseEntity {
   id?: string
   /** 车间/产线地点ID（site.id，primary_usage=PRODUCTION） */
   siteId?: string

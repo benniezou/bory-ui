@@ -1,4 +1,4 @@
-<script setup lang="ts" name="HrmTeamAssignment">
+<script setup lang="ts" name="TeamAssignment">
 /**
  * HRM 班组派工
  *
@@ -9,10 +9,10 @@
 import { ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
 import type {
-  HrmTeamAssignment,
-  HrmTeamAssignmentQuery,
-  HrmTeamAssignmentSaveDTO,
-  HrmTeamAssignmentUpdateDTO
+  TeamAssignment,
+  TeamAssignmentQuery,
+  TeamAssignmentSaveDTO,
+  TeamAssignmentUpdateDTO
 } from '@/types/api/hrm'
 import { addTeamAssignment, delTeamAssignment, listTeamAssignment, updateTeamAssignment } from '@/api/hrm/teamAssignment'
 import EmployeeSelect from '../components/EmployeeSelect.vue'
@@ -33,11 +33,11 @@ const ASSIGNMENT_STATUSES = [
 const typeLabel = (v?: string | null) => ASSIGNMENT_TYPES.find((t) => t.value === v)?.label || v || '-'
 const statusLabel = (v?: string | null) => ASSIGNMENT_STATUSES.find((t) => t.value === v)?.label || v || '-'
 
-const list = ref<HrmTeamAssignment[]>([])
+const list = ref<TeamAssignment[]>([])
 const loading = ref(false)
 const total = ref(0)
 const queryRef = ref<FormInstance>()
-const query = reactive<HrmTeamAssignmentQuery>({
+const query = reactive<TeamAssignmentQuery>({
   pageNum: 1,
   pageSize: 10,
   employeeId: undefined,
@@ -133,7 +133,7 @@ function openCreate() {
   dialogVisible.value = true
 }
 
-function openEdit(row: HrmTeamAssignment) {
+function openEdit(row: TeamAssignment) {
   dialogMode.value = 'edit'
   resetForm()
   form.id = row.id
@@ -157,7 +157,7 @@ function submitForm() {
     }
     submitting.value = true
     if (dialogMode.value === 'create') {
-      const payload: HrmTeamAssignmentSaveDTO = {
+      const payload: TeamAssignmentSaveDTO = {
         employeeId: form.employeeId as string,
         employmentId: form.employmentId as string,
         productionTeamId: form.productionTeamId.trim(),
@@ -168,7 +168,7 @@ function submitForm() {
       }
       addTeamAssignment(payload).then(onSaved).finally(() => (submitting.value = false))
     } else {
-      const payload: HrmTeamAssignmentUpdateDTO = {
+      const payload: TeamAssignmentUpdateDTO = {
         id: form.id as string,
         productionTeamId: form.productionTeamId.trim(),
         startDate: form.startDate,
@@ -186,7 +186,7 @@ function onSaved() {
   getList()
 }
 
-function handleDelete(row: HrmTeamAssignment) {
+function handleDelete(row: TeamAssignment) {
   ElMessageBox.confirm(`确认删除该班组派工记录？`, '删除班组派工', {
     type: 'warning',
     confirmButtonText: '确定',

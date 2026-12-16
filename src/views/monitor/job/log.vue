@@ -128,13 +128,13 @@ import JobDetail from './detail.vue'
 import { getJob } from "@/api/monitor/job"
 import { listJobLog, delJobLog, cleanJobLog } from "@/api/monitor/jobLog"
 import { parseTime } from '@/utils/ruoyi'
-import type { SysJobLog, JobLogQueryParams } from '@/types/api/monitor/jobLog'
+import type { ScheduleJobLog, JobLogQueryParams } from '@/types/api/monitor/jobLog'
 import type { ErpColumn } from '@/components/DataTable/types'
 
 const { proxy } = getCurrentInstance()
 const { sys_common_status, sys_job_group } = useDict("sys_common_status", "sys_job_group")
 
-const jobLogList = ref<SysJobLog[]>([])
+const jobLogList = ref<ScheduleJobLog[]>([])
 const open = ref<boolean>(false)
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
@@ -145,7 +145,7 @@ const dateRange = ref<string[]>([])
 const route = useRoute()
 
 const data = reactive({
-  form: {} as SysJobLog,
+  form: {} as ScheduleJobLog,
   queryParams: {
     pageNum: 1,
     pageSize: 10,
@@ -160,7 +160,7 @@ const { queryParams, form } = toRefs(data)
 const statusMap = computed(() => dictToStatusMap(sys_common_status.value))
 
 /** 列配置：任务组名通过插槽渲染字典标签 */
-const columns = computed<ErpColumn<SysJobLog>[]>(() => [
+const columns = computed<ErpColumn<ScheduleJobLog>[]>(() => [
   { prop: 'jobLogId', label: '日志编号', width: 90, align: 'center' },
   { prop: 'jobName', label: '任务名称', minWidth: 140 },
   { prop: 'jobGroup', label: '任务组名', width: 110, align: 'center' },
@@ -212,13 +212,13 @@ function resetQuery() {
 }
 
 // 多选框选中数据
-function handleSelectionChange(selection: SysJobLog[]) {
+function handleSelectionChange(selection: ScheduleJobLog[]) {
   ids.value = selection.map(item => item.jobLogId!)
   multiple.value = !selection.length
 }
 
 /** 详细按钮操作 */
-function handleView(row: SysJobLog) {
+function handleView(row: ScheduleJobLog) {
   open.value = true
   form.value = row
 }

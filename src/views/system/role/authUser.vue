@@ -94,13 +94,13 @@
 <script setup lang="ts" name="AuthUser">
 import selectUser from "./selectUser.vue"
 import { allocatedUserList, authUserCancel, authUserCancelAll } from "@/api/system/role"
-import type { SysUser, AuthUserQueryParams } from '@/types/api/system/user'
+import type { User, AuthUserQueryParams } from '@/types/api/system/user'
 
 const route = useRoute()
 const { proxy } = getCurrentInstance()
 const { sys_normal_disable } = useDict("sys_normal_disable")
 
-const userList = ref<SysUser[]>([])
+const userList = ref<User[]>([])
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
 const multiple = ref<boolean>(true)
@@ -144,7 +144,7 @@ function resetQuery() {
 }
 
 /** 多选框选中数据 */
-function handleSelectionChange(selection: SysUser[]) {
+function handleSelectionChange(selection: User[]) {
   userIds.value = selection.map(item => item.userId!)
   multiple.value = !selection.length
 }
@@ -155,7 +155,7 @@ function openSelectUser() {
 }
 
 /** 取消授权按钮操作 */
-function cancelAuthUser(row: SysUser) {
+function cancelAuthUser(row: User) {
   proxy.$modal.confirm('确认要取消该用户"' + row.userName + '"角色吗？').then(function () {
     return authUserCancel({ userId: row.userId!, roleId: queryParams.roleId })
   }).then(() => {

@@ -16,7 +16,7 @@ export interface ConfigQueryParams extends PageDomain {
 }
 
 /** 参数配置信息 */
-export interface SysConfig extends BaseEntity {
+export interface Config extends BaseEntity {
   /** 参数编号 */
   configId?: number;
   /** 参数名称 */

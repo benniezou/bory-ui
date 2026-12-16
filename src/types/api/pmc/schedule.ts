@@ -1,13 +1,13 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /**
- * PMC 排程计划（后端 PmcSchedulePlan / PmcSchedulePlanVO）
+ * PMC 排程计划（后端 SchedulePlan / SchedulePlanVO）
  *
  * - 雪花 Long id 后端 ToStringSerializer 序列化为字符串，前端一律 string
  * - 列表接口返回带 taskCount/orderedCount 补数；详情接口额外返回 tasks
  * - 状态：字典 erp_pmc_schedule_plan_status（DRAFT/PUBLISHED/CLOSED）
  */
-export interface PmcSchedulePlan extends BaseEntity {
+export interface SchedulePlan extends BaseEntity {
   id?: string
   /** 排程计划号（SCH-YYYYMM-XXXXX，编码中心发号，前端只读） */
   planNo?: string
@@ -33,16 +33,16 @@ export interface PmcSchedulePlan extends BaseEntity {
   orderedCount?: number
   delFlag?: string
   /** 任务明细（仅详情接口返回） */
-  tasks?: PmcScheduleTask[]
+  tasks?: ScheduleTask[]
 }
 
 /**
- * PMC 排程任务（后端 PmcScheduleTaskVO）
+ * PMC 排程任务（后端 ScheduleTaskVO）
  *
  * - 任务状态：字典 erp_pmc_schedule_task_status（PENDING/ORDERED/RELEASED/IN_PROGRESS/COMPLETED/CANCELLED）
  * - 仅 DRAFT 计划的 PENDING 任务可调整；改车间/开工日/数量后由后端按日历重算 planEndDate
  */
-export interface PmcScheduleTask extends BaseEntity {
+export interface ScheduleTask extends BaseEntity {
   id?: string
   planId?: string
   /** 行号（10 步进） */
@@ -81,7 +81,7 @@ export interface PmcScheduleTask extends BaseEntity {
 }
 
 /** 计划分页查询参数（计划号/名称模糊，状态/来源MPS精确） */
-export interface PmcSchedulePlanQuery extends PageDomain {
+export interface SchedulePlanQuery extends PageDomain {
   planNo?: string
   planName?: string
   status?: string

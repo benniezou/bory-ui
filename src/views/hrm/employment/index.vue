@@ -1,4 +1,4 @@
-<script setup lang="ts" name="HrmEmployment">
+<script setup lang="ts" name="Employment">
 /**
  * HRM 用工关系
  *
@@ -10,7 +10,7 @@
  */
 import { ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
-import type { HrmEmployment, HrmEmploymentEndDTO, HrmEmploymentQuery, HrmEmploymentSaveDTO } from '@/types/api/hrm'
+import type { Employment, EmploymentEndDTO, EmploymentQuery, EmploymentSaveDTO } from '@/types/api/hrm'
 import { addEmployment, endEmployment, listEmployment, updateEmployment } from '@/api/hrm/employment'
 import EmployeeSelect from '../components/EmployeeSelect.vue'
 import { useEmployeeName } from '../useEmployeeName'
@@ -37,11 +37,11 @@ const employmentTypeLabel = (v?: string) => EMPLOYMENT_TYPES.find((t) => t.value
 const sourceTypeLabel = (v?: string) => SOURCE_TYPES.find((t) => t.value === v)?.label || v || '-'
 const settlementTypeLabel = (v?: string) => SETTLEMENT_PARTY_TYPES.find((t) => t.value === v)?.label || v || '-'
 
-const list = ref<HrmEmployment[]>([])
+const list = ref<Employment[]>([])
 const loading = ref(false)
 const total = ref(0)
 const queryRef = ref<FormInstance>()
-const query = reactive<HrmEmploymentQuery>({
+const query = reactive<EmploymentQuery>({
   pageNum: 1,
   pageSize: 10,
   employeeId: undefined,
@@ -56,7 +56,7 @@ function getList() {
     .then((res) => {
       list.value = res.rows || []
       total.value = res.total || 0
-      ensureEmployeeNames(list.value.map((row: HrmEmployment) => row.employeeId))
+      ensureEmployeeNames(list.value.map((row: Employment) => row.employeeId))
     })
     .finally(() => {
       loading.value = false
@@ -136,7 +136,7 @@ function openCreate() {
   dialogVisible.value = true
 }
 
-function openEdit(row: HrmEmployment) {
+function openEdit(row: Employment) {
   dialogMode.value = 'edit'
   resetForm()
   form.id = row.id
@@ -166,7 +166,7 @@ function submitForm() {
       return
     }
     submitting.value = true
-    const payload: HrmEmploymentSaveDTO = {
+    const payload: EmploymentSaveDTO = {
       id: form.id,
       employeeId: form.employeeId as string,
       employmentType: form.employmentType,
@@ -194,14 +194,14 @@ function submitForm() {
 
 const endVisible = ref(false)
 const ending = ref(false)
-const endTarget = ref<HrmEmployment | null>(null)
-const endForm = reactive<HrmEmploymentEndDTO>({ employmentId: '', endDate: '', reason: '' })
+const endTarget = ref<Employment | null>(null)
+const endForm = reactive<EmploymentEndDTO>({ employmentId: '', endDate: '', reason: '' })
 const endFormRef = ref<FormInstance>()
 const endRules: FormRules = {
   endDate: [{ required: true, message: '结束日期不能为空', trigger: 'change' }]
 }
 
-function openEnd(row: HrmEmployment) {
+function openEnd(row: Employment) {
   endTarget.value = row
   endForm.employmentId = row.id
   endForm.endDate = today()

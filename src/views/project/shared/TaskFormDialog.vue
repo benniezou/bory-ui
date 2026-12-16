@@ -4,8 +4,8 @@
  * 共同负责人/协作人随表单整体提交；同一任务最多一名主联系人
  */
 import { ElMessage } from 'element-plus'
-import type { PmPhase } from '@/types/api/pm/phase'
-import type { PmTask, PmTaskForm, PmTaskMemberForm } from '@/types/api/pm/task'
+import type { ProjectPhase } from '@/types/api/pm/phase'
+import type { ProjectTask, ProjectTaskForm, ProjectTaskMemberForm } from '@/types/api/pm/task'
 import { addTask, getTask, updateTask } from '@/api/pm/task'
 import { listProjectPhases } from '@/api/pm/phase'
 import { useUserOptions } from './useUserOptions'
@@ -20,16 +20,16 @@ const { erp_pm_task_type, erp_pm_task_member_role } = useDict('erp_pm_task_type'
 const visible = ref(false)
 const submitting = ref(false)
 const formRef = ref()
-const editing = ref<PmTask>({})
-const phases = ref<PmPhase[]>([])
-const members = ref<PmTaskMemberForm[]>([])
+const editing = ref<ProjectTask>({})
+const phases = ref<ProjectPhase[]>([])
+const members = ref<ProjectTaskMemberForm[]>([])
 
-const form = reactive<PmTaskForm>({})
+const form = reactive<ProjectTaskForm>({})
 const rules = {
   taskName: [{ required: true, message: '请输入任务名称', trigger: 'blur' }],
 }
 
-function open(task?: PmTask) {
+function open(task?: ProjectTask) {
   editing.value = task || {}
   members.value = []
   Object.assign(form, {
@@ -81,7 +81,7 @@ function removeMember(index: number) {
 /** 主联系人互斥：勾选当前行时清除其他行 */
 function onPrimaryChange(index: number, checked: boolean) {
   if (!checked) return
-  members.value.forEach((item: PmTaskMemberForm, idx: number) => {
+  members.value.forEach((item: ProjectTaskMemberForm, idx: number) => {
     if (idx !== index) item.isPrimary = 0
   })
 }
@@ -92,13 +92,13 @@ function submit() {
     .catch(() => false)
     .then((valid: boolean) => {
       if (!valid) return
-      const filled = members.value.filter((item: PmTaskMemberForm) => item.userId)
+      const filled = members.value.filter((item: ProjectTaskMemberForm) => item.userId)
       if (filled.length !== members.value.length) {
         ElMessage.warning('成员行存在未选择的用户，请补全或删除该行')
         return
       }
       submitting.value = true
-      const payload: PmTaskForm = { ...form, projectId: props.projectId, members: filled }
+      const payload: ProjectTaskForm = { ...form, projectId: props.projectId, members: filled }
       const request = payload.id ? updateTask(payload) : addTask(payload)
       request
         .then((res: any) => {

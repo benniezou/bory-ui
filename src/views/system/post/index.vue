@@ -146,12 +146,12 @@
 
 <script setup lang="ts" name="Post">
 import { listPost, addPost, delPost, getPost, updatePost } from "@/api/system/post"
-import type { SysPost, PostQueryParams } from '@/types/api/system/post'
+import type { Post, PostQueryParams } from '@/types/api/system/post'
 
 const { proxy } = getCurrentInstance()
 const { sys_normal_disable } = useDict("sys_normal_disable")
 
-const postList = ref<SysPost[]>([])
+const postList = ref<Post[]>([])
 const open = ref<boolean>(false)
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
@@ -162,7 +162,7 @@ const total = ref<number>(0)
 const title = ref<string>("")
 
 const data = reactive({
-  form: {} as SysPost,
+  form: {} as Post,
   queryParams: {
     pageNum: 1,
     pageSize: 10,
@@ -221,7 +221,7 @@ function resetQuery() {
 }
 
 /** 多选框选中数据 */
-function handleSelectionChange(selection: SysPost[]) {
+function handleSelectionChange(selection: Post[]) {
   ids.value = selection.map(item => item.postId!)
   single.value = selection.length != 1
   multiple.value = !selection.length
@@ -235,7 +235,7 @@ function handleAdd() {
 }
 
 /** 修改按钮操作 */
-function handleUpdate(row?: SysPost) {
+function handleUpdate(row?: Post) {
   reset()
   const postId = row?.postId || ids.value[0]
   getPost(postId).then(response => {
@@ -267,7 +267,7 @@ function submitForm() {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row?: SysPost) {
+function handleDelete(row?: Post) {
   const postIds = row?.postId || ids.value
   proxy.$modal.confirm('是否确认删除岗位编号为"' + postIds + '"的数据项？').then(function() {
     return delPost(postIds)

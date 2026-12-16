@@ -5,7 +5,7 @@
  * - 规则集按批量区间匹配：区间闭区间、不允许重叠、无上限规则必须为最后一条、Re > Ac
  * - 已发布方案不可修改，调整需基于新版本；任务创建时快照命中规则
  */
-import type { QmsSamplingPlan, QmsSamplingPreview, QmsSamplingQueryParams, QmsSamplingRule } from '@/types/api/qms'
+import type { SamplingPlan, SamplingPreview, SamplingQueryParams, SamplingRule } from '@/types/api/qms'
 import {
   addSampling,
   delSampling,
@@ -21,7 +21,7 @@ import {
 const { proxy } = getCurrentInstance()
 const { qms_plan_status, qms_sampling_mode } = useDict('qms_plan_status', 'qms_sampling_mode')
 
-const list = ref<QmsSamplingPlan[]>([])
+const list = ref<SamplingPlan[]>([])
 const loading = ref(false)
 const total = ref(0)
 const showSearch = ref(true)
@@ -32,7 +32,7 @@ const query = reactive({
   samplingCode: undefined,
   samplingName: undefined,
   status: undefined
-} as QmsSamplingQueryParams)
+} as SamplingQueryParams)
 
 function getList() {
   loading.value = true
@@ -60,8 +60,8 @@ function resetQuery() {
 const open = ref(false)
 const editRef = ref()
 const title = ref('')
-const form = reactive<QmsSamplingPlan>({ versionNo: 1, status: 'DRAFT' })
-const rules = ref<QmsSamplingRule[]>([])
+const form = reactive<SamplingPlan>({ versionNo: 1, status: 'DRAFT' })
+const rules = ref<SamplingRule[]>([])
 const editRules = {
   samplingCode: [{ required: true, message: '请输入方案编码', trigger: 'blur' }],
   samplingName: [{ required: true, message: '请输入方案名称', trigger: 'blur' }]
@@ -82,7 +82,7 @@ function reset() {
   rules.value = []
 }
 
-function defaultRule(index: number): QmsSamplingRule {
+function defaultRule(index: number): SamplingRule {
   return {
     ruleNo: `R${index + 1}`,
     lotQtyMin: index === 0 ? 1 : undefined,
@@ -104,7 +104,7 @@ function handleAdd() {
   addRule()
 }
 
-function handleUpdate(row: QmsSamplingPlan) {
+function handleUpdate(row: SamplingPlan) {
   reset()
   getSampling(row.id!).then((res) => {
     Object.assign(form, res.data!.plan)
@@ -129,7 +129,7 @@ function submitForm() {
       proxy.$modal.msgWarning('至少配置一条抽样规则')
       return
     }
-    const payload = { plan: { ...form }, rules: rules.value.map((r: QmsSamplingRule) => ({ ...r })) }
+    const payload = { plan: { ...form }, rules: rules.value.map((r: SamplingRule) => ({ ...r })) }
     const fn = form.id ? updateSampling(form.id, payload) : addSampling(payload)
     fn.then(() => {
       proxy.$modal.msgSuccess(form.id ? '修改成功' : '新增成功')
@@ -140,7 +140,7 @@ function submitForm() {
 }
 
 /* ---------- 状态流转 ---------- */
-function handlePublish(row: QmsSamplingPlan) {
+function handlePublish(row: SamplingPlan) {
   proxy.$modal
     .confirm(`发布后方案不可修改，是否发布「${row.samplingName}」v${row.versionNo}？`)
     .then(() => publishSampling(row.id!))
@@ -151,7 +151,7 @@ function handlePublish(row: QmsSamplingPlan) {
     .catch(() => {})
 }
 
-function handleObsolete(row: QmsSamplingPlan) {
+function handleObsolete(row: SamplingPlan) {
   proxy.$modal
     .confirm(`是否停用「${row.samplingName}」v${row.versionNo}？停用后不再参与任务匹配。`)
     .then(() => obsoleteSampling(row.id!))
@@ -162,14 +162,14 @@ function handleObsolete(row: QmsSamplingPlan) {
     .catch(() => {})
 }
 
-function handleNewVersion(row: QmsSamplingPlan) {
+function handleNewVersion(row: SamplingPlan) {
   newSamplingVersion(row.id!).then(() => {
     proxy.$modal.msgSuccess('已创建新版本草稿')
     getList()
   })
 }
 
-function handleDelete(row: QmsSamplingPlan) {
+function handleDelete(row: SamplingPlan) {
   proxy.$modal
     .confirm(`是否删除草稿「${row.samplingName}」v${row.versionNo}？`)
     .then(() => delSampling(row.id!))
@@ -183,10 +183,10 @@ function handleDelete(row: QmsSamplingPlan) {
 /* ---------- 试算 ---------- */
 const previewVisible = ref(false)
 const previewLotQty = ref(1000)
-const previewResult = ref<QmsSamplingPreview>()
-const previewTarget = ref<QmsSamplingPlan>()
+const previewResult = ref<SamplingPreview>()
+const previewTarget = ref<SamplingPlan>()
 
-function openPreview(row: QmsSamplingPlan) {
+function openPreview(row: SamplingPlan) {
   previewTarget.value = row
   previewResult.value = undefined
   previewLotQty.value = 1000

@@ -1,24 +1,24 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import request from '@/utils/request'
-import type { PmcMonitorAlert, PmcMonitorAlertQuery, PmcMonitorOverview, PmcMonitorTrend } from '@/types/api/pmc/monitor'
+import type { MonitorAlert, MonitorAlertQuery, MonitorOverview, MonitorTrend } from '@/types/api/pmc/monitor'
 
 /** 态势总览（最新快照 + OPEN 预警计数 + 任务状态漏斗 + MRP 缺料概况） */
-export function getMonitorOverview(): Promise<AjaxResult<PmcMonitorOverview>> {
+export function getMonitorOverview(): Promise<AjaxResult<MonitorOverview>> {
   return request({ url: '/pmc/monitor/overview', method: 'get' })
 }
 
 /** 按日趋势序列（days 默认 14、后端上限 90，超出截断） */
-export function getMonitorTrend(days: number): Promise<AjaxResult<PmcMonitorTrend[]>> {
+export function getMonitorTrend(days: number): Promise<AjaxResult<MonitorTrend[]>> {
   return request({ url: '/pmc/monitor/trend', method: 'get', params: { days } })
 }
 
 /** 预警分页（类型/严重度/状态精确，bizNo/keyword 模糊） */
-export function listMonitorAlert(query: PmcMonitorAlertQuery): Promise<TableDataInfo<PmcMonitorAlert[]>> {
+export function listMonitorAlert(query: MonitorAlertQuery): Promise<TableDataInfo<MonitorAlert[]>> {
   return request({ url: '/pmc/monitor/alert/list', method: 'get', params: query })
 }
 
 /** 预警详情 */
-export function getMonitorAlert(id: string): Promise<AjaxResult<PmcMonitorAlert>> {
+export function getMonitorAlert(id: string): Promise<AjaxResult<MonitorAlert>> {
   return request({ url: '/pmc/monitor/alert/' + id, method: 'get' })
 }
 

@@ -8,7 +8,7 @@
  * - 配色全部走 tokens.scss，暗色模式与字号档位自动跟随
  */
 import type { DashboardSummary, DashboardTodo } from '@/types/api/inv/dashboard'
-import type { SysNotice } from '@/types/api/system/notice'
+import type { Notice } from '@/types/api/system/notice'
 import { getDashboardSummary, getDashboardTodo } from '@/api/inv/dashboard'
 import { listNoticeTop, markNoticeRead } from '@/api/system/notice'
 import { checkPermi } from '@/utils/permission'
@@ -59,7 +59,7 @@ const today = computed(() => {
 const loading = ref(false)
 const summary = ref<DashboardSummary>({})
 const todos = ref<DashboardTodo[]>([])
-const notices = ref<SysNotice[]>([])
+const notices = ref<Notice[]>([])
 const unreadCount = ref(0)
 const noticeLoading = ref(false)
 
@@ -125,7 +125,7 @@ function loadNotices(): void {
   listNoticeTop()
     .then((res) => {
       notices.value = (res.data || []).slice(0, 5)
-      unreadCount.value = res.unreadCount ?? notices.value.filter((item: SysNotice) => !item.isRead).length
+      unreadCount.value = res.unreadCount ?? notices.value.filter((item: Notice) => !item.isRead).length
     })
     .catch(() => {})
     .finally(() => {
@@ -138,7 +138,7 @@ function go(path: string): void {
 }
 
 /** 点击公告：先标记已读，再打开详情抽屉（复用顶栏公告组件） */
-function openNotice(item: SysNotice): void {
+function openNotice(item: Notice): void {
   const id = item.noticeId
   if (id === null || id === undefined) return
   if (!item.isRead) {

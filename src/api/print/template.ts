@@ -1,29 +1,29 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import request from '@/utils/request'
-import type { PrintTemplate, PrintTemplateQueryParams } from '@/types/api/print/template'
+import type { Template, TemplateQueryParams } from '@/types/api/print/template'
 
 /** 查询打印模板分页列表 */
-export function listTemplate(query: PrintTemplateQueryParams): Promise<TableDataInfo<PrintTemplate[]>> {
+export function listTemplate(query: TemplateQueryParams): Promise<TableDataInfo<Template[]>> {
   return request({ url: '/print/template/list', method: 'get', params: query })
 }
 
 /** 查询模板详情 */
-export function getTemplate(id: string): Promise<AjaxResult<PrintTemplate>> {
+export function getTemplate(id: string): Promise<AjaxResult<Template>> {
   return request({ url: '/print/template/' + id, method: 'get' })
 }
 
 /** 查询当前生效（已批准）的模板 */
-export function getActiveTemplate(templateCode: string): Promise<AjaxResult<PrintTemplate>> {
+export function getActiveTemplate(templateCode: string): Promise<AjaxResult<Template>> {
   return request({ url: '/print/template/active/' + templateCode, method: 'get' })
 }
 
 /** 新增模板草稿 */
-export function addTemplate(data: PrintTemplate): Promise<AjaxResult> {
+export function addTemplate(data: Template): Promise<AjaxResult> {
   return request({ url: '/print/template', method: 'post', data })
 }
 
 /** 修改模板草稿 */
-export function updateTemplate(data: PrintTemplate): Promise<AjaxResult> {
+export function updateTemplate(data: Template): Promise<AjaxResult> {
   return request({ url: '/print/template', method: 'put', data })
 }
 
@@ -38,6 +38,6 @@ export function approveTemplate(id: string): Promise<AjaxResult> {
 }
 
 /** 以指定版本为底稿复制新草稿 */
-export function copyTemplateVersion(id: string): Promise<AjaxResult<PrintTemplate>> {
+export function copyTemplateVersion(id: string): Promise<AjaxResult<Template>> {
   return request({ url: '/print/template/copy/' + id, method: 'post' })
 }

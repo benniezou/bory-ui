@@ -7,8 +7,8 @@
  */
 import { useRouter } from 'vue-router'
 import useUserStore from '@/store/modules/user'
-import type { PmProject } from '@/types/api/pm/project'
-import type { PmTask, PmTaskQuery } from '@/types/api/pm/task'
+import type { Project } from '@/types/api/pm/project'
+import type { ProjectTask, ProjectTaskQuery } from '@/types/api/pm/task'
 import { listTask } from '@/api/pm/task'
 import { listProject } from '@/api/pm/project'
 import ProjectSelect from '../../shared/ProjectSelect.vue'
@@ -26,10 +26,10 @@ const projectId = ref<string>(undefined)
 const status = ref<string>(undefined)
 const taskName = ref('')
 const loading = ref(false)
-const list = ref<PmTask[]>([])
+const list = ref<ProjectTask[]>([])
 const total = ref(0)
 const projectNames = ref<Record<string, string>>({})
-const query = reactive<PmTaskQuery>({ pageNum: 1, pageSize: 10 })
+const query = reactive<ProjectTaskQuery>({ pageNum: 1, pageSize: 10 })
 
 function load() {
   if (!selfId.value) return
@@ -53,7 +53,7 @@ function loadProjectNames() {
   listProject({ pageNum: 1, pageSize: 500 })
     .then((res) => {
       const map: Record<string, string> = {}
-      ;(res.rows || []).forEach((item: PmProject) => {
+      ;(res.rows || []).forEach((item: Project) => {
         if (item.id) map[item.id] = [item.projectNo, item.projectName].filter(Boolean).join(' - ')
       })
       projectNames.value = map
@@ -73,7 +73,7 @@ function resetQuery() {
   handleQuery()
 }
 
-async function handleAction(row: PmTask, command: string) {
+async function handleAction(row: ProjectTask, command: string) {
   const done = await runTaskAction(row, command)
   if (done) load()
 }

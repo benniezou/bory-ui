@@ -14,17 +14,17 @@
  * - 查询区 changeType / sourceDocType 等服务端均已支持精确过滤
  */
 import type {
-  PmcChangeApplyResult,
-  PmcChangeFieldGroup,
-  PmcChangeFieldMeta,
-  PmcChangeOrder,
-  PmcChangeOrderQuery,
-  PmcChangeLineSave,
-  PmcChangeSaveRequest,
+  ChangeApplyResult,
+  ChangeFieldGroup,
+  ChangeFieldMeta,
+  ChangeOrder,
+  ChangeOrderQuery,
+  ChangeLineSave,
+  ChangeSaveRequest,
 } from '@/types/api/pmc/change'
 import type { AjaxResult } from '@/types/api/common'
-import type { PmcMpsLine, PmcMpsPlan } from '@/types/api/pmc/mps'
-import type { PmcSchedulePlan, PmcScheduleTask } from '@/types/api/pmc/schedule'
+import type { MpsLine, MpsPlan } from '@/types/api/pmc/mps'
+import type { SchedulePlan, ScheduleTask } from '@/types/api/pmc/schedule'
 import {
   addChange,
   applyChange,
@@ -48,7 +48,7 @@ function fmt(v?: string | number | null): string {
 }
 
 // ==================== 字段白名单（新建/编辑的唯一下拉来源） ====================
-const fieldGroups = ref<PmcChangeFieldGroup[]>([])
+const fieldGroups = ref<ChangeFieldGroup[]>([])
 const fieldsFailed = ref(false)
 /** fields 是页面核心元数据，失败即禁用新建（不渲染空下拉），重试入口为工具栏刷新 */
 function loadFields(silent = false) {
@@ -68,7 +68,7 @@ loadFields(true)
 /** bizType → bizLabel（来源接口返回，绝不硬编码）；接口失败时查询区回退技术码值 */
 const bizLabelMap = computed<Record<string, string>>(() => {
   const map: Record<string, string> = {}
-  fieldGroups.value.forEach((g: PmcChangeFieldGroup) => (map[g.bizType] = g.bizLabel))
+  fieldGroups.value.forEach((g: ChangeFieldGroup) => (map[g.bizType] = g.bizLabel))
   return map
 })
 function bizLabel(v?: string): string {
@@ -76,7 +76,7 @@ function bizLabel(v?: string): string {
 }
 const sourceTypeOptions = computed(() =>
   fieldGroups.value.length
-    ? fieldGroups.value.map((g: PmcChangeFieldGroup) => ({ value: g.bizType, label: g.bizLabel }))
+    ? fieldGroups.value.map((g: ChangeFieldGroup) => ({ value: g.bizType, label: g.bizLabel }))
     : [
         { value: 'MPS_LINE', label: 'MPS_LINE' },
         { value: 'SCHEDULE_TASK', label: 'SCHEDULE_TASK' },
@@ -86,12 +86,12 @@ const sourceTypeOptions = computed(() =>
 // ==================== 列表查询 ====================
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmcChangeOrder[]>([])
+const list = ref<ChangeOrder[]>([])
 const total = ref(0)
 const ids = ref<string[]>([])
 const multiple = ref(true)
 
-const queryParams = reactive<PmcChangeOrderQuery>({
+const queryParams = reactive<ChangeOrderQuery>({
   pageNum: 1,
   pageSize: 10,
   changeNo: undefined,
@@ -131,28 +131,28 @@ function handleRefresh() {
 }
 
 /** 批量删除只允许 DRAFT：非草稿行禁用勾选框 */
-function selectableRow(row: PmcChangeOrder): boolean {
+function selectableRow(row: ChangeOrder): boolean {
   return row.auditStatus === 'DRAFT'
 }
 
-function handleSelectionChange(selection: PmcChangeOrder[]) {
+function handleSelectionChange(selection: ChangeOrder[]) {
   ids.value = selection.map((item) => item.id!)
   multiple.value = !selection.length
 }
 
 // ==================== 行操作状态机 ====================
-function isDraft(row: PmcChangeOrder) {
+function isDraft(row: ChangeOrder) {
   return row.auditStatus === 'DRAFT'
 }
-function isPending(row: PmcChangeOrder) {
+function isPending(row: ChangeOrder) {
   return row.auditStatus === 'PENDING'
 }
 /** APPROVED 且尚未全部生效（含 FAILED 重试）才给生效入口；已 APPLIED 只读 */
-function canApply(row: PmcChangeOrder) {
+function canApply(row: ChangeOrder) {
   return row.auditStatus === 'APPROVED' && row.effectStatus !== 'APPLIED'
 }
 
-function handleSubmit(row: PmcChangeOrder) {
+function handleSubmit(row: ChangeOrder) {
   proxy?.$modal
     .confirm(`变更单【${row.changeNo}】提交后将进入待审核，目标对象状态会被服务端复核，是否继续？`)
     .then(() => submitChange(row.id!))
@@ -163,7 +163,7 @@ function handleSubmit(row: PmcChangeOrder) {
     .catch(() => {})
 }
 
-function handleDelete(row?: PmcChangeOrder) {
+function handleDelete(row?: ChangeOrder) {
   const delIds = row ? [row.id!] : ids.value
   if (!delIds.length) {
     proxy?.$modal.msgWarning('请选择要删除的变更单')
@@ -182,9 +182,9 @@ function handleDelete(row?: PmcChangeOrder) {
 // ==================== 详情 ====================
 const detailVisible = ref(false)
 const detailLoading = ref(false)
-const detail = ref<PmcChangeOrder>({})
+const detail = ref<ChangeOrder>({})
 
-function handleView(row: PmcChangeOrder) {
+function handleView(row: ChangeOrder) {
   detail.value = {}
   detailVisible.value = true
   detailLoading.value = true
@@ -200,10 +200,10 @@ function handleView(row: PmcChangeOrder) {
 // ==================== 审核 ====================
 const auditVisible = ref(false)
 const auditSubmitting = ref(false)
-const auditTarget = ref<PmcChangeOrder>({})
+const auditTarget = ref<ChangeOrder>({})
 const auditForm = reactive<{ approved: boolean | '', auditRemark: string }>({ approved: '', auditRemark: '' })
 
-function handleAudit(row: PmcChangeOrder) {
+function handleAudit(row: ChangeOrder) {
   auditTarget.value = row
   auditForm.approved = ''
   auditForm.auditRemark = ''
@@ -237,9 +237,9 @@ function submitAudit() {
 // ==================== 生效（逐行写回，部分失败不回滚） ====================
 const applyResultVisible = ref(false)
 const applySubmitting = ref(false)
-const applyResult = ref<PmcChangeApplyResult>({})
+const applyResult = ref<ChangeApplyResult>({})
 
-function handleApply(row: PmcChangeOrder) {
+function handleApply(row: ChangeOrder) {
   const confirmText =
     row.changeType === 'CANCEL'
       ? `生效后将整体取消${bizLabel(row.sourceDocType)}「${row.sourceDocNo || row.id}」：关行并级联取消 PENDING 排程任务 / ` +
@@ -252,7 +252,7 @@ function handleApply(row: PmcChangeOrder) {
       applySubmitting.value = true
       return applyChange(row.id!)
     })
-    .then((res: AjaxResult<PmcChangeApplyResult>) => {
+    .then((res: AjaxResult<ChangeApplyResult>) => {
       applyResult.value = res.data ?? {}
       applyResultVisible.value = true
       getList()
@@ -300,10 +300,10 @@ const form = reactive<{
 const isCancel = computed(() => form.changeType === 'CANCEL')
 
 // ----- 目标对象：MPS 计划 → 明细行 -----
-const mpsPlans = ref<PmcMpsPlan[]>([])
+const mpsPlans = ref<MpsPlan[]>([])
 const mpsPlansError = ref(false)
 const mpsPlansLoaded = ref(false)
-const mpsLines = ref<PmcMpsLine[]>([])
+const mpsLines = ref<MpsLine[]>([])
 const mpsLinesLoading = ref(false)
 const pickedMpsPlanId = ref('')
 const pickedMpsLineId = ref('')
@@ -337,11 +337,11 @@ function onMpsPlanChange(planId: string) {
     })
 }
 
-const selectedMpsLine = computed<PmcMpsLine | undefined>(() =>
-  mpsLines.value.find((l: PmcMpsLine) => l.id === pickedMpsLineId.value),
+const selectedMpsLine = computed<MpsLine | undefined>(() =>
+  mpsLines.value.find((l: MpsLine) => l.id === pickedMpsLineId.value),
 )
 /** DRAFT/CLOSED 行选了就必被服务端拒绝 → 禁用并给出原因；取消类（CANCEL）额外拒绝已建单行 */
-function mpsLineDisabledReason(line: PmcMpsLine): string {
+function mpsLineDisabledReason(line: MpsLine): string {
   if (line.lineStatus === 'DRAFT') return '草稿行请直接编辑计划，无需变更单'
   if (line.lineStatus === 'CLOSED') return '行已关闭，不允许变更'
   if (isCancel.value && line.lineStatus === 'ORDERED') return '已建生产工单，请先在生产侧处理工单再取消'
@@ -349,10 +349,10 @@ function mpsLineDisabledReason(line: PmcMpsLine): string {
 }
 
 // ----- 目标对象：排程计划 → 排程任务 -----
-const schedulePlans = ref<PmcSchedulePlan[]>([])
+const schedulePlans = ref<SchedulePlan[]>([])
 const schedulePlansError = ref(false)
 const schedulePlansLoaded = ref(false)
-const scheduleTasks = ref<PmcScheduleTask[]>([])
+const scheduleTasks = ref<ScheduleTask[]>([])
 const scheduleTasksLoading = ref(false)
 const pickedSchedulePlanId = ref('')
 const pickedTaskId = ref('')
@@ -385,10 +385,10 @@ function onSchedulePlanChange(planId: string) {
     })
 }
 
-const selectedTask = computed<PmcScheduleTask | undefined>(() =>
-  scheduleTasks.value.find((t: PmcScheduleTask) => t.id === pickedTaskId.value),
+const selectedTask = computed<ScheduleTask | undefined>(() =>
+  scheduleTasks.value.find((t: ScheduleTask) => t.id === pickedTaskId.value),
 )
-function taskDisabledReason(task: PmcScheduleTask): string {
+function taskDisabledReason(task: ScheduleTask): string {
   if (task.taskStatus === 'CANCELLED') return isCancel.value ? '任务已取消，不能重复取消' : '任务已取消，不允许变更'
   if (isCancel.value && task.taskStatus && task.taskStatus !== 'PENDING') {
     return '已建单/已下达，取消须在生产工单侧处理'
@@ -462,23 +462,23 @@ const targetSnapshot = computed<{ label: string; value: string }[]>(() => {
 })
 
 // ----- 变更行：字段白名单（按目标状态二次过滤） -----
-const currentGroup = computed<PmcChangeFieldGroup | undefined>(() =>
-  fieldGroups.value.find((g: PmcChangeFieldGroup) => g.bizType === form.bizType),
+const currentGroup = computed<ChangeFieldGroup | undefined>(() =>
+  fieldGroups.value.find((g: ChangeFieldGroup) => g.bizType === form.bizType),
 )
-const availableFields = computed<PmcChangeFieldMeta[]>(() => {
+const availableFields = computed<ChangeFieldMeta[]>(() => {
   let fields = currentGroup.value?.fields ?? []
   const line = selectedMpsLine.value
   if (form.bizType === 'MPS_LINE' && line && (line.lineStatus === 'SCHEDULED' || line.lineStatus === 'ORDERED')) {
     // 服务端守卫：已排程/已建单行禁改 planQty（数量调整走排程切片）
-    fields = fields.filter((f: PmcChangeFieldMeta) => f.fieldName !== 'planQty')
+    fields = fields.filter((f: ChangeFieldMeta) => f.fieldName !== 'planQty')
   }
   if (taskBeyondOrdered.value) {
-    fields = fields.filter((f: PmcChangeFieldMeta) => f.fieldName === 'remark')
+    fields = fields.filter((f: ChangeFieldMeta) => f.fieldName === 'remark')
   }
   return fields
 })
-function fieldMeta(name: string): PmcChangeFieldMeta | undefined {
-  return availableFields.value.find((f: PmcChangeFieldMeta) => f.fieldName === name)
+function fieldMeta(name: string): ChangeFieldMeta | undefined {
+  return availableFields.value.find((f: ChangeFieldMeta) => f.fieldName === name)
 }
 /** 同一字段一行只能出现一次：其它行已选的字段在本行下拉里禁用 */
 function fieldDisabled(fieldName: string, index: number): boolean {
@@ -521,7 +521,7 @@ function currentValueText(fieldName: string): string | undefined {
   return undefined
 }
 
-function sameValue(meta: PmcChangeFieldMeta, a: string, b: string): boolean {
+function sameValue(meta: ChangeFieldMeta, a: string, b: string): boolean {
   if (meta.valueType === 'DECIMAL') {
     const x = parseFloat(a)
     const y = parseFloat(b)
@@ -535,13 +535,13 @@ function toText(value: any): string {
 }
 
 /** 提交前逐行校验（白名单/必填/去重/范围/新旧不同），返回规范化行；失败返回 null 并已弹提示 */
-function buildLines(): PmcChangeLineSave[] | null {
+function buildLines(): ChangeLineSave[] | null {
   if (form.lines.length === 0) {
     proxy?.$modal.msgError('至少添加一行变更明细')
     return null
   }
   const seen = new Set<string>()
-  const rows: PmcChangeLineSave[] = []
+  const rows: ChangeLineSave[] = []
   for (const row of form.lines) {
     const meta = row.fieldName ? fieldMeta(row.fieldName) : undefined
     if (!meta) {
@@ -621,7 +621,7 @@ function submitForm() {
   }
   const lines = isCancel.value ? [] : buildLines()
   if (!lines) return
-  const payload: PmcChangeSaveRequest = {
+  const payload: ChangeSaveRequest = {
     id: form.id,
     bizType: form.bizType,
     bizId,
@@ -644,9 +644,9 @@ function submitForm() {
 }
 
 /** 编辑回填：明细值按 valueType 转成控件类型；old 值不回传（服务端重新快照） */
-function prefillLines(order: PmcChangeOrder) {
+function prefillLines(order: ChangeOrder) {
   form.lines = (order.lines ?? []).map((line) => {
-    const meta = fieldGroups.value.find((g: PmcChangeFieldGroup) => g.bizType === order.sourceDocType)?.fields.find((f: PmcChangeFieldMeta) => f.fieldName === line.fieldName)
+    const meta = fieldGroups.value.find((g: ChangeFieldGroup) => g.bizType === order.sourceDocType)?.fields.find((f: ChangeFieldMeta) => f.fieldName === line.fieldName)
     let value: any = line.newValue ?? ''
     if (meta && (meta.valueType === 'DECIMAL' || meta.valueType === 'INTEGER')) {
       const num = line.newValue == null ? NaN : Number(line.newValue)
@@ -682,7 +682,7 @@ function handleAdd() {
   formVisible.value = true
 }
 
-function handleEdit(row: PmcChangeOrder) {
+function handleEdit(row: ChangeOrder) {
   if (fieldsFailed.value) {
     proxy?.$modal.msgError('可变更字段白名单加载失败，请通过右上角刷新重试后再编辑')
     return

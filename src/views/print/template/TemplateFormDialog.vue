@@ -6,7 +6,7 @@
  * - 版本号由服务端生成，这里不出现
  * - HTML 片段是渲染用产物；列表页「设计」按钮打开可视化设计器并回写 htmlContent + designJson
  */
-import type { PrintTemplate } from '@/types/api/print/template'
+import type { Template } from '@/types/api/print/template'
 import { PRINT_BIZ_TYPES } from '@/types/api/print/template'
 import { addTemplate, updateTemplate } from '@/api/print/template'
 
@@ -17,7 +17,7 @@ const visible = ref(false)
 const readonly = ref(false)
 const submitting = ref(false)
 const formRef = ref()
-const form = ref<PrintTemplate>({})
+const form = ref<Template>({})
 const isEdit = computed(() => !!form.value.id)
 
 const rules = reactive({
@@ -32,7 +32,7 @@ const title = computed(() => {
   return isEdit.value ? '修改模板草稿' : '新增模板草稿'
 })
 
-function blank(): PrintTemplate {
+function blank(): Template {
   return {
     templateCode: '',
     templateName: '',
@@ -46,7 +46,7 @@ function blank(): PrintTemplate {
   }
 }
 
-function open(row?: PrintTemplate, viewOnly = false): void {
+function open(row?: Template, viewOnly = false): void {
   readonly.value = viewOnly
   form.value = row ? { ...row } : blank()
   visible.value = true

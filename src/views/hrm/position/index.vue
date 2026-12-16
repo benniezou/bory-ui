@@ -1,4 +1,4 @@
-<script setup lang="ts" name="HrmPosition">
+<script setup lang="ts" name="Position">
 /**
  * HRM 岗位管理
  *
@@ -9,17 +9,17 @@
  */
 import { ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
-import type { HrmJobLevel, HrmPosition, HrmPositionQuery, HrmPositionSaveDTO } from '@/types/api/hrm'
+import type { JobLevel, Position, PositionQuery, PositionSaveDTO } from '@/types/api/hrm'
 import { addPosition, delPosition, listPosition, updatePosition } from '@/api/hrm/position'
 import { listJobLevel } from '@/api/hrm/jobLevel'
 
 const { proxy } = getCurrentInstance() as any
 
-const list = ref<HrmPosition[]>([])
+const list = ref<Position[]>([])
 const loading = ref(false)
 const total = ref(0)
 const queryRef = ref<FormInstance>()
-const query = reactive<HrmPositionQuery>({
+const query = reactive<PositionQuery>({
   pageNum: 1,
   pageSize: 10,
   positionCode: undefined,
@@ -28,7 +28,7 @@ const query = reactive<HrmPositionQuery>({
 })
 
 /** 职级下拉（仅启用职级可被岗位引用） */
-const jobLevelOptions = ref<HrmJobLevel[]>([])
+const jobLevelOptions = ref<JobLevel[]>([])
 
 function loadJobLevels() {
   listJobLevel({ pageNum: 1, pageSize: 500, status: 'ACTIVE' })
@@ -40,7 +40,7 @@ function loadJobLevels() {
 
 function jobLevelLabel(id?: string | null): string {
   if (!id) return '-'
-  const hit = jobLevelOptions.value.find((l: HrmJobLevel) => l.id === id)
+  const hit = jobLevelOptions.value.find((l: JobLevel) => l.id === id)
   return hit ? hit.levelName : id
 }
 
@@ -73,7 +73,7 @@ const dialogMode = ref<'create' | 'edit'>('create')
 const submitting = ref(false)
 const formRef = ref<FormInstance>()
 /** 编辑时原样回传的非表单字段（防止后端整体覆写被清空） */
-const preserved = ref<Pick<HrmPosition, 'parentPositionId' | 'description' | 'qualificationRequired' | 'remark'>>({
+const preserved = ref<Pick<Position, 'parentPositionId' | 'description' | 'qualificationRequired' | 'remark'>>({
   parentPositionId: null,
   description: null,
   qualificationRequired: null,
@@ -122,7 +122,7 @@ function openCreate() {
   dialogVisible.value = true
 }
 
-function openEdit(row: HrmPosition) {
+function openEdit(row: Position) {
   dialogMode.value = 'edit'
   resetForm()
   form.id = row.id
@@ -147,7 +147,7 @@ function submitForm() {
   formRef.value?.validate((valid: boolean) => {
     if (!valid) return
     submitting.value = true
-    const payload: HrmPositionSaveDTO = {
+    const payload: PositionSaveDTO = {
       id: form.id,
       positionCode: form.positionCode.trim(),
       positionName: form.positionName.trim(),
@@ -172,7 +172,7 @@ function submitForm() {
   })
 }
 
-function handleDelete(row: HrmPosition) {
+function handleDelete(row: Position) {
   ElMessageBox.confirm(`确认删除岗位「${row.positionName}」？删除后不可恢复。`, '删除岗位', {
     type: 'warning',
     confirmButtonText: '确定',

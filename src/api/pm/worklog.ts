@@ -1,25 +1,25 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import request from '@/utils/request'
-import type { PmWorklog, PmWorklogQuery } from '@/types/api/pm/worklog'
+import type { ProjectWorklog, ProjectWorklogQuery } from '@/types/api/pm/worklog'
 
 /** 工时记录分页（beginDate/endDate 为 yyyy-MM-dd，服务端按 work_date 过滤） */
-export function listWorklog(query: PmWorklogQuery): Promise<TableDataInfo<PmWorklog>> {
+export function listWorklog(query: ProjectWorklogQuery): Promise<TableDataInfo<ProjectWorklog>> {
   const { beginDate, endDate, ...rest } = query
   return request({ url: '/pm/worklog/list', method: 'get', params: { ...rest, beginDate, endDate } })
 }
 
 /** 工时详情 */
-export function getWorklog(id: string): Promise<AjaxResult<PmWorklog>> {
+export function getWorklog(id: string): Promise<AjaxResult<ProjectWorklog>> {
   return request({ url: '/pm/worklog/' + id, method: 'get' })
 }
 
 /** 新增工时（仅草稿；工时>0、日期不晚于今天） */
-export function addWorklog(data: PmWorklog): Promise<AjaxResult<string>> {
+export function addWorklog(data: ProjectWorklog): Promise<AjaxResult<string>> {
   return request({ url: '/pm/worklog', method: 'post', data })
 }
 
 /** 修改工时（仅草稿，需回传 version） */
-export function updateWorklog(data: PmWorklog): Promise<AjaxResult> {
+export function updateWorklog(data: ProjectWorklog): Promise<AjaxResult> {
   return request({ url: '/pm/worklog', method: 'put', data })
 }
 

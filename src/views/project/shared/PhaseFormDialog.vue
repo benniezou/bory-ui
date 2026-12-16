@@ -3,7 +3,7 @@
  * 阶段新增/编辑弹窗（workbench 阶段页签与阶段计划页共用）
  * 阶段编号/顺序由服务端发号，前端只提交业务字段
  */
-import type { PmPhase, PmPhaseSaveForm } from '@/types/api/pm/phase'
+import type { ProjectPhase, ProjectPhaseSaveForm } from '@/types/api/pm/phase'
 import { addPhase, updatePhase } from '@/api/pm/phase'
 import { useUserOptions } from './useUserOptions'
 
@@ -17,14 +17,14 @@ const { erp_pm_phase_status } = useDict('erp_pm_phase_status')
 const visible = ref(false)
 const submitting = ref(false)
 const formRef = ref()
-const editing = ref<PmPhase>({})
+const editing = ref<ProjectPhase>({})
 
-const form = reactive<PmPhaseSaveForm>({})
+const form = reactive<ProjectPhaseSaveForm>({})
 const rules = {
   phaseName: [{ required: true, message: '请输入阶段名称', trigger: 'blur' }],
 }
 
-function open(phase?: PmPhase) {
+function open(phase?: ProjectPhase) {
   editing.value = phase || {}
   Object.assign(form, {
     id: phase?.id,
@@ -52,7 +52,7 @@ function submit() {
     .then((valid: boolean) => {
       if (!valid) return
       submitting.value = true
-      const payload: PmPhaseSaveForm = { ...form, projectId: props.projectId }
+      const payload: ProjectPhaseSaveForm = { ...form, projectId: props.projectId }
       const request = payload.id ? updatePhase(payload) : addPhase(payload)
       request
         .then(() => {

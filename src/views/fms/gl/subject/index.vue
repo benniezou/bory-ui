@@ -6,8 +6,8 @@
  * - 科目已有凭证/余额时，后端拒绝修改类别与方向；已有下级科目不能被删除
  * - 辅助核算规则：按核算类型勾选，可标记必填
  */
-import type { FmAuxiliaryType } from '@/types/api/fms/base'
-import type { FmGlSubject } from '@/types/api/fms/gl'
+import type { AuxiliaryType } from '@/types/api/fms/base'
+import type { GlSubject } from '@/types/api/fms/gl'
 import { listAuxiliaryTypes } from '@/api/fms/base'
 import {
   addSubject,
@@ -35,7 +35,7 @@ const DIRECTION_OPTIONS = [
 ]
 
 const loading = ref(false)
-const tree = ref<FmGlSubject[]>([])
+const tree = ref<GlSubject[]>([])
 const expandAll = ref(false)
 const tableKey = ref(0)
 
@@ -43,13 +43,13 @@ const dialogVisible = ref(false)
 const saving = ref(false)
 const formRef = ref()
 const form = reactive<Record<string, any>>({})
-const parentSubject = ref<FmGlSubject>()
+const parentSubject = ref<GlSubject>()
 const isEdit = computed(() => Boolean(form.id))
 
 const auxDialogVisible = ref(false)
 const auxSaving = ref(false)
-const auxSubject = ref<FmGlSubject>()
-const auxTypes = ref<FmAuxiliaryType[]>([])
+const auxSubject = ref<GlSubject>()
+const auxTypes = ref<AuxiliaryType[]>([])
 const auxRules = ref<Record<string, boolean>>({})
 
 function categoryLabel(value?: string): string {
@@ -93,7 +93,7 @@ function handleAddRoot(): void {
   dialogVisible.value = true
 }
 
-function handleAddChild(row: FmGlSubject): void {
+function handleAddChild(row: GlSubject): void {
   resetForm()
   parentSubject.value = row
   form.parentId = row.id
@@ -102,7 +102,7 @@ function handleAddChild(row: FmGlSubject): void {
   dialogVisible.value = true
 }
 
-function handleEdit(row: FmGlSubject): void {
+function handleEdit(row: GlSubject): void {
   resetForm()
   Object.assign(form, {
     id: row.id,
@@ -129,9 +129,9 @@ function handleEdit(row: FmGlSubject): void {
   dialogVisible.value = true
 }
 
-function findSubject(nodes: FmGlSubject[], id: string): Promise<FmGlSubject | undefined> {
+function findSubject(nodes: GlSubject[], id: string): Promise<GlSubject | undefined> {
   return new Promise((resolve) => {
-    const walk = (list: FmGlSubject[]): FmGlSubject | undefined => {
+    const walk = (list: GlSubject[]): GlSubject | undefined => {
       for (const node of list) {
         if (String(node.id) === id) return node
         const hit = node.children ? walk(node.children) : undefined
@@ -146,7 +146,7 @@ function findSubject(nodes: FmGlSubject[], id: string): Promise<FmGlSubject | un
 function handleSubmit(): void {
   formRef.value?.validate().then(() => {
     saving.value = true
-    const payload: FmGlSubject = {
+    const payload: GlSubject = {
       id: form.id,
       version: form.version,
       parentId: form.parentId ?? null,
@@ -173,7 +173,7 @@ function handleSubmit(): void {
   }).catch(() => {})
 }
 
-function handleToggleEnabled(row: FmGlSubject): void {
+function handleToggleEnabled(row: GlSubject): void {
   const target = row.enabled === 1 ? 0 : 1
   const action = target === 1 ? '启用' : '停用'
   proxy.$modal
@@ -186,7 +186,7 @@ function handleToggleEnabled(row: FmGlSubject): void {
     .catch(() => {})
 }
 
-function handleDelete(row: FmGlSubject): void {
+function handleDelete(row: GlSubject): void {
   proxy.$modal
     .confirm(`是否确认删除科目「${row.subjectCode} ${row.subjectName}」？存在下级科目或凭证引用时不允许删除。`)
     .then(() => delSubject(row.id!))
@@ -197,7 +197,7 @@ function handleDelete(row: FmGlSubject): void {
     .catch(() => {})
 }
 
-function openAuxDialog(row: FmGlSubject): void {
+function openAuxDialog(row: GlSubject): void {
   auxSubject.value = row
   auxRules.value = {}
   auxDialogVisible.value = true
@@ -230,8 +230,8 @@ function handleAuxSubmit(): void {
   if (!auxSubject.value) return
   auxSaving.value = true
   const rules = auxTypes.value
-    .filter((type: FmAuxiliaryType) => auxRules.value[String(type.id)] !== undefined)
-    .map((type: FmAuxiliaryType) => ({
+    .filter((type: AuxiliaryType) => auxRules.value[String(type.id)] !== undefined)
+    .map((type: AuxiliaryType) => ({
       auxiliaryTypeId: type.id,
       requiredFlag: auxRules.value[String(type.id)] ? 1 : 0
     }))

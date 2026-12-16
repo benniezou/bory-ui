@@ -20,7 +20,7 @@ export interface OperlogQueryParams extends PageDomain {
 }
 
 /** 操作日志信息 */
-export interface SysOperLog extends BaseEntity {
+export interface OperLog extends BaseEntity {
   /** 操作日志编号 */
   operId?: number;
   /** 操作模块 */

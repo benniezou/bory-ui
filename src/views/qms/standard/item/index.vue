@@ -4,13 +4,13 @@
  *
  * - 项目被检验方案引用时生成快照，主数据修改不影响已发布方案与历史任务
  */
-import type { QmsInspectionItem, QmsItemQueryParams } from '@/types/api/qms'
+import type { QualityInspectionItem, ItemQueryParams } from '@/types/api/qms'
 import { addItem, delItem, listItem, updateItem } from '@/api/qms/master'
 
 const { proxy } = getCurrentInstance()
 const { qms_data_type } = useDict('qms_data_type')
 
-const list = ref<QmsInspectionItem[]>([])
+const list = ref<QualityInspectionItem[]>([])
 const loading = ref(false)
 const total = ref(0)
 const showSearch = ref(true)
@@ -21,7 +21,7 @@ const query = reactive({
   itemCode: undefined,
   itemName: undefined,
   enabled: undefined
-} as QmsItemQueryParams)
+} as ItemQueryParams)
 
 function getList() {
   loading.value = true
@@ -49,7 +49,7 @@ function resetQuery() {
 const open = ref(false)
 const formRef = ref()
 const title = ref('')
-const form = reactive<QmsInspectionItem>({ enabled: 1, sortNo: 0 })
+const form = reactive<QualityInspectionItem>({ enabled: 1, sortNo: 0 })
 const rules = {
   itemCode: [{ required: true, message: '请输入项目编码', trigger: 'blur' }],
   itemName: [{ required: true, message: '请输入项目名称', trigger: 'blur' }],
@@ -77,7 +77,7 @@ function handleAdd() {
   open.value = true
 }
 
-function handleUpdate(row: QmsInspectionItem) {
+function handleUpdate(row: QualityInspectionItem) {
   reset()
   Object.assign(form, row)
   title.value = '修改检验项目'
@@ -96,7 +96,7 @@ function submitForm() {
   })
 }
 
-function handleDelete(row: QmsInspectionItem) {
+function handleDelete(row: QualityInspectionItem) {
   proxy.$modal
     .confirm(`是否删除检验项目「${row.itemName}」？`)
     .then(() => delItem(row.id!))

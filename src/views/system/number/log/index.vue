@@ -56,10 +56,10 @@
 
 <script setup lang="ts" name="NumberLog">
 import { getLogStatistics, listLog } from '@/api/system/number'
-import type { NumberLogQueryParams, NumberLogStat, SysNumberLog } from '@/types'
+import type { NumberLogQueryParams, NumberLogStat, NumberLog } from '@/types'
 
 const loading = ref<boolean>(false)
-const logList = ref<SysNumberLog[]>([])
+const logList = ref<NumberLog[]>([])
 const total = ref<number>(0)
 const dateRange = ref<string[] | null>([])
 const statistics = ref<NumberLogStat[]>([])

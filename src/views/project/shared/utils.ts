@@ -1,4 +1,4 @@
-import type { PmProject } from '@/types/api/pm/project'
+import type { Project } from '@/types/api/pm/project'
 
 /** 字典值 → 显示名；未命中时回退原值 */
 export function dictLabel(options: any, value?: string | number | null): string {
@@ -44,13 +44,13 @@ export function toDateText(value?: string | null): string {
 }
 
 /** 项目显示名：编号 - 名称 */
-export function projectLabel(project?: PmProject | null): string {
+export function projectLabel(project?: Project | null): string {
   if (!project) return '-'
   return [project.projectNo, project.projectName].filter(Boolean).join(' - ') || '-'
 }
 
 /** 进行中且已过计划结束日视为延期 */
-export function isProjectDelayed(project?: PmProject | null): boolean {
+export function isProjectDelayed(project?: Project | null): boolean {
   if (!project) return false
   if (project.status !== 'ACTIVE') return false
   if (!project.planEndDate) return false

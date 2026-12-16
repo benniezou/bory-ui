@@ -1,5 +1,5 @@
 import request from '@/utils/request'
-import type { SysCache, AjaxResult } from '@/types'
+import type { Cache, AjaxResult } from '@/types'
 
 // 查询缓存详细
 export function getCache(): Promise<AjaxResult<any>> {
@@ -10,7 +10,7 @@ export function getCache(): Promise<AjaxResult<any>> {
 }
 
 // 查询缓存名称列表
-export function listCacheName(): Promise<AjaxResult<SysCache[]>> {
+export function listCacheName(): Promise<AjaxResult<Cache[]>> {
   return request({
     url: '/monitor/cache/getNames',
     method: 'get'
@@ -26,7 +26,7 @@ export function listCacheKey(cacheName: string): Promise<AjaxResult<string[]>> {
 }
 
 // 查询缓存内容
-export function getCacheValue(cacheName: string, cacheKey: string): Promise<AjaxResult<SysCache>> {
+export function getCacheValue(cacheName: string, cacheKey: string): Promise<AjaxResult<Cache>> {
   return request({
     url: '/monitor/cache/getValue/' + cacheName + '/' + cacheKey,
     method: 'get'

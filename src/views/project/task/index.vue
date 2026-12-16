@@ -9,14 +9,14 @@
  */
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
-import type { PmPhase } from '@/types/api/pm/phase'
-import type { PmProject } from '@/types/api/pm/project'
+import type { ProjectPhase } from '@/types/api/pm/phase'
+import type { Project } from '@/types/api/pm/project'
 import type {
-  PmTask,
-  PmTaskDependencyForm,
-  PmTaskDetail,
-  PmTaskMember,
-  PmTaskQuery,
+  ProjectTask,
+  ProjectTaskDependencyForm,
+  ProjectTaskDetail,
+  ProjectTaskMember,
+  ProjectTaskQuery,
 } from '@/types/api/pm/task'
 import {
   addTaskDependency,
@@ -55,14 +55,14 @@ const {
 const projectId = ref<string>(typeof route.query.projectId === 'string' ? route.query.projectId : undefined)
 const viewMode = ref<'list' | 'kanban'>('list')
 const loading = ref(false)
-const list = ref<PmTask[]>([])
+const list = ref<ProjectTask[]>([])
 const total = ref(0)
-const phases = ref<PmPhase[]>([])
-const projectTasks = ref<PmTask[]>([])
+const phases = ref<ProjectPhase[]>([])
+const projectTasks = ref<ProjectTask[]>([])
 const projectNames = ref<Record<string, string>>({})
 const taskDialog = ref<InstanceType<typeof TaskFormDialog>>()
 
-const query = reactive<PmTaskQuery>({
+const query = reactive<ProjectTaskQuery>({
   pageNum: 1,
   pageSize: 10,
   projectId: projectId.value,
@@ -123,7 +123,7 @@ function loadProjectNames() {
   listProject({ pageNum: 1, pageSize: 500 })
     .then((res) => {
       const map: Record<string, string> = {}
-      ;(res.rows || []).forEach((item: PmProject) => {
+      ;(res.rows || []).forEach((item: Project) => {
         if (item.id) map[item.id] = [item.projectNo, item.projectName].filter(Boolean).join(' - ')
       })
       projectNames.value = map
@@ -166,7 +166,7 @@ watch(viewMode, (val: 'list' | 'kanban') => {
 
 function phaseName(phaseId?: string): string {
   if (!phaseId) return '项目级'
-  return phases.value.find((item: PmPhase) => item.id === phaseId)?.phaseName || '-'
+  return phases.value.find((item: ProjectPhase) => item.id === phaseId)?.phaseName || '-'
 }
 
 function projectName(pid?: string): string {
@@ -180,7 +180,7 @@ const kanbanColumns = computed(() =>
   ['TODO', 'IN_PROGRESS', 'BLOCKED', 'COMPLETED'].map((status) => ({
     status,
     label: dictLabel(erp_pm_task_status.value, status),
-    tasks: projectTasks.value.filter((item: PmTask) => item.status === status),
+    tasks: projectTasks.value.filter((item: ProjectTask) => item.status === status),
   })),
 )
 
@@ -188,9 +188,9 @@ const kanbanColumns = computed(() =>
 
 const drawerVisible = ref(false)
 const drawerLoading = ref(false)
-const detail = ref<PmTaskDetail>({})
+const detail = ref<ProjectTaskDetail>({})
 
-function openDetail(task: PmTask) {
+function openDetail(task: ProjectTask) {
   if (!task.id) return
   drawerVisible.value = true
   drawerLoading.value = true
@@ -216,7 +216,7 @@ async function handleDetailAction(command: string) {
   reloadDetail()
 }
 
-async function handleRowAction(row: PmTask, command: string) {
+async function handleRowAction(row: ProjectTask, command: string) {
   const done = await runTaskAction(row, command)
   if (done) {
     loadList()
@@ -226,11 +226,11 @@ async function handleRowAction(row: PmTask, command: string) {
 
 /* ==================== 成员状态 ==================== */
 
-function memberCanChange(member: PmTaskMember): boolean {
+function memberCanChange(member: ProjectTaskMember): boolean {
   return member.memberStatus !== 'COMPLETED' && member.memberStatus !== 'WITHDRAWN'
 }
 
-function handleMemberAction(member: PmTaskMember, status: string) {
+function handleMemberAction(member: ProjectTaskMember, status: string) {
   const label = status === 'COMPLETED' ? '完成' : '退出'
   ElMessageBox.prompt(`请输入成员${label}说明（可选）`, `成员${label} - ${userName(member.userId)}`, {
     inputType: 'textarea',
@@ -251,7 +251,7 @@ function handleMemberAction(member: PmTaskMember, status: string) {
 const depVisible = ref(false)
 const depSubmitting = ref(false)
 const depFormRef = ref()
-const depForm = reactive<PmTaskDependencyForm>({ dependencyType: 'FS', lagDays: 0 })
+const depForm = reactive<ProjectTaskDependencyForm>({ dependencyType: 'FS', lagDays: 0 })
 const depRules = {
   predecessorTaskId: [{ required: true, message: '请选择前置任务', trigger: 'change' }],
   successorTaskId: [{ required: true, message: '请选择后置任务', trigger: 'change' }],
@@ -304,7 +304,7 @@ function handleDeleteDependency(id: string) {
 }
 
 function taskNameOf(id?: string): string {
-  return projectTasks.value.find((item: PmTask) => item.id === id)?.taskName || id || '-'
+  return projectTasks.value.find((item: ProjectTask) => item.id === id)?.taskName || id || '-'
 }
 
 /* ==================== 其它 ==================== */

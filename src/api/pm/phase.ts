@@ -1,29 +1,29 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import request from '@/utils/request'
-import type { PmPhase, PmPhaseGateForm, PmPhaseQuery, PmPhaseSaveForm } from '@/types/api/pm/phase'
+import type { ProjectPhase, ProjectPhaseGateForm, ProjectPhaseQuery, ProjectPhaseSaveForm } from '@/types/api/pm/phase'
 
 /** 阶段分页列表 */
-export function listPhase(query: PmPhaseQuery): Promise<TableDataInfo<PmPhase>> {
+export function listPhase(query: ProjectPhaseQuery): Promise<TableDataInfo<ProjectPhase>> {
   return request({ url: '/pm/phase/list', method: 'get', params: query })
 }
 
 /** 项目下全部阶段（按顺序，不分页） */
-export function listProjectPhases(projectId: string): Promise<AjaxResult<PmPhase[]>> {
+export function listProjectPhases(projectId: string): Promise<AjaxResult<ProjectPhase[]>> {
   return request({ url: '/pm/phase/project/' + projectId, method: 'get' })
 }
 
 /** 阶段详情 */
-export function getPhase(id: string): Promise<AjaxResult<PmPhase>> {
+export function getPhase(id: string): Promise<AjaxResult<ProjectPhase>> {
   return request({ url: '/pm/phase/' + id, method: 'get' })
 }
 
 /** 新增阶段（返回阶段ID） */
-export function addPhase(data: PmPhaseSaveForm): Promise<AjaxResult<string>> {
+export function addPhase(data: ProjectPhaseSaveForm): Promise<AjaxResult<string>> {
   return request({ url: '/pm/phase', method: 'post', data })
 }
 
 /** 修改阶段（需回传 version） */
-export function updatePhase(data: PmPhaseSaveForm): Promise<AjaxResult> {
+export function updatePhase(data: ProjectPhaseSaveForm): Promise<AjaxResult> {
   return request({ url: '/pm/phase', method: 'put', data })
 }
 
@@ -43,6 +43,6 @@ export function completePhase(id: string): Promise<AjaxResult> {
 }
 
 /** 登记阶段评审结果（联动 allow_next_phase） */
-export function updatePhaseGate(id: string, data: PmPhaseGateForm): Promise<AjaxResult> {
+export function updatePhaseGate(id: string, data: ProjectPhaseGateForm): Promise<AjaxResult> {
   return request({ url: '/pm/phase/' + id + '/gate', method: 'put', data })
 }

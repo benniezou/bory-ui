@@ -309,7 +309,7 @@
 import { addMenu, delMenu, getMenu, listMenu, updateMenu, updateMenuSort, } from "@/api/system/menu"
 import SvgIcon from "@/components/SvgIcon/index.vue"
 import IconSelect from "@/components/IconSelect/index.vue"
-import type { SysMenu, MenuQueryParams } from '@/types/api/system/menu'
+import type { Menu, MenuQueryParams } from '@/types/api/system/menu'
 
 const { proxy } = getCurrentInstance()
 const { sys_show_hide, sys_normal_disable } = useDict("sys_show_hide", "sys_normal_disable")
@@ -326,7 +326,7 @@ const iconSelectRef = ref<any | null>(null)
 const originalOrders = ref<Record<number, number>>({})
 
 const data = reactive({
-  form: {} as SysMenu,
+  form: {} as Menu,
   queryParams: {
     menuName: undefined,
     visible: undefined
@@ -405,7 +405,7 @@ function resetQuery() {
 }
 
 /** 新增按钮操作 */
-function handleAdd(row?: SysMenu) {
+function handleAdd(row?: Menu) {
   reset()
   getTreeselect()
   if (row != null && row.menuId) {
@@ -427,7 +427,7 @@ function toggleExpandAll() {
 }
 
 /** 修改按钮操作 */
-async function handleUpdate(row: SysMenu) {
+async function handleUpdate(row: Menu) {
   reset()
   await getTreeselect()
   getMenu(row.menuId!).then(response => {
@@ -459,7 +459,7 @@ function submitForm() {
 }
 
 /** 递归记录原始排序 */
-function recordOriginalOrders(list: SysMenu[]) {
+function recordOriginalOrders(list: Menu[]) {
   list.forEach(item => {
     originalOrders.value[item.menuId!] = item.orderNum
     if (item.children && item.children.length) {
@@ -472,7 +472,7 @@ function recordOriginalOrders(list: SysMenu[]) {
 function handleSaveSort() {
   const changedMenuIds: number[] = []
   const changedOrderNums: number[] = []
-  const collectChanged = (list: SysMenu[]) => {
+  const collectChanged = (list: Menu[]) => {
     list.forEach(item => {
       if (String(originalOrders.value[item.menuId!]) !== String(item.orderNum)) {
         changedMenuIds.push(item.menuId!)
@@ -495,7 +495,7 @@ function handleSaveSort() {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row: SysMenu) {
+function handleDelete(row: Menu) {
   proxy.$modal.confirm('是否确认删除名称为"' + row.menuName + '"的数据项?').then(function() {
     return delMenu(row.menuId!)
   }).then(() => {

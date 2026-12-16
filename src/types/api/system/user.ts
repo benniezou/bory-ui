@@ -1,6 +1,6 @@
-import type { SysRole } from './role'
-import type { SysDept } from './dept'
-import type { SysPost } from './post'
+import type { Role } from './role'
+import type { Dept } from './dept'
+import type { Post } from './post'
 import type { PageDomain, AjaxResult, BaseEntity } from "../common";
 
 /** 用户分页查询参数 */
@@ -29,7 +29,7 @@ export interface AuthUserQueryParams extends UserQueryParams {
 }
 
 /** 用户信息 */
-export interface SysUser extends BaseEntity {
+export interface User extends BaseEntity {
   /** 用户ID */
   userId?: number;
   /** 部门ID（后端 Long 可能序列化为字符串，避免前端精度丢失） */
@@ -53,9 +53,9 @@ export interface SysUser extends BaseEntity {
   /** 账号状态（0正常 1停用） */
   status?: '0' | '1';
   /** 部门对象 */
-  dept?: SysDept;
+  dept?: Dept;
   /** 角色对象 */
-  roles?: SysRole[];
+  roles?: Role[];
   /** 角色组 */
   roleIds?: number[];
   /** 岗位组 */
@@ -63,7 +63,7 @@ export interface SysUser extends BaseEntity {
 }
 
 /** 注册信息 */
-export interface SysRegister {
+export interface Register {
   /** 用户账号 */
   userName?: string;
   /** 密码 */
@@ -77,15 +77,15 @@ export interface SysRegister {
 /** 用户详情查询响应 */
 export interface UserFormDataResult extends AjaxResult {
   /** 用户信息 */
-  data?: SysUser
+  data?: User
   /** 用户的岗位ID列表 */
   postIds?: number[]
   /** 用户的角色ID列表 */
   roleIds?: number[]
   /** 所有角色列表 */
-  roles: SysRole[]
+  roles: Role[]
   /** 所有岗位列表 */
-  posts: SysPost[]
+  posts: Post[]
 }
 
 /** 用户个人资料响应 */
@@ -105,7 +105,7 @@ export interface UserProfileAvatarResult extends AjaxResult {
 /** 用户授权角色响应 */
 export interface UserAuthRoleResult extends AjaxResult {
   /** 用户信息 */
-  user: SysUser
+  user: User
   /** 角色列表 */
-  roles: SysRole[]
+  roles: Role[]
 }

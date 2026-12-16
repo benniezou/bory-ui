@@ -5,25 +5,25 @@
  * - 打印机编码唯一；默认打印机只能有一台（服务端互斥）
  * - 代理/心跳字段为本地打印代理（下一阶段）预留
  */
-import type { PrintPrinter, PrintPrinterQueryParams } from '@/types/api/print/printer'
+import type { Printer, PrinterQueryParams } from '@/types/api/print/printer'
 import type { ErpFilterField, ErpListColumn, ErpListQueryParams, ErpStatusTagConfig } from '@/components/Erp/types/query-list'
 import { addPrinter, delPrinter, listPrinter, updatePrinter } from '@/api/print/printer'
 import { checkPermi } from '@/utils/permission'
 import { useErpHotkeys } from '@/composables/useErpHotkeys'
-import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
+import QueryListPage from '@/components/Erp/QueryListPage.vue'
 
 const { proxy } = getCurrentInstance()
 
-const list = ref<PrintPrinter[]>([])
+const list = ref<Printer[]>([])
 const loading = ref(false)
 const total = ref(0)
 const dialogVisible = ref(false)
 const submitting = ref(false)
 const formRef = ref()
-const form = ref<PrintPrinter>({})
+const form = ref<Printer>({})
 const isEdit = computed(() => !!form.value.id)
 
-const query = reactive<PrintPrinterQueryParams>({
+const query = reactive<PrinterQueryParams>({
   pageNum: 1,
   pageSize: 20
 })
@@ -108,7 +108,7 @@ function handleAdd(): void {
   nextTick(() => formRef.value?.clearValidate())
 }
 
-function handleEdit(row: PrintPrinter): void {
+function handleEdit(row: Printer): void {
   form.value = { ...row }
   dialogVisible.value = true
   nextTick(() => formRef.value?.clearValidate())
@@ -131,7 +131,7 @@ function submit(): void {
   })
 }
 
-function handleDelete(row: PrintPrinter): void {
+function handleDelete(row: Printer): void {
   proxy.$modal
     .confirm(`是否删除打印机「${row.printerName}」？`)
     .then(() => delPrinter(row.id!))
@@ -152,7 +152,7 @@ useErpHotkeys({
 
 <template>
   <div class="app-container">
-    <ErpQueryListPage
+    <QueryListPage
       title="打印机管理"
       storage-key="print-printer-list"
       :filter-fields="filterFields"
@@ -177,7 +177,7 @@ useErpHotkeys({
         <el-button link type="primary" icon="Edit" @click="handleEdit(row)" v-hasPermi="['print:printer:edit']">修改</el-button>
         <el-button link type="danger" icon="Delete" @click="handleDelete(row)" v-hasPermi="['print:printer:remove']">删除</el-button>
       </template>
-    </ErpQueryListPage>
+    </QueryListPage>
 
     <el-dialog
       v-model="dialogVisible"

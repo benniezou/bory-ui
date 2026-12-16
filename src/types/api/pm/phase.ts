@@ -1,10 +1,10 @@
 import type { PageDomain } from '../common'
-import type { PmPhase, PmMilestone, PmProjectMember } from './project'
+import type { ProjectPhase, ProjectMilestone, ProjectMember } from './project'
 
-export type { PmPhase, PmMilestone, PmProjectMember }
+export type { ProjectPhase, ProjectMilestone, ProjectMember }
 
 /** 阶段新增/编辑表单（编号/顺序不传由服务端发号） */
-export interface PmPhaseSaveForm {
+export interface ProjectPhaseSaveForm {
   id?: string
   version?: number
   projectId?: string
@@ -25,13 +25,13 @@ export interface PmPhaseSaveForm {
 }
 
 /** 阶段评审结果登记表单 */
-export interface PmPhaseGateForm {
+export interface ProjectPhaseGateForm {
   gateResult?: string
   gateRemark?: string
 }
 
 /** 阶段分页查询参数 */
-export interface PmPhaseQuery extends PageDomain {
+export interface ProjectPhaseQuery extends PageDomain {
   projectId?: string
   status?: string
   phaseCode?: string
@@ -39,7 +39,7 @@ export interface PmPhaseQuery extends PageDomain {
 }
 
 /** 里程碑新增/编辑表单 */
-export interface PmMilestoneSaveForm {
+export interface ProjectMilestoneSaveForm {
   id?: string
   version?: number
   projectId?: string
@@ -53,14 +53,14 @@ export interface PmMilestoneSaveForm {
 }
 
 /** 里程碑状态流转表单 */
-export interface PmMilestoneStatusForm {
+export interface ProjectMilestoneStatusForm {
   status: string
   actualDate?: string
   remark?: string
 }
 
 /** 里程碑分页查询参数 */
-export interface PmMilestoneQuery extends PageDomain {
+export interface ProjectMilestoneQuery extends PageDomain {
   projectId?: string
   phaseId?: string
   status?: string
@@ -69,7 +69,7 @@ export interface PmMilestoneQuery extends PageDomain {
 }
 
 /** 项目成员新增/编辑表单 */
-export interface PmProjectMemberSaveForm {
+export interface ProjectMemberSaveForm {
   id?: string
   version?: number
   projectId?: string
@@ -82,7 +82,7 @@ export interface PmProjectMemberSaveForm {
 }
 
 /** 阶段评审履历（表 pm_project_gate_review） */
-export interface PmGateReview {
+export interface ProjectGateReview {
   id?: string
   projectId?: string
   phaseId?: string
@@ -103,7 +103,7 @@ export interface PmGateReview {
 }
 
 /** 阶段评审提交表单 */
-export interface PmGateReviewSaveForm {
+export interface ProjectGateReviewSaveForm {
   projectId?: string
   phaseId?: string
   reviewType?: string
@@ -116,7 +116,7 @@ export interface PmGateReviewSaveForm {
 }
 
 /** 阶段评审分页查询参数 */
-export interface PmGateReviewQuery extends PageDomain {
+export interface ProjectGateReviewQuery extends PageDomain {
   projectId?: string
   phaseId?: string
   reviewType?: string

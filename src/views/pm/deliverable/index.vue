@@ -1,4 +1,4 @@
-<script setup lang="ts" name="PmDeliverable">
+<script setup lang="ts" name="ProjectDeliverable">
 /**
  * 项目交付物
  *
@@ -9,12 +9,12 @@
  * - 所属阶段复用阶段台账 GET /pm/phase/project/{projectId}，须与交付物同项目
  */
 import type {
-  PmDeliverable,
-  PmDeliverableDeliverForm,
-  PmDeliverableForm,
-  PmDeliverableQuery,
-  PmDeliverableReviewForm,
-  PmPhaseOption,
+  ProjectDeliverable,
+  ProjectDeliverableDeliverForm,
+  ProjectDeliverableForm,
+  ProjectDeliverableQuery,
+  ProjectDeliverableReviewForm,
+  ProjectPhaseOption,
 } from '@/types/api/pm/deliverable'
 import {
   addDeliverable,
@@ -27,7 +27,7 @@ import {
 } from '@/api/pm/deliverable'
 import { listProject } from '@/api/pm/project'
 import { listUser } from '@/api/system/user'
-import type { SysUser } from '@/types/api/system/user'
+import type { User } from '@/types/api/system/user'
 import ProjectSelect from '@/views/pm/shared/ProjectSelect.vue'
 import { useRoute } from 'vue-router'
 
@@ -42,11 +42,11 @@ const {
 
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmDeliverable[]>([])
+const list = ref<ProjectDeliverable[]>([])
 const total = ref(0)
 const selectedIds = ref<string[]>([])
 
-const query = reactive<PmDeliverableQuery>({
+const query = reactive<ProjectDeliverableQuery>({
   pageNum: 1,
   pageSize: 10,
   projectId: initialProjectId,
@@ -62,10 +62,10 @@ const projectNames = ref<Record<string, string>>({})
 const userOptions = ref<any[]>([])
 
 /** 阶段选项缓存：projectId -> 阶段列表（用于列表阶段名映射与表单选择） */
-const phaseCache = reactive<Record<string, PmPhaseOption[]>>({})
+const phaseCache = reactive<Record<string, ProjectPhaseOption[]>>({})
 const phaseLoading = reactive<Record<string, boolean>>({})
 /** 查询栏阶段下拉（依赖已选项目） */
-const queryPhaseOptions = ref<PmPhaseOption[]>([])
+const queryPhaseOptions = ref<ProjectPhaseOption[]>([])
 
 function loadProjectNames() {
   listProject({ pageNum: 1, pageSize: 500 })
@@ -91,12 +91,12 @@ function projectLabel(projectId?: string): string {
 
 function userName(userId?: string): string {
   if (!userId) return '-'
-  const hit = userOptions.value.find((item: SysUser) => String(item.userId) === String(userId))
+  const hit = userOptions.value.find((item: User) => String(item.userId) === String(userId))
   return hit ? hit.cnName || hit.userName : userId
 }
 
 /** 加载并缓存项目阶段（同项目只请求一次） */
-function ensurePhases(projectId?: string): Promise<PmPhaseOption[]> {
+function ensurePhases(projectId?: string): Promise<ProjectPhaseOption[]> {
   if (!projectId) return Promise.resolve([])
   if (phaseCache[projectId]) return Promise.resolve(phaseCache[projectId])
   if (phaseLoading[projectId]) return Promise.resolve([])
@@ -112,10 +112,10 @@ function ensurePhases(projectId?: string): Promise<PmPhaseOption[]> {
     })
 }
 
-function phaseLabel(row: PmDeliverable): string {
+function phaseLabel(row: ProjectDeliverable): string {
   if (!row.phaseId) return '-'
   const options = row.projectId ? phaseCache[row.projectId] : undefined
-  const hit = options?.find((item: PmPhaseOption) => item.id === row.phaseId)
+  const hit = options?.find((item: ProjectPhaseOption) => item.id === row.phaseId)
   return hit ? [hit.phaseCode, hit.phaseName].filter(Boolean).join(' - ') || hit.phaseName || row.phaseId : row.phaseId
 }
 
@@ -145,7 +145,7 @@ function getList() {
       total.value = res.total || 0
       // 阶段名映射：为当前页涉及的少量项目补齐阶段缓存
       const projectIds = Array.from(
-        new Set(list.value.map((item: PmDeliverable) => item.projectId).filter(Boolean) as string[]),
+        new Set(list.value.map((item: ProjectDeliverable) => item.projectId).filter(Boolean) as string[]),
       ).slice(0, 10)
       projectIds.forEach((projectId) => {
         ensurePhases(projectId)
@@ -166,7 +166,7 @@ function resetQuery() {
   handleQuery()
 }
 
-function handleSelectionChange(rows: PmDeliverable[]) {
+function handleSelectionChange(rows: ProjectDeliverable[]) {
   selectedIds.value = rows.map((item) => item.id!).filter(Boolean)
 }
 
@@ -175,9 +175,9 @@ const formVisible = ref(false)
 const formSubmitting = ref(false)
 const formRef = ref()
 const formTitle = ref('新增交付物')
-const formPhaseOptions = ref<PmPhaseOption[]>([])
+const formPhaseOptions = ref<ProjectPhaseOption[]>([])
 
-const form = reactive<PmDeliverableForm>({
+const form = reactive<ProjectDeliverableForm>({
   id: undefined,
   version: undefined,
   projectId: undefined,
@@ -242,7 +242,7 @@ function handleAdd() {
   nextTick(() => formRef.value?.clearValidate())
 }
 
-function handleUpdate(row: PmDeliverable) {
+function handleUpdate(row: ProjectDeliverable) {
   resetFormModel()
   Object.assign(form, {
     id: row.id,
@@ -290,9 +290,9 @@ async function submitForm() {
 const reviewVisible = ref(false)
 const reviewSubmitting = ref(false)
 const reviewRef = ref()
-const reviewTarget = ref<PmDeliverable>({})
+const reviewTarget = ref<ProjectDeliverable>({})
 
-const reviewForm = reactive<PmDeliverableReviewForm>({
+const reviewForm = reactive<ProjectDeliverableReviewForm>({
   version: undefined,
   reviewStatus: 'APPROVED',
   remark: undefined,
@@ -306,7 +306,7 @@ const reviewRules = computed(() => ({
       : [],
 }))
 
-function handleReview(row: PmDeliverable) {
+function handleReview(row: ProjectDeliverable) {
   reviewTarget.value = row
   Object.assign(reviewForm, {
     version: row.version,
@@ -335,11 +335,11 @@ async function submitReview() {
 }
 
 // ===== 交付 =====
-function handleDeliver(row: PmDeliverable) {
+function handleDeliver(row: ProjectDeliverable) {
   proxy?.$modal
     .prompt(`确认交付「${row.deliverableName || row.deliverableCode}」？可填写交付说明（可选）`)
     .then((res: any) => {
-      const data: PmDeliverableDeliverForm = {
+      const data: ProjectDeliverableDeliverForm = {
         version: row.version,
         remark: res?.value || undefined,
       }
@@ -352,7 +352,7 @@ function handleDeliver(row: PmDeliverable) {
 }
 
 // ===== 删除 =====
-function handleDelete(row?: PmDeliverable) {
+function handleDelete(row?: ProjectDeliverable) {
   const ids = row?.id ? [row.id] : selectedIds.value
   if (!ids.length) {
     proxy?.$modal.msgWarning('请选择要删除的交付物')

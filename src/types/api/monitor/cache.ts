@@ -1,5 +1,5 @@
 /** 定时任务信息 */
-export interface SysCache {
+export interface Cache {
   /** 缓存名称 */
   cacheName?: string;
   /** 缓存键名 */

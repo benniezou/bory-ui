@@ -118,13 +118,13 @@ import DataTable from '@/components/DataTable/index.vue'
 import { dictToStatusMap } from '@/components/DataTable/dict'
 import { list, delLogininfor, cleanLogininfor, unlockLogininfor } from "@/api/monitor/logininfor"
 import { parseTime } from '@/utils/ruoyi'
-import type { SysLogininfor, LogininforQueryParams } from '@/types/api/monitor/logininfor'
+import type { Logininfor, LogininforQueryParams } from '@/types/api/monitor/logininfor'
 import type { ErpColumn } from '@/components/DataTable/types'
 
 const { proxy } = getCurrentInstance()
 const { sys_common_status } = useDict("sys_common_status")
 
-const logininforList = ref<SysLogininfor[]>([])
+const logininforList = ref<Logininfor[]>([])
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
 const ids = ref<number[]>([])
@@ -152,7 +152,7 @@ const queryParams = ref<LogininforQueryParams>({
 const loginStatusMap = computed(() => dictToStatusMap(sys_common_status.value))
 
 /** 列配置：对齐、格式化、状态标签由 DataTable 统一处理 */
-const columns = computed<ErpColumn<SysLogininfor>[]>(() => [
+const columns = computed<ErpColumn<Logininfor>[]>(() => [
   { prop: 'infoId', label: '访问编号', width: 100, align: 'center' },
   {
     prop: 'userName',
@@ -223,7 +223,7 @@ function resetQuery() {
 }
 
 /** 多选框选中数据 */
-function handleSelectionChange(selection: SysLogininfor[]) {
+function handleSelectionChange(selection: Logininfor[]) {
   ids.value = selection.map(item => item.infoId!)
   multiple.value = !selection.length
   single.value = selection.length != 1
@@ -241,7 +241,7 @@ function handleSortChange(column: { prop: string; order: string | null }) {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row?: SysLogininfor) {
+function handleDelete(row?: Logininfor) {
   const infoIds = row?.infoId || ids.value
   proxy!.$modal.confirm('是否确认删除访问编号为"' + infoIds + '"的数据项?').then(function () {
     return delLogininfor(infoIds)

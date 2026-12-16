@@ -1,12 +1,12 @@
 <script setup lang="ts" name="ProjectOverviewPanel">
 /** 工作台-项目概况：基本信息 + 关键指标 + 里程碑 + 状态履历 */
-import type { PmProject, PmProjectOverview, PmProjectStatusLog, PmMilestone } from '@/types/api/pm/project'
+import type { Project, ProjectOverview, ProjectStatusLog, ProjectMilestone } from '@/types/api/pm/project'
 import { getProjectOverview, getProjectStatusLog } from '@/api/pm/project'
 import { listProjectMilestones } from '@/api/pm/milestone'
 import { useUserOptions } from '../../../shared/useUserOptions'
 import { dictLabel, fmtMoney, fmtPercent, toDateText } from '../../../shared/utils'
 
-const props = defineProps<{ project: PmProject }>()
+const props = defineProps<{ project: Project }>()
 
 const { userName } = useUserOptions()
 const { erp_pm_project_status, erp_pm_project_source, erp_pm_priority, erp_pm_milestone_status, erp_pm_status_action } =
@@ -19,9 +19,9 @@ const { erp_pm_project_status, erp_pm_project_source, erp_pm_priority, erp_pm_mi
   )
 
 const loading = ref(false)
-const overview = ref<PmProjectOverview>({})
-const statusLog = ref<PmProjectStatusLog[]>([])
-const milestones = ref<PmMilestone[]>([])
+const overview = ref<ProjectOverview>({})
+const statusLog = ref<ProjectStatusLog[]>([])
+const milestones = ref<ProjectMilestone[]>([])
 
 function load() {
   if (!props.project.id) return

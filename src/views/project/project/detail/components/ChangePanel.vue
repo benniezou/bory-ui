@@ -1,7 +1,7 @@
 <script setup lang="ts" name="ProjectChangePanel">
 /** 工作台-项目变更：变更记录摘要（维护入口跳转变更页） */
 import { useRouter } from 'vue-router'
-import type { PmChange } from '@/types/api/pm/change'
+import type { ProjectChange } from '@/types/api/pm/change'
 import { listProjectChanges } from '@/api/pm/change'
 import { useUserOptions } from '../../../shared/useUserOptions'
 import { dictLabel, toDateText } from '../../../shared/utils'
@@ -12,7 +12,7 @@ const { userName } = useUserOptions()
 const { erp_pm_change_status, erp_pm_change_type } = useDict('erp_pm_change_status', 'erp_pm_change_type')
 
 const loading = ref(false)
-const rows = ref<PmChange[]>([])
+const rows = ref<ProjectChange[]>([])
 
 function load() {
   loading.value = true

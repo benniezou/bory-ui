@@ -184,12 +184,12 @@
 import DictDataDrawer from './detail.vue'
 import useDictStore from '@/store/modules/dict'
 import { listType, getType, delType, addType, updateType, refreshCache } from "@/api/system/dict/type"
-import type { SysDictType, DictTypeQueryParams } from '@/types/api/system/dict'
+import type { DictType, DictTypeQueryParams } from '@/types/api/system/dict'
 
 const { proxy } = getCurrentInstance()
 const { sys_normal_disable } = useDict("sys_normal_disable")
 
-const typeList = ref<SysDictType[]>([])
+const typeList = ref<DictType[]>([])
 const open = ref<boolean>(false)
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
@@ -200,10 +200,10 @@ const total = ref<number>(0)
 const title = ref<string>("")
 const dateRange = ref<string[]>([])
 const drawerVisible = ref<boolean>(false)
-const drawerRow = ref<SysDictType[]>([])
+const drawerRow = ref<DictType[]>([])
 
 const data = reactive({
-  form: {} as SysDictType,
+  form: {} as DictType,
   queryParams: {
     pageNum: 1,
     pageSize: 10,
@@ -268,25 +268,25 @@ function handleAdd() {
 }
 
 /** 多选框选中数据 */
-function handleSelectionChange(selection: SysDictType[]) {
+function handleSelectionChange(selection: DictType[]) {
   ids.value = selection.map(item => item.dictId!)
   single.value = selection.length != 1
   multiple.value = !selection.length
 }
 
 /** 字典数据抽屉 */
-function handleViewData(row: SysDictType) {
+function handleViewData(row: DictType) {
   drawerRow.value = row
   drawerVisible.value = true
 }
 
 /** 字典数据列表页面 */
-function handleDataList(row: SysDictType) {
+function handleDataList(row: DictType) {
   proxy.$tab.openPage("字典数据", '/system/dict-data/index/' + row.dictId)
 }
 
 /** 修改按钮操作 */
-function handleUpdate(row?: SysDictType) {
+function handleUpdate(row?: DictType) {
   reset()
   const dictId = row?.dictId || ids.value[0]
   getType(dictId).then(response=> {
@@ -318,7 +318,7 @@ function submitForm() {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row?: SysDictType) {
+function handleDelete(row?: DictType) {
   const dictIds = row?.dictId || ids.value
   proxy.$modal.confirm('是否确认删除字典编号为"' + dictIds + '"的数据项？').then(function() {
     return delType(dictIds)

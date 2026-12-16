@@ -54,11 +54,11 @@
 
 <script setup lang="ts">
 import { getNotice } from '@/api/system/notice'
-import type { SysNotice } from '@/types/api/system/notice'
+import type { Notice } from '@/types/api/system/notice'
 
 const visible = ref<boolean>(false)
 const loading = ref<boolean>(false)
-const detail: Ref<SysNotice | null> = ref<SysNotice | null>(null)
+const detail: Ref<Notice | null> = ref<Notice | null>(null)
 
 const isStatusNormal = computed<boolean>(() => {
   const status = detail.value && detail.value.status

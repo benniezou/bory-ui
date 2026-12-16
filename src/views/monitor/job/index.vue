@@ -238,14 +238,14 @@ import DataTable from '@/components/DataTable/index.vue'
 import JobDetail from './detail.vue'
 import Crontab from '@/components/Crontab/index.vue'
 import { listJob, getJob, delJob, addJob, updateJob, runJob, changeJobStatus } from "@/api/monitor/job"
-import type { JobQueryParams, SysJob } from '@/types/api/monitor/job'
+import type { JobQueryParams, ScheduleJob } from '@/types/api/monitor/job'
 import type { ErpColumn } from '@/components/DataTable/types'
 
 const router = useRouter()
 const { proxy } = getCurrentInstance()
 const { sys_job_group, sys_job_status } = useDict("sys_job_group", "sys_job_status")
 
-const jobList = ref<SysJob[]>([])
+const jobList = ref<ScheduleJob[]>([])
 const open = ref<boolean>(false)
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
@@ -259,7 +259,7 @@ const openCron = ref<boolean>(false)
 const expression = ref<string>("")
 
 const data = reactive({
-  form: {} as SysJob,
+  form: {} as ScheduleJob,
   queryParams: {
     pageNum: 1,
     pageSize: 10,
@@ -277,7 +277,7 @@ const data = reactive({
 const { queryParams, form, rules } = toRefs(data)
 
 /** 列配置：任务名称 / 任务组名 / 状态通过插槽渲染 */
-const columns: ErpColumn<SysJob>[] = [
+const columns: ErpColumn<ScheduleJob>[] = [
   { prop: 'jobId', label: '任务编号', width: 100, align: 'center' },
   { prop: 'jobName', label: '任务名称', minWidth: 150 },
   { prop: 'jobGroup', label: '任务组名', width: 110, align: 'center' },
@@ -336,14 +336,14 @@ function resetQuery() {
 }
 
 // 多选框选中数据
-function handleSelectionChange(selection: SysJob[]) {
+function handleSelectionChange(selection: ScheduleJob[]) {
   ids.value = selection.map(item => item.jobId!)
   single.value = selection.length != 1
   multiple.value = !selection.length
 }
 
 // 任务状态修改
-function handleStatusChange(row: SysJob) {
+function handleStatusChange(row: ScheduleJob) {
   const text = row.status === "0" ? "启用" : "停用"
   proxy.$modal.confirm('确认要"' + text + '"' + row.jobName + '"任务吗?').then(function () {
     return changeJobStatus(row.jobId!, row.status!)
@@ -355,7 +355,7 @@ function handleStatusChange(row: SysJob) {
 }
 
 /* 立即执行一次 */
-function handleRun(row: SysJob) {
+function handleRun(row: ScheduleJob) {
   proxy.$modal.confirm('确认要立即执行一次"' + row.jobName + '"任务吗?').then(function () {
     return runJob(row.jobId!, row.jobGroup!)
   }).then(() => {
@@ -364,7 +364,7 @@ function handleRun(row: SysJob) {
 }
 
 /** 任务详细信息 */
-function handleView(row: SysJob) {
+function handleView(row: ScheduleJob) {
   getJob(row.jobId!).then(response => {
     form.value = response.data!
     openView.value = true
@@ -383,7 +383,7 @@ function crontabFill(value: string) {
 }
 
 /** 任务日志列表查询 */
-function handleJobLog(row?: SysJob) {
+function handleJobLog(row?: ScheduleJob) {
   const jobId = row?.jobId || 0
   router.push('/monitor/job-log/index/' + jobId)
 }
@@ -396,7 +396,7 @@ function handleAdd() {
 }
 
 /** 修改按钮操作 */
-function handleUpdate(row?: SysJob) {
+function handleUpdate(row?: ScheduleJob) {
   reset()
   const jobId = row?.jobId || ids.value[0]
   getJob(jobId).then(response => {
@@ -428,7 +428,7 @@ function submitForm() {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row?: SysJob) {
+function handleDelete(row?: ScheduleJob) {
   const jobIds = row?.jobId || ids.value
   proxy.$modal.confirm('是否确认删除定时任务编号为"' + jobIds + '"的数据项?').then(function () {
     return delJob(jobIds)

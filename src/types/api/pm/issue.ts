@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /** 项目问题（表 pm_project_issue） */
-export interface PmIssue extends BaseEntity {
+export interface ProjectIssue extends BaseEntity {
   id?: string
   projectId?: string
   phaseId?: string
@@ -37,7 +37,7 @@ export interface PmIssue extends BaseEntity {
 }
 
 /** 问题分页查询参数（服务端仅消费以下字段） */
-export interface PmIssueQuery extends PageDomain {
+export interface ProjectIssueQuery extends PageDomain {
   projectId?: string
   phaseId?: string
   taskId?: string
@@ -52,7 +52,7 @@ export interface PmIssueQuery extends PageDomain {
 }
 
 /** 问题新增/修改表单（新增必填：projectId/title/description/ownerUserId） */
-export interface PmIssueForm {
+export interface ProjectIssueForm {
   id?: string
   /** 编辑时必填（乐观锁） */
   version?: number
@@ -74,7 +74,7 @@ export interface PmIssueForm {
 }
 
 /** 问题状态流转表单（目标状态必须在 OPEN/IN_PROGRESS/RESOLVED/CLOSED/CANCELLED 内且满足状态机） */
-export interface PmIssueStatusForm {
+export interface ProjectIssueStatusForm {
   status: string
   remark?: string
 }

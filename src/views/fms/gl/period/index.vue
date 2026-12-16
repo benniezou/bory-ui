@@ -6,7 +6,7 @@
  * - 生成接口幂等：已存在的月份自动跳过
  * - 期间状态：OPEN 打开 / CLOSING 结账中 / CLOSED 已结账；结账状态来自结账检查单
  */
-import type { FmGlPeriod } from '@/types/api/fms/gl'
+import type { GlPeriod } from '@/types/api/fms/gl'
 import { generatePeriod, listPeriod } from '@/api/fms/gl'
 
 const { proxy } = getCurrentInstance()!
@@ -16,7 +16,7 @@ const yearOptions = Array.from({ length: 9 }, (_, index) => currentYear - 4 + in
 
 const loading = ref(false)
 const fiscalYear = ref<number>(currentYear)
-const periods = ref<FmGlPeriod[]>([])
+const periods = ref<GlPeriod[]>([])
 
 const generateVisible = ref(false)
 const generateYear = ref<number>(currentYear)

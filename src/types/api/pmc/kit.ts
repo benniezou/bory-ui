@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /**
- * PMC 齐套检查单（表 pmc_kit_check 的查询视图 PmcKitCheckVO）
+ * PMC 齐套检查单（表 pmc_kit_check 的查询视图 KitCheckVO）
  *
  * - 检查类型 checkType：字典 erp_pmc_kit_check_type（SIMULATION 模拟齐套 / RELEASE 下达复核，
  *   下达复核只圈草稿工单，下达动作仍由生产模块执行）
@@ -10,7 +10,7 @@ import type { BaseEntity, PageDomain } from '../common'
  *   totalLineCount/shortageLineCount 为查询时按明细行现算的补充统计
  * - 后端 Long 主键经 ToStringSerializer 输出为字符串，前端类型一律 string
  */
-export interface PmcKitCheck extends BaseEntity {
+export interface KitCheck extends BaseEntity {
   id?: string
   /** 齐套检查单号（KIT-YYYYMM-XXXXX） */
   checkNo?: string
@@ -47,7 +47,7 @@ export interface PmcKitCheck extends BaseEntity {
 }
 
 /** 检查单分页查询参数（后端仅支持单号模糊 / 状态精确 / check_time 区间，不支持按范围过滤） */
-export interface PmcKitCheckQuery extends PageDomain {
+export interface KitCheckQuery extends PageDomain {
   /** 检查单号（模糊） */
   checkNo?: string
   /** 检查状态（精确） */
@@ -59,7 +59,7 @@ export interface PmcKitCheckQuery extends PageDomain {
 }
 
 /** POST /pmc/kit/run 入参（scopeRefId 兼容字符串/数字，前端统一传字符串） */
-export interface PmcKitRunForm {
+export interface KitRunForm {
   /** 检查范围：ALL/SITE/SCHEDULE */
   scopeType: 'ALL' | 'SITE' | 'SCHEDULE'
   /** 范围引用ID：SITE=车间ID，SCHEDULE=排程计划ID；ALL 传空 */
@@ -68,8 +68,8 @@ export interface PmcKitRunForm {
   checkType?: 'SIMULATION' | 'RELEASE'
 }
 
-/** 齐套检查执行结果（PmcKitRunResultVO，只回汇总，明细走 /{id}/lines） */
-export interface PmcKitRunResult {
+/** 齐套检查执行结果（KitRunResultVO，只回汇总，明细走 /{id}/lines） */
+export interface KitRunResult {
   checkId?: string
   checkNo?: string
   /** 检查类型：SIMULATION/RELEASE */
@@ -83,8 +83,8 @@ export interface PmcKitRunResult {
   lineCount?: number
 }
 
-/** 供应来源明细行（PmcSupplyPool.Item，内嵌在检查明细行 items 中） */
-export interface PmcKitSupplyItem {
+/** 供应来源明细行（SupplyPool.Item，内嵌在检查明细行 items 中） */
+export interface KitSupplyItem {
   /** 来源类型编码 */
   sourceType?: string
   /** 来源描述快照 */
@@ -96,13 +96,13 @@ export interface PmcKitSupplyItem {
 }
 
 /**
- * 齐套检查明细行（表 pmc_kit_check_line 的查询视图 PmcKitCheckLineVO）
+ * 齐套检查明细行（表 pmc_kit_check_line 的查询视图 KitCheckLineVO）
  *
  * - lineStatus：字典 erp_pmc_kit_line_status（KITTING可齐套/SHORTAGE缺料）
  * - shortageQty = max(requiredQty − allocatedQty, 0)
  * - earliestCoverDate 为缺料行按池内剩余供应推算的最早齐套日，供应总量仍不足时为 null
  */
-export interface PmcKitCheckLine {
+export interface KitCheckLine {
   id?: string
   checkId?: string
   /** 行号（10 步进） */
@@ -131,19 +131,19 @@ export interface PmcKitCheckLine {
   /** 预计齐套日（yyyy-MM-dd；供应不足为 null） */
   earliestCoverDate?: string
   /** 本次分配用到的供应来源明细 */
-  items?: PmcKitSupplyItem[]
+  items?: KitSupplyItem[]
 }
 
 /** 明细行分页查询参数 */
-export interface PmcKitLineQuery extends PageDomain {
+export interface KitLineQuery extends PageDomain {
   /** 行状态（精确）：KITTING/SHORTAGE */
   lineStatus?: string
   /** 物料编码/名称模糊 */
   materialKeyword?: string
 }
 
-/** 排程计划下拉项（齐套范围=SCHEDULE 时只读调用 /pmc/schedule/list，字段取 PmcSchedulePlanVO 所需子集） */
-export interface PmcSchedulePlanOption {
+/** 排程计划下拉项（齐套范围=SCHEDULE 时只读调用 /pmc/schedule/list，字段取 SchedulePlanVO 所需子集） */
+export interface SchedulePlanOption {
   id?: string
   planNo?: string
   planName?: string

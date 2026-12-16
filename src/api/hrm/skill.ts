@@ -1,24 +1,24 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import request from '@/utils/request'
-import type { HrmSkill, HrmSkillQuery, HrmSkillSaveDTO, HrmSkillUpdateDTO } from '@/types/api/hrm'
+import type { Skill, SkillQuery, SkillSaveDTO, SkillUpdateDTO } from '@/types/api/hrm'
 
 /** 查询员工技能分页列表 */
-export function listSkill(query: HrmSkillQuery): Promise<TableDataInfo<HrmSkill[]>> {
+export function listSkill(query: SkillQuery): Promise<TableDataInfo<Skill[]>> {
   return request({ url: '/hrm/employee-skill/list', method: 'get', params: query })
 }
 
 /** 查询员工技能详情 */
-export function getSkill(id: string): Promise<AjaxResult<HrmSkill>> {
+export function getSkill(id: string): Promise<AjaxResult<Skill>> {
   return request({ url: '/hrm/employee-skill/' + id, method: 'get' })
 }
 
 /** 新增员工技能 */
-export function addSkill(data: HrmSkillSaveDTO): Promise<AjaxResult<HrmSkill>> {
+export function addSkill(data: SkillSaveDTO): Promise<AjaxResult<Skill>> {
   return request({ url: '/hrm/employee-skill', method: 'post', data })
 }
 
 /** 修改员工技能（不含核验列，核验结果只经 verify 盖章） */
-export function updateSkill(data: HrmSkillUpdateDTO): Promise<AjaxResult<HrmSkill>> {
+export function updateSkill(data: SkillUpdateDTO): Promise<AjaxResult<Skill>> {
   return request({ url: '/hrm/employee-skill', method: 'put', data })
 }
 

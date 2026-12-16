@@ -1,4 +1,4 @@
-<script setup lang="ts" name="PmRequirement">
+<script setup lang="ts" name="ProjectRequirement">
 /**
  * 项目需求管理
  *
@@ -6,14 +6,14 @@
  * - 状态变更只发生在「新增 / 修订」：「修订」(POST /pm/requirement/{id}/revise) 生成下一版本，
  *   旧版本由服务端置为 CLOSED，历史版本只读（编辑与修订按钮自动隐藏）
  * - 需求类型/优先级为空时服务端取字典默认值（FUNCTIONAL / NORMAL），前端预置默认值并提交
- * - 详情抽屉通过 PmRequirementDetailVO 展示当前版本 + 同编号完整版本链，可切换查看历史版本
+ * - 详情抽屉通过 RequirementDetailVO 展示当前版本 + 同编号完整版本链，可切换查看历史版本
  */
 import type {
-  PmRequirement,
-  PmRequirementDetail,
-  PmRequirementForm,
-  PmRequirementQuery,
-  PmRequirementReviseForm,
+  ProjectRequirement,
+  ProjectRequirementDetail,
+  ProjectRequirementForm,
+  ProjectRequirementQuery,
+  ProjectRequirementReviseForm,
 } from '@/types/api/pm/requirement'
 import {
   addRequirement,
@@ -35,11 +35,11 @@ const { erp_pm_requirement_type, erp_pm_requirement_status, erp_pm_requirement_s
 
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmRequirement[]>([])
+const list = ref<ProjectRequirement[]>([])
 const total = ref(0)
 const selectedIds = ref<string[]>([])
 
-const query = reactive<PmRequirementQuery>({
+const query = reactive<ProjectRequirementQuery>({
   pageNum: 1,
   pageSize: 10,
   projectId: initialProjectId,
@@ -91,7 +91,7 @@ function resetQuery() {
   handleQuery()
 }
 
-function handleSelectionChange(rows: PmRequirement[]) {
+function handleSelectionChange(rows: ProjectRequirement[]) {
   selectedIds.value = rows.map((item) => item.id!).filter(Boolean)
 }
 
@@ -106,7 +106,7 @@ const formSubmitting = ref(false)
 const formRef = ref()
 const formTitle = ref('新增需求')
 
-const form = reactive<PmRequirementForm>({
+const form = reactive<ProjectRequirementForm>({
   id: undefined,
   version: undefined,
   projectId: undefined,
@@ -152,7 +152,7 @@ function handleAdd() {
   nextTick(() => formRef.value?.clearValidate())
 }
 
-function handleUpdate(row: PmRequirement) {
+function handleUpdate(row: ProjectRequirement) {
   resetFormModel()
   Object.assign(form, {
     id: row.id,
@@ -201,9 +201,9 @@ async function submitForm() {
 const reviseVisible = ref(false)
 const reviseSubmitting = ref(false)
 const reviseRef = ref()
-const reviseTarget = ref<PmRequirement>({})
+const reviseTarget = ref<ProjectRequirement>({})
 
-const reviseForm = reactive<PmRequirementReviseForm>({
+const reviseForm = reactive<ProjectRequirementReviseForm>({
   version: undefined,
   changeReason: undefined,
   requirementType: undefined,
@@ -223,7 +223,7 @@ const reviseRules = {
   acceptanceCriteria: [{ required: true, message: '验收标准不能为空', trigger: 'blur' }],
 }
 
-function handleRevise(row: PmRequirement) {
+function handleRevise(row: ProjectRequirement) {
   reviseTarget.value = row
   Object.assign(reviseForm, {
     version: row.version,
@@ -262,8 +262,8 @@ async function submitRevise() {
 // ===== 详情抽屉 =====
 const detailVisible = ref(false)
 const detailLoading = ref(false)
-const detail = ref<PmRequirementDetail>({})
-const activeVersion = ref<PmRequirement>({})
+const detail = ref<ProjectRequirementDetail>({})
+const activeVersion = ref<ProjectRequirement>({})
 
 function openDetail(id: string) {
   detailVisible.value = true
@@ -284,7 +284,7 @@ function reloadDetail() {
   if (activeVersion.value.id) openDetail(activeVersion.value.id)
 }
 
-function pickVersion(row: PmRequirement) {
+function pickVersion(row: ProjectRequirement) {
   activeVersion.value = row
 }
 
@@ -294,12 +294,12 @@ const canRevise = computed(() => {
   return detail.value.versions?.[0]?.id === activeVersion.value.id
 })
 
-function versionRowClass({ row }: { row: PmRequirement }) {
+function versionRowClass({ row }: { row: ProjectRequirement }) {
   return row.id === activeVersion.value.id ? 'current-version-row' : ''
 }
 
 // ===== 删除 =====
-function handleDelete(row?: PmRequirement) {
+function handleDelete(row?: ProjectRequirement) {
   const ids = row?.id ? [row.id] : selectedIds.value
   if (!ids.length) {
     proxy?.$modal.msgWarning('请选择要删除的需求')

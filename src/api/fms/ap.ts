@@ -5,16 +5,16 @@ import type {
   ApPaymentDetail,
   ApPaymentSaveRequest,
   ApWriteoffRequest,
-  FmApInvoice,
-  FmApInvoiceQuery,
-  FmApPayment,
-  FmApPaymentQuery
+  ApInvoice,
+  ApInvoiceQuery,
+  ApPayment,
+  ApPaymentQuery
 } from '@/types/api/fms/ap'
 import request from '@/utils/request'
 
 // ---- 应付发票 ----
 
-export function listInvoice(query: FmApInvoiceQuery): Promise<TableDataInfo<FmApInvoice>> {
+export function listInvoice(query: ApInvoiceQuery): Promise<TableDataInfo<ApInvoice>> {
   return request({ url: '/fms/ap/invoice/list', method: 'get', params: query })
 }
 
@@ -48,7 +48,7 @@ export function reverseInvoice(id: string, reason?: string): Promise<AjaxResult<
 
 // ---- 应付付款单 ----
 
-export function listPayment(query: FmApPaymentQuery): Promise<TableDataInfo<FmApPayment>> {
+export function listPayment(query: ApPaymentQuery): Promise<TableDataInfo<ApPayment>> {
   return request({ url: '/fms/ap/payment/list', method: 'get', params: query })
 }
 

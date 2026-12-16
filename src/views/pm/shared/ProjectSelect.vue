@@ -3,7 +3,7 @@
  * 项目选择器（远程搜索，按项目名称/编号过滤，最多展示 50 条）
  * 用法：<ProjectSelect v-model="form.projectId" />
  */
-import type { PmProject } from '@/types/api/pm/project'
+import type { Project } from '@/types/api/pm/project'
 import { listProject } from '@/api/pm/project'
 
 const props = withDefaults(
@@ -26,10 +26,10 @@ const props = withDefaults(
 
 const emit = defineEmits<{ (e: 'update:modelValue', value?: string): void }>()
 
-const options = ref<PmProject[]>([])
+const options = ref<Project[]>([])
 const loading = ref(false)
 
-function label(item: PmProject): string {
+function label(item: Project): string {
   return [item.projectNo, item.projectName].filter(Boolean).join(' - ')
 }
 

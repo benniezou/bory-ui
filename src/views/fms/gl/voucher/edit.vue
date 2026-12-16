@@ -8,11 +8,11 @@
  */
 import type { ErpDocStatus, ErpHeaderField, ErpStatusStampConfig } from '@/components/Erp/types/master-detail'
 import type { MdCurrency } from '@/types/api/exchangeRate'
-import type { FmAuxiliaryItem, FmCashFlowItem } from '@/types/api/fms/base'
+import type { AuxiliaryItem, CashFlowItem } from '@/types/api/fms/base'
 import type {
-  FmGlSubject,
-  FmGlSubjectAuxRule,
-  FmGlVoucherLineAux,
+  GlSubject,
+  GlSubjectAuxRule,
+  GlVoucherLineAux,
   VoucherLinePayload,
   VoucherSaveRequest
 } from '@/types/api/fms/gl'
@@ -22,7 +22,7 @@ import { addVoucher, getVoucher, reviewVoucher, updateVoucher } from '@/api/fms/
 import { listCurrencyOptions } from '@/api/exchangeRate'
 import { useErpHotkeys } from '@/composables/useErpHotkeys'
 import { checkPermi } from '@/utils/permission'
-import ErpMasterDetailLayout from '@/components/Erp/ErpMasterDetailLayout.vue'
+import MasterDetailLayout from '@/components/Erp/MasterDetailLayout.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -59,9 +59,9 @@ interface LineModel {
   creditAmount?: number
   cashFlowItemId?: string
   cashFlowCheck: number
-  auxRules: FmGlSubjectAuxRule[]
+  auxRules: GlSubjectAuxRule[]
   auxValues: Record<string, string | undefined>
-  auxOptions: Record<string, FmAuxiliaryItem[]>
+  auxOptions: Record<string, AuxiliaryItem[]>
 }
 
 const voucherId = computed(() => String(route.params.id ?? ''))
@@ -70,21 +70,21 @@ const docTitle = computed(() => (isEdit.value ? '会计凭证' : '新增会计�
 
 let rowSeed = 0
 
-const layoutRef = ref<InstanceType<typeof ErpMasterDetailLayout> | null>(null)
+const layoutRef = ref<InstanceType<typeof MasterDetailLayout> | null>(null)
 const loading = ref(false)
 const saving = ref(false)
 const form = ref<Record<string, any>>(createEmptyForm())
 const lines = ref<LineModel[]>([createLine(), createLine()])
-const subjects = ref<FmGlSubject[]>([])
+const subjects = ref<GlSubject[]>([])
 const currencyOptions = ref<MdCurrency[]>([])
-const cashFlowOptions = ref<FmCashFlowItem[]>([])
+const cashFlowOptions = ref<CashFlowItem[]>([])
 
 const statusCode = computed(() => String(form.value.status ?? 'DRAFT'))
 const readonly = computed(() => isEdit.value && statusCode.value !== 'DRAFT')
 const layoutStatus = computed<ErpDocStatus>(() => STATUS_TO_DOC[statusCode.value] ?? 'draft')
 
 const subjectMap = computed(() => {
-  const map: Record<string, FmGlSubject> = {}
+  const map: Record<string, GlSubject> = {}
   for (const subject of subjects.value) {
     if (subject.id) map[String(subject.id)] = subject
   }
@@ -92,7 +92,7 @@ const subjectMap = computed(() => {
 })
 
 const subjectOptions = computed(() =>
-  subjects.value.map((subject: FmGlSubject) => ({
+  subjects.value.map((subject: GlSubject) => ({
     label: `${subject.subjectCode} ${subject.subjectName}`,
     value: String(subject.id)
   }))
@@ -106,7 +106,7 @@ const currencySelectOptions = computed(() =>
 )
 
 const cashFlowSelectOptions = computed(() =>
-  cashFlowOptions.value.map((item: FmCashFlowItem) => ({
+  cashFlowOptions.value.map((item: CashFlowItem) => ({
     label: `${item.itemCode} ${item.itemName}`,
     value: String(item.id)
   }))
@@ -207,7 +207,7 @@ function createLine(): LineModel {
   }
 }
 
-function flattenLeaves(nodes: FmGlSubject[], collector: FmGlSubject[]): FmGlSubject[] {
+function flattenLeaves(nodes: GlSubject[], collector: GlSubject[]): GlSubject[] {
   for (const node of nodes) {
     if (node.isLeaf === 1 && node.enabled === 1) {
       collector.push(node)
@@ -228,7 +228,7 @@ function loadReferences(): Promise<void> {
     })
 }
 
-function loadAuxForLine(line: LineModel, existing?: FmGlVoucherLineAux[]): void {
+function loadAuxForLine(line: LineModel, existing?: GlVoucherLineAux[]): void {
   line.auxRules = []
   line.auxValues = {}
   line.auxOptions = {}
@@ -373,7 +373,7 @@ function buildPayload(): VoucherSaveRequest {
     creditAmount: Number(line.creditAmount ?? 0),
     cashFlowItemId: line.cashFlowItemId,
     auxList: line.auxRules
-      .map((rule: FmGlSubjectAuxRule) => ({
+      .map((rule: GlSubjectAuxRule) => ({
         auxiliaryTypeId: rule.auxiliaryTypeId,
         auxiliaryItemId: line.auxValues[String(rule.auxiliaryTypeId)]
       }))
@@ -447,7 +447,7 @@ useErpHotkeys({
 
 <template>
   <div class="app-container fms-voucher-edit" v-loading="loading">
-    <ErpMasterDetailLayout
+    <MasterDetailLayout
       ref="layoutRef"
       v-model="form"
       :doc-title="docTitle"
@@ -625,7 +625,7 @@ useErpHotkeys({
           </div>
         </div>
       </template>
-    </ErpMasterDetailLayout>
+    </MasterDetailLayout>
   </div>
 </template>
 

@@ -1,8 +1,8 @@
 <script setup lang="ts" name="ProjectTaskPanel">
 /** 工作台-任务管理：项目任务列表 + 新增/编辑 + 快捷动作 */
 import { useRouter } from 'vue-router'
-import type { PmPhase } from '@/types/api/pm/phase'
-import type { PmTask } from '@/types/api/pm/task'
+import type { ProjectPhase } from '@/types/api/pm/phase'
+import type { ProjectTask } from '@/types/api/pm/task'
 import { listProjectTasks } from '@/api/pm/task'
 import { listProjectPhases } from '@/api/pm/phase'
 import TaskFormDialog from '../../../shared/TaskFormDialog.vue'
@@ -18,8 +18,8 @@ const { userName } = useUserOptions()
 const { erp_pm_task_status, erp_pm_task_type } = useDict('erp_pm_task_status', 'erp_pm_task_type')
 
 const loading = ref(false)
-const tasks = ref<PmTask[]>([])
-const phases = ref<PmPhase[]>([])
+const tasks = ref<ProjectTask[]>([])
+const phases = ref<ProjectPhase[]>([])
 const statusFilter = ref<string>()
 const taskDialog = ref<InstanceType<typeof TaskFormDialog>>()
 
@@ -38,15 +38,15 @@ function load() {
 }
 
 const filteredTasks = computed(() =>
-  statusFilter.value ? tasks.value.filter((item: PmTask) => item.status === statusFilter.value) : tasks.value,
+  statusFilter.value ? tasks.value.filter((item: ProjectTask) => item.status === statusFilter.value) : tasks.value,
 )
 
 function phaseName(phaseId?: string): string {
   if (!phaseId) return '项目级'
-  return phases.value.find((item: PmPhase) => item.id === phaseId)?.phaseName || '-'
+  return phases.value.find((item: ProjectPhase) => item.id === phaseId)?.phaseName || '-'
 }
 
-async function handleAction(row: PmTask, command: string) {
+async function handleAction(row: ProjectTask, command: string) {
   const done = await runTaskAction(row, command)
   if (done) {
     load()

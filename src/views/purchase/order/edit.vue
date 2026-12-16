@@ -16,8 +16,8 @@ import { listMaterialCategoryOptions } from '@/api/material/info'
 import { createMaterialFetcher } from '@/components/Erp/adapters/materialStock'
 import { useErpHotkeys } from '@/composables/useErpHotkeys'
 import { checkPermi } from '@/utils/permission'
-import ErpMasterDetailLayout from '@/components/Erp/ErpMasterDetailLayout.vue'
-import ErpEditableTable from '@/components/Erp/ErpEditableTable.vue'
+import MasterDetailLayout from '@/components/Erp/MasterDetailLayout.vue'
+import EditableTable from '@/components/Erp/EditableTable.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -35,8 +35,8 @@ const lines = ref<ErpDetailRow[]>([])
 const supplierOptions = ref<Supplier[]>([])
 const unitOptions = ref<PurchaseUnitOption[]>([])
 const materialCategoryOptions = ref<ErpSelectOption[]>([])
-const layoutRef = ref<InstanceType<typeof ErpMasterDetailLayout> | null>(null)
-const tableRef = ref<InstanceType<typeof ErpEditableTable> | null>(null)
+const layoutRef = ref<InstanceType<typeof MasterDetailLayout> | null>(null)
+const tableRef = ref<InstanceType<typeof EditableTable> | null>(null)
 
 const fetchMaterials = createMaterialFetcher()
 
@@ -333,7 +333,7 @@ onMounted(async () => {
 
 <template>
   <div v-loading="loading" class="order-edit-page">
-    <ErpMasterDetailLayout
+    <MasterDetailLayout
       ref="layoutRef"
       v-model="form"
       :doc-title="docTitle"
@@ -354,7 +354,7 @@ onMounted(async () => {
       @save="handleSave"
     >
       <template #detail>
-        <ErpEditableTable
+        <EditableTable
           ref="tableRef"
           v-model="lines"
           :columns="lineColumns"
@@ -371,7 +371,7 @@ onMounted(async () => {
           height="calc(100vh - 390px)"
         />
       </template>
-    </ErpMasterDetailLayout>
+    </MasterDetailLayout>
   </div>
 </template>
 

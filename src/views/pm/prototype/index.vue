@@ -1,4 +1,4 @@
-<script setup lang="ts" name="PmPrototype">
+<script setup lang="ts" name="ProjectPrototype">
 /**
  * 试制品质（样品试制 + 品质检验批次关联）
  *
@@ -9,12 +9,12 @@
  * - 删除试制时服务端级联软删其品质检验批次关联
  */
 import type {
-  PmPrototype,
-  PmPrototypeForm,
-  PmPrototypeQuery,
-  PmPrototypeTestStatusForm,
-  PmQaLink,
-  PmQaLinkForm,
+  ProjectPrototype,
+  ProjectPrototypeForm,
+  ProjectPrototypeQuery,
+  ProjectPrototypeTestStatusForm,
+  ProjectQaLink,
+  ProjectQaLinkForm,
 } from '@/types/api/pm/prototype'
 import {
   addPrototype,
@@ -38,11 +38,11 @@ const { erp_pm_prototype_test_status, erp_pm_customer_feedback_status, erp_pm_qa
 
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmPrototype[]>([])
+const list = ref<ProjectPrototype[]>([])
 const total = ref(0)
 const selectedIds = ref<string[]>([])
 
-const query = reactive<PmPrototypeQuery>({
+const query = reactive<ProjectPrototypeQuery>({
   pageNum: 1,
   pageSize: 10,
   projectId: undefined,
@@ -97,7 +97,7 @@ function resetQuery() {
   handleQuery()
 }
 
-function handleSelectionChange(rows: PmPrototype[]) {
+function handleSelectionChange(rows: ProjectPrototype[]) {
   selectedIds.value = rows.map((item) => item.id!).filter(Boolean)
 }
 
@@ -108,7 +108,7 @@ const formRef = ref()
 const formTitle = ref('新增试制')
 const editingBom = ref<{ bomId?: string; bomVersionId?: string }>({})
 
-const form = reactive<PmPrototypeForm>({
+const form = reactive<ProjectPrototypeForm>({
   id: undefined,
   version: undefined,
   projectId: undefined,
@@ -161,7 +161,7 @@ function handleAdd() {
   nextTick(() => formRef.value?.clearValidate())
 }
 
-function handleUpdate(row: PmPrototype) {
+function handleUpdate(row: ProjectPrototype) {
   resetFormModel()
   Object.assign(form, {
     id: row.id,
@@ -207,9 +207,9 @@ async function submitForm() {
 const testVisible = ref(false)
 const testSubmitting = ref(false)
 const testRef = ref()
-const testTarget = ref<PmPrototype>({})
+const testTarget = ref<ProjectPrototype>({})
 
-const testForm = reactive<PmPrototypeTestStatusForm>({
+const testForm = reactive<ProjectPrototypeTestStatusForm>({
   version: undefined,
   testStatus: undefined,
   remark: undefined,
@@ -219,7 +219,7 @@ const testRules = {
   testStatus: [{ required: true, message: '请选择测试状态', trigger: 'change' }],
 }
 
-function handleTestStatus(row: PmPrototype) {
+function handleTestStatus(row: ProjectPrototype) {
   testTarget.value = row
   Object.assign(testForm, {
     version: row.version,
@@ -252,10 +252,10 @@ const qaVisible = ref(false)
 const qaLoading = ref(false)
 const qaSubmitting = ref(false)
 const qaRef = ref()
-const qaTarget = ref<PmPrototype>({})
-const qaList = ref<PmQaLink[]>([])
+const qaTarget = ref<ProjectPrototype>({})
+const qaList = ref<ProjectQaLink[]>([])
 
-const qaForm = reactive<PmQaLinkForm>({
+const qaForm = reactive<ProjectQaLinkForm>({
   projectId: undefined,
   prototypeId: undefined,
   inspLotId: undefined,
@@ -291,7 +291,7 @@ function loadQaList() {
     })
 }
 
-function handleQa(row: PmPrototype) {
+function handleQa(row: ProjectPrototype) {
   qaTarget.value = row
   Object.assign(qaForm, {
     projectId: row.projectId,
@@ -323,7 +323,7 @@ async function submitQa() {
   }
 }
 
-function handleQaRemove(row: PmQaLink) {
+function handleQaRemove(row: ProjectQaLink) {
   proxy?.$modal
     .confirm(`是否解除与品质检验批次 ${row.inspLotId} 的关联？`)
     .then(() => delQaLink(row.id!))
@@ -335,7 +335,7 @@ function handleQaRemove(row: PmQaLink) {
 }
 
 // ===== 删除试制 =====
-function handleDelete(row?: PmPrototype) {
+function handleDelete(row?: ProjectPrototype) {
   const ids = row?.id ? [row.id] : selectedIds.value
   if (!ids.length) {
     proxy?.$modal.msgWarning('请选择要删除的试制记录')

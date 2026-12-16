@@ -12,7 +12,7 @@
  */
 import type { AssetDetail, AssetInfoForm } from '@/types/api/asset/info'
 import type { SiteNode } from '@/types/api/site'
-import type { SysUser, TreeSelect } from '@/types'
+import type { User, TreeSelect } from '@/types'
 import { addAsset, getAsset, updateAsset } from '@/api/asset/info'
 import { getCategoryDepreciation, listLeafCategories } from '@/api/asset/category'
 import type { AssetCategoryNode } from '@/types/api/asset/category'
@@ -52,7 +52,7 @@ const scrappedLocked = ref(false)
 const formRef = ref()
 const siteOptions = ref<SiteNode[]>([])
 const deptOptions = ref<TreeSelect[]>([])
-const userOptions = ref<SysUser[]>([])
+const userOptions = ref<User[]>([])
 const categoryOptions = ref<AssetCategoryNode[]>([])
 /** 分类默认折旧参数带出提示 */
 const categoryHint = ref('')

@@ -1,7 +1,7 @@
 <script setup lang="ts" name="ProjectRequirementPanel">
 /** 工作台-需求管理：项目需求版本清单（维护入口跳转需求页） */
 import { useRouter } from 'vue-router'
-import type { PmRequirement } from '@/types/api/pm/requirement'
+import type { ProjectRequirement } from '@/types/api/pm/requirement'
 import { listRequirement } from '@/api/pm/requirement'
 import { dictLabel, toDateText } from '../../../shared/utils'
 
@@ -14,7 +14,7 @@ const { erp_pm_requirement_status, erp_pm_requirement_type, erp_pm_priority } = 
 )
 
 const loading = ref(false)
-const rows = ref<PmRequirement[]>([])
+const rows = ref<ProjectRequirement[]>([])
 
 function load() {
   loading.value = true

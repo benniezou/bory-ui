@@ -6,7 +6,7 @@
  * - 检查通过后才允许执行结账；反结账要求后续期间未结账
  * - 所有结账/反结账动作写入结账日志
  */
-import type { ClosePrecheckResult, FmGlCloseLog, FmGlPeriod } from '@/types/api/fms/gl'
+import type { ClosePrecheckResult, GlCloseLog, GlPeriod } from '@/types/api/fms/gl'
 import { executeClose, listCloseLogs, listPeriod, precheckClose, reopenClose } from '@/api/fms/gl'
 
 const { proxy } = getCurrentInstance()!
@@ -16,19 +16,19 @@ const yearOptions = Array.from({ length: 9 }, (_, index) => currentYear - 4 + in
 
 const loading = ref(false)
 const fiscalYear = ref<number>(currentYear)
-const periods = ref<FmGlPeriod[]>([])
+const periods = ref<GlPeriod[]>([])
 
 const precheckVisible = ref(false)
 const precheckLoading = ref(false)
 const executing = ref(false)
-const precheckPeriod = ref<FmGlPeriod>()
+const precheckPeriod = ref<GlPeriod>()
 const precheckResult = ref<ClosePrecheckResult>()
 const closeReason = ref('')
 
 const logVisible = ref(false)
 const logLoading = ref(false)
-const logs = ref<FmGlCloseLog[]>([])
-const logPeriod = ref<FmGlPeriod>()
+const logs = ref<GlCloseLog[]>([])
+const logPeriod = ref<GlPeriod>()
 
 const PERIOD_STATUS: Record<string, { label: string; type: 'success' | 'warning' | 'info' }> = {
   OPEN: { label: '打开', type: 'success' },
@@ -43,7 +43,7 @@ const CLOSE_STATUS: Record<string, { label: string; type: 'success' | 'warning' 
   CLOSED: { label: '已结账', type: 'success' }
 }
 
-function periodLabel(period?: FmGlPeriod): string {
+function periodLabel(period?: GlPeriod): string {
   if (!period) return ''
   return `${period.fiscalYear}-${String(period.periodNo).padStart(2, '0')}`
 }
@@ -59,7 +59,7 @@ function loadPeriods(): void {
     })
 }
 
-function openPrecheck(period: FmGlPeriod): void {
+function openPrecheck(period: GlPeriod): void {
   precheckPeriod.value = period
   precheckResult.value = undefined
   closeReason.value = ''
@@ -67,7 +67,7 @@ function openPrecheck(period: FmGlPeriod): void {
   runPrecheck(period)
 }
 
-function runPrecheck(period: FmGlPeriod): void {
+function runPrecheck(period: GlPeriod): void {
   precheckLoading.value = true
   precheckClose(period.id!)
     .then((res) => {
@@ -92,7 +92,7 @@ function handleExecute(): void {
     })
 }
 
-function handleReopen(period: FmGlPeriod): void {
+function handleReopen(period: GlPeriod): void {
   proxy.$prompt('请输入反结账原因', `反结账 - ${periodLabel(period)}`, {
     confirmButtonText: '反结账',
     cancelButtonText: '取消',
@@ -107,7 +107,7 @@ function handleReopen(period: FmGlPeriod): void {
     .catch(() => {})
 }
 
-function openLogs(period: FmGlPeriod): void {
+function openLogs(period: GlPeriod): void {
   logPeriod.value = period
   logVisible.value = true
   logLoading.value = true

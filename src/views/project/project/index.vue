@@ -8,7 +8,7 @@
  */
 import { ElMessageBox } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
-import type { PmProject, PmProjectQuery } from '@/types/api/pm/project'
+import type { Project, ProjectQuery } from '@/types/api/pm/project'
 import type { MaterialOption } from '@/types/api/material/info'
 import type { Customer } from '@/types/api/customer/info'
 import {
@@ -44,10 +44,10 @@ const {
 )
 
 const loading = ref(false)
-const list = ref<PmProject[]>([])
+const list = ref<Project[]>([])
 const total = ref(0)
 const queryRef = ref()
-const query = reactive<PmProjectQuery>({
+const query = reactive<ProjectQuery>({
   pageNum: 1,
   pageSize: 10,
   projectNo: undefined,
@@ -96,7 +96,7 @@ function resetQuery() {
 const formVisible = ref(false)
 const formSubmitting = ref(false)
 const formRef = ref()
-const form = reactive<PmProject>({})
+const form = reactive<Project>({})
 const planRange = ref<[string, string] | undefined>()
 const currencyOptions = ['CNY', 'USD', 'EUR', 'HKD', 'JPY', 'GBP'].map((value) => ({ label: value, value }))
 const formRules = {
@@ -165,7 +165,7 @@ function openCreate() {
   nextTick(() => formRef.value?.clearValidate())
 }
 
-function openEdit(row: PmProject) {
+function openEdit(row: Project) {
   Object.assign(form, row)
   planRange.value = row.planStartDate && row.planEndDate ? [row.planStartDate, row.planEndDate] : undefined
   searchProducts()
@@ -182,7 +182,7 @@ function submitForm() {
       form.planStartDate = planRange.value?.[0]
       form.planEndDate = planRange.value?.[1]
       formSubmitting.value = true
-      const payload: PmProject = { ...form }
+      const payload: Project = { ...form }
       const request = payload.id ? updateProject(payload) : addProject(payload)
       request
         .then(() => {
@@ -226,7 +226,7 @@ function statusActions(status?: string): StatusAction[] {
   }
 }
 
-function handleStatusCommand(command: string, row: PmProject) {
+function handleStatusCommand(command: string, row: Project) {
   const action = statusActions(row.status).find((item) => item.value === command)
   if (!action) return
   const submit = (reason?: string) =>
@@ -250,11 +250,11 @@ function handleStatusCommand(command: string, row: PmProject) {
   }
 }
 
-function canDelete(row: PmProject): boolean {
+function canDelete(row: Project): boolean {
   return row.status === 'DRAFT' || row.status === 'CANCELLED'
 }
 
-function handleDelete(row: PmProject) {
+function handleDelete(row: Project) {
   proxy?.$modal
     .confirm(`是否确认删除项目「${row.projectName || row.projectNo}」？仅草稿且无下游数据可删除。`)
     .then(() => delProject(row.id!))
@@ -265,7 +265,7 @@ function handleDelete(row: PmProject) {
     .catch(() => {})
 }
 
-function openWorkbench(row: PmProject) {
+function openWorkbench(row: Project) {
   router.push(`/project/detail/${row.id}`)
 }
 

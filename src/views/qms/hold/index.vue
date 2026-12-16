@@ -5,7 +5,7 @@
  * - 冻结/释放/取消全部落事件流水（变更前后数量、授权人、时间）
  * - 累计释放不得超过冻结数量；取消冻结对剩余数量记质量放行事件
  */
-import type { QmsHoldCreateDTO, QmsHoldDetail, QmsHoldQueryParams, QmsHoldReleaseDTO, QmsQualityHold } from '@/types/api/qms'
+import type { HoldCreateDTO, HoldDetail, HoldQueryParams, HoldReleaseDTO, QualityHold } from '@/types/api/qms'
 import { addHold, cancelHold, getHold, listHold, releaseHold } from '@/api/qms/hold'
 
 const route = useRoute()
@@ -17,7 +17,7 @@ const {
   qms_hold_event_type
 } = useDict('qms_hold_status', 'qms_hold_scope', 'qms_inventory_ref_type', 'qms_hold_event_type')
 
-const list = ref<QmsQualityHold[]>([])
+const list = ref<QualityHold[]>([])
 const loading = ref(false)
 const total = ref(0)
 const showSearch = ref(true)
@@ -28,7 +28,7 @@ const query = reactive({
   holdNo: undefined,
   holdStatus: undefined,
   batchNo: undefined
-} as QmsHoldQueryParams)
+} as HoldQueryParams)
 
 function getList() {
   loading.value = true
@@ -55,7 +55,7 @@ function resetQuery() {
 /* ---------- 创建冻结 ---------- */
 const createVisible = ref(false)
 const createRef = ref()
-const createForm = reactive<QmsHoldCreateDTO>({
+const createForm = reactive<HoldCreateDTO>({
   ncrId: undefined,
   holdScope: 'LOT',
   inventoryRefType: 'OTHER',
@@ -96,9 +96,9 @@ function submitCreate() {
 /* ---------- 详情 ---------- */
 const detailVisible = ref(false)
 const detailLoading = ref(false)
-const detail = ref<QmsHoldDetail>()
+const detail = ref<HoldDetail>()
 
-function openDetail(row: QmsQualityHold) {
+function openDetail(row: QualityHold) {
   detailVisible.value = true
   detailLoading.value = true
   getHold(row.id!)
@@ -118,20 +118,20 @@ function reloadDetail() {
   })
 }
 
-function remaining(row?: QmsQualityHold): number {
+function remaining(row?: QualityHold): number {
   return Number(row?.holdQty || 0) - Number(row?.releasedQty || 0)
 }
 
-function canOperate(row?: QmsQualityHold): boolean {
+function canOperate(row?: QualityHold): boolean {
   return row?.holdStatus === 'HELD' || row?.holdStatus === 'PARTIAL_RELEASE'
 }
 
 /* ---------- 释放 ---------- */
 const releaseVisible = ref(false)
-const releaseForm = reactive<QmsHoldReleaseDTO>({ releaseQty: 0, reason: '' })
-const releaseTarget = ref<QmsQualityHold>()
+const releaseForm = reactive<HoldReleaseDTO>({ releaseQty: 0, reason: '' })
+const releaseTarget = ref<QualityHold>()
 
-function openRelease(row: QmsQualityHold) {
+function openRelease(row: QualityHold) {
   releaseTarget.value = row
   releaseForm.releaseQty = remaining(row)
   releaseForm.reason = ''
@@ -147,7 +147,7 @@ function submitRelease() {
 }
 
 /* ---------- 取消 ---------- */
-function handleCancel(row: QmsQualityHold) {
+function handleCancel(row: QualityHold) {
   proxy.$prompt('请输入取消原因', '取消冻结', { inputPattern: /\S+/, inputErrorMessage: '原因不能为空' })
     .then(({ value }: { value: string }) => cancelHold(row.id!, value))
     .then(() => {

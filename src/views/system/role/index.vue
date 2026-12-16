@@ -189,7 +189,7 @@ import DataTable from '@/components/DataTable/index.vue'
 import { addRole, changeRoleStatus, dataScope, delRole, getRole, listRole, updateRole, deptTreeSelect } from "@/api/system/role"
 import { roleMenuTreeselect, treeselect as menuTreeselect } from "@/api/system/menu"
 import { parseTime } from '@/utils/ruoyi'
-import type { SysRole, RoleQueryParams } from '@/types/api/system/role'
+import type { Role, RoleQueryParams } from '@/types/api/system/role'
 import type { TreeSelect, TableShowColumns } from '@/types/api/common'
 import type { RoleDeptTreeResult } from '@/types/api/system/role'
 import type { RoleMenuTreeselectResult } from '@/types/api/system/menu'
@@ -199,7 +199,7 @@ const router = useRouter()
 const { proxy } = getCurrentInstance()
 const { sys_normal_disable } = useDict("sys_normal_disable")
 
-const roleList = ref<SysRole[]>([])
+const roleList = ref<Role[]>([])
 const open = ref<boolean>(false)
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
@@ -238,7 +238,7 @@ const dataScopeOptions = ref([
 ])
 
 const data = reactive({
-  form: {} as SysRole,
+  form: {} as Role,
   queryParams: {
     pageNum: 1,
     pageSize: 10,
@@ -256,9 +256,9 @@ const data = reactive({
 const { queryParams, form, rules } = toRefs(data)
 
 /** 表格列：跟随 right-toolbar 的显隐配置动态生成 */
-const tableColumns = computed<ErpColumn<SysRole>[]>(() => {
+const tableColumns = computed<ErpColumn<Role>[]>(() => {
   const visible = columns.value
-  const list: ErpColumn<SysRole>[] = []
+  const list: ErpColumn<Role>[] = []
   if (visible.roleId.visible) {
     list.push({ prop: 'roleId', label: '角色编号', width: 100, align: 'center' })
   }
@@ -316,7 +316,7 @@ function resetQuery() {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row?: SysRole) {
+function handleDelete(row?: Role) {
   const roleIds = row?.roleId || ids.value
   proxy.$modal.confirm('是否确认删除角色编号为"' + roleIds + '"的数据项?').then(function () {
     return delRole(roleIds)
@@ -334,14 +334,14 @@ function handleExport() {
 }
 
 /** 多选框选中数据 */
-function handleSelectionChange(selection: SysRole[]) {
+function handleSelectionChange(selection: Role[]) {
   ids.value = selection.map(item => item.roleId!)
   single.value = selection.length != 1
   multiple.value = !selection.length
 }
 
 /** 角色状态修改 */
-function handleStatusChange(row: SysRole) {
+function handleStatusChange(row: Role) {
   const text = row.status === "0" ? "启用" : "停用"
   proxy.$modal.confirm('确认要"' + text + '""' + row.roleName + '"角色吗?').then(function () {
     return changeRoleStatus(row.roleId!, row.status!)
@@ -353,7 +353,7 @@ function handleStatusChange(row: SysRole) {
 }
 
 /** 分配用户 */
-function handleAuthUser(row: SysRole) {
+function handleAuthUser(row: Role) {
   router.push("/system/role-auth/user/" + row.roleId)
 }
 
@@ -407,7 +407,7 @@ function handleAdd() {
 }
 
 /** 修改角色 */
-function handleUpdate(row?: SysRole) {
+function handleUpdate(row?: Role) {
   reset()
   const roleId = row?.roleId || ids.value[0]
   const roleMenu = getRoleMenuTreeselect(roleId)
@@ -525,7 +525,7 @@ function dataScopeSelectChange(value: string) {
 }
 
 /** 分配数据权限操作 */
-function handleDataScope(row: SysRole) {
+function handleDataScope(row: Role) {
   reset()
   const deptTreeSelect = getDeptTree(row.roleId!)
   getRole(row.roleId!).then(response => {

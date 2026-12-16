@@ -1,8 +1,8 @@
 import request from '@/utils/request'
-import type { DictDataQueryParams, SysDictData, AjaxResult, TableDataInfo } from '@/types'
+import type { DictDataQueryParams, DictData, AjaxResult, TableDataInfo } from '@/types'
 
 // 查询字典数据列表
-export function listData(query: DictDataQueryParams): Promise<TableDataInfo<SysDictData[]>> {
+export function listData(query: DictDataQueryParams): Promise<TableDataInfo<DictData[]>> {
   return request({
     url: '/system/dict/data/list',
     method: 'get',
@@ -11,7 +11,7 @@ export function listData(query: DictDataQueryParams): Promise<TableDataInfo<SysD
 }
 
 // 查询字典数据详细
-export function getData(dictCode: string | number): Promise<AjaxResult<SysDictData>> {
+export function getData(dictCode: string | number): Promise<AjaxResult<DictData>> {
   return request({
     url: '/system/dict/data/' + dictCode,
     method: 'get'
@@ -19,7 +19,7 @@ export function getData(dictCode: string | number): Promise<AjaxResult<SysDictDa
 }
 
 // 根据字典类型查询字典数据信息
-export function getDicts(dictType: string): Promise<AjaxResult<SysDictData[]>> {
+export function getDicts(dictType: string): Promise<AjaxResult<DictData[]>> {
   return request({
     url: '/system/dict/data/type/' + dictType,
     method: 'get'
@@ -27,7 +27,7 @@ export function getDicts(dictType: string): Promise<AjaxResult<SysDictData[]>> {
 }
 
 // 新增字典数据
-export function addData(data: SysDictData): Promise<AjaxResult> {
+export function addData(data: DictData): Promise<AjaxResult> {
   return request({
     url: '/system/dict/data',
     method: 'post',
@@ -36,7 +36,7 @@ export function addData(data: SysDictData): Promise<AjaxResult> {
 }
 
 // 修改字典数据
-export function updateData(data: SysDictData): Promise<AjaxResult> {
+export function updateData(data: DictData): Promise<AjaxResult> {
   return request({
     url: '/system/dict/data',
     method: 'put',

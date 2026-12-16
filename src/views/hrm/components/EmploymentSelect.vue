@@ -6,7 +6,7 @@
  * 用于合同新增等后端仅接受 ACTIVE 用工的写入场景。
  */
 import { getEmployment, listEmployment } from '@/api/hrm/employment'
-import type { HrmEmployment } from '@/types/api/hrm'
+import type { Employment } from '@/types/api/hrm'
 
 const props = withDefaults(
   defineProps<{
@@ -23,7 +23,7 @@ const props = withDefaults(
 
 const model = defineModel<string | null | undefined>()
 
-const options = ref<HrmEmployment[]>([])
+const options = ref<Employment[]>([])
 const loading = ref(false)
 
 const value = computed({
@@ -33,7 +33,7 @@ const value = computed({
   }
 })
 
-function employmentLabel(row: HrmEmployment): string {
+function employmentLabel(row: Employment): string {
   return `${row.employmentNo}（${row.startDate} 起）`
 }
 
@@ -65,7 +65,7 @@ function load() {
 
 /** 已选用工关系不在过滤结果内（如已结束）时补取回显；activeOnly 下不回显非 ACTIVE 用工 */
 function ensureOption(id?: string | null) {
-  if (!id || options.value.some((e: HrmEmployment) => e.id === id)) return
+  if (!id || options.value.some((e: Employment) => e.id === id)) return
   getEmployment(id)
     .then((res) => {
       if (res.data && (!props.employeeId || res.data.employeeId === props.employeeId)) {

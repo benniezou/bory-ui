@@ -1,4 +1,4 @@
-<script setup lang="ts" name="HrmContract">
+<script setup lang="ts" name="Contract">
 /**
  * HRM 劳动合同
  *
@@ -7,7 +7,7 @@
  */
 import { ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
-import type { HrmContract, HrmContractQuery, HrmContractSaveDTO, HrmContractUpdateDTO } from '@/types/api/hrm'
+import type { Contract, ContractQuery, ContractSaveDTO, ContractUpdateDTO } from '@/types/api/hrm'
 import { addContract, delContract, listContract, updateContract } from '@/api/hrm/contract'
 import EmployeeSelect from '../components/EmployeeSelect.vue'
 import EmploymentSelect from '../components/EmploymentSelect.vue'
@@ -29,11 +29,11 @@ const SIGNING_PARTY_TYPES = [
 const contractStatusLabel = (v?: string | null) => CONTRACT_STATUSES.find((s) => s.value === v)?.label || v || '-'
 const signingPartyTypeLabel = (v?: string | null) => SIGNING_PARTY_TYPES.find((s) => s.value === v)?.label || v || '-'
 
-const list = ref<HrmContract[]>([])
+const list = ref<Contract[]>([])
 const loading = ref(false)
 const total = ref(0)
 const queryRef = ref<FormInstance>()
-const query = reactive<HrmContractQuery>({
+const query = reactive<ContractQuery>({
   pageNum: 1,
   pageSize: 10,
   employeeId: undefined,
@@ -127,7 +127,7 @@ function openCreate() {
   dialogVisible.value = true
 }
 
-function openEdit(row: HrmContract) {
+function openEdit(row: Contract) {
   dialogMode.value = 'edit'
   resetForm()
   form.id = row.id
@@ -149,7 +149,7 @@ function submitForm() {
     if (!valid) return
     submitting.value = true
     if (dialogMode.value === 'create') {
-      const payload: HrmContractSaveDTO = {
+      const payload: ContractSaveDTO = {
         employeeId: form.employeeId as string,
         employmentId: form.employmentId as string,
         contractType: form.contractType.trim(),
@@ -163,7 +163,7 @@ function submitForm() {
       }
       addContract(payload).then(onSaved).finally(() => (submitting.value = false))
     } else {
-      const payload: HrmContractUpdateDTO = {
+      const payload: ContractUpdateDTO = {
         id: form.id as string,
         startDate: form.startDate,
         endDate: form.endDate || null,
@@ -184,7 +184,7 @@ function onSaved() {
   getList()
 }
 
-function handleDelete(row: HrmContract) {
+function handleDelete(row: Contract) {
   ElMessageBox.confirm(`确认删除合同「${row.contractNo}」？删除后不可恢复。`, '删除劳动合同', {
     type: 'warning',
     confirmButtonText: '确定',

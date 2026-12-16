@@ -179,7 +179,7 @@
 import useDictStore from '@/store/modules/dict'
 import { optionselect as getDictOptionselect, getType } from "@/api/system/dict/type"
 import { listData, getData, delData, addData, updateData } from "@/api/system/dict/data"
-import type { SysDictData, SysDictType, DictDataQueryParams } from '@/types/api/system/dict'
+import type { DictData, DictType, DictDataQueryParams } from '@/types/api/system/dict'
 
 interface ListClassOption {
   value: string
@@ -189,7 +189,7 @@ interface ListClassOption {
 const { proxy } = getCurrentInstance()
 const { sys_normal_disable } = useDict("sys_normal_disable")
 
-const dataList = ref<SysDictData[]>([])
+const dataList = ref<DictData[]>([])
 const open = ref<boolean>(false)
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
@@ -199,7 +199,7 @@ const multiple = ref<boolean>(true)
 const total = ref<number>(0)
 const title = ref<string>("")
 const defaultDictType = ref<string>("")
-const typeOptions = ref<SysDictType[]>([])
+const typeOptions = ref<DictType[]>([])
 const route = useRoute()
 // 数据标签回显样式
 const listClassOptions = ref<ListClassOption[]>([
@@ -212,7 +212,7 @@ const listClassOptions = ref<ListClassOption[]>([
 ])
 
 const data = reactive({
-  form: {} as SysDictData,
+  form: {} as DictData,
   queryParams: {
     pageNum: 1,
     pageSize: 10,
@@ -310,14 +310,14 @@ function handleAdd() {
 }
 
 /** 多选框选中数据 */
-function handleSelectionChange(selection: SysDictData[]) {
+function handleSelectionChange(selection: DictData[]) {
   ids.value = selection.map(item => item.dictCode!)
   single.value = selection.length != 1
   multiple.value = !selection.length
 }
 
 /** 修改按钮操作 */
-function handleUpdate(row?: SysDictData) {
+function handleUpdate(row?: DictData) {
   reset()
   const dictCode = row?.dictCode || ids.value[0]
   getData(dictCode).then(response => {
@@ -351,7 +351,7 @@ function submitForm() {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row?: SysDictData) {
+function handleDelete(row?: DictData) {
   const dictCodes = row?.dictCode || ids.value
   proxy.$modal.confirm('是否确认删除字典编码为"' + dictCodes + '"的数据项？').then(function() {
     return delData(dictCodes)

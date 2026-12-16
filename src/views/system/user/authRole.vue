@@ -47,13 +47,13 @@
 
 <script setup lang="ts" name="AuthRole">
 import { getAuthRole, updateAuthRole } from "@/api/system/user"
-import type { SysRole } from '@/types/api/system/role'
-import type { SysUser } from '@/types/api/system/user'
+import type { Role } from '@/types/api/system/role'
+import type { User } from '@/types/api/system/user'
 
 const route = useRoute()
 const { proxy } = getCurrentInstance()
 
-interface SysRoleWithFlag extends SysRole {
+interface RoleWithFlag extends Role {
   /** 用户是否存在此角色标识 */
   flag: boolean;
 }
@@ -63,32 +63,32 @@ const total = ref<number>(0)
 const pageNum = ref<number>(1)
 const pageSize = ref<number>(10)
 const roleIds = ref<number[]>([])
-const roles = ref<SysRoleWithFlag[]>([])
-const form = ref<SysUser>({
+const roles = ref<RoleWithFlag[]>([])
+const form = ref<User>({
   cnName: undefined,
   userName: undefined,
   userId: undefined
 })
 
 /** 单击选中行数据 */
-function clickRow(row: SysRole) {
+function clickRow(row: Role) {
   if (checkSelectable(row)) {
     proxy.$refs["roleRef"].toggleRowSelection(row)
   }
 }
 
 /** 多选框选中数据 */
-function handleSelectionChange(selection: SysRole[]) {
+function handleSelectionChange(selection: Role[]) {
   roleIds.value = selection.map(item => item.roleId!)
 }
 
 /** 保存选中的数据编号 */
-function getRowKey(row: SysRole): number {
+function getRowKey(row: Role): number {
   return row.roleId!
 }
 
 // 检查角色状态
-function checkSelectable(row: SysRole): boolean {
+function checkSelectable(row: Role): boolean {
   return row.status === "0" ? true : false
 }
 
@@ -117,7 +117,7 @@ function submitForm() {
       roles.value = response.roles
       total.value = roles.value.length
       nextTick(() => {
-        roles.value.forEach((row: SysRoleWithFlag) => {
+        roles.value.forEach((row: RoleWithFlag) => {
           if (row.flag) {
             proxy.$refs["roleRef"].toggleRowSelection(row)
           }

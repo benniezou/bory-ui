@@ -5,29 +5,29 @@ import type {
   AutoScheduleResult,
   CreateOrderResult,
   MpsPlanOption,
-  PmcSchedulePlan,
-  PmcSchedulePlanQuery,
-  PmcScheduleTask,
+  SchedulePlan,
+  SchedulePlanQuery,
+  ScheduleTask,
   WorkshopLoadRow,
 } from '@/types/api/pmc/schedule'
 
 /** 查询排程计划分页列表（计划号/名称模糊，状态/来源MPS精确，带任务计数） */
-export function listSchedulePlan(query: PmcSchedulePlanQuery): Promise<TableDataInfo<PmcSchedulePlan[]>> {
+export function listSchedulePlan(query: SchedulePlanQuery): Promise<TableDataInfo<SchedulePlan[]>> {
   return request({ url: '/pmc/schedule/list', method: 'get', params: query })
 }
 
 /** 查询排程计划详情（含任务明细，行号升序） */
-export function getSchedulePlan(id: string): Promise<AjaxResult<PmcSchedulePlan>> {
+export function getSchedulePlan(id: string): Promise<AjaxResult<SchedulePlan>> {
   return request({ url: '/pmc/schedule/' + id, method: 'get' })
 }
 
 /** 新建排程计划（计划号由编码中心发号，状态固定 DRAFT；展望期两端必填且 ≤ 366 天） */
-export function addSchedulePlan(data: PmcSchedulePlan): Promise<AjaxResult<PmcSchedulePlan>> {
+export function addSchedulePlan(data: SchedulePlan): Promise<AjaxResult<SchedulePlan>> {
   return request({ url: '/pmc/schedule', method: 'post', data })
 }
 
 /** 修改排程计划（仅 DRAFT：名称/展望期/备注；有任务后禁改来源 MPS 计划） */
-export function updateSchedulePlan(data: PmcSchedulePlan): Promise<AjaxResult> {
+export function updateSchedulePlan(data: SchedulePlan): Promise<AjaxResult> {
   return request({ url: '/pmc/schedule', method: 'put', data })
 }
 
@@ -47,7 +47,7 @@ export function getScheduleLoad(id: string): Promise<AjaxResult<WorkshopLoadRow[
 }
 
 /** 手工调整任务（仅 DRAFT 计划的 PENDING 任务；改车间/开工日/数量后后端按日历重算完工日与同日序号） */
-export function updateScheduleTask(data: PmcScheduleTask): Promise<AjaxResult> {
+export function updateScheduleTask(data: ScheduleTask): Promise<AjaxResult> {
   return request({ url: '/pmc/schedule/task', method: 'put', data })
 }
 

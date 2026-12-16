@@ -1,4 +1,4 @@
-<script setup lang="ts" name="PmProject">
+<script setup lang="ts" name="Project">
 /**
  * 项目档案（项目聚合页：列表 + 详情抽屉多页签）
  *
@@ -10,22 +10,22 @@
  * - 预算页签只读，完整维护跳转预算中心；快捷入口按 projectId 跳转各业务页
  */
 import { ElMessageBox } from 'element-plus'
-import type { PmProject, PmProjectOverview, PmProjectQuery, PmProjectStatusLog } from '@/types/api/pm/project'
+import type { Project, ProjectOverview, ProjectQuery, ProjectStatusLog } from '@/types/api/pm/project'
 import type {
-  PmGateReview,
-  PmGateReviewSaveForm,
-  PmMilestone,
-  PmMilestoneSaveForm,
-  PmMilestoneStatusForm,
-  PmPhase,
-  PmPhaseGateForm,
-  PmPhaseSaveForm,
-  PmProjectMember,
-  PmProjectMemberSaveForm,
+  ProjectGateReview,
+  ProjectGateReviewSaveForm,
+  ProjectMilestone,
+  ProjectMilestoneSaveForm,
+  ProjectMilestoneStatusForm,
+  ProjectPhase,
+  ProjectPhaseGateForm,
+  ProjectPhaseSaveForm,
+  ProjectMember,
+  ProjectMemberSaveForm,
 } from '@/types/api/pm/phase'
-import type { PmBudget } from '@/types/api/pm/budget'
+import type { ProjectBudget } from '@/types/api/pm/budget'
 import type { MaterialOption } from '@/types/api/material/info'
-import type { SysUser } from '@/types/api/system/user'
+import type { User } from '@/types/api/system/user'
 import type { Customer } from '@/types/api/customer/info'
 import {
   addProject,
@@ -122,8 +122,8 @@ const currencyOptions = ['CNY', 'USD', 'EUR', 'HKD', 'JPY', 'GBP'].map((value) =
 
 /* ==================== 用户选项（负责人/成员） ==================== */
 
-const userOptions = ref<SysUser[]>([])
-const userSelectOptions = computed(() => userOptions.value.filter((item: SysUser) => item.userId != null))
+const userOptions = ref<User[]>([])
+const userSelectOptions = computed(() => userOptions.value.filter((item: User) => item.userId != null))
 
 function loadUsers() {
   listUser({ pageNum: 1, pageSize: 200, status: '0' }).then((res) => {
@@ -133,7 +133,7 @@ function loadUsers() {
 
 function userLabel(userId?: number | string): string {
   if (userId == null || userId === '') return '-'
-  const hit = userOptions.value.find((item: SysUser) => String(item.userId) === String(userId))
+  const hit = userOptions.value.find((item: User) => String(item.userId) === String(userId))
   return hit?.cnName || hit?.userName || String(userId)
 }
 
@@ -141,11 +141,11 @@ function userLabel(userId?: number | string): string {
 
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmProject[]>([])
+const list = ref<Project[]>([])
 const total = ref(0)
 const myOnly = ref(false)
 
-const query = reactive<PmProjectQuery>({
+const query = reactive<ProjectQuery>({
   pageNum: 1,
   pageSize: 10,
   projectNo: undefined,
@@ -213,7 +213,7 @@ function statusActions(status?: string): ProjectStatusAction[] {
   }
 }
 
-function doStatusChange(row: PmProject, action: string, reason?: string) {
+function doStatusChange(row: Project, action: string, reason?: string) {
   changeProjectStatus(row.id!, { action, reason }).then(() => {
     proxy?.$modal.msgSuccess('项目状态已更新')
     getList()
@@ -223,7 +223,7 @@ function doStatusChange(row: PmProject, action: string, reason?: string) {
   })
 }
 
-function handleStatusCommand(row: PmProject, command: string) {
+function handleStatusCommand(row: Project, command: string) {
   const action = statusActions(row.status).find((item) => item.value === command)
   if (!action) return
   if (action.needReason) {
@@ -242,16 +242,16 @@ function handleStatusCommand(row: PmProject, command: string) {
   }
 }
 
-function canEditProject(row: PmProject): boolean {
+function canEditProject(row: Project): boolean {
   return row.status !== 'CLOSED' && row.status !== 'CANCELLED'
 }
 
 /** 后端仅允许草稿（服务端还会校验下游数据）；已取消保留入口以便统一提示 */
-function canDeleteProject(row: PmProject): boolean {
+function canDeleteProject(row: Project): boolean {
   return row.status === 'DRAFT' || row.status === 'CANCELLED'
 }
 
-function handleDelete(row: PmProject) {
+function handleDelete(row: Project) {
   proxy?.$modal
     .confirm(`是否确认删除项目「${row.projectName || row.projectNo}」？仅草稿且无下游数据可删除。`)
     .then(() => delProject(row.id!))
@@ -270,7 +270,7 @@ const formRef = ref()
 const formMode = ref<'add' | 'edit'>('add')
 const planRange = ref<string[]>([])
 
-const form = reactive<PmProject>({})
+const form = reactive<Project>({})
 
 const formRules = {
   projectName: [{ required: true, message: '项目名称不能为空', trigger: 'blur' }],
@@ -352,7 +352,7 @@ function resetProjectForm() {
   planRange.value = []
 }
 
-function openForm(row?: PmProject) {
+function openForm(row?: Project) {
   resetProjectForm()
   formMode.value = row?.id ? 'edit' : 'add'
   if (row) {
@@ -393,7 +393,7 @@ function submitForm() {
       form.planStartDate = planRange.value?.[0] || undefined
       form.planEndDate = planRange.value?.[1] || undefined
       formSubmitting.value = true
-      const payload: PmProject = { ...form }
+      const payload: Project = { ...form }
       const request = formMode.value === 'edit' ? updateProject(payload) : addProject(payload)
       request
         .then(() => {
@@ -414,24 +414,24 @@ function submitForm() {
 
 const detailVisible = ref(false)
 const detailLoading = ref(false)
-const detailProject = ref<PmProject>({})
-const overview = ref<PmProjectOverview>({})
-const statusLog = ref<PmProjectStatusLog[]>([])
+const detailProject = ref<Project>({})
+const overview = ref<ProjectOverview>({})
+const statusLog = ref<ProjectStatusLog[]>([])
 const activeTab = ref('overview')
 
-const phases = ref<PmPhase[]>([])
+const phases = ref<ProjectPhase[]>([])
 const phasesLoading = ref(false)
 const phaseLoaded = ref(false)
-const reviews = ref<PmGateReview[]>([])
+const reviews = ref<ProjectGateReview[]>([])
 const reviewsLoading = ref(false)
 const reviewPhaseId = ref<string>()
-const milestones = ref<PmMilestone[]>([])
+const milestones = ref<ProjectMilestone[]>([])
 const milestonesLoading = ref(false)
 const milestoneLoaded = ref(false)
-const members = ref<PmProjectMember[]>([])
+const members = ref<ProjectMember[]>([])
 const membersLoading = ref(false)
 const memberLoaded = ref(false)
-const budgets = ref<PmBudget[]>([])
+const budgets = ref<ProjectBudget[]>([])
 const budgetLoading = ref(false)
 const budgetLoaded = ref(false)
 const budgetError = ref(false)
@@ -540,27 +540,27 @@ function loadReviews() {
 
 function phaseName(phaseId?: string): string {
   if (!phaseId) return '-'
-  return phases.value.find((item: PmPhase) => item.id === phaseId)?.phaseName || phaseId
+  return phases.value.find((item: ProjectPhase) => item.id === phaseId)?.phaseName || phaseId
 }
 
-function canEditPhase(row: PmPhase): boolean {
+function canEditPhase(row: ProjectPhase): boolean {
   return row.status !== 'COMPLETED' && row.status !== 'CANCELLED'
 }
 
-function canDeletePhase(row: PmPhase): boolean {
+function canDeletePhase(row: ProjectPhase): boolean {
   return row.status === 'NOT_STARTED' || row.status === 'CANCELLED'
 }
 
 const phaseVisible = ref(false)
 const phaseSubmitting = ref(false)
 const phaseFormRef = ref()
-const phaseForm = reactive<PmPhaseSaveForm>({})
+const phaseForm = reactive<ProjectPhaseSaveForm>({})
 
 const phaseRules = {
   phaseName: [{ required: true, message: '阶段名称不能为空', trigger: 'blur' }],
 }
 
-function openPhase(row?: PmPhase) {
+function openPhase(row?: ProjectPhase) {
   Object.assign(phaseForm, {
     id: undefined,
     version: undefined,
@@ -607,7 +607,7 @@ function submitPhase() {
         return
       }
       phaseSubmitting.value = true
-      const payload: PmPhaseSaveForm = { ...phaseForm, projectId: detailProject.value.id }
+      const payload: ProjectPhaseSaveForm = { ...phaseForm, projectId: detailProject.value.id }
       const request = payload.id ? updatePhase(payload) : addPhase(payload)
       request
         .then(() => {
@@ -621,7 +621,7 @@ function submitPhase() {
     })
 }
 
-function handleDeletePhase(row: PmPhase) {
+function handleDeletePhase(row: ProjectPhase) {
   proxy?.$modal
     .confirm(`是否删除阶段「${row.phaseName}」？仅未开始或已取消的阶段可删除。`)
     .then(() => delPhase(row.id!))
@@ -632,7 +632,7 @@ function handleDeletePhase(row: PmPhase) {
     .catch(() => {})
 }
 
-function handleStartPhase(row: PmPhase) {
+function handleStartPhase(row: ProjectPhase) {
   proxy?.$modal
     .confirm(`确认开始阶段「${row.phaseName}」？`)
     .then(() => startPhase(row.id!))
@@ -643,7 +643,7 @@ function handleStartPhase(row: PmPhase) {
     .catch(() => {})
 }
 
-function handleCompletePhase(row: PmPhase) {
+function handleCompletePhase(row: ProjectPhase) {
   proxy?.$modal
     .confirm(`确认完成阶段「${row.phaseName}」？需要评审结果为 PASS/CONDITIONAL_PASS。`)
     .then(() => completePhase(row.id!))
@@ -659,14 +659,14 @@ function handleCompletePhase(row: PmPhase) {
 const gateVisible = ref(false)
 const gateSubmitting = ref(false)
 const gateFormRef = ref()
-const gateTarget = ref<PmPhase>({})
-const gateForm = reactive<PmPhaseGateForm>({ gateResult: undefined, gateRemark: '' })
+const gateTarget = ref<ProjectPhase>({})
+const gateForm = reactive<ProjectPhaseGateForm>({ gateResult: undefined, gateRemark: '' })
 
 const gateRules = {
   gateResult: [{ required: true, message: '请选择评审结果', trigger: 'change' }],
 }
 
-function openGate(row: PmPhase) {
+function openGate(row: ProjectPhase) {
   gateTarget.value = row
   gateForm.gateResult = row.gateResult
   gateForm.gateRemark = row.gateRemark || ''
@@ -696,8 +696,8 @@ function submitGate() {
 const reviewVisible = ref(false)
 const reviewSubmitting = ref(false)
 const reviewFormRef = ref()
-const reviewTarget = ref<PmPhase>({})
-const reviewForm = reactive<PmGateReviewSaveForm>({
+const reviewTarget = ref<ProjectPhase>({})
+const reviewForm = reactive<ProjectGateReviewSaveForm>({
   reviewType: 'EXIT',
   reviewResult: undefined,
   reviewSummary: '',
@@ -709,7 +709,7 @@ const reviewRules = {
   reviewResult: [{ required: true, message: '请选择评审结果', trigger: 'change' }],
 }
 
-function openReview(row: PmPhase) {
+function openReview(row: ProjectPhase) {
   reviewTarget.value = row
   Object.assign(reviewForm, {
     reviewType: 'EXIT',
@@ -774,28 +774,28 @@ function loadMilestones() {
     })
 }
 
-function canEditMilestone(row: PmMilestone): boolean {
+function canEditMilestone(row: ProjectMilestone): boolean {
   return row.status !== 'ACHIEVED' && row.status !== 'CANCELLED'
 }
 
-function canDeleteMilestone(row: PmMilestone): boolean {
+function canDeleteMilestone(row: ProjectMilestone): boolean {
   return row.status === 'PENDING' || row.status === 'CANCELLED'
 }
 
-function canChangeMilestone(row: PmMilestone): boolean {
+function canChangeMilestone(row: ProjectMilestone): boolean {
   return row.status === 'PENDING' || row.status === 'MISSED'
 }
 
 const milestoneVisible = ref(false)
 const milestoneSubmitting = ref(false)
 const milestoneFormRef = ref()
-const milestoneForm = reactive<PmMilestoneSaveForm>({})
+const milestoneForm = reactive<ProjectMilestoneSaveForm>({})
 
 const milestoneRules = {
   milestoneName: [{ required: true, message: '里程碑名称不能为空', trigger: 'blur' }],
 }
 
-function openMilestone(row?: PmMilestone) {
+function openMilestone(row?: ProjectMilestone) {
   Object.assign(milestoneForm, {
     id: undefined,
     version: undefined,
@@ -831,7 +831,7 @@ function submitMilestone() {
     .then((valid: boolean) => {
       if (!valid) return
       milestoneSubmitting.value = true
-      const payload: PmMilestoneSaveForm = { ...milestoneForm, projectId: detailProject.value.id }
+      const payload: ProjectMilestoneSaveForm = { ...milestoneForm, projectId: detailProject.value.id }
       const request = payload.id ? updateMilestone(payload) : addMilestone(payload)
       request
         .then(() => {
@@ -845,7 +845,7 @@ function submitMilestone() {
     })
 }
 
-function handleDeleteMilestone(row: PmMilestone) {
+function handleDeleteMilestone(row: ProjectMilestone) {
   proxy?.$modal
     .confirm(`是否删除里程碑「${row.milestoneName}」？仅待达成或已取消的里程碑可删除。`)
     .then(() => delMilestone(row.id!))
@@ -859,8 +859,8 @@ function handleDeleteMilestone(row: PmMilestone) {
 const milestoneStatusVisible = ref(false)
 const milestoneStatusSubmitting = ref(false)
 const milestoneStatusRef = ref()
-const milestoneTarget = ref<PmMilestone>({})
-const milestoneStatusForm = reactive<PmMilestoneStatusForm>({ status: '', actualDate: undefined, remark: '' })
+const milestoneTarget = ref<ProjectMilestone>({})
+const milestoneStatusForm = reactive<ProjectMilestoneStatusForm>({ status: '', actualDate: undefined, remark: '' })
 
 const milestoneStatusRules = {
   status: [{ required: true, message: '请选择目标状态', trigger: 'change' }],
@@ -878,7 +878,7 @@ const milestoneStatusOptions = computed(() => {
   return (erp_pm_milestone_status.value || []).filter((item: any) => allowed.includes(item.value))
 })
 
-function openMilestoneStatus(row: PmMilestone) {
+function openMilestoneStatus(row: ProjectMilestone) {
   milestoneTarget.value = row
   Object.assign(milestoneStatusForm, { status: '', actualDate: undefined, remark: '' })
   milestoneStatusVisible.value = true
@@ -926,7 +926,7 @@ function loadMembers() {
     })
 }
 
-function canOperateMember(row: PmProjectMember): boolean {
+function canOperateMember(row: ProjectMember): boolean {
   return row.memberStatus === 'ACTIVE'
 }
 
@@ -934,14 +934,14 @@ const memberVisible = ref(false)
 const memberSubmitting = ref(false)
 const memberFormRef = ref()
 const memberMode = ref<'add' | 'edit'>('add')
-const memberForm = reactive<PmProjectMemberSaveForm>({})
+const memberForm = reactive<ProjectMemberSaveForm>({})
 
 const memberRules = {
   userId: [{ required: true, message: '请选择成员', trigger: 'change' }],
   roleCode: [{ required: true, message: '请选择项目角色', trigger: 'change' }],
 }
 
-function openMember(row?: PmProjectMember) {
+function openMember(row?: ProjectMember) {
   memberMode.value = row?.id ? 'edit' : 'add'
   Object.assign(memberForm, {
     id: undefined,
@@ -977,7 +977,7 @@ function submitMember() {
     .then((valid: boolean) => {
       if (!valid) return
       memberSubmitting.value = true
-      const payload: PmProjectMemberSaveForm = { ...memberForm, projectId: detailProject.value.id }
+      const payload: ProjectMemberSaveForm = { ...memberForm, projectId: detailProject.value.id }
       const request = payload.id ? updateMember(payload) : addMember(payload)
       request
         .then(() => {
@@ -991,7 +991,7 @@ function submitMember() {
     })
 }
 
-function handleLeaveMember(row: PmProjectMember) {
+function handleLeaveMember(row: ProjectMember) {
   proxy?.$modal
     .confirm(`确认成员「${userLabel(row.userId)}」退出项目？退出日期由服务端记录。`)
     .then(() => leaveMember(row.id!))

@@ -1,7 +1,7 @@
 import type { PageDomain } from '../common'
 
 /** 检验任务（表 qm_inspection_task） */
-export interface QmsInspectionTask {
+export interface InspectionTask {
   id?: string
   taskNo?: string
   /** 字典 qms_inspection_type：IQC/FAI/IPQC/OPQC/FQC/OQC */
@@ -43,7 +43,7 @@ export interface QmsInspectionTask {
 }
 
 /** 检验任务明细项快照（表 qm_inspection_task_item） */
-export interface QmsInspectionTaskItem {
+export interface InspectionTaskItem {
   id?: string
   taskId?: string
   planItemId?: string
@@ -77,7 +77,7 @@ export interface QmsInspectionTaskItem {
 }
 
 /** 检验执行单（表 qm_inspection_order） */
-export interface QmsInspectionOrder {
+export interface InspectionOrder {
   id?: string
   inspectionNo?: string
   taskId?: string
@@ -103,7 +103,7 @@ export interface QmsInspectionOrder {
 }
 
 /** 检验实测结果（表 qm_inspection_result） */
-export interface QmsInspectionResult {
+export interface InspectionResult {
   id?: string
   inspectionOrderId?: string
   taskItemId?: string
@@ -123,7 +123,7 @@ export interface QmsInspectionResult {
 }
 
 /** 检验缺陷登记（表 qm_inspection_defect） */
-export interface QmsInspectionDefect {
+export interface InspectionDefect {
   id?: string
   inspectionOrderId?: string
   taskItemId?: string
@@ -139,7 +139,7 @@ export interface QmsInspectionDefect {
 }
 
 /** 不合格品单（表 qm_nonconformance） */
-export interface QmsNonconformance {
+export interface Nonconformance {
   id?: string
   ncrNo?: string
   sourceType?: string
@@ -173,7 +173,7 @@ export interface QmsNonconformance {
 }
 
 /** 不合格处置决定（表 qm_nonconformance_disposition） */
-export interface QmsDisposition {
+export interface Disposition {
   id?: string
   ncrId?: string
   /** 字典 qms_disposition_type */
@@ -192,7 +192,7 @@ export interface QmsDisposition {
 }
 
 /** 不合格处置执行（表 qm_nonconformance_action） */
-export interface QmsDispositionAction {
+export interface DispositionAction {
   id?: string
   dispositionId?: string
   actionNo?: string
@@ -213,7 +213,7 @@ export interface QmsDispositionAction {
 }
 
 /** 质量冻结（表 qm_quality_hold） */
-export interface QmsQualityHold {
+export interface QualityHold {
   id?: string
   holdNo?: string
   ncrId?: string
@@ -240,7 +240,7 @@ export interface QmsQualityHold {
 }
 
 /** 冻结事件（表 qm_quality_hold_event） */
-export interface QmsHoldEvent {
+export interface HoldEvent {
   id?: string
   holdId?: string
   eventNo?: string
@@ -258,7 +258,7 @@ export interface QmsHoldEvent {
 }
 
 /** CAPA（表 qm_capa） */
-export interface QmsCapa {
+export interface Capa {
   id?: string
   capaNo?: string
   /** 字典 qms_capa_type */
@@ -288,7 +288,7 @@ export interface QmsCapa {
 }
 
 /** CAPA 措施（表 qm_capa_action） */
-export interface QmsCapaAction {
+export interface CapaAction {
   id?: string
   capaId?: string
   /** 字典 qms_capa_action_type */
@@ -306,7 +306,7 @@ export interface QmsCapaAction {
 }
 
 /** CAPA 验证（表 qm_capa_verification） */
-export interface QmsCapaVerification {
+export interface CapaVerification {
   id?: string
   capaId?: string
   verificationNo?: string
@@ -322,7 +322,7 @@ export interface QmsCapaVerification {
 }
 
 /** 检验项目主数据（表 qm_inspection_item） */
-export interface QmsInspectionItem {
+export interface QualityInspectionItem {
   id?: string
   itemCode?: string
   itemName?: string
@@ -341,7 +341,7 @@ export interface QmsInspectionItem {
 }
 
 /** 缺陷代码主数据（表 qm_defect_code） */
-export interface QmsDefectCode {
+export interface DefectCode {
   id?: string
   defectCode?: string
   defectName?: string
@@ -357,7 +357,7 @@ export interface QmsDefectCode {
 }
 
 /** 抽样方案（表 qm_sampling_plan） */
-export interface QmsSamplingPlan {
+export interface SamplingPlan {
   id?: string
   samplingCode?: string
   samplingName?: string
@@ -377,7 +377,7 @@ export interface QmsSamplingPlan {
 }
 
 /** 抽样规则（表 qm_sampling_rule） */
-export interface QmsSamplingRule {
+export interface SamplingRule {
   id?: string
   samplingPlanId?: string
   ruleNo?: string
@@ -398,7 +398,7 @@ export interface QmsSamplingRule {
 }
 
 /** 检验方案（表 qm_inspection_plan） */
-export interface QmsInspectionPlan {
+export interface InspectionPlan {
   id?: string
   planCode?: string
   planName?: string
@@ -421,7 +421,7 @@ export interface QmsInspectionPlan {
 }
 
 /** 检验方案项目（表 qm_inspection_plan_item） */
-export interface QmsInspectionPlanItem {
+export interface InspectionPlanItem {
   id?: string
   planId?: string
   inspectionItemId?: string
@@ -448,7 +448,7 @@ export interface QmsInspectionPlanItem {
 }
 
 /** 检验方案适用范围（表 qm_inspection_plan_scope） */
-export interface QmsInspectionPlanScope {
+export interface InspectionPlanScope {
   id?: string
   planId?: string
   /** 字典 qms_scope_type */
@@ -459,7 +459,7 @@ export interface QmsInspectionPlanScope {
 }
 
 /** 质量追溯关系（表 qm_quality_trace_link） */
-export interface QmsTraceLink {
+export interface TraceLink {
   id?: string
   /** 字典 qms_trace_link_type */
   linkType?: string
@@ -475,7 +475,7 @@ export interface QmsTraceLink {
 
 /** ============ 查询参数 ============ */
 
-export interface QmsTaskQueryParams extends PageDomain {
+export interface TaskQueryParams extends PageDomain {
   taskNo?: string
   inspectionType?: string
   taskStatus?: string
@@ -485,14 +485,14 @@ export interface QmsTaskQueryParams extends PageDomain {
   assignedTo?: string
 }
 
-export interface QmsOrderQueryParams extends PageDomain {
+export interface OrderQueryParams extends PageDomain {
   inspectionNo?: string
   taskId?: string
   orderStatus?: string
   overallResult?: string
 }
 
-export interface QmsNcrQueryParams extends PageDomain {
+export interface NcrQueryParams extends PageDomain {
   ncrNo?: string
   ncrStatus?: string
   materialCodeSnapshot?: string
@@ -501,7 +501,7 @@ export interface QmsNcrQueryParams extends PageDomain {
   defectLevel?: string
 }
 
-export interface QmsHoldQueryParams extends PageDomain {
+export interface HoldQueryParams extends PageDomain {
   holdNo?: string
   ncrId?: string
   holdStatus?: string
@@ -509,34 +509,34 @@ export interface QmsHoldQueryParams extends PageDomain {
   batchNo?: string
 }
 
-export interface QmsCapaQueryParams extends PageDomain {
+export interface CapaQueryParams extends PageDomain {
   capaNo?: string
   capaStatus?: string
   capaType?: string
   priority?: string
 }
 
-export interface QmsItemQueryParams extends PageDomain {
+export interface ItemQueryParams extends PageDomain {
   itemCode?: string
   itemName?: string
   itemCategory?: string
   enabled?: number
 }
 
-export interface QmsDefectQueryParams extends PageDomain {
+export interface DefectQueryParams extends PageDomain {
   defectCode?: string
   defectName?: string
   defectCategory?: string
   enabled?: number
 }
 
-export interface QmsSamplingQueryParams extends PageDomain {
+export interface SamplingQueryParams extends PageDomain {
   samplingCode?: string
   samplingName?: string
   status?: string
 }
 
-export interface QmsPlanQueryParams extends PageDomain {
+export interface PlanQueryParams extends PageDomain {
   planCode?: string
   planName?: string
   inspectionType?: string
@@ -545,7 +545,7 @@ export interface QmsPlanQueryParams extends PageDomain {
 
 /** ============ DTO ============ */
 
-export interface QmsTaskCreateDTO {
+export interface TaskCreateDTO {
   inspectionType: string
   sourceType?: string
   sourceId?: string
@@ -572,7 +572,7 @@ export interface QmsTaskCreateDTO {
   autoHoldOnFail?: boolean
 }
 
-export interface QmsResultEntry {
+export interface ResultEntry {
   taskItemId: string
   sampleNo: number
   resultNumeric?: number | null
@@ -585,12 +585,12 @@ export interface QmsResultEntry {
   calibrationRecordId?: string
 }
 
-export interface QmsResultSaveDTO {
+export interface ResultSaveDTO {
   orderId: string
-  results: QmsResultEntry[]
+  results: ResultEntry[]
 }
 
-export interface QmsDefectEntryDTO {
+export interface DefectEntryDTO {
   orderId: string
   taskItemId?: string
   inspectionResultId?: string
@@ -599,24 +599,24 @@ export interface QmsDefectEntryDTO {
   description?: string
 }
 
-export interface QmsOrderSubmitDTO {
+export interface OrderSubmitDTO {
   inspectedQty?: number
   passQty?: number
   failQty?: number
   conclusion?: string
 }
 
-export interface QmsOrderConfirmDTO {
+export interface OrderConfirmDTO {
   result: string
   conclusion?: string
 }
 
-export interface QmsReinspectDTO {
+export interface ReinspectDTO {
   taskId: string
   reason: string
 }
 
-export interface QmsNcrCreateDTO {
+export interface NcrCreateDTO {
   sourceType: string
   materialId?: string
   materialCodeSnapshot?: string
@@ -640,19 +640,19 @@ export interface QmsNcrCreateDTO {
   holdQty?: number
 }
 
-export interface QmsDispositionCreateDTO {
+export interface DispositionCreateDTO {
   dispositionType: string
   dispositionQty: number
   decisionReason?: string
 }
 
-export interface QmsDispositionApproveDTO {
+export interface DispositionApproveDTO {
   dispositionId: string
   approved: boolean
   remark?: string
 }
 
-export interface QmsActionCompleteDTO {
+export interface ActionCompleteDTO {
   actionId: string
   handledQty: number
   goodQty: number
@@ -662,7 +662,7 @@ export interface QmsActionCompleteDTO {
   needVerify?: boolean
 }
 
-export interface QmsHoldCreateDTO {
+export interface HoldCreateDTO {
   ncrId?: string
   holdScope: string
   inventoryRefType: string
@@ -675,12 +675,12 @@ export interface QmsHoldCreateDTO {
   holdReason: string
 }
 
-export interface QmsHoldReleaseDTO {
+export interface HoldReleaseDTO {
   releaseQty: number
   reason: string
 }
 
-export interface QmsCapaCreateDTO {
+export interface CapaCreateDTO {
   capaType: string
   sourceType: string
   sourceId?: string
@@ -693,7 +693,7 @@ export interface QmsCapaCreateDTO {
   targetDate?: string
 }
 
-export interface QmsCapaActionDTO {
+export interface CapaActionDTO {
   capaId: string
   actionType: string
   actionDescription: string
@@ -701,12 +701,12 @@ export interface QmsCapaActionDTO {
   plannedDate?: string
 }
 
-export interface QmsCapaActionCompleteDTO {
+export interface CapaActionCompleteDTO {
   capaActionId: string
   completionEvidence: string
 }
 
-export interface QmsCapaVerifyDTO {
+export interface CapaVerifyDTO {
   verificationMethod: string
   verificationCriteria: string
   verificationResult: string
@@ -714,64 +714,64 @@ export interface QmsCapaVerifyDTO {
   nextReviewDate?: string
 }
 
-export interface QmsSamplingSaveDTO {
-  plan: QmsSamplingPlan
-  rules: QmsSamplingRule[]
+export interface SamplingSaveDTO {
+  plan: SamplingPlan
+  rules: SamplingRule[]
 }
 
-export interface QmsPlanSaveDTO {
-  plan: QmsInspectionPlan
-  scopes: QmsInspectionPlanScope[]
-  items: QmsInspectionPlanItem[]
+export interface PlanSaveDTO {
+  plan: InspectionPlan
+  scopes: InspectionPlanScope[]
+  items: InspectionPlanItem[]
 }
 
 /** ============ 详情/看板聚合 ============ */
 
-export interface QmsTaskDetail {
-  task: QmsInspectionTask
-  items: QmsInspectionTaskItem[]
-  orders: QmsInspectionOrder[]
+export interface TaskDetail {
+  task: InspectionTask
+  items: InspectionTaskItem[]
+  orders: InspectionOrder[]
 }
 
-export interface QmsOrderDetail {
-  order: QmsInspectionOrder
-  task: QmsInspectionTask
-  items: QmsInspectionTaskItem[]
-  results: QmsInspectionResult[]
-  defects: QmsInspectionDefect[]
+export interface OrderDetail {
+  order: InspectionOrder
+  task: InspectionTask
+  items: InspectionTaskItem[]
+  results: InspectionResult[]
+  defects: InspectionDefect[]
 }
 
-export interface QmsNcrDetail {
-  ncr: QmsNonconformance
-  dispositions: QmsDisposition[]
-  actions: QmsDispositionAction[]
-  holds: QmsQualityHold[]
+export interface NcrDetail {
+  ncr: Nonconformance
+  dispositions: Disposition[]
+  actions: DispositionAction[]
+  holds: QualityHold[]
 }
 
-export interface QmsHoldDetail {
-  hold: QmsQualityHold
-  ncr?: QmsNonconformance
-  events: QmsHoldEvent[]
+export interface HoldDetail {
+  hold: QualityHold
+  ncr?: Nonconformance
+  events: HoldEvent[]
 }
 
-export interface QmsCapaDetail {
-  capa: QmsCapa
-  actions: QmsCapaAction[]
-  verifications: QmsCapaVerification[]
+export interface CapaDetail {
+  capa: Capa
+  actions: CapaAction[]
+  verifications: CapaVerification[]
 }
 
-export interface QmsSamplingDetail {
-  plan: QmsSamplingPlan
-  rules: QmsSamplingRule[]
+export interface SamplingDetail {
+  plan: SamplingPlan
+  rules: SamplingRule[]
 }
 
-export interface QmsPlanDetail {
-  plan: QmsInspectionPlan
-  scopes: QmsInspectionPlanScope[]
-  items: QmsInspectionPlanItem[]
+export interface PlanDetail {
+  plan: InspectionPlan
+  scopes: InspectionPlanScope[]
+  items: InspectionPlanItem[]
 }
 
-export interface QmsSamplingPreview {
+export interface SamplingPreview {
   ruleId: string
   ruleNo: string
   samplingMode: string
@@ -780,23 +780,23 @@ export interface QmsSamplingPreview {
   rejectQty: number
 }
 
-export interface QmsBatchTraceResult {
+export interface BatchTraceResult {
   batchNo: string
-  links: QmsTraceLink[]
-  tasks: QmsInspectionTask[]
-  ncrs: QmsNonconformance[]
-  holds: QmsQualityHold[]
+  links: TraceLink[]
+  tasks: InspectionTask[]
+  ncrs: Nonconformance[]
+  holds: QualityHold[]
 }
 
-export interface QmsBusinessTraceResult {
+export interface BusinessTraceResult {
   businessType: string
   businessId: string
-  links: QmsTraceLink[]
-  ncr?: QmsNonconformance
-  holds?: QmsQualityHold[]
+  links: TraceLink[]
+  ncr?: Nonconformance
+  holds?: QualityHold[]
 }
 
-export interface QmsWorkbenchOverview {
+export interface WorkbenchOverview {
   pendingTaskCount: number
   inProgressTaskCount: number
   completedTodayCount: number
@@ -804,12 +804,12 @@ export interface QmsWorkbenchOverview {
   totalNcrCount: number
   activeHoldCount: number
   activeCapaCount: number
-  urgentTasks: QmsInspectionTask[]
-  recentNcrs: QmsNonconformance[]
+  urgentTasks: InspectionTask[]
+  recentNcrs: Nonconformance[]
 }
 
 /** 下拉选项（检验项目/缺陷代码/方案/规则） */
-export interface QmsOption {
+export interface Option {
   id: string
   code?: string
   name?: string

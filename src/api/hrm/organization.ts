@@ -1,14 +1,14 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import request from '@/utils/request'
-import type { HrmOrg, HrmOrgMoveDTO, HrmOrgQuery, HrmOrgSaveDTO, HrmOrgStatusDTO } from '@/types/api/hrm'
+import type { Org, OrgMoveDTO, OrgQuery, OrgSaveDTO, OrgStatusDTO } from '@/types/api/hrm'
 
 /** 查询组织分页列表 */
-export function listOrg(query: HrmOrgQuery): Promise<TableDataInfo<HrmOrg[]>> {
+export function listOrg(query: OrgQuery): Promise<TableDataInfo<Org[]>> {
   return request({ url: '/hrm/organization/list', method: 'get', params: query })
 }
 
 /** 查询组织树（根节点为 parentId 为 null 的公司根组织） */
-export function treeOrg(): Promise<AjaxResult<HrmOrg[]>> {
+export function treeOrg(): Promise<AjaxResult<Org[]>> {
   return request({ url: '/hrm/organization/tree', method: 'get' })
 }
 
@@ -18,32 +18,32 @@ export function getOrgVersion(): Promise<AjaxResult<number>> {
 }
 
 /** 查询组织详情 */
-export function getOrg(id: string): Promise<AjaxResult<HrmOrg>> {
+export function getOrg(id: string): Promise<AjaxResult<Org>> {
   return request({ url: '/hrm/organization/' + id, method: 'get' })
 }
 
 /** 创建公司根组织（仅空树时可用） */
-export function addOrgRoot(): Promise<AjaxResult<HrmOrg>> {
+export function addOrgRoot(): Promise<AjaxResult<Org>> {
   return request({ url: '/hrm/organization/root', method: 'post' })
 }
 
 /** 新增组织 */
-export function addOrg(data: HrmOrgSaveDTO): Promise<AjaxResult<HrmOrg>> {
+export function addOrg(data: OrgSaveDTO): Promise<AjaxResult<Org>> {
   return request({ url: '/hrm/organization', method: 'post', data })
 }
 
 /** 修改组织（携带 structureVersion 乐观锁；parentId/status 不走本接口） */
-export function updateOrg(data: HrmOrgSaveDTO): Promise<AjaxResult<HrmOrg>> {
+export function updateOrg(data: OrgSaveDTO): Promise<AjaxResult<Org>> {
   return request({ url: '/hrm/organization', method: 'put', data })
 }
 
 /** 移动组织（目标父节点须非自身子树） */
-export function moveOrg(data: HrmOrgMoveDTO): Promise<AjaxResult> {
+export function moveOrg(data: OrgMoveDTO): Promise<AjaxResult> {
   return request({ url: '/hrm/organization/move', method: 'put', data })
 }
 
 /** 组织启停（携带 structureVersion 做启停审计） */
-export function changeOrgStatus(data: HrmOrgStatusDTO): Promise<AjaxResult> {
+export function changeOrgStatus(data: OrgStatusDTO): Promise<AjaxResult> {
   return request({ url: '/hrm/organization/status', method: 'put', data })
 }
 

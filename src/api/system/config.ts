@@ -1,8 +1,8 @@
 import request from '@/utils/request'
-import type { ConfigQueryParams, SysConfig, AjaxResult, TableDataInfo } from '@/types'
+import type { ConfigQueryParams, Config, AjaxResult, TableDataInfo } from '@/types'
 
 // 查询参数列表
-export function listConfig(query: ConfigQueryParams): Promise<TableDataInfo<SysConfig[]>> {
+export function listConfig(query: ConfigQueryParams): Promise<TableDataInfo<Config[]>> {
   return request({
     url: '/system/config/list',
     method: 'get',
@@ -11,7 +11,7 @@ export function listConfig(query: ConfigQueryParams): Promise<TableDataInfo<SysC
 }
 
 // 查询参数详细
-export function getConfig(configId: number): Promise<AjaxResult<SysConfig>> {
+export function getConfig(configId: number): Promise<AjaxResult<Config>> {
   return request({
     url: '/system/config/' + configId,
     method: 'get'
@@ -27,7 +27,7 @@ export function getConfigKey(configKey: string): Promise<AjaxResult> {
 }
 
 // 新增参数配置
-export function addConfig(data: SysConfig): Promise<AjaxResult> {
+export function addConfig(data: Config): Promise<AjaxResult> {
   return request({
     url: '/system/config',
     method: 'post',
@@ -36,7 +36,7 @@ export function addConfig(data: SysConfig): Promise<AjaxResult> {
 }
 
 // 修改参数配置
-export function updateConfig(data: SysConfig): Promise<AjaxResult> {
+export function updateConfig(data: Config): Promise<AjaxResult> {
   return request({
     url: '/system/config',
     method: 'put',

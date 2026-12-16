@@ -164,12 +164,12 @@
 import NoticeDetailView from "@/layout/components/HeaderNotice/DetailView.vue"
 import ReadUsersDialog from "./ReadUsers.vue"
 import { listNotice, getNotice, delNotice, addNotice, updateNotice } from "@/api/system/notice"
-import type { SysNotice, NoticeQueryParams } from '@/types/api/system/notice'
+import type { Notice, NoticeQueryParams } from '@/types/api/system/notice'
 
 const { proxy } = getCurrentInstance()
 const { sys_notice_status, sys_notice_type } = useDict("sys_notice_status", "sys_notice_type")
 
-const noticeList = ref<SysNotice[]>([])
+const noticeList = ref<Notice[]>([])
 const open = ref<boolean>(false)
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
@@ -180,7 +180,7 @@ const total = ref<number>(0)
 const title = ref<string>("")
 
 const data = reactive({
-  form: {} as SysNotice,
+  form: {} as Notice,
   queryParams: {
     pageNum: 1,
     pageSize: 10,
@@ -237,7 +237,7 @@ function resetQuery() {
 }
 
 /** 多选框选中数据 */
-function handleSelectionChange(selection: SysNotice[]) {
+function handleSelectionChange(selection: Notice[]) {
   ids.value = selection.map(item => item.noticeId!)
   single.value = selection.length != 1
   multiple.value = !selection.length
@@ -251,7 +251,7 @@ function handleAdd() {
 }
 
 /**修改按钮操作 */
-function handleUpdate(row?: SysNotice) {
+function handleUpdate(row?: Notice) {
   reset()
   const noticeId = row?.noticeId || ids.value[0]
   getNotice(noticeId).then(response => {
@@ -283,17 +283,17 @@ function submitForm() {
 }
 
 /** 查看公告详情 */
-function handleViewData(row: SysNotice) {
+function handleViewData(row: Notice) {
   proxy.$refs["noticeViewRef"].open(row)
 }
 
 /** 查看已读用户 */
-function handleReadUsers(row: SysNotice) {
+function handleReadUsers(row: Notice) {
    proxy.$refs["readUsersRef"].open(row)
 }
 
 /** 删除按钮操作 */
-function handleDelete(row?: SysNotice) {
+function handleDelete(row?: Notice) {
   const noticeIds = row?.noticeId || ids.value
   proxy.$modal.confirm('是否确认删除公告编号为"' + noticeIds + '"的数据项？').then(function() {
     return delNotice(noticeIds)

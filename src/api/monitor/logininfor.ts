@@ -1,8 +1,8 @@
 import request from '@/utils/request'
-import type { LogininforQueryParams, SysLogininfor, AjaxResult, TableDataInfo } from '@/types'
+import type { LogininforQueryParams, Logininfor, AjaxResult, TableDataInfo } from '@/types'
 
 // 查询登录日志列表
-export function list(query: LogininforQueryParams): Promise<TableDataInfo<SysLogininfor[]>> {
+export function list(query: LogininforQueryParams): Promise<TableDataInfo<Logininfor[]>> {
   return request({
     url: '/monitor/logininfor/list',
     method: 'get',

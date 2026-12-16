@@ -28,7 +28,7 @@ export interface DictDataQueryParams extends PageDomain {
 }
 
 /** 字典类型信息 */
-export interface SysDictType extends BaseEntity {
+export interface DictType extends BaseEntity {
   /** 字典编号 */
   dictId?: string | number;
   /** 字典名称 */
@@ -40,7 +40,7 @@ export interface SysDictType extends BaseEntity {
 }
 
 /** 字典数据信息 */
-export interface SysDictData extends BaseEntity {
+export interface DictData extends BaseEntity {
   /** 字典编码 */
   dictCode?: string | number;
   /** 字典标签 */

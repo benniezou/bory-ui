@@ -1,9 +1,9 @@
 import request from '@/utils/request'
 import type { AjaxResult } from '@/types'
-import type { PrintJob } from '@/types/api/print/job'
+import type { Job } from '@/types/api/print/job'
 
 export interface BizPrintResult {
-  job?: PrintJob
+  job?: Job
   /** 任务已创建但 PDF 渲染失败时的原因（任务仍留在待打印队列） */
   renderError?: string
 }

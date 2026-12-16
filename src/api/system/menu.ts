@@ -1,8 +1,8 @@
 import request from '@/utils/request'
-import type { MenuQueryParams, SysMenu, MenuSortParams, TreeSelect, AjaxResult, RoleMenuTreeselectResult } from '@/types'
+import type { MenuQueryParams, Menu, MenuSortParams, TreeSelect, AjaxResult, RoleMenuTreeselectResult } from '@/types'
 
 // 查询菜单列表
-export function listMenu(query?: MenuQueryParams): Promise<AjaxResult<SysMenu[]>> {
+export function listMenu(query?: MenuQueryParams): Promise<AjaxResult<Menu[]>> {
   return request({
     url: '/system/menu/list',
     method: 'get',
@@ -11,7 +11,7 @@ export function listMenu(query?: MenuQueryParams): Promise<AjaxResult<SysMenu[]>
 }
 
 // 查询菜单详细
-export function getMenu(menuId: number): Promise<AjaxResult<SysMenu>> {
+export function getMenu(menuId: number): Promise<AjaxResult<Menu>> {
   return request({
     url: '/system/menu/' + menuId,
     method: 'get'
@@ -35,7 +35,7 @@ export function roleMenuTreeselect(roleId: number): Promise<RoleMenuTreeselectRe
 }
 
 // 新增菜单
-export function addMenu(data: SysMenu): Promise<AjaxResult> {
+export function addMenu(data: Menu): Promise<AjaxResult> {
   return request({
     url: '/system/menu',
     method: 'post',
@@ -44,7 +44,7 @@ export function addMenu(data: SysMenu): Promise<AjaxResult> {
 }
 
 // 修改菜单
-export function updateMenu(data: SysMenu): Promise<AjaxResult> {
+export function updateMenu(data: Menu): Promise<AjaxResult> {
   return request({
     url: '/system/menu',
     method: 'put',

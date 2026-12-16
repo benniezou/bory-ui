@@ -1,31 +1,31 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import request from '@/utils/request'
 import type {
-  QmsDefectCode,
-  QmsDefectQueryParams,
-  QmsInspectionItem,
-  QmsItemQueryParams
+  DefectCode,
+  DefectQueryParams,
+  QualityInspectionItem,
+  ItemQueryParams
 } from '@/types/api/qms'
 
 /* ==================== 检验项目 ==================== */
 
-export function listItem(query: QmsItemQueryParams): Promise<TableDataInfo<QmsInspectionItem[]>> {
+export function listItem(query: ItemQueryParams): Promise<TableDataInfo<QualityInspectionItem[]>> {
   return request({ url: '/qms/item/list', method: 'get', params: query })
 }
 
-export function itemOptions(): Promise<AjaxResult<QmsInspectionItem[]>> {
+export function itemOptions(): Promise<AjaxResult<QualityInspectionItem[]>> {
   return request({ url: '/qms/item/options', method: 'get' })
 }
 
-export function getItem(id: string): Promise<AjaxResult<QmsInspectionItem>> {
+export function getItem(id: string): Promise<AjaxResult<QualityInspectionItem>> {
   return request({ url: '/qms/item/' + id, method: 'get' })
 }
 
-export function addItem(data: QmsInspectionItem): Promise<AjaxResult> {
+export function addItem(data: QualityInspectionItem): Promise<AjaxResult> {
   return request({ url: '/qms/item', method: 'post', data })
 }
 
-export function updateItem(data: QmsInspectionItem): Promise<AjaxResult> {
+export function updateItem(data: QualityInspectionItem): Promise<AjaxResult> {
   return request({ url: '/qms/item', method: 'put', data })
 }
 
@@ -35,23 +35,23 @@ export function delItem(id: string): Promise<AjaxResult> {
 
 /* ==================== 缺陷代码 ==================== */
 
-export function listDefect(query: QmsDefectQueryParams): Promise<TableDataInfo<QmsDefectCode[]>> {
+export function listDefect(query: DefectQueryParams): Promise<TableDataInfo<DefectCode[]>> {
   return request({ url: '/qms/defect/list', method: 'get', params: query })
 }
 
-export function defectOptions(): Promise<AjaxResult<QmsDefectCode[]>> {
+export function defectOptions(): Promise<AjaxResult<DefectCode[]>> {
   return request({ url: '/qms/defect/options', method: 'get' })
 }
 
-export function getDefect(id: string): Promise<AjaxResult<QmsDefectCode>> {
+export function getDefect(id: string): Promise<AjaxResult<DefectCode>> {
   return request({ url: '/qms/defect/' + id, method: 'get' })
 }
 
-export function addDefect(data: QmsDefectCode): Promise<AjaxResult> {
+export function addDefect(data: DefectCode): Promise<AjaxResult> {
   return request({ url: '/qms/defect', method: 'post', data })
 }
 
-export function updateDefect(data: QmsDefectCode): Promise<AjaxResult> {
+export function updateDefect(data: DefectCode): Promise<AjaxResult> {
   return request({ url: '/qms/defect', method: 'put', data })
 }
 

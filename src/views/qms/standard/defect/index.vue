@@ -4,13 +4,13 @@
  *
  * - 缺陷等级默认带入检验执行缺陷登记与不合格单
  */
-import type { QmsDefectCode, QmsDefectQueryParams } from '@/types/api/qms'
+import type { DefectCode, DefectQueryParams } from '@/types/api/qms'
 import { addDefect, delDefect, listDefect, updateDefect } from '@/api/qms/master'
 
 const { proxy } = getCurrentInstance()
 const { qms_defect_level } = useDict('qms_defect_level')
 
-const list = ref<QmsDefectCode[]>([])
+const list = ref<DefectCode[]>([])
 const loading = ref(false)
 const total = ref(0)
 const showSearch = ref(true)
@@ -21,7 +21,7 @@ const query = reactive({
   defectCode: undefined,
   defectName: undefined,
   enabled: undefined
-} as QmsDefectQueryParams)
+} as DefectQueryParams)
 
 function getList() {
   loading.value = true
@@ -49,7 +49,7 @@ function resetQuery() {
 const open = ref(false)
 const formRef = ref()
 const title = ref('')
-const form = reactive<QmsDefectCode>({ enabled: 1, defectLevel: 'MINOR' })
+const form = reactive<DefectCode>({ enabled: 1, defectLevel: 'MINOR' })
 const rules = {
   defectCode: [{ required: true, message: '请输入缺陷代码', trigger: 'blur' }],
   defectName: [{ required: true, message: '请输入缺陷名称', trigger: 'blur' }],
@@ -74,7 +74,7 @@ function handleAdd() {
   open.value = true
 }
 
-function handleUpdate(row: QmsDefectCode) {
+function handleUpdate(row: DefectCode) {
   reset()
   Object.assign(form, row)
   title.value = '修改缺陷代码'
@@ -93,7 +93,7 @@ function submitForm() {
   })
 }
 
-function handleDelete(row: QmsDefectCode) {
+function handleDelete(row: DefectCode) {
   proxy.$modal
     .confirm(`是否删除缺陷代码「${row.defectName}」？`)
     .then(() => delDefect(row.id!))

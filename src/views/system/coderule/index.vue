@@ -151,7 +151,7 @@
 </template>
 
 <script setup lang="ts" name="CodeRule">
-import type { SysCodeRule, CodeRuleQueryParams } from '@/types/api/system/coderule'
+import type { CodeRule, CodeRuleQueryParams } from '@/types/api/system/coderule'
 import { listCodeRule, getCodeRule, delCodeRule, addCodeRule, updateCodeRule } from "@/api/system/coderule"
 
 const { proxy } = getCurrentInstance()
@@ -165,7 +165,7 @@ const resetTypeOptions = [
   { value: "DAY", label: "按日" }
 ]
 
-const codeRuleList = ref<SysCodeRule[]>([])
+const codeRuleList = ref<CodeRule[]>([])
 const open = ref<boolean>(false)
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
@@ -176,7 +176,7 @@ const total = ref<number>(0)
 const title = ref<string>("")
 
 const data = reactive({
-  form: {} as SysCodeRule,
+  form: {} as CodeRule,
   queryParams: {
     pageNum: 1,
     pageSize: 10,
@@ -254,7 +254,7 @@ function resetQuery() {
 }
 
 /** 多选框选中数据 */
-function handleSelectionChange(selection: SysCodeRule[]) {
+function handleSelectionChange(selection: CodeRule[]) {
   ids.value = selection.map(item => item.id!)
   single.value = selection.length != 1
   multiple.value = !selection.length
@@ -268,7 +268,7 @@ function handleAdd() {
 }
 
 /** 修改按钮操作 */
-function handleUpdate(row: SysCodeRule) {
+function handleUpdate(row: CodeRule) {
   reset()
   const id = row.id || ids.value[0]
   getCodeRule(id).then(response => {
@@ -300,7 +300,7 @@ function submitForm() {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row: SysCodeRule) {
+function handleDelete(row: CodeRule) {
   const ruleIds = row.id || ids.value
   proxy.$modal.confirm('是否确认删除规则标识为"' + ruleIds + '"的数据项？').then(function () {
     return delCodeRule(ruleIds)

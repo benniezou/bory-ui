@@ -5,24 +5,24 @@
  * - 同编码只允许一个草稿；批准时服务端自动作废旧批准版
  * - 升版=以现有版本为底稿复制新草稿，历史版本永久保留
  */
-import type { PrintTemplate, PrintTemplateQueryParams } from '@/types/api/print/template'
+import type { Template, TemplateQueryParams } from '@/types/api/print/template'
 import { PRINT_BIZ_TYPES } from '@/types/api/print/template'
 import type { ErpFilterField, ErpListColumn, ErpListQueryParams, ErpStatusTagConfig } from '@/components/Erp/types/query-list'
 import { approveTemplate, copyTemplateVersion, delTemplate, listTemplate } from '@/api/print/template'
 import { checkPermi } from '@/utils/permission'
 import { useErpHotkeys } from '@/composables/useErpHotkeys'
-import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
+import QueryListPage from '@/components/Erp/QueryListPage.vue'
 import TemplateFormDialog from './TemplateFormDialog.vue'
-import PrintDesignerDialog from '@/components/PrintDesigner/PrintDesignerDialog.vue'
+import DesignerDialog from '@/components/PrintDesigner/DesignerDialog.vue'
 
 const { proxy } = getCurrentInstance()
 
-const list = ref<PrintTemplate[]>([])
+const list = ref<Template[]>([])
 const loading = ref(false)
 const total = ref(0)
 const formDialogRef = ref()
 const designerRef = ref()
-const query = reactive<PrintTemplateQueryParams>({
+const query = reactive<TemplateQueryParams>({
   pageNum: 1,
   pageSize: 20
 })
@@ -101,19 +101,19 @@ function handleAdd(): void {
   formDialogRef.value?.open()
 }
 
-function handleView(row: PrintTemplate): void {
+function handleView(row: Template): void {
   formDialogRef.value?.open(row, true)
 }
 
-function handleEdit(row: PrintTemplate): void {
+function handleEdit(row: Template): void {
   formDialogRef.value?.open(row)
 }
 
-function handleDesign(row: PrintTemplate): void {
+function handleDesign(row: Template): void {
   designerRef.value?.open(row.id)
 }
 
-function handleApprove(row: PrintTemplate): void {
+function handleApprove(row: Template): void {
   proxy.$modal
     .confirm(`是否批准模板「${row.templateName}」v${row.version}？批准后同编码旧版本自动作废，业务打印立即切换新版本。`)
     .then(() => approveTemplate(row.id!))
@@ -124,7 +124,7 @@ function handleApprove(row: PrintTemplate): void {
     .catch(() => {})
 }
 
-function handleCopy(row: PrintTemplate): void {
+function handleCopy(row: Template): void {
   proxy.$modal
     .confirm(`是否以「${row.templateName}」v${row.version} 为底稿创建新草稿？新版本号由服务端生成。`)
     .then(() => copyTemplateVersion(row.id!))
@@ -135,7 +135,7 @@ function handleCopy(row: PrintTemplate): void {
     .catch(() => {})
 }
 
-function handleDelete(row: PrintTemplate): void {
+function handleDelete(row: Template): void {
   proxy.$modal
     .confirm(`是否删除模板草稿「${row.templateName}」v${row.version}？已批准/已作废版本不可删除。`)
     .then(() => delTemplate(row.id!))
@@ -156,7 +156,7 @@ useErpHotkeys({
 
 <template>
   <div class="app-container">
-    <ErpQueryListPage
+    <QueryListPage
       title="打印模板"
       storage-key="print-template-list"
       :filter-fields="filterFields"
@@ -224,9 +224,9 @@ useErpHotkeys({
           删除
         </el-button>
       </template>
-    </ErpQueryListPage>
+    </QueryListPage>
 
     <TemplateFormDialog ref="formDialogRef" @success="getList" />
-    <PrintDesignerDialog ref="designerRef" @saved="getList" />
+    <DesignerDialog ref="designerRef" @saved="getList" />
   </div>
 </template>

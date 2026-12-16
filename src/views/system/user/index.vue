@@ -188,9 +188,9 @@ import UserViewDrawer from "./view.vue"
 import { usePasswordRule } from "@/utils/passwordRule"
 import { changeUserStatus, listUser, resetUserPwd, delUser, getUser, updateUser, addUser, deptTreeSelect } from "@/api/system/user"
 import { parseTime } from '@/utils/ruoyi'
-import type { SysUser, UserQueryParams } from '@/types/api/system/user'
-import type { SysRole } from '@/types/api/system/role'
-import type { SysPost } from '@/types/api/system/post'
+import type { User, UserQueryParams } from '@/types/api/system/user'
+import type { Role } from '@/types/api/system/role'
+import type { Post } from '@/types/api/system/post'
 import type { ErpColumn } from '@/components/DataTable/types'
 import type { TreeSelect, TableShowColumns, AjaxResult } from '@/types/api/common'
 
@@ -199,7 +199,7 @@ const { proxy } = getCurrentInstance()
 const { pwdValidator, pwdPromptValidator } = usePasswordRule()
 const { sys_normal_disable, sys_user_sex } = useDict("sys_normal_disable", "sys_user_sex")
 
-const userList = ref<SysUser[]>([])
+const userList = ref<User[]>([])
 const open = ref<boolean>(false)
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
@@ -212,8 +212,8 @@ const dateRange = ref<string[]>([])
 const deptOptions = ref<TreeSelect[] | undefined>(undefined)
 const enabledDeptOptions = ref<TreeSelect[] | undefined>(undefined)
 const initPassword = ref<string | undefined>(undefined)
-const postOptions = ref<SysPost[]>([])
-const roleOptions = ref<SysRole[]>([])
+const postOptions = ref<Post[]>([])
+const roleOptions = ref<Role[]>([])
 // 列显隐信息（交给 right-toolbar 维护）
 const columns = ref<Record<string, TableShowColumns>>({
   userId: { label: '用户编号', visible: true },
@@ -227,7 +227,7 @@ const columns = ref<Record<string, TableShowColumns>>({
 })
 
 const data = reactive({
-  form: {} as SysUser,
+  form: {} as User,
   queryParams: {
     pageNum: 1,
     pageSize: 10,
@@ -248,9 +248,9 @@ const data = reactive({
 const { queryParams, form, rules } = toRefs(data)
 
 /** 表格列：跟随 right-toolbar 的显隐配置动态生成 */
-const tableColumns = computed<ErpColumn<SysUser>[]>(() => {
+const tableColumns = computed<ErpColumn<User>[]>(() => {
   const visible = columns.value
-  const list: ErpColumn<SysUser>[] = []
+  const list: ErpColumn<User>[] = []
   if (visible.userId.visible) {
     list.push({ prop: 'userId', label: '用户编号', width: 90, align: 'center' })
   }
@@ -268,7 +268,7 @@ const tableColumns = computed<ErpColumn<SysUser>[]>(() => {
       prop: 'deptName',
       label: '部门',
       minWidth: 130,
-      value: (row: SysUser) => row.dept?.deptName
+      value: (row: User) => row.dept?.deptName
     })
   }
   if (visible.phoneNumber.visible) {
@@ -363,7 +363,7 @@ function resetQuery() {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row?: SysUser) {
+function handleDelete(row?: User) {
   const userIds = row?.userId || ids.value
   proxy.$modal.confirm('是否确认删除用户编号为"' + userIds + '"的数据项？').then(function () {
     return delUser(userIds)
@@ -381,7 +381,7 @@ function handleExport() {
 }
 
 /** 用户状态修改  */
-function handleStatusChange(row: SysUser) {
+function handleStatusChange(row: User) {
   const text = row.status === "0" ? "启用" : "停用"
   proxy.$modal.confirm('确认要"' + text + '""' + row.userName + '"用户吗?').then(function () {
     return changeUserStatus(row.userId!, row.status!)
@@ -393,13 +393,13 @@ function handleStatusChange(row: SysUser) {
 }
 
 /** 跳转角色分配 */
-function handleAuthRole(row: SysUser) {
+function handleAuthRole(row: User) {
   const userId = row.userId
   router.push("/system/user-auth/role/" + userId)
 }
 
 /** 重置密码按钮操作 */
-function handleResetPwd(row: SysUser) {
+function handleResetPwd(row: User) {
   proxy.$prompt(`请输入「${row.userName}」的新密码`, "重置密码", {
     confirmButtonText: "确定",
     cancelButtonText: "取消",
@@ -413,14 +413,14 @@ function handleResetPwd(row: SysUser) {
 }
 
 /** 选择条数  */
-function handleSelectionChange(selection: SysUser[]) {
+function handleSelectionChange(selection: User[]) {
   ids.value = selection.map(item => item.userId!)
   single.value = selection.length != 1
   multiple.value = !selection.length
 }
 
 /** 详情按钮操作 */
-function handleViewData(row: SysUser) {
+function handleViewData(row: User) {
   proxy.$refs["userViewRef"].open(row.userId)
 }
 
@@ -468,7 +468,7 @@ function handleAdd() {
 }
 
 /** 修改按钮操作 */
-function handleUpdate(row?: SysUser) {
+function handleUpdate(row?: User) {
   reset()
   const userId = row?.userId || ids.value[0]
   getUser(userId).then(response => {

@@ -16,7 +16,7 @@ export interface JobLogQueryParams extends PageDomain {
 }
 
 /** 定时任务日志信息 */
-export interface SysJobLog extends BaseEntity {
+export interface ScheduleJobLog extends BaseEntity {
   /** 任务日志编号 */
   jobLogId?: number;
   /** 任务名称 */

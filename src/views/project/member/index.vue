@@ -6,7 +6,7 @@
  * - 新增/编辑成员；成员退出后保留历史记录（LEFT）
  */
 import { useRoute, useRouter } from 'vue-router'
-import type { PmProjectMember, PmProjectMemberSaveForm } from '@/types/api/pm/phase'
+import type { ProjectMember, ProjectMemberSaveForm } from '@/types/api/pm/phase'
 import { addMember, leaveMember, listProjectMembers, updateMember } from '@/api/pm/member'
 import ProjectSelect from '../shared/ProjectSelect.vue'
 import { useUserOptions } from '../shared/useUserOptions'
@@ -24,12 +24,12 @@ const { erp_pm_project_member_role, erp_pm_project_member_status } = useDict(
 const projectId = ref<string>(typeof route.query.projectId === 'string' ? route.query.projectId : undefined)
 const memberStatus = ref<string>(undefined)
 const loading = ref(false)
-const members = ref<PmProjectMember[]>([])
+const members = ref<ProjectMember[]>([])
 
 const dialogVisible = ref(false)
 const submitting = ref(false)
 const formRef = ref()
-const form = reactive<PmProjectMemberSaveForm>({
+const form = reactive<ProjectMemberSaveForm>({
   roleCode: 'MEMBER',
   isPrimary: 0,
   joinDate: todayStr(),
@@ -62,7 +62,7 @@ function load() {
     })
 }
 
-function openDialog(row?: PmProjectMember) {
+function openDialog(row?: ProjectMember) {
   Object.assign(form, {
     id: row?.id,
     version: (row as any)?.version,
@@ -98,7 +98,7 @@ function submit() {
     })
 }
 
-function handleLeave(row: PmProjectMember) {
+function handleLeave(row: ProjectMember) {
   proxy?.$modal
     .confirm(`确认成员 ${userName(row.userId)} 退出项目？退出后历史记录仍保留。`)
     .then(() => leaveMember(row.id!))

@@ -118,7 +118,7 @@
 <script setup lang="ts" name="NumberRule">
 import { copyRule, delRule, disableRule, getRuleStatuses, getResetTypes, getSequenceScopes,
          listRule, listVersions, previewNumber, publishRule } from '@/api/system/number'
-import type { AjaxResult, NumberOption, NumberRuleQueryParams, SysNumberRule } from '@/types'
+import type { AjaxResult, NumberOption, NumberRuleQueryParams, NumberRule } from '@/types'
 import { RULE_STATUS } from '@/types'
 import useUserStore from '@/store/modules/user'
 
@@ -130,7 +130,7 @@ const userStore = useUserStore()
 const isAdmin = computed(() => String(userStore.id) === '1' || userStore.roles.includes('admin'))
 
 const loading = ref<boolean>(false)
-const ruleList = ref<SysNumberRule[]>([])
+const ruleList = ref<NumberRule[]>([])
 const total = ref<number>(0)
 const statusOptions = ref<NumberOption[]>([])
 const resetOptions = ref<NumberOption[]>([])
@@ -145,7 +145,7 @@ const queryParams = reactive<NumberRuleQueryParams>({
   status: undefined
 })
 
-const versionDrawer = reactive<{ visible: boolean; ruleCode: string; rows: SysNumberRule[] }>({
+const versionDrawer = reactive<{ visible: boolean; ruleCode: string; rows: NumberRule[] }>({
   visible: false,
   ruleCode: '',
   rows: []
@@ -181,11 +181,11 @@ function handleCreate() {
   router.push({ path: '/system/number-rule-designer' })
 }
 
-function handleEdit(row: SysNumberRule) {
+function handleEdit(row: NumberRule) {
   router.push({ path: '/system/number-rule-designer', query: { id: row.id } })
 }
 
-function handleCopy(row: SysNumberRule) {
+function handleCopy(row: NumberRule) {
   proxy.$modal.confirm(`确认复制规则「${row.ruleCode}」为新版本草稿？`).then(() => copyRule(row.id!))
     .then((response: AjaxResult<string>) => {
       proxy.$modal.msgSuccess('已复制为新版本草稿')
@@ -196,7 +196,7 @@ function handleCopy(row: SysNumberRule) {
     }).catch(() => {})
 }
 
-function handleVersions(row: SysNumberRule) {
+function handleVersions(row: NumberRule) {
   listVersions(row.ruleCode!).then(response => {
     versionDrawer.ruleCode = row.ruleCode!
     versionDrawer.rows = response.data || []
@@ -204,7 +204,7 @@ function handleVersions(row: SysNumberRule) {
   })
 }
 
-function handlePreview(row: SysNumberRule) {
+function handlePreview(row: NumberRule) {
   previewDialog.ruleCode = row.ruleCode!
   previewDialog.code = ''
   previewDialog.visible = true
@@ -213,7 +213,7 @@ function handlePreview(row: SysNumberRule) {
     .catch(() => { previewDialog.code = '预览失败，请检查规则配置' })
 }
 
-function handlePublish(row: SysNumberRule) {
+function handlePublish(row: NumberRule) {
   proxy.$modal.confirm(
     `发布后「${row.ruleCode} V${row.version}」将立即生效，同规则旧版本自动停用；发布后仅管理员可直接修订。是否继续？`
   ).then(() => publishRule(row.id!)).then(() => {
@@ -222,7 +222,7 @@ function handlePublish(row: SysNumberRule) {
   }).catch(() => {})
 }
 
-function handleDisable(row: SysNumberRule) {
+function handleDisable(row: NumberRule) {
   proxy.$modal.confirm(`确认停用规则「${row.ruleCode} V${row.version}」？停用后该规则不再参与取号。`)
     .then(() => disableRule(row.id!)).then(() => {
       proxy.$modal.msgSuccess('已停用')
@@ -230,7 +230,7 @@ function handleDisable(row: SysNumberRule) {
     }).catch(() => {})
 }
 
-function handleDelete(row: SysNumberRule) {
+function handleDelete(row: NumberRule) {
   proxy.$modal.confirm(`确认删除规则草稿「${row.ruleCode} V${row.version}」？`).then(() => delRule(row.id!))
     .then(() => {
       proxy.$modal.msgSuccess('删除成功')

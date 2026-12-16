@@ -285,7 +285,7 @@
 import { addRule, getDateFormats, getResetTypes, getRule, getSegmentTypes, getSequenceScopes,
          listBusinessTypes, listFields, previewNumber, publishRule, updateRule, validateRule } from '@/api/system/number'
 import type { NumberCondition, NumberConditionConfig, NumberOption, NumberFieldOption,
-              SysNumberRule, SysNumberRuleSegment } from '@/types'
+              NumberRule, NumberRuleSegment } from '@/types'
 import { RULE_STATUS } from '@/types'
 import useUserStore from '@/store/modules/user'
 
@@ -306,8 +306,8 @@ const fieldSegmentTypes = ['COMPANY', 'SITE', 'DEPARTMENT', 'CATEGORY', 'FIELD',
 const ruleId = ref<string>(route.query.id ? String(route.query.id) : '')
 const isEdit = computed(() => !!rule.id)
 
-const rule = reactive<SysNumberRule>(defaultRule())
-const segments = ref<SysNumberRuleSegment[]>([])
+const rule = reactive<NumberRule>(defaultRule())
+const segments = ref<NumberRuleSegment[]>([])
 const conditions = ref<NumberCondition[]>([])
 const scopeFields = ref<string[]>([])
 
@@ -324,13 +324,13 @@ const previewPieces = ref<Array<{ value: string; type: string }>>([])
 const contextValues = reactive<Record<string, string>>({})
 
 const segmentDialog = reactive<{ visible: boolean; type: string }>({ visible: false, type: 'FIXED' })
-const mappingDialog = reactive<{ visible: boolean; rows: Array<{ key: string; value: string }>; target: SysNumberRuleSegment | null }>({
+const mappingDialog = reactive<{ visible: boolean; rows: Array<{ key: string; value: string }>; target: NumberRuleSegment | null }>({
   visible: false,
   rows: [],
   target: null
 })
 
-const hasSequence = computed(() => segments.value.some((s: SysNumberRuleSegment) => s.segmentType === 'SEQUENCE'))
+const hasSequence = computed(() => segments.value.some((s: NumberRuleSegment) => s.segmentType === 'SEQUENCE'))
 const conditionFields = computed(() => fieldOptions.value.filter((f: NumberFieldOption) => f.conditionField !== false))
 const scopeFieldOptions = computed(() => fieldOptions.value.filter((f: NumberFieldOption) => f.scopeField !== false))
 const previewContextFields = computed(() => fieldOptions.value.slice(0, 6))
@@ -339,7 +339,7 @@ const statusTagType = computed(() => (rule.status === 1 ? 'success' : rule.statu
 /** 已发布/停用版本：默认冻结，仅管理员可原地修订（保存后状态不变、立即生效） */
 const isLockedVersion = computed(() => rule.status === RULE_STATUS.ENABLED || rule.status === RULE_STATUS.DISABLED)
 
-function defaultRule(): SysNumberRule {
+function defaultRule(): NumberRule {
   return {
     ruleCode: '',
     ruleName: '',
@@ -439,7 +439,7 @@ function addSegment() {
     proxy.$modal.msgWarning('每条规则只允许一个流水号片段')
     return
   }
-  const segment: SysNumberRuleSegment = {
+  const segment: NumberRuleSegment = {
     segmentCode: nextSegmentCode(type),
     segmentName: labelOf(segmentTypes.value, type),
     segmentType: type,
@@ -457,7 +457,7 @@ function addSegment() {
 
 /** 片段标识在规则内唯一：删除片段后按长度编号会撞号，这里循环避让 */
 function nextSegmentCode(type: string) {
-  const used = new Set(segments.value.map((s: SysNumberRuleSegment) => s.segmentCode))
+  const used = new Set(segments.value.map((s: NumberRuleSegment) => s.segmentCode))
   let seq = segments.value.length + 1
   while (used.has(`S${seq}_${type}`)) {
     seq++
@@ -471,7 +471,7 @@ function defaultSegmentValue(type: string) {
   return null
 }
 
-function fillDefaultField(segment: SysNumberRuleSegment) {
+function fillDefaultField(segment: NumberRuleSegment) {
   if (fieldSegmentTypes.includes(segment.segmentType || '') && !segment.sourceField && fieldOptions.value.length) {
     segment.sourceField = fieldOptions.value[0].field
   }
@@ -491,10 +491,10 @@ function moveSegment(index: number, offset: number) {
 }
 
 function renumber() {
-  segments.value.forEach((s: SysNumberRuleSegment, idx: number) => { s.segmentOrder = idx + 1 })
+  segments.value.forEach((s: NumberRuleSegment, idx: number) => { s.segmentOrder = idx + 1 })
 }
 
-function openMapping(segment: SysNumberRuleSegment) {
+function openMapping(segment: NumberRuleSegment) {
   let rows: Array<{ key: string; value: string }> = []
   try {
     const map = segment.mappingConfig ? JSON.parse(segment.mappingConfig) : {}
@@ -551,7 +551,7 @@ function doPreview() {
 }
 
 /** 按顺序把片段拆成展示块（近似可视化；精确拆解以服务端渲染器为准） */
-function splitPieces(payloadSegments: SysNumberRuleSegment[]) {
+function splitPieces(payloadSegments: NumberRuleSegment[]) {
   return payloadSegments
     .filter(s => s.enabled !== 0)
     .map(s => ({
@@ -563,7 +563,7 @@ function splitPieces(payloadSegments: SysNumberRuleSegment[]) {
 }
 
 // ---------------- 保存 / 校验 / 发布 ----------------
-function buildRulePayload(): SysNumberRule {
+function buildRulePayload(): NumberRule {
   return {
     ...rule,
     conditionConfig: buildConditionJson(),
@@ -571,8 +571,8 @@ function buildRulePayload(): SysNumberRule {
   }
 }
 
-function prepareSegments(): SysNumberRuleSegment[] {
-  return segments.value.map((s: SysNumberRuleSegment, idx: number) => ({ ...s, segmentOrder: idx + 1, enabled: s.enabled === 0 ? 0 : 1 }))
+function prepareSegments(): NumberRuleSegment[] {
+  return segments.value.map((s: NumberRuleSegment, idx: number) => ({ ...s, segmentOrder: idx + 1, enabled: s.enabled === 0 ? 0 : 1 }))
 }
 
 function handleValidate() {

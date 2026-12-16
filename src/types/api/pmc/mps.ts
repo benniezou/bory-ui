@@ -1,13 +1,13 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /**
- * PMC 主生产计划（表 pmc_mps_plan，列表/详情返回体 PmcMpsPlanVO）
+ * PMC 主生产计划（表 pmc_mps_plan，列表/详情返回体 MpsPlanVO）
  *
  * - id 等雪花 ID 后端序列化为字符串，前端一律按 string 处理
  * - lineCount/periodCount/各合计为列表接口一次聚合回填的派生字段（行数为 0 表示尚未运算）
  * - planNo 由编码中心 PMC_MPS_PLAN 发号，前端只读；状态恒 DRAFT 起，审核是独立动作
  */
-export interface PmcMpsPlan extends BaseEntity {
+export interface MpsPlan extends BaseEntity {
   id?: string
   /** 计划号（MPS-YYYYMM-XXXXX） */
   planNo?: string
@@ -38,20 +38,20 @@ export interface PmcMpsPlan extends BaseEntity {
 }
 
 /** 计划分页查询参数（计划号/名称模糊，状态精确） */
-export interface PmcMpsPlanQueryParams extends PageDomain {
+export interface MpsPlanQueryParams extends PageDomain {
   planNo?: string
   planName?: string
   status?: string
 }
 
 /**
- * MPS 明细行（表 pmc_mps_line，返回体 PmcMpsLineVO）
+ * MPS 明细行（表 pmc_mps_line，返回体 MpsLineVO）
  *
  * - grossDemandQty/supplyQty/netQty 是运算时点快照，不随库存实时刷新
  * - planQty 是计划员可调的量（默认=净需求），仅 DRAFT 行可改
  * - demandNos/demandLineCount 是 pegging 回填：本行挂钩的需求单号（去重）与真实需求行数
  */
-export interface PmcMpsLine extends BaseEntity {
+export interface MpsLine extends BaseEntity {
   id?: string
   planId?: string
   lineNo?: number
@@ -81,19 +81,19 @@ export interface PmcMpsLine extends BaseEntity {
 }
 
 /** 改行入参：仅 DRAFT 行允许改 planQty（>=0）与 remark */
-export interface PmcMpsLineSave {
+export interface MpsLineSave {
   id: string
   planQty?: number
   remark?: string
 }
 
 /**
- * 净需求运算结果（PmcMpsCalcResultVO，一次运算的账目摘要，不落库）
+ * 净需求运算结果（MpsCalcResultVO，一次运算的账目摘要，不落库）
  *
  * - skippedDemandLineCount/lineStatusUpdatedCount 是排障字段：
  *   前者=因缺物料/数量/交期被跳过的需求行数，后者=本轮改状态的需求行数
  */
-export interface PmcMpsCalcResult {
+export interface MpsCalcResult {
   planId?: string
   planNo?: string
   periodType?: string

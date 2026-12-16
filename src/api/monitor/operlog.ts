@@ -1,8 +1,8 @@
 import request from '@/utils/request'
-import type { OperlogQueryParams, SysOperLog, AjaxResult, TableDataInfo } from '@/types'
+import type { OperlogQueryParams, OperLog, AjaxResult, TableDataInfo } from '@/types'
 
 // 查询操作日志列表
-export function list(query: OperlogQueryParams): Promise<TableDataInfo<SysOperLog[]>> {
+export function list(query: OperlogQueryParams): Promise<TableDataInfo<OperLog[]>> {
   return request({
     url: '/monitor/operlog/list',
     method: 'get',

@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /** 应收发票明细行（表 fm_ar_invoice_line，金额由数量×单价派生） */
-export interface FmArInvoiceLine extends BaseEntity {
+export interface ArInvoiceLine extends BaseEntity {
   id?: string
   invoiceId?: string
   lineNo?: number
@@ -17,7 +17,7 @@ export interface FmArInvoiceLine extends BaseEntity {
 }
 
 /** 应收发票（表 fm_ar_invoice） */
-export interface FmArInvoice extends BaseEntity {
+export interface ArInvoice extends BaseEntity {
   id?: string
   invoiceNo?: string
   invoiceDate?: string
@@ -46,7 +46,7 @@ export interface FmArInvoice extends BaseEntity {
   version?: number
 }
 
-export interface FmArInvoiceQuery extends PageDomain {
+export interface ArInvoiceQuery extends PageDomain {
   invoiceNo?: string
   customerName?: string
   status?: string
@@ -55,7 +55,7 @@ export interface FmArInvoiceQuery extends PageDomain {
 }
 
 /** 应收收款单（表 fm_ar_receipt） */
-export interface FmArReceipt extends BaseEntity {
+export interface ArReceipt extends BaseEntity {
   id?: string
   receiptNo?: string
   receiptDate?: string
@@ -77,7 +77,7 @@ export interface FmArReceipt extends BaseEntity {
   version?: number
 }
 
-export interface FmArReceiptQuery extends PageDomain {
+export interface ArReceiptQuery extends PageDomain {
   receiptNo?: string
   customerName?: string
   status?: string
@@ -86,7 +86,7 @@ export interface FmArReceiptQuery extends PageDomain {
 }
 
 /** 应收核销明细（表 fm_ar_writeoff，含单据号快照） */
-export interface FmArWriteoff extends BaseEntity {
+export interface ArWriteoff extends BaseEntity {
   id?: string
   receiptId?: string
   invoiceId?: string
@@ -146,12 +146,12 @@ export interface ArWriteoffRequest {
 }
 
 export interface ArInvoiceDetail {
-  invoice: FmArInvoice
-  lines: FmArInvoiceLine[]
-  writeoffs: FmArWriteoff[]
+  invoice: ArInvoice
+  lines: ArInvoiceLine[]
+  writeoffs: ArWriteoff[]
 }
 
 export interface ArReceiptDetail {
-  receipt: FmArReceipt
-  writeoffs: FmArWriteoff[]
+  receipt: ArReceipt
+  writeoffs: ArWriteoff[]
 }

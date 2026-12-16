@@ -1,7 +1,7 @@
 <script setup lang="ts" name="ProjectPhasePanel">
 /** 工作台-阶段计划：阶段列表 + 开始/完成/评审登记 + 评审履历 */
-import type { PmPhase, PmPhaseGateForm } from '@/types/api/pm/phase'
-import type { PmGateReview } from '@/types/api/pm/phase'
+import type { ProjectPhase, ProjectPhaseGateForm } from '@/types/api/pm/phase'
+import type { ProjectGateReview } from '@/types/api/pm/phase'
 import { completePhase, delPhase, listProjectPhases, startPhase, updatePhaseGate } from '@/api/pm/phase'
 import { listPhaseGateReviews } from '@/api/pm/gate'
 import PhaseFormDialog from '../../../shared/PhaseFormDialog.vue'
@@ -20,7 +20,7 @@ const { erp_pm_phase_status, erp_pm_gate_result, erp_pm_gate_review_type } = use
 )
 
 const loading = ref(false)
-const phases = ref<PmPhase[]>([])
+const phases = ref<ProjectPhase[]>([])
 const phaseDialog = ref<InstanceType<typeof PhaseFormDialog>>()
 
 function load() {
@@ -34,15 +34,15 @@ function load() {
     })
 }
 
-function canEdit(row: PmPhase): boolean {
+function canEdit(row: ProjectPhase): boolean {
   return row.status !== 'COMPLETED' && row.status !== 'CANCELLED'
 }
 
-function canDelete(row: PmPhase): boolean {
+function canDelete(row: ProjectPhase): boolean {
   return row.status === 'NOT_STARTED' || row.status === 'CANCELLED'
 }
 
-function handleStart(row: PmPhase) {
+function handleStart(row: ProjectPhase) {
   proxy?.$modal
     .confirm(`确认开始阶段「${row.phaseName}」？`)
     .then(() => startPhase(row.id!))
@@ -54,7 +54,7 @@ function handleStart(row: PmPhase) {
     .catch(() => {})
 }
 
-function handleComplete(row: PmPhase) {
+function handleComplete(row: ProjectPhase) {
   proxy?.$modal
     .confirm(`确认完成阶段「${row.phaseName}」？需要评审结果 PASS / CONDITIONAL_PASS，否则将被后端拒绝。`)
     .then(() => completePhase(row.id!))
@@ -66,7 +66,7 @@ function handleComplete(row: PmPhase) {
     .catch(() => {})
 }
 
-function handleDelete(row: PmPhase) {
+function handleDelete(row: ProjectPhase) {
   proxy?.$modal
     .confirm(`是否删除阶段「${row.phaseName}」？仅未开始或已取消阶段可删除。`)
     .then(() => delPhase(row.id!))
@@ -83,13 +83,13 @@ function handleDelete(row: PmPhase) {
 const gateVisible = ref(false)
 const gateSubmitting = ref(false)
 const gateFormRef = ref()
-const gateTarget = ref<PmPhase>({})
-const gateForm = reactive<PmPhaseGateForm>({})
+const gateTarget = ref<ProjectPhase>({})
+const gateForm = reactive<ProjectPhaseGateForm>({})
 const gateRules = {
   gateResult: [{ required: true, message: '请选择评审结果', trigger: 'change' }],
 }
 
-function openGate(row: PmPhase) {
+function openGate(row: ProjectPhase) {
   gateTarget.value = row
   gateForm.gateResult = row.gateResult
   gateForm.gateRemark = row.gateRemark || ''
@@ -120,10 +120,10 @@ function submitGate() {
 
 const historyVisible = ref(false)
 const historyLoading = ref(false)
-const historyPhase = ref<PmPhase>({})
-const reviews = ref<PmGateReview[]>([])
+const historyPhase = ref<ProjectPhase>({})
+const reviews = ref<ProjectGateReview[]>([])
 
-function openHistory(row: PmPhase) {
+function openHistory(row: ProjectPhase) {
   historyPhase.value = row
   historyVisible.value = true
   historyLoading.value = true

@@ -40,14 +40,14 @@
 <script setup lang="ts">
 import NoticeDetailView from './DetailView.vue'
 import { listNoticeTop, markNoticeRead, markNoticeReadAll } from '@/api/system/notice'
-import type { SysNotice } from '@/types/api/system/notice'
+import type { Notice } from '@/types/api/system/notice'
 
 interface PopperElement extends HTMLElement {
   _noticeBound?: boolean
 }
 
 const noticePopover = ref<InstanceType<typeof import('element-plus')['ElPopover']> | null>(null)
-const noticeList = ref<SysNotice[]>([])
+const noticeList = ref<Notice[]>([])
 const unreadCount = ref<number>(0)
 const noticeLoading = ref<boolean>(false)
 const noticeVisible = ref<boolean>(false)
@@ -59,7 +59,7 @@ function loadNoticeTop(): void {
   noticeLoading.value = true
   listNoticeTop().then(res => {
     noticeList.value = res.data || []
-    unreadCount.value = res.unreadCount !== undefined ? res.unreadCount : noticeList.value.filter((n: SysNotice) => !n.isRead).length
+    unreadCount.value = res.unreadCount !== undefined ? res.unreadCount : noticeList.value.filter((n: Notice) => !n.isRead).length
   }).finally(() => {
     noticeLoading.value = false
   })
@@ -89,7 +89,7 @@ function onNoticeLeave(): void {
 }
 
 // 预览公告详情
-function previewNotice(item: SysNotice): void {
+function previewNotice(item: Notice): void {
   if (!item.isRead) {
     markNoticeRead(item.noticeId!).catch(() => {})
     const idx = noticeList.value.indexOf(item)
@@ -101,10 +101,10 @@ function previewNotice(item: SysNotice): void {
 
 // 全部已读
 function markAllRead(): void {
-  const ids = noticeList.value.map((n: SysNotice) => n.noticeId).join(',')
+  const ids = noticeList.value.map((n: Notice) => n.noticeId).join(',')
   if (!ids) return
   markNoticeReadAll(ids).catch(() => {})
-  noticeList.value = noticeList.value.map((n: SysNotice) => ({ ...n, isRead: true }))
+  noticeList.value = noticeList.value.map((n: Notice) => ({ ...n, isRead: true }))
   unreadCount.value = 0
 }
 </script>

@@ -11,7 +11,7 @@
  * - 生成快照 / 预警扫描同挂 pmc:monitor:snapshot 权限，返回 data 为写入行数
  */
 import * as echarts from 'echarts'
-import type { PmcMonitorAlert, PmcMonitorAlertQuery, PmcMonitorFunnelStat, PmcMonitorOverview, PmcMonitorTrend } from '@/types/api/pmc/monitor'
+import type { MonitorAlert, MonitorAlertQuery, MonitorFunnelStat, MonitorOverview, MonitorTrend } from '@/types/api/pmc/monitor'
 import {
   ackMonitorAlert,
   closeMonitorAlert,
@@ -45,7 +45,7 @@ function rateText(done?: number | null, plan?: number | null): string {
 
 // ===== 态势总览 =====
 const overviewLoading = ref(false)
-const overview = ref<PmcMonitorOverview>()
+const overview = ref<MonitorOverview>()
 const funnelChartRef = ref<HTMLElement>()
 let funnelChart: echarts.ECharts | undefined
 
@@ -78,7 +78,7 @@ function renderFunnel() {
   funnelChart?.dispose()
   funnelChart = echarts.init(funnelChartRef.value)
   const data = (overview.value?.taskFunnel || [])
-    .map((item: PmcMonitorFunnelStat) => ({ name: dictLabel(erp_pmc_schedule_task_status.value, item.taskStatus), value: Number(item.taskCount) || 0 }))
+    .map((item: MonitorFunnelStat) => ({ name: dictLabel(erp_pmc_schedule_task_status.value, item.taskStatus), value: Number(item.taskCount) || 0 }))
     .sort((a: { name: string; value: number }, b: { name: string; value: number }) => b.value - a.value)
   funnelChart.setOption({
     tooltip: { trigger: 'item', formatter: '{b}: {c}' },
@@ -116,7 +116,7 @@ function loadOverview() {
 // ===== 按日趋势 =====
 const trendDays = ref(14)
 const trendLoading = ref(false)
-const trend = ref<PmcMonitorTrend[]>([])
+const trend = ref<MonitorTrend[]>([])
 const trendChartRef = ref<HTMLElement>()
 let trendChart: echarts.ECharts | undefined
 
@@ -143,12 +143,12 @@ function renderTrend() {
     tooltip: { trigger: 'axis' },
     legend: { data: ['完工任务', '延期任务', '新增预警'], top: 0 },
     grid: { left: 48, right: 24, top: 32, bottom: 28 },
-    xAxis: { type: 'category', data: trend.value.map((p: PmcMonitorTrend) => p.snapshotDate || '-') },
+    xAxis: { type: 'category', data: trend.value.map((p: MonitorTrend) => p.snapshotDate || '-') },
     yAxis: { type: 'value', minInterval: 1 },
     series: [
-      { name: '完工任务', type: 'line', smooth: true, data: trend.value.map((p: PmcMonitorTrend) => pointValue(p.taskCompleted)) },
-      { name: '延期任务', type: 'line', smooth: true, itemStyle: { color: '#e6a23c' }, data: trend.value.map((p: PmcMonitorTrend) => pointValue(p.taskDelayed)) },
-      { name: '新增预警', type: 'line', smooth: true, itemStyle: { color: '#f56c6c' }, data: trend.value.map((p: PmcMonitorTrend) => pointValue(p.alertNewCount)) },
+      { name: '完工任务', type: 'line', smooth: true, data: trend.value.map((p: MonitorTrend) => pointValue(p.taskCompleted)) },
+      { name: '延期任务', type: 'line', smooth: true, itemStyle: { color: '#e6a23c' }, data: trend.value.map((p: MonitorTrend) => pointValue(p.taskDelayed)) },
+      { name: '新增预警', type: 'line', smooth: true, itemStyle: { color: '#f56c6c' }, data: trend.value.map((p: MonitorTrend) => pointValue(p.alertNewCount)) },
     ],
   })
 }
@@ -196,9 +196,9 @@ function handleScan() {
 
 // ===== 预警列表 =====
 const alertLoading = ref(false)
-const alertList = ref<PmcMonitorAlert[]>([])
+const alertList = ref<MonitorAlert[]>([])
 const alertTotal = ref(0)
-const query = reactive<PmcMonitorAlertQuery>({
+const query = reactive<MonitorAlertQuery>({
   pageNum: 1,
   pageSize: 10,
   alertType: undefined,
@@ -231,7 +231,7 @@ function resetQuery() {
 }
 
 /** 确认：OPEN → ACKED */
-function handleAck(row: PmcMonitorAlert) {
+function handleAck(row: MonitorAlert) {
   if (!row.id) return
   proxy?.$modal
     .confirm(`是否确认预警「${row.alertNo || ''}」？确认后状态变为已确认。`)
@@ -248,13 +248,13 @@ function handleAck(row: PmcMonitorAlert) {
 const closeVisible = ref(false)
 const closeSubmitting = ref(false)
 const closeFormRef = ref()
-const closeTarget = ref<PmcMonitorAlert>({})
+const closeTarget = ref<MonitorAlert>({})
 const closeForm = reactive({ remark: '' })
 const closeRules = {
   remark: [{ required: true, message: '处理说明不能为空', trigger: 'blur' }],
 }
 
-function handleClose(row: PmcMonitorAlert) {
+function handleClose(row: MonitorAlert) {
   closeTarget.value = row
   closeForm.remark = ''
   closeVisible.value = true
@@ -284,9 +284,9 @@ function submitClose() {
 /** 详情 */
 const detailVisible = ref(false)
 const detailLoading = ref(false)
-const detail = ref<PmcMonitorAlert>({})
+const detail = ref<MonitorAlert>({})
 
-function openDetail(row: PmcMonitorAlert) {
+function openDetail(row: MonitorAlert) {
   if (!row.id) return
   detail.value = row
   detailVisible.value = true

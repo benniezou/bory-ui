@@ -1,8 +1,8 @@
 import request from '@/utils/request'
-import type { NoticeQueryParams, NoticeReadUserQueryParams, SysNotice, NoticeReadUser, SysNoticeTopResult, AjaxResult, TableDataInfo } from '@/types'
+import type { NoticeQueryParams, NoticeReadUserQueryParams, Notice, NoticeReadUser, NoticeTopResult, AjaxResult, TableDataInfo } from '@/types'
 
 // 查询公告列表
-export function listNotice(query: NoticeQueryParams): Promise<TableDataInfo<SysNotice[]>> {
+export function listNotice(query: NoticeQueryParams): Promise<TableDataInfo<Notice[]>> {
   return request({
     url: '/system/notice/list',
     method: 'get',
@@ -11,7 +11,7 @@ export function listNotice(query: NoticeQueryParams): Promise<TableDataInfo<SysN
 }
 
 // 查询公告详细
-export function getNotice(noticeId: number): Promise<AjaxResult<SysNotice>> {
+export function getNotice(noticeId: number): Promise<AjaxResult<Notice>> {
   return request({
     url: '/system/notice/' + noticeId,
     method: 'get'
@@ -19,7 +19,7 @@ export function getNotice(noticeId: number): Promise<AjaxResult<SysNotice>> {
 }
 
 // 新增公告
-export function addNotice(data: SysNotice): Promise<AjaxResult> {
+export function addNotice(data: Notice): Promise<AjaxResult> {
   return request({
     url: '/system/notice',
     method: 'post',
@@ -28,7 +28,7 @@ export function addNotice(data: SysNotice): Promise<AjaxResult> {
 }
 
 // 修改公告
-export function updateNotice(data: SysNotice): Promise<AjaxResult> {
+export function updateNotice(data: Notice): Promise<AjaxResult> {
   return request({
     url: '/system/notice',
     method: 'put',
@@ -45,7 +45,7 @@ export function delNotice(noticeId: number | number[]): Promise<AjaxResult> {
 }
 
 // 首页顶部公告列表（带已读状态）
-export function listNoticeTop(): Promise<SysNoticeTopResult> {
+export function listNoticeTop(): Promise<NoticeTopResult> {
   return request({
     url: '/system/notice/listTop',
     method: 'get'

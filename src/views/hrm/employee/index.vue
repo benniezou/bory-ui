@@ -9,7 +9,7 @@
  */
 import { ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
-import type { HrmEmployeeQuery, HrmEmployeeSaveDTO, HrmEmployeeVo } from '@/types/api/hrm'
+import type { EmployeeQuery, EmployeeSaveDTO, EmployeeVo } from '@/types/api/hrm'
 import { addEmployee, delEmployee, listEmployee, updateEmployee } from '@/api/hrm/employee'
 
 const { proxy } = getCurrentInstance() as any
@@ -28,11 +28,11 @@ const GENDERS = [
 const personCategoryLabel = (v?: string) => PERSON_CATEGORIES.find((c) => c.value === v)?.label || v || '-'
 const genderLabel = (v?: string | null) => GENDERS.find((g) => g.value === v)?.label || v || '-'
 
-const list = ref<HrmEmployeeVo[]>([])
+const list = ref<EmployeeVo[]>([])
 const loading = ref(false)
 const total = ref(0)
 const queryRef = ref<FormInstance>()
-const query = reactive<HrmEmployeeQuery>({
+const query = reactive<EmployeeQuery>({
   pageNum: 1,
   pageSize: 10,
   employeeNo: undefined,
@@ -63,7 +63,7 @@ function resetQuery() {
   handleQuery()
 }
 
-function goDetail(row: HrmEmployeeVo) {
+function goDetail(row: EmployeeVo) {
   router.push({ path: '/hrm/employee-detail', query: { id: row.id } })
 }
 
@@ -128,7 +128,7 @@ function openCreate() {
   dialogVisible.value = true
 }
 
-function openEdit(row: HrmEmployeeVo) {
+function openEdit(row: EmployeeVo) {
   dialogMode.value = 'edit'
   resetForm()
   form.id = row.id
@@ -148,7 +148,7 @@ function submitForm() {
   formRef.value?.validate((valid: boolean) => {
     if (!valid) return
     submitting.value = true
-    const payload: HrmEmployeeSaveDTO = {
+    const payload: EmployeeSaveDTO = {
       id: form.id,
       employeeName: form.employeeName.trim(),
       personCategory: form.personCategory,
@@ -175,7 +175,7 @@ function submitForm() {
   })
 }
 
-function handleDelete(row: HrmEmployeeVo) {
+function handleDelete(row: EmployeeVo) {
   ElMessageBox.confirm(`确认删除员工「${row.employeeName}」？存在在职用工关系时后端将拒绝删除。`, '删除员工', {
     type: 'warning',
     confirmButtonText: '确定',

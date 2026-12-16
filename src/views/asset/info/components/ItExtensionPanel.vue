@@ -17,7 +17,7 @@ import type {
   AssetItServer,
   AssetTransferLog,
 } from '@/types/api/asset/itExtension'
-import type { SysUser, TreeSelect } from '@/types'
+import type { User, TreeSelect } from '@/types'
 import {
   executeAssetTransfer,
   getItComputer,
@@ -294,7 +294,7 @@ const transferLogs = ref<AssetTransferLog[]>([])
 const transferVisible = ref(false)
 const transferSubmitting = ref(false)
 const deptOptions = ref<TreeSelect[]>([])
-const userOptions = ref<SysUser[]>([])
+const userOptions = ref<User[]>([])
 const transferForm = reactive<AssetTransferLog>({})
 
 // el-tree-select 的 value 字段名不在 Element Plus TreeOptionProps 类型中，沿用仓库既有写法
@@ -322,7 +322,7 @@ function loadTransferOptions() {
   }
   if (userOptions.value.length === 0) {
     listUser({ pageNum: 1, pageSize: 200, status: '0' }).then((res) => {
-      userOptions.value = (res.rows || []) as unknown as SysUser[]
+      userOptions.value = (res.rows || []) as unknown as User[]
     })
   }
 }

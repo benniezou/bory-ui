@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /** 打印任务（表 print_job） */
-export interface PrintJob extends BaseEntity {
+export interface Job extends BaseEntity {
   id?: string
   /** 打印任务号（编码中心 PRINT_JOB） */
   jobNo?: string
@@ -44,7 +44,7 @@ export interface PrintJob extends BaseEntity {
 }
 
 /** 打印任务查询参数 */
-export interface PrintJobQueryParams extends PageDomain {
+export interface JobQuery extends PageDomain {
   jobNo?: string
   bizNo?: string
   templateCode?: string
@@ -54,7 +54,7 @@ export interface PrintJobQueryParams extends PageDomain {
 }
 
 /** 打印结果上报 */
-export interface PrintReportRequest {
+export interface ReportRequest {
   /** 2=成功，3=失败 */
   status: string
   errorMsg?: string

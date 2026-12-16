@@ -1,5 +1,5 @@
 import { ElMessage, ElMessageBox } from 'element-plus'
-import type { PmTask, PmTaskActionForm } from '@/types/api/pm/task'
+import type { ProjectTask, ProjectTaskActionForm } from '@/types/api/pm/task'
 import { taskAction } from '@/api/pm/task'
 
 /** 与后端任务状态机对齐的动作定义 */
@@ -40,10 +40,10 @@ export function taskActionDefs(status?: string): TaskActionDef[] {
  * 执行任务动作，需要用户输入时弹框收集
  * @returns 动作是否已成功执行（用户取消返回 false）
  */
-export async function runTaskAction(task: PmTask, value: string): Promise<boolean> {
+export async function runTaskAction(task: ProjectTask, value: string): Promise<boolean> {
   const def = taskActionDefs(task.status).find((item) => item.value === value)
   if (!def || !task.id) return false
-  const data: PmTaskActionForm = { action: def.value }
+  const data: ProjectTaskActionForm = { action: def.value }
   const title = `${def.label} - ${task.taskName || ''}`
   try {
     if (def.prompt === 'reason') {

@@ -1,14 +1,14 @@
 <script setup lang="ts" name="PrintDesignerPropertyPanel">
-import type { PrintDesignElement, PrintElementProps, PrintFieldOption } from './types'
+import type { DesignElement, ElementProps, FieldOption } from './types'
 import { ELEMENT_TYPE_LABELS } from './types'
 
 const props = defineProps<{
-  element: PrintDesignElement | null
-  fields: PrintFieldOption[]
+  element: DesignElement | null
+  fields: FieldOption[]
 }>()
 
 const emit = defineEmits<{
-  (e: 'update', patch: Partial<PrintDesignElement> & { props?: Partial<PrintElementProps> }): void
+  (e: 'update', patch: Partial<DesignElement> & { props?: Partial<ElementProps> }): void
   (e: 'remove'): void
   (e: 'edit-table'): void
 }>()
@@ -31,7 +31,7 @@ function setNum(field: 'x' | 'y' | 'w' | 'h', value: number | undefined): void {
   if (typeof value === 'number') emit('update', { [field]: value })
 }
 
-function setProp(patch: Partial<PrintElementProps>): void {
+function setProp(patch: Partial<ElementProps>): void {
   emit('update', { props: patch })
 }
 </script>

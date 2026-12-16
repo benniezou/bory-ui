@@ -11,7 +11,7 @@ export interface NoticeQueryParams extends PageDomain  {
 }
 
 /** 通知公告信息 */
-export interface SysNotice extends BaseEntity {
+export interface Notice extends BaseEntity {
   /** 公告编号 */
   noticeId?: number;
   /** 公告标题 */
@@ -26,7 +26,7 @@ export interface SysNotice extends BaseEntity {
   isRead: boolean;
 }
 
-export interface SysNoticeTopResult extends AjaxResult<SysNotice[]> {
+export interface NoticeTopResult extends AjaxResult<Notice[]> {
   unreadCount: number
 }
 

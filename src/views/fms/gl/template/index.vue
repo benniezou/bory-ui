@@ -7,8 +7,8 @@
  * - 保存为整表替换：修改时后端先删旧规则再写新规则
  */
 import type { ErpFilterField, ErpListColumn, ErpListQueryParams } from '@/components/Erp/types/query-list'
-import type { FmGlSubject, FmGlVoucherTemplate, FmGlVoucherTemplateQuery, VoucherRulePayload } from '@/types/api/fms/gl'
-import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
+import type { GlSubject, GlVoucherTemplate, GlVoucherTemplateQuery, VoucherRulePayload } from '@/types/api/fms/gl'
+import QueryListPage from '@/components/Erp/QueryListPage.vue'
 import { subjectTree } from '@/api/fms/gl'
 import { addTemplate, delTemplate, getTemplate, listTemplate, updateTemplate } from '@/api/fms/template'
 
@@ -29,10 +29,10 @@ interface RuleRow extends VoucherRulePayload {
 }
 
 const loading = ref(false)
-const list = ref<FmGlVoucherTemplate[]>([])
+const list = ref<GlVoucherTemplate[]>([])
 const total = ref(0)
-const query = reactive<FmGlVoucherTemplateQuery>({ pageNum: 1, pageSize: 20 })
-const subjects = ref<FmGlSubject[]>([])
+const query = reactive<GlVoucherTemplateQuery>({ pageNum: 1, pageSize: 20 })
+const subjects = ref<GlSubject[]>([])
 let rowSeed = 0
 
 const dialogVisible = ref(false)
@@ -43,7 +43,7 @@ const rules = ref<RuleRow[]>([])
 const isEdit = computed(() => Boolean(form.id))
 
 const subjectOptions = computed(() =>
-  subjects.value.map((subject: FmGlSubject) => ({
+  subjects.value.map((subject: GlSubject) => ({
     label: `${subject.subjectCode} ${subject.subjectName}`,
     value: String(subject.id)
   }))
@@ -81,8 +81,8 @@ function getList(): void {
 function loadSubjects(): void {
   subjectTree(true)
     .then((res) => {
-      const collector: FmGlSubject[] = []
-      const walk = (nodes: FmGlSubject[]): void => {
+      const collector: GlSubject[] = []
+      const walk = (nodes: GlSubject[]): void => {
         for (const node of nodes) {
           if (node.isLeaf === 1 && node.enabled === 1) collector.push(node)
           if (node.children?.length) walk(node.children)
@@ -121,7 +121,7 @@ function handleAdd(): void {
   dialogVisible.value = true
 }
 
-function handleEdit(row: FmGlVoucherTemplate): void {
+function handleEdit(row: GlVoucherTemplate): void {
   resetForm()
   getTemplate(row.id!)
     .then((res) => {
@@ -212,7 +212,7 @@ function handleSubmit(): void {
   }).catch(() => {})
 }
 
-function handleDelete(row: FmGlVoucherTemplate): void {
+function handleDelete(row: GlVoucherTemplate): void {
   proxy.$modal
     .confirm(`是否确认删除凭证模板「${row.templateCode} ${row.templateName}」？`)
     .then(() => delTemplate(row.id!))
@@ -229,7 +229,7 @@ getList()
 
 <template>
   <div class="app-container">
-    <ErpQueryListPage
+    <QueryListPage
       title="凭证模板"
       storage-key="fms-template-list"
       :filter-fields="filterFields"
@@ -256,7 +256,7 @@ getList()
         <el-button link type="primary" icon="Edit" v-hasPermi="['fms:template:edit']" @click="handleEdit(row)">编辑</el-button>
         <el-button link type="danger" icon="Delete" v-hasPermi="['fms:template:remove']" @click="handleDelete(row)">删除</el-button>
       </template>
-    </ErpQueryListPage>
+    </QueryListPage>
 
     <el-dialog v-model="dialogVisible" :title="isEdit ? '编辑凭证模板' : '新增凭证模板'" width="960px" append-to-body destroy-on-close>
       <el-form ref="formRef" :model="form" label-width="100px">

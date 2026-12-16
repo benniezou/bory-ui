@@ -8,7 +8,7 @@
  * - 甘特为「表格 + 日期色块」自绘，未引入甘特库；日期列超过 92 天截断展示
  * - 生成工单只会创建 DRAFT 工单，下达锁库由计划员在工单侧决定
  */
-import type { PmcSchedulePlan, PmcScheduleTask, WorkshopLoadRow, MpsPlanOption } from '@/types/api/pmc/schedule'
+import type { SchedulePlan, ScheduleTask, WorkshopLoadRow, MpsPlanOption } from '@/types/api/pmc/schedule'
 import type { AjaxResult } from '@/types/api/common'
 import type { AutoScheduleResult, CreateOrderResult, ManualScheduleLine } from '@/types/api/pmc/schedule'
 import type { MaterialOption } from '@/types/api/material/info'
@@ -40,7 +40,7 @@ const MAX_GANTT_DAYS = 92
 /* ---------------- 计划列表 ---------------- */
 const loading = ref(false)
 const showSearch = ref(true)
-const planList = ref<PmcSchedulePlan[]>([])
+const planList = ref<SchedulePlan[]>([])
 const total = ref(0)
 const planIds = ref<string[]>([])
 const planMultiple = ref(true)
@@ -54,8 +54,8 @@ const query = reactive({
 } as Record<string, any>)
 
 /* ---------------- 当前计划与任务 ---------------- */
-const currentPlan = ref<PmcSchedulePlan | null>(null)
-const tasks = ref<PmcScheduleTask[]>([])
+const currentPlan = ref<SchedulePlan | null>(null)
+const tasks = ref<ScheduleTask[]>([])
 const taskLoading = ref(false)
 const selectedTaskIds = ref<string[]>([])
 const activeTab = ref('gantt')
@@ -65,7 +65,7 @@ const planDialogVisible = ref(false)
 const planSubmitting = ref(false)
 const planDialogTitle = ref('新建排程计划')
 const planFormRef = ref()
-const planForm = reactive<PmcSchedulePlan>({
+const planForm = reactive<SchedulePlan>({
   id: undefined,
   planNo: undefined,
   planName: undefined,
@@ -165,17 +165,17 @@ const ganttRange = computed(() => {
 const ganttView = computed(() => dayList(ganttRange.value.start, ganttRange.value.end))
 
 /** 任务在某日是否落色块（已取消任务不画） */
-function inBar(task: PmcScheduleTask, day: string): boolean {
+function inBar(task: ScheduleTask, day: string): boolean {
   if (task.taskStatus === 'CANCELLED') return false
   return !!task.planStartDate && !!task.planEndDate && day >= task.planStartDate && day <= task.planEndDate
 }
 
-function barClass(task: PmcScheduleTask, day: string): string {
+function barClass(task: ScheduleTask, day: string): string {
   return inBar(task, day) ? `gantt-bar st-${task.taskStatus || 'PENDING'}` : ''
 }
 
 /** tooltip：工单号/物料/数量/起止 */
-function taskTip(task: PmcScheduleTask): string {
+function taskTip(task: ScheduleTask): string {
   const parts = [
     `${task.materialCode || ''} ${task.materialName || ''}`.trim(),
     `数量 ${formatQty(task.scheduleQty)} ${task.baseUom || ''}`.trim(),
@@ -240,7 +240,7 @@ function getList() {
     .then((res) => {
       planList.value = res.rows || []
       total.value = res.total
-      const still = currentPlan.value && planList.value.find((p: PmcSchedulePlan) => p.id === currentPlan.value!.id)
+      const still = currentPlan.value && planList.value.find((p: SchedulePlan) => p.id === currentPlan.value!.id)
       if (currentPlan.value && !still) {
         clearCurrent()
       } else if (still) {
@@ -262,13 +262,13 @@ function resetQuery() {
   handleQuery()
 }
 
-function handlePlanSelectionChange(selection: PmcSchedulePlan[]) {
+function handlePlanSelectionChange(selection: SchedulePlan[]) {
   planIds.value = selection.map((item) => item.id!)
   planMultiple.value = !selection.length
 }
 
 /* ---------------- 选中计划 → 任务区 ---------------- */
-function handlePlanSelect(row?: PmcSchedulePlan) {
+function handlePlanSelect(row?: SchedulePlan) {
   if (!row || !row.id) return
   currentPlan.value = row
   selectedTaskIds.value = []
@@ -324,7 +324,7 @@ function handleAddPlan() {
   loadMpsOptions()
 }
 
-function handleUpdatePlan(row: PmcSchedulePlan) {
+function handleUpdatePlan(row: SchedulePlan) {
   getSchedulePlan(row.id!).then((res) => {
     const data = res.data || {}
     planDialogTitle.value = '修改排程计划'
@@ -350,7 +350,7 @@ function submitPlan() {
       return
     }
     planSubmitting.value = true
-    const payload: PmcSchedulePlan = {
+    const payload: SchedulePlan = {
       id: planForm.id,
       planName: planForm.planName,
       mpsPlanId: planForm.mpsPlanId || undefined,
@@ -361,11 +361,11 @@ function submitPlan() {
     const req = payload.id ? updateSchedulePlan(payload) : addSchedulePlan(payload)
     req
       .then((res) => {
-        proxy.$modal.msgSuccess(payload.id ? '保存成功' : `新建成功：${(res.data as PmcSchedulePlan)?.planNo || ''}`)
+        proxy.$modal.msgSuccess(payload.id ? '保存成功' : `新建成功：${(res.data as SchedulePlan)?.planNo || ''}`)
         planDialogVisible.value = false
         if (!payload.id && res.data) {
           // 新建后直接选中新计划，省去一次列表点击
-          currentPlan.value = { ...(res.data as PmcSchedulePlan), taskCount: 0, orderedCount: 0, tasks: [] }
+          currentPlan.value = { ...(res.data as SchedulePlan), taskCount: 0, orderedCount: 0, tasks: [] }
           tasks.value = []
           selectedTaskIds.value = []
           loadRows.value = []
@@ -378,7 +378,7 @@ function submitPlan() {
   })
 }
 
-function handleDeletePlan(row?: PmcSchedulePlan) {
+function handleDeletePlan(row?: SchedulePlan) {
   const targetIds = row?.id ? [row.id] : planIds.value
   if (!targetIds.length) {
     proxy.$modal.msgWarning('请先选择要删除的排程计划')
@@ -394,7 +394,7 @@ function handleDeletePlan(row?: PmcSchedulePlan) {
     .catch(() => {})
 }
 
-function handlePublish(row: PmcSchedulePlan) {
+function handlePublish(row: SchedulePlan) {
   proxy.$modal
     .confirm(`是否发布计划「${row.planNo}」？发布后任务日期视为对外承诺，计划与任务将不可再调整。`)
     .then(() => publishSchedulePlan(row.id!))
@@ -467,16 +467,16 @@ function submitAuto() {
 }
 
 /* ---------------- 任务调整 / 删除 ---------------- */
-function handleTaskSelectionChange(selection: PmcScheduleTask[]) {
+function handleTaskSelectionChange(selection: ScheduleTask[]) {
   selectedTaskIds.value = selection.map((item) => item.id!)
 }
 
 /** 仅草稿计划的待建单任务可选/可调 */
-function canSelectTask(row: PmcScheduleTask): boolean {
+function canSelectTask(row: ScheduleTask): boolean {
   return isDraftPlan.value && row.taskStatus === 'PENDING'
 }
 
-function handleEditTask(row: PmcScheduleTask) {
+function handleEditTask(row: ScheduleTask) {
   Object.assign(taskForm, {
     id: row.id!,
     info: `${row.materialCode || ''} ${row.materialName || ''}（${formatQty(row.scheduleQty)} ${row.baseUom || ''}）`,
@@ -513,7 +513,7 @@ function submitTask() {
     })
 }
 
-function handleDeleteTask(row?: PmcScheduleTask) {
+function handleDeleteTask(row?: ScheduleTask) {
   const targetIds = row?.id ? [row.id] : selectedTaskIds.value
   if (!targetIds.length) {
     proxy.$modal.msgWarning('请先勾选要删除的任务')
@@ -551,7 +551,7 @@ function refreshLoad() {
 
 /* ---------------- 生成工单 ---------------- */
 function pendingTaskCount(): number {
-  return tasks.value.filter((t: PmcScheduleTask) => t.taskStatus === 'PENDING' && !t.productionOrderId).length
+  return tasks.value.filter((t: ScheduleTask) => t.taskStatus === 'PENDING' && !t.productionOrderId).length
 }
 
 function handleCreateOrders() {

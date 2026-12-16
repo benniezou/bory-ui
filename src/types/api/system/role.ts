@@ -22,7 +22,7 @@ export interface AuthUserSelectParams {
 }
 
 /** 用户和角色关联信息 */
-export interface SysUserRole {
+export interface UserRole {
   /** 用户编号 */
   userId?: number;
   /** 角色编号 */
@@ -30,7 +30,7 @@ export interface SysUserRole {
 }
 
 /** 用户和多角色关联信息 */
-export interface SysUserRoles {
+export interface UserRoles {
   /** 用户编号 */
   userId?: number;
   /** 角色编号组 */
@@ -39,7 +39,7 @@ export interface SysUserRoles {
 
 
 /** 角色信息 */
-export interface SysRole extends BaseEntity {
+export interface Role extends BaseEntity {
   /** 角色编号 */
   roleId?: number;
   /** 角色名称 */

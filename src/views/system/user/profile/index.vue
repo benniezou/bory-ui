@@ -67,19 +67,19 @@ import userAvatar from "./userAvatar.vue"
 import userInfo from "./userInfo.vue"
 import resetPwd from "./resetPwd.vue"
 import { getUserProfile } from "@/api/system/user"
-import type { SysUser } from '@/types/api/system/user'
+import type { User } from '@/types/api/system/user'
 
 const route = useRoute()
 const selectedTab = ref<string>("userinfo")
 
 interface UserProfileState {
-  user: SysUser
+  user: User
   roleGroup: string
   postGroup: string
 }
 
 const state = reactive<UserProfileState>({
-  user: {} as SysUser,
+  user: {} as User,
   roleGroup: '',
   postGroup: ''
 })

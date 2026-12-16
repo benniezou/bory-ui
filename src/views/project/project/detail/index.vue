@@ -7,7 +7,7 @@
  * 页签内容懒加载，写操作完成后刷新头部项目信息
  */
 import { useRoute, useRouter } from 'vue-router'
-import type { PmProject } from '@/types/api/pm/project'
+import type { Project } from '@/types/api/pm/project'
 import { getProject } from '@/api/pm/project'
 import { useUserOptions } from '../../shared/useUserOptions'
 import { dictLabel, fmtPercent, toDateText } from '../../shared/utils'
@@ -30,7 +30,7 @@ const { erp_pm_project_status, erp_pm_closure_status } = useDict('erp_pm_project
 
 const projectId = computed(() => String(route.params.id || ''))
 const loading = ref(false)
-const project = ref<PmProject>({})
+const project = ref<Project>({})
 const notFound = ref(false)
 const activeTab = ref('overview')
 

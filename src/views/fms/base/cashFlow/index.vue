@@ -6,8 +6,8 @@
  * - 已被凭证明细引用的项目不允许删除（后端校验）
  */
 import type { ErpFilterField, ErpListColumn, ErpListQueryParams } from '@/components/Erp/types/query-list'
-import type { FmCashFlowItem, FmCashFlowItemQuery } from '@/types/api/fms/base'
-import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
+import type { CashFlowItem, CashFlowItemQuery } from '@/types/api/fms/base'
+import QueryListPage from '@/components/Erp/QueryListPage.vue'
 import { addCashFlowItem, delCashFlowItem, listCashFlowItem, updateCashFlowItem } from '@/api/fms/base'
 
 const { proxy } = getCurrentInstance()!
@@ -29,9 +29,9 @@ const ENABLED_OPTIONS = [
 ]
 
 const loading = ref(false)
-const list = ref<FmCashFlowItem[]>([])
+const list = ref<CashFlowItem[]>([])
 const total = ref(0)
-const query = reactive<FmCashFlowItemQuery>({ pageNum: 1, pageSize: 20 })
+const query = reactive<CashFlowItemQuery>({ pageNum: 1, pageSize: 20 })
 
 const dialogVisible = ref(false)
 const saving = ref(false)
@@ -99,7 +99,7 @@ function handleAdd(): void {
   dialogVisible.value = true
 }
 
-function handleEdit(row: FmCashFlowItem): void {
+function handleEdit(row: CashFlowItem): void {
   resetForm()
   Object.assign(form, row)
   dialogVisible.value = true
@@ -108,7 +108,7 @@ function handleEdit(row: FmCashFlowItem): void {
 function handleSubmit(): void {
   formRef.value?.validate().then(() => {
     saving.value = true
-    const payload: FmCashFlowItem = {
+    const payload: CashFlowItem = {
       id: form.id,
       itemCode: form.itemCode,
       itemName: form.itemName,
@@ -131,7 +131,7 @@ function handleSubmit(): void {
   }).catch(() => {})
 }
 
-function handleDelete(row: FmCashFlowItem): void {
+function handleDelete(row: CashFlowItem): void {
   proxy.$modal
     .confirm(`是否确认删除现金流量项目「${row.itemCode} ${row.itemName}」？已引用的项目不允许删除。`)
     .then(() => delCashFlowItem(row.id!))
@@ -147,7 +147,7 @@ getList()
 
 <template>
   <div class="app-container">
-    <ErpQueryListPage
+    <QueryListPage
       title="现金流量项目"
       storage-key="fms-cashflow-list"
       :filter-fields="filterFields"
@@ -184,7 +184,7 @@ getList()
         <el-button link type="primary" icon="Edit" v-hasPermi="['fms:cashflow:edit']" @click="handleEdit(row)">编辑</el-button>
         <el-button link type="danger" icon="Delete" v-hasPermi="['fms:cashflow:remove']" @click="handleDelete(row)">删除</el-button>
       </template>
-    </ErpQueryListPage>
+    </QueryListPage>
 
     <el-dialog v-model="dialogVisible" :title="isEdit ? '编辑现金流量项目' : '新增现金流量项目'" width="520px" append-to-body destroy-on-close>
       <el-form ref="formRef" :model="form" label-width="96px">

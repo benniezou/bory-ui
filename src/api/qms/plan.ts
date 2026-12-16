@@ -1,31 +1,31 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import request from '@/utils/request'
 import type {
-  QmsInspectionPlan,
-  QmsInspectionPlanItem,
-  QmsInspectionPlanScope,
-  QmsPlanDetail,
-  QmsPlanQueryParams,
-  QmsPlanSaveDTO
+  InspectionPlan,
+  InspectionPlanItem,
+  InspectionPlanScope,
+  PlanDetail,
+  PlanQueryParams,
+  PlanSaveDTO
 } from '@/types/api/qms'
 
 /** 查询检验方案分页列表 */
-export function listPlan(query: QmsPlanQueryParams): Promise<TableDataInfo<QmsInspectionPlan[]>> {
+export function listPlan(query: PlanQueryParams): Promise<TableDataInfo<InspectionPlan[]>> {
   return request({ url: '/qms/plan/list', method: 'get', params: query })
 }
 
 /** 方案详情（含范围与项目） */
-export function getPlan(id: string): Promise<AjaxResult<QmsPlanDetail>> {
+export function getPlan(id: string): Promise<AjaxResult<PlanDetail>> {
   return request({ url: '/qms/plan/' + id, method: 'get' })
 }
 
 /** 方案项目列表 */
-export function planItems(id: string): Promise<AjaxResult<QmsInspectionPlanItem[]>> {
+export function planItems(id: string): Promise<AjaxResult<InspectionPlanItem[]>> {
   return request({ url: '/qms/plan/' + id + '/items', method: 'get' })
 }
 
 /** 方案范围列表 */
-export function planScopes(id: string): Promise<AjaxResult<QmsInspectionPlanScope[]>> {
+export function planScopes(id: string): Promise<AjaxResult<InspectionPlanScope[]>> {
   return request({ url: '/qms/plan/' + id + '/scopes', method: 'get' })
 }
 
@@ -36,17 +36,17 @@ export function applicablePlan(params: {
   processId?: string
   supplierId?: string
   equipmentId?: string
-}): Promise<AjaxResult<QmsInspectionPlan>> {
+}): Promise<AjaxResult<InspectionPlan>> {
   return request({ url: '/qms/plan/applicable', method: 'get', params })
 }
 
 /** 新建方案 */
-export function addPlan(data: QmsPlanSaveDTO): Promise<AjaxResult> {
+export function addPlan(data: PlanSaveDTO): Promise<AjaxResult> {
   return request({ url: '/qms/plan', method: 'post', data })
 }
 
 /** 修改方案（草稿可改） */
-export function updatePlan(id: string, data: QmsPlanSaveDTO): Promise<AjaxResult> {
+export function updatePlan(id: string, data: PlanSaveDTO): Promise<AjaxResult> {
   return request({ url: '/qms/plan/' + id, method: 'put', data })
 }
 

@@ -9,7 +9,7 @@
  * - 明细循环表输出 <div class="print-table-loop" data-loop="items">（内部表格数据行含 {{item.key}}），
  *   由渲染服务按渲染参数 items 数组逐条展开
  */
-import type { PrintDesign, PrintDesignElement, PrintTableModel } from './types'
+import type { Design, DesignElement, TableModel } from './types'
 import { labelOfField, labelOfItemField } from './types'
 
 // 片段会被拼进 style="..." 属性并按 XHTML 解析，字体名的引号必须用实体，避免截断属性
@@ -19,11 +19,11 @@ function esc(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
 
-function abs(e: PrintDesignElement): string {
+function abs(e: DesignElement): string {
   return `position:absolute;left:${e.x}mm;top:${e.y}mm;width:${e.w}mm;height:${e.h}mm;`
 }
 
-function textStyle(e: PrintDesignElement): string {
+function textStyle(e: DesignElement): string {
   const p = e.props
   return (
     `font-size:${p.fontSize ?? 12}pt;` +
@@ -36,7 +36,7 @@ function textStyle(e: PrintDesignElement): string {
   )
 }
 
-function renderTable(table: PrintTableModel, fontSize: number): string {
+function renderTable(table: TableModel, fontSize: number): string {
   // 列宽写在首行单元格上：fixed 布局以首行为准，行切片/探针按整行搬运样式不会丢
   // （openhtmltopdf 不支持 colgroup；mm 宽度会与 padding/border 叠加，百分比才是精确比例）
   const weights = table.colWidths && table.colWidths.length === table.cols && table.colWidths.every((w) => w > 0)
@@ -75,7 +75,7 @@ function renderTable(table: PrintTableModel, fontSize: number): string {
   )
 }
 
-export function renderElement(e: PrintDesignElement): string {
+export function renderElement(e: DesignElement): string {
   switch (e.type) {
     case 'text':
       return `<div style="${abs(e)}${textStyle(e)}">${esc(e.props.text ?? '')}</div>`
@@ -109,7 +109,7 @@ export function renderElement(e: PrintDesignElement): string {
   }
 }
 
-export function buildTemplateFragment(design: PrintDesign): string {
+export function buildTemplateFragment(design: Design): string {
   const { widthMm, heightMm } = design.page
   const body = design.elements.map(renderElement).join('')
   return (
@@ -152,7 +152,7 @@ function expandLoopTablesForPreview(fragment: string, items: Record<string, stri
 
 /** 预览用完整文档：代入样例数据，二维码/LOGO 以虚线占位框示意（真实图像由渲染服务生成） */
 export function buildPreviewHtml(
-  design: PrintDesign,
+  design: Design,
   sample: Record<string, string>,
   sampleItems: Record<string, string>[] = []
 ): string {

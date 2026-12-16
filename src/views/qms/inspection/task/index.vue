@@ -1,17 +1,17 @@
-<script setup lang="ts" name="QmsInspectionTask">
+<script setup lang="ts" name="InspectionTask">
 /**
  * 检验任务
  *
  * - 任务创建时按适用范围匹配已发布检验方案，快照检验项目与抽样参数
  * - 开始检验自动创建执行单（同任务复检为新一轮 attemptNo）
  */
-import type { QmsInspectionTask, QmsTaskCreateDTO, QmsTaskDetail, QmsTaskQueryParams } from '@/types/api/qms'
+import type { InspectionTask, TaskCreateDTO, TaskDetail, TaskQueryParams } from '@/types/api/qms'
 import { addTask, assignTask, cancelTask, getTask, listTask } from '@/api/qms/task'
 import { startOrder } from '@/api/qms/order'
 import { listMaterialOptions } from '@/api/material/info'
 import type { MaterialOption } from '@/types/api/material/info'
 import { listUser } from '@/api/system/user'
-import type { SysUser } from '@/types/api/system/user'
+import type { User } from '@/types/api/system/user'
 
 const router = useRouter()
 const route = useRoute()
@@ -34,7 +34,7 @@ const {
   'qms_overall_result'
 )
 
-const list = ref<QmsInspectionTask[]>([])
+const list = ref<InspectionTask[]>([])
 const loading = ref(false)
 const total = ref(0)
 const showSearch = ref(true)
@@ -48,11 +48,11 @@ const query = reactive({
   materialCodeSnapshot: undefined,
   batchNo: undefined,
   priority: undefined
-} as QmsTaskQueryParams)
+} as TaskQueryParams)
 
 /* ---------- 新建任务 ---------- */
 const createVisible = ref(false)
-const createForm = reactive<QmsTaskCreateDTO>({
+const createForm = reactive<TaskCreateDTO>({
   inspectionType: 'IQC',
   sourceType: 'MANUAL',
   lotQty: 1,
@@ -120,9 +120,9 @@ function submitCreate() {
 /* ---------- 详情抽屉 ---------- */
 const detailVisible = ref(false)
 const detailLoading = ref(false)
-const detail = ref<QmsTaskDetail>()
+const detail = ref<TaskDetail>()
 
-function openDetail(row: QmsInspectionTask) {
+function openDetail(row: InspectionTask) {
   detailVisible.value = true
   detailLoading.value = true
   getTask(row.id!).then((res) => {
@@ -134,7 +134,7 @@ function openDetail(row: QmsInspectionTask) {
 }
 
 /* ---------- 开始检验 ---------- */
-function handleStart(row: QmsInspectionTask) {
+function handleStart(row: InspectionTask) {
   startOrder(row.id!).then((res) => {
     proxy.$modal.msgSuccess('已创建检验执行单')
     detailVisible.value = false
@@ -149,10 +149,10 @@ function startFromDetail() {
 
 /* ---------- 指派 ---------- */
 const assignVisible = ref(false)
-const assignForm = reactive({ task: undefined as QmsInspectionTask | undefined, assigneeId: undefined as string | undefined })
-const userOptions = ref<SysUser[]>([])
+const assignForm = reactive({ task: undefined as InspectionTask | undefined, assigneeId: undefined as string | undefined })
+const userOptions = ref<User[]>([])
 
-function openAssign(row: QmsInspectionTask) {
+function openAssign(row: InspectionTask) {
   assignForm.task = row
   assignForm.assigneeId = row.assignedTo
   assignVisible.value = true
@@ -176,7 +176,7 @@ function submitAssign() {
 }
 
 /* ---------- 取消 ---------- */
-function handleCancel(row: QmsInspectionTask) {
+function handleCancel(row: InspectionTask) {
   proxy.$prompt('请输入取消原因', '取消检验任务', { inputPattern: /\S+/, inputErrorMessage: '原因不能为空' })
     .then(({ value }: { value: string }) => cancelTask(row.id!, value))
     .then(() => {
@@ -208,7 +208,7 @@ function resetQuery() {
   handleQuery()
 }
 
-function canStart(row: QmsInspectionTask): boolean {
+function canStart(row: InspectionTask): boolean {
   return row.taskStatus === 'PENDING' || row.taskStatus === 'ASSIGNED' || row.taskStatus === 'IN_PROGRESS'
 }
 

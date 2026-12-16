@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /** 项目实际成本记录（表 pm_project_cost_record） */
-export interface PmCost extends BaseEntity {
+export interface ProjectCost extends BaseEntity {
   id?: string
   projectId?: string
   costNo?: string
@@ -38,7 +38,7 @@ export interface PmCost extends BaseEntity {
 }
 
 /** 成本分页查询参数（beginDate/endDate 按 cost_date 过滤） */
-export interface PmCostQuery extends PageDomain {
+export interface ProjectCostQuery extends PageDomain {
   projectId?: string
   costNo?: string
   costCategory?: string

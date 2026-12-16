@@ -12,14 +12,14 @@ import type { ErpFilterField, ErpListColumn, ErpListQueryParams } from '@/compon
 import type {
   ApInvoiceDetail,
   ApInvoiceSaveRequest,
-  FmApInvoice,
-  FmApInvoiceQuery,
-  FmApPayment,
-  FmApWriteoff
+  ApInvoice,
+  ApInvoiceQuery,
+  ApPayment,
+  ApWriteoff
 } from '@/types/api/fms/ap'
-import type { FmGlSubject } from '@/types/api/fms/gl'
+import type { GlSubject } from '@/types/api/fms/gl'
 import type { Supplier } from '@/types/api/supplier/info'
-import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
+import QueryListPage from '@/components/Erp/QueryListPage.vue'
 import { useErpHotkeys } from '@/composables/useErpHotkeys'
 import { checkPermi } from '@/utils/permission'
 import { subjectTree } from '@/api/fms/gl'
@@ -63,9 +63,9 @@ const WRITEOFF_STATUS_MAP: Record<string, { label: string; type: 'success' | 'in
 const FORBIDDEN_SUBJECT_CODES = ['2202', '2221.01.01', '2221.01.02']
 
 const loading = ref(false)
-const list = ref<FmApInvoice[]>([])
+const list = ref<ApInvoice[]>([])
 const total = ref(0)
-const query = reactive<FmApInvoiceQuery>({ pageNum: 1, pageSize: 20 })
+const query = reactive<ApInvoiceQuery>({ pageNum: 1, pageSize: 20 })
 
 const filterFields = computed<ErpFilterField[]>(() => [
   { prop: 'invoiceNo', label: '发票号', type: 'text', primary: true, width: 180 },
@@ -111,10 +111,10 @@ function fmtDateTime(value?: string): string {
 
 // ---- 借方科目 ----
 
-const subjects = ref<FmGlSubject[]>([])
+const subjects = ref<GlSubject[]>([])
 
 const subjectMap = computed(() => {
-  const map: Record<string, FmGlSubject> = {}
+  const map: Record<string, GlSubject> = {}
   for (const subject of subjects.value) {
     if (subject.id) map[String(subject.id)] = subject
   }
@@ -124,18 +124,18 @@ const subjectMap = computed(() => {
 const subjectOptions = computed(() =>
   subjects.value
     .filter(
-      (subject: FmGlSubject) =>
+      (subject: GlSubject) =>
         subject.isLeaf === 1 &&
         subject.enabled === 1 &&
         !FORBIDDEN_SUBJECT_CODES.includes(String(subject.subjectCode ?? ''))
     )
-    .map((subject: FmGlSubject) => ({
+    .map((subject: GlSubject) => ({
       label: `${subject.subjectCode} ${subject.subjectName}`,
       value: String(subject.id)
     }))
 )
 
-function flattenSubjects(nodes: FmGlSubject[], collector: FmGlSubject[]): FmGlSubject[] {
+function flattenSubjects(nodes: GlSubject[], collector: GlSubject[]): GlSubject[] {
   for (const node of nodes) {
     collector.push(node)
     if (node.children && node.children.length > 0) {
@@ -287,7 +287,7 @@ function openAdd(): void {
   editVisible.value = true
 }
 
-function openEdit(row: FmApInvoice): void {
+function openEdit(row: ApInvoice): void {
   editVisible.value = true
   editLoading.value = true
   getInvoice(row.id!)
@@ -411,7 +411,7 @@ function loadDetail(id: string): void {
     })
 }
 
-function openDetail(row: FmApInvoice): void {
+function openDetail(row: ApInvoice): void {
   detailVisible.value = true
   detail.value = undefined
   loadDetail(row.id!)
@@ -419,7 +419,7 @@ function openDetail(row: FmApInvoice): void {
 
 // ---- 状态动作 ----
 
-function handleReview(row: FmApInvoice): void {
+function handleReview(row: ApInvoice): void {
   proxy.$modal
     .confirm(`是否确认审核发票「${row.invoiceNo}」？审核后不可修改，可继续过账。`)
     .then(() => reviewInvoice(row.id!))
@@ -430,7 +430,7 @@ function handleReview(row: FmApInvoice): void {
     .catch(() => {})
 }
 
-function handlePost(row: FmApInvoice): void {
+function handlePost(row: ApInvoice): void {
   proxy.$modal
     .confirm(`是否确认过账发票「${row.invoiceNo}」？过账后将生成并过账 GL 凭证。`)
     .then(() => postInvoice(row.id!))
@@ -441,7 +441,7 @@ function handlePost(row: FmApInvoice): void {
     .catch(() => {})
 }
 
-function handleReverse(row: FmApInvoice): void {
+function handleReverse(row: ApInvoice): void {
   proxy.$prompt('请输入红冲原因', `红冲 - ${row.invoiceNo}`, {
     confirmButtonText: '红冲',
     cancelButtonText: '取消',
@@ -455,7 +455,7 @@ function handleReverse(row: FmApInvoice): void {
     .catch(() => {})
 }
 
-function handleDelete(row: FmApInvoice): void {
+function handleDelete(row: ApInvoice): void {
   proxy.$modal
     .confirm(`是否确认删除草稿发票「${row.invoiceNo}」？`)
     .then(() => delInvoice(row.id!))
@@ -466,7 +466,7 @@ function handleDelete(row: FmApInvoice): void {
     .catch(() => {})
 }
 
-function handleReverseWriteoff(row: FmApWriteoff): void {
+function handleReverseWriteoff(row: ApWriteoff): void {
   proxy.$prompt('请输入反核销原因', `反核销 - ${row.paymentNo ?? ''}`, {
     confirmButtonText: '反核销',
     cancelButtonText: '取消',
@@ -486,8 +486,8 @@ function handleReverseWriteoff(row: FmApWriteoff): void {
 const writeoffVisible = ref(false)
 const writeoffLoading = ref(false)
 const writeoffSaving = ref(false)
-const writeoffInvoice = ref<FmApInvoice>()
-const writeoffPayments = ref<FmApPayment[]>([])
+const writeoffInvoice = ref<ApInvoice>()
+const writeoffPayments = ref<ApPayment[]>([])
 const writeoffForm = reactive<{ paymentId?: string; amount?: number; writeOffDate: string }>({
   paymentId: undefined,
   amount: undefined,
@@ -495,7 +495,7 @@ const writeoffForm = reactive<{ paymentId?: string; amount?: number; writeOffDat
 })
 
 const selectedPayment = computed(() =>
-  writeoffPayments.value.find((item: FmApPayment) => String(item.id) === String(writeoffForm.paymentId))
+  writeoffPayments.value.find((item: ApPayment) => String(item.id) === String(writeoffForm.paymentId))
 )
 
 const writeoffMax = computed(() => {
@@ -508,13 +508,13 @@ const writeoffMax = computed(() => {
 })
 
 const paymentOptions = computed(() =>
-  writeoffPayments.value.map((payment: FmApPayment) => ({
+  writeoffPayments.value.map((payment: ApPayment) => ({
     label: `${payment.paymentNo}（未核销 ${fmtAmount(Number(payment.unappliedAmount ?? 0))}）`,
     value: String(payment.id)
   }))
 )
 
-function openWriteoff(row: FmApInvoice): void {
+function openWriteoff(row: ApInvoice): void {
   writeoffInvoice.value = row
   writeoffPayments.value = []
   writeoffForm.paymentId = undefined
@@ -597,7 +597,7 @@ useErpHotkeys({
 
 <template>
   <div class="app-container">
-    <ErpQueryListPage
+    <QueryListPage
       title="应付发票"
       storage-key="fms-ap-invoice-list"
       :filter-fields="filterFields"
@@ -682,7 +682,7 @@ useErpHotkeys({
           删除
         </el-button>
       </template>
-    </ErpQueryListPage>
+    </QueryListPage>
 
     <!-- 编辑抽屉 -->
     <el-drawer v-model="editVisible" :title="editTitle" size="76%" append-to-body destroy-on-close>

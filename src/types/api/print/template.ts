@@ -11,7 +11,7 @@ export const PRINT_BIZ_TYPES = [
 ]
 
 /** 打印模板（表 print_template，受控文件版本链） */
-export interface PrintTemplate extends BaseEntity {
+export interface Template extends BaseEntity {
   id?: string
   /** 模板编码 */
   templateCode?: string
@@ -46,7 +46,7 @@ export interface PrintTemplate extends BaseEntity {
 }
 
 /** 打印模板查询参数 */
-export interface PrintTemplateQueryParams extends PageDomain {
+export interface TemplateQueryParams extends PageDomain {
   templateCode?: string
   templateName?: string
   bizType?: string

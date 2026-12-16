@@ -10,17 +10,17 @@
  * - 列表接口不返回 versionNo / 业务对象类型：前者按行查 meta 补最新版本号，后者复用项目关系列表按 fileId 关联
  */
 import type {
-  PmFileAccessLog,
-  PmFileAccessLogQuery,
-  PmFileFolder,
-  PmFileFolderForm,
-  PmFileObject,
-  PmFilePermission,
-  PmFilePermissionForm,
-  PmFileQuery,
-  PmFileRelation,
-  PmFileRelationForm,
-  PmFileVersion,
+  ProjectFileAccessLog,
+  ProjectFileAccessLogQuery,
+  ProjectFileFolder,
+  ProjectFileFolderForm,
+  ProjectFileObject,
+  ProjectFilePermission,
+  ProjectFilePermissionForm,
+  ProjectFileQuery,
+  ProjectFileRelation,
+  ProjectFileRelationForm,
+  ProjectFileVersion,
 } from '@/types/api/pm/file'
 import {
   addFileFolder,
@@ -91,12 +91,12 @@ const resourceTypeOptions = computed(() =>
 const queryRef = ref()
 const showSearch = ref(true)
 const loading = ref(false)
-const list = ref<PmFileObject[]>([])
+const list = ref<ProjectFileObject[]>([])
 const total = ref(0)
-const selectedRows = ref<PmFileObject[]>([])
+const selectedRows = ref<ProjectFileObject[]>([])
 const route = useRoute()
 const initialProjectId = typeof route.query.projectId === 'string' ? route.query.projectId : undefined
-const query = reactive<PmFileQuery>({
+const query = reactive<ProjectFileQuery>({
   pageNum: 1,
   pageSize: 10,
   projectId: initialProjectId,
@@ -138,13 +138,13 @@ function getList() {
 /** 补齐列表版本号：逐行查 meta（列表接口无 versionNo），无 query 权限时保持 '-' */
 function loadVersionNos() {
   if (!hasQueryPermi) return
-  const target = list.value.filter((row: PmFileObject) => !!row.id)
+  const target = list.value.filter((row: ProjectFileObject) => !!row.id)
   if (!target.length) {
     versionNoMap.value = {}
     return
   }
   const map: Record<string, number> = {}
-  const tasks = target.map((row: PmFileObject) =>
+  const tasks = target.map((row: ProjectFileObject) =>
     getFileMeta(row.id!)
       .then((res) => {
         const latest = res.data?.versions?.[0]
@@ -176,22 +176,22 @@ function resetQuery() {
   getList()
 }
 
-function handleSelectionChange(rows: PmFileObject[]) {
+function handleSelectionChange(rows: ProjectFileObject[]) {
   selectedRows.value = rows
 }
 
 // ==================== 目录树 ====================
 
-const folders = ref<PmFileFolder[]>([])
+const folders = ref<ProjectFileFolder[]>([])
 const folderLoading = ref(false)
 const folderTreeRef = ref()
 
-function buildFolderTree(source: PmFileFolder[]): PmFileFolder[] {
-  const nodes = new Map<string, PmFileFolder>()
+function buildFolderTree(source: ProjectFileFolder[]): ProjectFileFolder[] {
+  const nodes = new Map<string, ProjectFileFolder>()
   source.forEach((item) => {
     if (item.id) nodes.set(item.id, { ...item, children: [] })
   })
-  const roots: PmFileFolder[] = []
+  const roots: ProjectFileFolder[] = []
   nodes.forEach((node) => {
     const parent = node.parentFolderId ? nodes.get(node.parentFolderId) : undefined
     if (parent) parent.children!.push(node)
@@ -202,7 +202,7 @@ function buildFolderTree(source: PmFileFolder[]): PmFileFolder[] {
 
 const folderNodes = computed(() => buildFolderTree(folders.value))
 /** 左树带「全部文件」虚拟根 */
-const treeData = computed<PmFileFolder[]>(() => [
+const treeData = computed<ProjectFileFolder[]>(() => [
   { id: FOLDER_ALL, folderName: '全部文件', children: folderNodes.value },
 ])
 
@@ -237,7 +237,7 @@ function handleQueryProjectChange(value?: string) {
   getList()
 }
 
-function handleFolderClick(data: PmFileFolder) {
+function handleFolderClick(data: ProjectFileFolder) {
   query.folderId = data.id === FOLDER_ALL ? undefined : data.id
   query.pageNum = 1
   getList()
@@ -251,7 +251,7 @@ function handleFolderSelectChange() {
 
 // ==================== 业务关联（列表对象类型 + 详情共用） ====================
 
-const relations = ref<PmFileRelation[]>([])
+const relations = ref<ProjectFileRelation[]>([])
 
 function loadRelations() {
   if (!hasQueryPermi) return
@@ -262,15 +262,15 @@ function loadRelations() {
     .catch(() => undefined)
 }
 
-const relationMap = computed<Record<string, PmFileRelation>>(() => {
-  const map: Record<string, PmFileRelation> = {}
-  relations.value.forEach((item: PmFileRelation) => {
+const relationMap = computed<Record<string, ProjectFileRelation>>(() => {
+  const map: Record<string, ProjectFileRelation> = {}
+  relations.value.forEach((item: ProjectFileRelation) => {
     if (item.fileId && !map[item.fileId]) map[item.fileId] = item
   })
   return map
 })
 
-const fileRelations = computed(() => relations.value.filter((item: PmFileRelation) => item.fileId === currentFile.value.id))
+const fileRelations = computed(() => relations.value.filter((item: ProjectFileRelation) => item.fileId === currentFile.value.id))
 
 // ==================== 新建 / 重命名目录 ====================
 
@@ -278,7 +278,7 @@ const folderVisible = ref(false)
 const folderSubmitting = ref(false)
 const folderEditId = ref<string>()
 const folderFormRef = ref()
-const folderForm = reactive<PmFileFolderForm>({ folderName: '', folderType: 'PROJECT', sortOrder: 0 })
+const folderForm = reactive<ProjectFileFolderForm>({ folderName: '', folderType: 'PROJECT', sortOrder: 0 })
 const folderRules = {
   folderName: [{ required: true, message: '目录名称不能为空', trigger: 'blur' }],
 }
@@ -294,7 +294,7 @@ function openCreateFolder() {
   nextTick(() => folderFormRef.value?.clearValidate())
 }
 
-function openRenameFolder(data: PmFileFolder) {
+function openRenameFolder(data: ProjectFileFolder) {
   if (!query.projectId) return
   folderEditId.value = data.id
   Object.assign(folderForm, {
@@ -335,7 +335,7 @@ function submitFolder() {
     })
 }
 
-function handleDeleteFolder(data: PmFileFolder) {
+function handleDeleteFolder(data: ProjectFileFolder) {
   proxy?.$modal
     .confirm(`确认删除目录「${data.folderName}」？存在子目录或文件时后端会拒绝。`)
     .then(() => {
@@ -355,7 +355,7 @@ const uploadVisible = ref(false)
 const uploadSubmitting = ref(false)
 const uploadFormRef = ref()
 const uploadFileList = ref<any[]>([])
-const uploadFolders = ref<PmFileFolder[]>([])
+const uploadFolders = ref<ProjectFileFolder[]>([])
 const uploadForm = reactive({
   projectId: undefined as string | undefined,
   folderId: undefined as string | undefined,
@@ -444,11 +444,11 @@ function submitUpload() {
 
 const versionVisible = ref(false)
 const versionSubmitting = ref(false)
-const versionTarget = ref<PmFileObject>({})
+const versionTarget = ref<ProjectFileObject>({})
 const versionFileList = ref<any[]>([])
 const versionForm = reactive({ remark: '' })
 
-function handleVersion(row: PmFileObject) {
+function handleVersion(row: ProjectFileObject) {
   versionTarget.value = row
   versionForm.remark = ''
   versionFileList.value = []
@@ -480,7 +480,7 @@ function submitVersion() {
 }
 
 /** 下载失败（含未扫描通过的 JSON 拒绝）由 api 层/interceptor 提示，这里只兜底 unhandled rejection */
-function handleDownload(row: PmFileObject) {
+function handleDownload(row: ProjectFileObject) {
   if (!row.id) return
   downloadFile(row.id, row.fileName).catch(() => undefined)
 }
@@ -488,7 +488,7 @@ function handleDownload(row: PmFileObject) {
 // ==================== 批量删除 ====================
 
 function handleBatchDelete() {
-  const ids = selectedRows.value.map((row: PmFileObject) => row.id).filter((id: string | undefined): id is string => !!id)
+  const ids = selectedRows.value.map((row: ProjectFileObject) => row.id).filter((id: string | undefined): id is string => !!id)
   if (!ids.length) {
     proxy?.$modal.msgWarning('请先勾选要删除的文件')
     return
@@ -509,12 +509,12 @@ function handleBatchDelete() {
 
 const detailVisible = ref(false)
 const detailLoading = ref(false)
-const detail = ref<{ file?: PmFileObject; versions?: PmFileVersion[] }>({})
-const currentFile = ref<PmFileObject>({})
+const detail = ref<{ file?: ProjectFileObject; versions?: ProjectFileVersion[] }>({})
+const currentFile = ref<ProjectFileObject>({})
 const activeTab = ref('meta')
 
-const detailFile = computed<PmFileObject>(() => detail.value.file || currentFile.value)
-const detailVersions = computed<PmFileVersion[]>(() => detail.value.versions || [])
+const detailFile = computed<ProjectFileObject>(() => detail.value.file || currentFile.value)
+const detailVersions = computed<ProjectFileVersion[]>(() => detail.value.versions || [])
 
 function loadMeta() {
   const id = currentFile.value.id
@@ -531,7 +531,7 @@ function loadMeta() {
     })
 }
 
-function handleDetail(row: PmFileObject) {
+function handleDetail(row: ProjectFileObject) {
   currentFile.value = row
   detail.value = { file: row, versions: [] }
   activeTab.value = 'meta'
@@ -545,10 +545,10 @@ function handleDetail(row: PmFileObject) {
 
 // ==================== 权限 ====================
 
-const permissions = ref<PmFilePermission[]>([])
+const permissions = ref<ProjectFilePermission[]>([])
 const permissionVisible = ref(false)
 const permissionSubmitting = ref(false)
-const permissionForm = reactive<PmFilePermissionForm>({
+const permissionForm = reactive<ProjectFilePermissionForm>({
   projectId: undefined,
   targetType: 'USER',
   targetId: '',
@@ -576,13 +576,13 @@ function loadPermissions() {
 
 /** 抽屉：当前文件的授权（permission/list 只按项目过滤，这里按资源再过滤） */
 const filePermissions = computed(() =>
-  permissions.value.filter((item: PmFilePermission) => item.resourceType === 'FILE' && item.resourceId === detailFile.value.id),
+  permissions.value.filter((item: ProjectFilePermission) => item.resourceType === 'FILE' && item.resourceId === detailFile.value.id),
 )
 
 /** 弹窗：按弹窗资源条件过滤 */
 const dialogPermissions = computed(() =>
   permissions.value.filter(
-    (item: PmFilePermission) =>
+    (item: ProjectFilePermission) =>
       item.resourceType === permissionForm.resourceType &&
       String(item.resourceId ?? '') === String(permissionForm.resourceId ?? '').trim(),
   ),
@@ -639,7 +639,7 @@ function submitPermission() {
     })
 }
 
-function revokePermission(row: PmFilePermission) {
+function revokePermission(row: ProjectFilePermission) {
   proxy?.$modal
     .confirm('确认撤销该授权？')
     .then(() => {
@@ -653,7 +653,7 @@ function revokePermission(row: PmFilePermission) {
 
 // ==================== 业务关联增删 ====================
 
-const relationForm = reactive<PmFileRelationForm>({
+const relationForm = reactive<ProjectFileRelationForm>({
   objectType: 'PROJECT',
   objectId: '',
   relationType: 'ATTACHMENT',
@@ -679,7 +679,7 @@ function submitRelation() {
   })
 }
 
-function removeRelation(row: PmFileRelation) {
+function removeRelation(row: ProjectFileRelation) {
   proxy?.$modal
     .confirm('确认解除该业务关联？')
     .then(() => {
@@ -693,10 +693,10 @@ function removeRelation(row: PmFileRelation) {
 
 // ==================== 访问日志 ====================
 
-const logs = ref<PmFileAccessLog[]>([])
+const logs = ref<ProjectFileAccessLog[]>([])
 const logTotal = ref(0)
 const logLoading = ref(false)
-const logQuery = reactive<PmFileAccessLogQuery>({ pageNum: 1, pageSize: 10 })
+const logQuery = reactive<ProjectFileAccessLogQuery>({ pageNum: 1, pageSize: 10 })
 
 function loadAccessLogs() {
   const fileId = currentFile.value.id

@@ -2,17 +2,17 @@
 /**
  * 设计器画布：mm 坐标系（基准 3.2px/mm × 缩放），支持拖拽移动与右下角缩放
  */
-import type { PrintDesign, PrintDesignElement } from './types'
+import type { Design, DesignElement } from './types'
 
 const props = defineProps<{
-  design: PrintDesign
+  design: Design
   selectedId: string | null
   zoom: number
 }>()
 
 const emit = defineEmits<{
   (e: 'select', id: string | null): void
-  (e: 'update', payload: { id: string; patch: Partial<PrintDesignElement> }): void
+  (e: 'update', payload: { id: string; patch: Partial<DesignElement> }): void
 }>()
 
 const PX_PER_MM = 3.2
@@ -31,11 +31,11 @@ function fontPx(pt: number): string {
   return `${Math.max(6, pt * 0.3528 * scale.value)}px`
 }
 
-function elStyle(e: PrintDesignElement): Record<string, string> {
+function elStyle(e: DesignElement): Record<string, string> {
   return { left: px(e.x), top: px(e.y), width: px(e.w), height: px(e.h) }
 }
 
-function textStyle(e: PrintDesignElement): Record<string, string> {
+function textStyle(e: DesignElement): Record<string, string> {
   const p = e.props
   return {
     fontSize: fontPx(p.fontSize ?? 12),
@@ -45,27 +45,27 @@ function textStyle(e: PrintDesignElement): Record<string, string> {
   }
 }
 
-function lineStyle(e: PrintDesignElement): Record<string, string> {
+function lineStyle(e: DesignElement): Record<string, string> {
   return { borderTop: `${px(Math.max(e.h, 0.2))} solid #000` }
 }
 
-function tableCellText(e: PrintDesignElement, r: number, c: number): string {
+function tableCellText(e: DesignElement, r: number, c: number): string {
   return e.props.table?.cells[r]?.[c] ?? ''
 }
 
-function colWidthStyle(e: PrintDesignElement, c: number): Record<string, string> | undefined {
+function colWidthStyle(e: DesignElement, c: number): Record<string, string> | undefined {
   const t = e.props.table
   if (!t || !t.colWidths || t.colWidths.length !== t.cols || !t.colWidths.every((w) => w > 0)) return undefined
   const sum = t.colWidths.reduce((a, b) => a + b, 0)
   return { width: `${((t.colWidths[c] * 100) / sum).toFixed(2)}%` }
 }
 
-function cellPadStyle(e: PrintDesignElement): Record<string, string> {
+function cellPadStyle(e: DesignElement): Record<string, string> {
   const pad = Math.min(Math.max(e.props.table?.cellPaddingMm ?? 1, 0.2), 4)
   return { padding: `${Math.max(1, pad * scale.value)}px` }
 }
 
-function tokenLabel(e: PrintDesignElement): string {
+function tokenLabel(e: DesignElement): string {
   return '{' + '{' + (e.props.field || '') + '}' + '}'
 }
 
@@ -90,7 +90,7 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max)
 }
 
-function onPointerDown(ev: PointerEvent, el: PrintDesignElement, mode: 'move' | 'resize'): void {
+function onPointerDown(ev: PointerEvent, el: DesignElement, mode: 'move' | 'resize'): void {
   ev.preventDefault()
   ev.stopPropagation()
   emit('select', el.id)

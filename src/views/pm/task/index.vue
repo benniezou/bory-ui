@@ -2,7 +2,7 @@
 /**
  * 任务中心（任务列表 + 工时记录聚合页）
  *
- * - 任务状态机与后端 PmProjectTaskServiceImpl.action 对齐：
+ * - 任务状态机与后端 ProjectTaskServiceImpl.action 对齐：
  *   TODO → START → IN_PROGRESS →（PROGRESS/BLOCK/COMPLETE）→ COMPLETED/CANCELLED；BLOCKED → RESUME → IN_PROGRESS
  *   动作接口权限统一为 pm:task:progress，动作取值 START/PROGRESS/BLOCK/RESUME/COMPLETE/REOPEN/CANCEL
  * - 任务列表不返回项目名称/负责人姓名：项目按项目档案批量解析（无 pm:project:list 权限时回退项目ID）；
@@ -14,19 +14,19 @@
  */
 import { ElMessageBox } from 'element-plus'
 import { useRoute } from 'vue-router'
-import type { PmProject } from '@/types/api/pm/project'
+import type { Project } from '@/types/api/pm/project'
 import type {
-  PmTask,
-  PmTaskActionForm,
-  PmTaskDependency,
-  PmTaskDependencyForm,
-  PmTaskDetail,
-  PmTaskForm,
-  PmTaskMember,
-  PmTaskMemberForm,
-  PmTaskQuery,
+  ProjectTask,
+  ProjectTaskActionForm,
+  ProjectTaskDependency,
+  ProjectTaskDependencyForm,
+  ProjectTaskDetail,
+  ProjectTaskForm,
+  ProjectTaskMember,
+  ProjectTaskMemberForm,
+  ProjectTaskQuery,
 } from '@/types/api/pm/task'
-import type { PmWorklog, PmWorklogQuery } from '@/types/api/pm/worklog'
+import type { ProjectWorklog, ProjectWorklogQuery } from '@/types/api/pm/worklog'
 import {
   addTask,
   addTaskDependency,
@@ -154,7 +154,7 @@ function todayText(): string {
 
 /* ================= 项目档案解析（名称/优先级） ================= */
 
-const projectMap = reactive<Record<string, PmProject>>({})
+const projectMap = reactive<Record<string, Project>>({})
 let projectMapRequested = false
 
 function loadProjectMap() {
@@ -162,7 +162,7 @@ function loadProjectMap() {
   projectMapRequested = true
   listProject({ pageNum: 1, pageSize: 500 })
     .then((res) => {
-      ;(res.rows || []).forEach((item: PmProject) => {
+      ;(res.rows || []).forEach((item: Project) => {
         if (item.id) projectMap[item.id] = item
       })
     })
@@ -193,10 +193,10 @@ const routeProjectId = (() => {
 const activeTab = ref('task')
 const showTaskSearch = ref(true)
 const taskLoading = ref(false)
-const taskList = ref<PmTask[]>([])
+const taskList = ref<ProjectTask[]>([])
 const taskTotal = ref(0)
 
-const taskQuery = reactive<PmTaskQuery>({
+const taskQuery = reactive<ProjectTaskQuery>({
   pageNum: 1,
   pageSize: 10,
   projectId: routeProjectId,
@@ -207,7 +207,7 @@ const taskQuery = reactive<PmTaskQuery>({
   taskName: undefined,
 })
 
-function taskQueryParams(): PmTaskQuery {
+function taskQueryParams(): ProjectTaskQuery {
   return {
     pageNum: taskQuery.pageNum,
     pageSize: taskQuery.pageSize,
@@ -283,8 +283,8 @@ function availableActions(status?: string): string[] {
 
 const actionVisible = ref(false)
 const actionSubmitting = ref(false)
-const actionTarget = ref<PmTask>({})
-const actionForm = reactive<PmTaskActionForm>({
+const actionTarget = ref<ProjectTask>({})
+const actionForm = reactive<ProjectTaskActionForm>({
   action: '',
   progressPercent: undefined,
   blockedReason: '',
@@ -294,7 +294,7 @@ const actionForm = reactive<PmTaskActionForm>({
 
 const currentActionLabel = computed(() => TASK_ACTION_LABEL[actionForm.action] || '任务动作')
 
-function handleActionCommand(row: PmTask, action: string) {
+function handleActionCommand(row: ProjectTask, action: string) {
   actionTarget.value = row
   Object.assign(actionForm, {
     action,
@@ -323,7 +323,7 @@ function submitAction() {
     proxy?.$modal.msgWarning('取消任务必须填写原因')
     return
   }
-  const payload: PmTaskActionForm = {
+  const payload: ProjectTaskActionForm = {
     action: actionForm.action,
     remark: actionForm.remark?.trim() || undefined,
   }
@@ -450,7 +450,7 @@ function handleAddTask() {
   nextTick(() => taskFormRef.value?.clearValidate())
 }
 
-function handleEditTask(row: PmTask) {
+function handleEditTask(row: ProjectTask) {
   resetTaskForm()
   taskFormMode.value = 'edit'
   Object.assign(taskForm, {
@@ -517,13 +517,13 @@ function submitTaskForm() {
         return
       }
       const isEdit = taskFormMode.value === 'edit'
-      const members = taskForm.members.map((member: PmTaskMemberForm) => ({
+      const members = taskForm.members.map((member: ProjectTaskMemberForm) => ({
         userId: member.userId?.trim(),
         roleCode: member.roleCode,
         isPrimary: member.isPrimary === 1 ? 1 : 0,
         responsibility: member.responsibility?.trim() || undefined,
       }))
-      const payload: PmTaskForm = {
+      const payload: ProjectTaskForm = {
         id: taskForm.id,
         version: taskForm.version,
         projectId: taskForm.projectId,
@@ -560,7 +560,7 @@ function submitTaskForm() {
     })
 }
 
-function handleDeleteTask(row: PmTask) {
+function handleDeleteTask(row: ProjectTask) {
   proxy?.$modal
     .confirm(`是否确认删除任务「${row.taskNo || row.taskName || ''}」？仅待开始/已取消任务可删除。`)
     .then(() => delTask(row.id!))
@@ -577,16 +577,16 @@ function handleDeleteTask(row: PmTask) {
 const detailVisible = ref(false)
 const detailLoading = ref(false)
 const detailId = ref<string>()
-const detail = ref<PmTaskDetail>({})
-const detailProjectTasks = ref<PmTask[]>([])
-const taskCache = reactive<Record<string, PmTask>>({})
+const detail = ref<ProjectTaskDetail>({})
+const detailProjectTasks = ref<ProjectTask[]>([])
+const taskCache = reactive<Record<string, ProjectTask>>({})
 
-const detailTask = computed<PmTask>(() => detail.value.task || {})
+const detailTask = computed<ProjectTask>(() => detail.value.task || {})
 const dependencyCandidates = computed(() =>
-  detailProjectTasks.value.filter((item: PmTask) => item.id && item.id !== detailTask.value.id),
+  detailProjectTasks.value.filter((item: ProjectTask) => item.id && item.id !== detailTask.value.id),
 )
 
-function cacheTasks(tasks: PmTask[]) {
+function cacheTasks(tasks: ProjectTask[]) {
   tasks.forEach((item) => {
     if (item.id) taskCache[item.id] = item
   })
@@ -598,7 +598,7 @@ function taskLabel(taskId?: string): string {
   return task ? [task.taskNo, task.taskName].filter(Boolean).join(' - ') || `#${taskId}` : `#${taskId}`
 }
 
-function openTaskDetail(row: PmTask) {
+function openTaskDetail(row: ProjectTask) {
   if (!row.id) return
   detailVisible.value = true
   loadTaskDetail(row.id)
@@ -628,7 +628,7 @@ function loadTaskDetail(id: string) {
     })
 }
 
-const dependencyForm = reactive<PmTaskDependencyForm>({
+const dependencyForm = reactive<ProjectTaskDependencyForm>({
   predecessorTaskId: undefined,
   dependencyType: 'FS',
   lagDays: 0,
@@ -671,7 +671,7 @@ function handleAddDependency() {
     })
 }
 
-function handleRemoveDependency(row: PmTaskDependency) {
+function handleRemoveDependency(row: ProjectTaskDependency) {
   if (!row.id) return
   proxy?.$modal
     .confirm('是否确认删除该任务依赖关系？')
@@ -684,7 +684,7 @@ function handleRemoveDependency(row: PmTaskDependency) {
 }
 
 /** 成员个人责任状态：COMPLETED / WITHDRAWN（仅 ACTIVE 成员可变更） */
-function handleMemberStatus(member: PmTaskMember, memberStatus: 'COMPLETED' | 'WITHDRAWN') {
+function handleMemberStatus(member: ProjectTaskMember, memberStatus: 'COMPLETED' | 'WITHDRAWN') {
   const taskId = detail.value.task?.id
   if (!taskId || !member.id) return
   const actionText = memberStatus === 'COMPLETED' ? '标记个人责任完成' : '退出任务'
@@ -706,12 +706,12 @@ function handleMemberStatus(member: PmTaskMember, memberStatus: 'COMPLETED' | 'W
 
 const showWorklogSearch = ref(true)
 const worklogLoading = ref(false)
-const worklogList = ref<PmWorklog[]>([])
+const worklogList = ref<ProjectWorklog[]>([])
 const worklogTotal = ref(0)
 const worklogDateRange = ref<string[]>([])
 const worklogLoaded = ref(false)
 
-const worklogQuery = reactive<PmWorklogQuery>({
+const worklogQuery = reactive<ProjectWorklogQuery>({
   pageNum: 1,
   pageSize: 10,
   projectId: undefined,
@@ -790,7 +790,7 @@ const worklogFormVisible = ref(false)
 const worklogFormMode = ref<'add' | 'edit'>('add')
 const worklogFormSubmitting = ref(false)
 const worklogFormRef = ref()
-const worklogTaskOptions = ref<PmTask[]>([])
+const worklogTaskOptions = ref<ProjectTask[]>([])
 const worklogTaskLoading = ref(false)
 
 const worklogForm = reactive<WorklogFormState>({
@@ -813,14 +813,14 @@ const worklogFormRules = {
 }
 
 /** 当前选中任务不在远程选项集时保留回显 */
-const worklogTaskDisplayOptions = computed<PmTask[]>(() => {
+const worklogTaskDisplayOptions = computed<ProjectTask[]>(() => {
   const options = worklogTaskOptions.value
   const currentId = worklogForm.taskId
-  if (!currentId || options.some((item: PmTask) => item.id === currentId)) return options
+  if (!currentId || options.some((item: ProjectTask) => item.id === currentId)) return options
   return [taskCache[currentId] || { id: currentId, taskName: `任务 #${currentId}` }, ...options]
 })
 
-function taskOptionLabel(task: PmTask): string {
+function taskOptionLabel(task: ProjectTask): string {
   return [task.taskNo, task.taskName].filter(Boolean).join(' - ') || (task.id ? `#${task.id}` : '-')
 }
 
@@ -878,7 +878,7 @@ function handleAddWorklog() {
   nextTick(() => worklogFormRef.value?.clearValidate())
 }
 
-function handleEditWorklog(row: PmWorklog) {
+function handleEditWorklog(row: ProjectWorklog) {
   resetWorklogForm()
   worklogFormMode.value = 'edit'
   Object.assign(worklogForm, {
@@ -912,7 +912,7 @@ function submitWorklogForm() {
         return
       }
       const isEdit = worklogFormMode.value === 'edit'
-      const payload: PmWorklog = {
+      const payload: ProjectWorklog = {
         id: worklogForm.id,
         version: worklogForm.version,
         projectId: worklogForm.projectId,
@@ -942,7 +942,7 @@ function submitWorklogForm() {
     })
 }
 
-function handleConfirmWorklog(row: PmWorklog) {
+function handleConfirmWorklog(row: ProjectWorklog) {
   proxy?.$modal
     .confirm(`是否确认工时记录（${row.workDate || ''} / ${decimalText(row.workHours)} 小时）？确认后将回写任务实际工时。`)
     .then(() => confirmWorklog(row.id!))
@@ -953,7 +953,7 @@ function handleConfirmWorklog(row: PmWorklog) {
     .catch(() => {})
 }
 
-function handleVoidWorklog(row: PmWorklog) {
+function handleVoidWorklog(row: ProjectWorklog) {
   ElMessageBox.prompt('冲销后该工时不再参与任务实际工时统计，请输入冲销原因', `冲销工时 - ${row.workDate || ''}`, {
     inputType: 'textarea',
     inputPlaceholder: '冲销原因',
@@ -968,7 +968,7 @@ function handleVoidWorklog(row: PmWorklog) {
     .catch(() => {})
 }
 
-function handleDeleteWorklog(row: PmWorklog) {
+function handleDeleteWorklog(row: ProjectWorklog) {
   proxy?.$modal
     .confirm('仅草稿状态的工时记录可以删除，是否确认删除？')
     .then(() => delWorklog(row.id!))

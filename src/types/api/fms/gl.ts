@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /** 会计科目（表 fm_gl_subject，树形返回时带 children） */
-export interface FmGlSubject extends BaseEntity {
+export interface GlSubject extends BaseEntity {
   id?: string
   parentId?: string
   subjectCode?: string
@@ -17,11 +17,11 @@ export interface FmGlSubject extends BaseEntity {
   cashFlowCheck?: number
   enabled?: number
   version?: number
-  children?: FmGlSubject[]
+  children?: GlSubject[]
 }
 
 /** 科目辅助核算规则 */
-export interface FmGlSubjectAuxRule extends BaseEntity {
+export interface GlSubjectAuxRule extends BaseEntity {
   id?: string
   subjectId?: string
   auxiliaryTypeId?: string
@@ -36,7 +36,7 @@ export interface SubjectAuxRulePayload {
 }
 
 /** 会计期间（表 fm_gl_period） */
-export interface FmGlPeriod extends BaseEntity {
+export interface GlPeriod extends BaseEntity {
   id?: string
   fiscalYear?: number
   periodNo?: number
@@ -51,13 +51,13 @@ export interface FmGlPeriod extends BaseEntity {
   closeStatus?: string
 }
 
-export interface FmGlPeriodQuery extends PageDomain {
+export interface GlPeriodQuery extends PageDomain {
   fiscalYear?: number
   periodStatus?: string
 }
 
 /** 凭证明细辅助核算快照 */
-export interface FmGlVoucherLineAux extends BaseEntity {
+export interface GlVoucherLineAux extends BaseEntity {
   id?: string
   voucherLineId?: string
   auxiliaryTypeId?: string
@@ -69,7 +69,7 @@ export interface FmGlVoucherLineAux extends BaseEntity {
 }
 
 /** 凭证明细（表 fm_gl_voucher_line） */
-export interface FmGlVoucherLine extends BaseEntity {
+export interface GlVoucherLine extends BaseEntity {
   id?: string
   voucherId?: string
   lineNo?: number
@@ -84,11 +84,11 @@ export interface FmGlVoucherLine extends BaseEntity {
   cashFlowItemId?: string
   subjectCode?: string
   subjectName?: string
-  auxList?: FmGlVoucherLineAux[]
+  auxList?: GlVoucherLineAux[]
 }
 
 /** 会计凭证（表 fm_gl_voucher） */
-export interface FmGlVoucher extends BaseEntity {
+export interface GlVoucher extends BaseEntity {
   id?: string
   voucherNo?: string
   voucherDate?: string
@@ -111,7 +111,7 @@ export interface FmGlVoucher extends BaseEntity {
   version?: number
 }
 
-export interface FmGlVoucherQuery extends PageDomain {
+export interface GlVoucherQuery extends PageDomain {
   voucherNo?: string
   periodId?: string
   status?: string
@@ -158,12 +158,12 @@ export interface VoucherSaveRequest {
 }
 
 export interface VoucherDetail {
-  voucher: FmGlVoucher
-  lines: FmGlVoucherLine[]
+  voucher: GlVoucher
+  lines: GlVoucherLine[]
 }
 
 /** 凭证模板分录规则 */
-export interface FmGlVoucherRule extends BaseEntity {
+export interface GlVoucherRule extends BaseEntity {
   id?: string
   templateId?: string
   lineNo?: number
@@ -177,7 +177,7 @@ export interface FmGlVoucherRule extends BaseEntity {
 }
 
 /** 凭证模板（表 fm_gl_voucher_template） */
-export interface FmGlVoucherTemplate extends BaseEntity {
+export interface GlVoucherTemplate extends BaseEntity {
   id?: string
   templateCode?: string
   templateName?: string
@@ -185,10 +185,10 @@ export interface FmGlVoucherTemplate extends BaseEntity {
   sourceType?: string
   enabled?: number
   version?: number
-  rules?: FmGlVoucherRule[]
+  rules?: GlVoucherRule[]
 }
 
-export interface FmGlVoucherTemplateQuery extends PageDomain {
+export interface GlVoucherTemplateQuery extends PageDomain {
   templateCode?: string
   templateName?: string
   sourceSystem?: string
@@ -216,7 +216,7 @@ export interface VoucherTemplateSaveRequest {
 }
 
 /** 明细账（表 fm_gl_ledger，查询联动科目/凭证展示字段） */
-export interface FmGlLedger extends BaseEntity {
+export interface GlLedger extends BaseEntity {
   id?: string
   voucherLineId?: string
   voucherId?: string
@@ -235,7 +235,7 @@ export interface FmGlLedger extends BaseEntity {
   periodName?: string
 }
 
-export interface FmGlLedgerQuery extends PageDomain {
+export interface GlLedgerQuery extends PageDomain {
   periodId?: string
   subjectId?: string
   currencyCode?: string
@@ -245,7 +245,7 @@ export interface FmGlLedgerQuery extends PageDomain {
 }
 
 /** 科目余额（表 fm_gl_balance，净值法） */
-export interface FmGlBalance {
+export interface GlBalance {
   id?: string
   periodId?: string
   subjectId?: string
@@ -281,7 +281,7 @@ export interface ClosePrecheckResult {
 }
 
 /** 结账日志（表 fm_gl_close_log） */
-export interface FmGlCloseLog extends BaseEntity {
+export interface GlCloseLog extends BaseEntity {
   id?: string
   periodId?: string
   /** CLOSE / REOPEN */
@@ -293,7 +293,7 @@ export interface FmGlCloseLog extends BaseEntity {
 }
 
 /** 财务工作台汇总 */
-export interface FmsDashboardSummary {
+export interface DashboardSummary {
   periodId?: string
   periodName?: string
   periodStatus?: string

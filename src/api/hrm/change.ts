@@ -1,19 +1,19 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import request from '@/utils/request'
-import type { HrmChange, HrmChangeQuery, HrmChangeSaveDTO } from '@/types/api/hrm'
+import type { Change, ChangeQuery, ChangeSaveDTO } from '@/types/api/hrm'
 
 /** 查询人事异动分页列表 */
-export function listChange(query: HrmChangeQuery): Promise<TableDataInfo<HrmChange[]>> {
+export function listChange(query: ChangeQuery): Promise<TableDataInfo<Change[]>> {
   return request({ url: '/hrm/employee-change/list', method: 'get', params: query })
 }
 
 /** 查询人事异动详情 */
-export function getChange(id: string): Promise<AjaxResult<HrmChange>> {
+export function getChange(id: string): Promise<AjaxResult<Change>> {
   return request({ url: '/hrm/employee-change/' + id, method: 'get' })
 }
 
 /** 新增人事异动单（落 DRAFT + PENDING） */
-export function addChange(data: HrmChangeSaveDTO): Promise<AjaxResult<HrmChange>> {
+export function addChange(data: ChangeSaveDTO): Promise<AjaxResult<Change>> {
   return request({ url: '/hrm/employee-change', method: 'post', data })
 }
 

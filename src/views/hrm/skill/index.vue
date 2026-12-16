@@ -1,4 +1,4 @@
-<script setup lang="ts" name="HrmSkill">
+<script setup lang="ts" name="Skill">
 /**
  * HRM 员工技能
  *
@@ -7,7 +7,7 @@
  */
 import { ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
-import type { HrmSkill, HrmSkillQuery, HrmSkillSaveDTO, HrmSkillUpdateDTO } from '@/types/api/hrm'
+import type { Skill, SkillQuery, SkillSaveDTO, SkillUpdateDTO } from '@/types/api/hrm'
 import { addSkill, delSkill, listSkill, updateSkill, verifySkill } from '@/api/hrm/skill'
 import EmployeeSelect from '../components/EmployeeSelect.vue'
 
@@ -22,11 +22,11 @@ const VERIFICATION_STATUSES = [
 const verificationStatusLabel = (v?: string) => VERIFICATION_STATUSES.find((s) => s.value === v)?.label || v || '-'
 const verificationTagType = (v?: string) => (v === 'VERIFIED' ? 'success' : v === 'REJECTED' ? 'danger' : 'warning')
 
-const list = ref<HrmSkill[]>([])
+const list = ref<Skill[]>([])
 const loading = ref(false)
 const total = ref(0)
 const queryRef = ref<FormInstance>()
-const query = reactive<HrmSkillQuery>({
+const query = reactive<SkillQuery>({
   pageNum: 1,
   pageSize: 10,
   employeeId: undefined,
@@ -108,7 +108,7 @@ function openCreate() {
   dialogVisible.value = true
 }
 
-function openEdit(row: HrmSkill) {
+function openEdit(row: Skill) {
   dialogMode.value = 'edit'
   resetForm()
   form.id = row.id
@@ -127,7 +127,7 @@ function submitForm() {
     if (!valid) return
     submitting.value = true
     if (dialogMode.value === 'create') {
-      const payload: HrmSkillSaveDTO = {
+      const payload: SkillSaveDTO = {
         employeeId: form.employeeId as string,
         skillCode: form.skillCode.trim(),
         skillName: form.skillName.trim(),
@@ -138,7 +138,7 @@ function submitForm() {
       }
       addSkill(payload).then(onSaved).finally(() => (submitting.value = false))
     } else {
-      const payload: HrmSkillUpdateDTO = {
+      const payload: SkillUpdateDTO = {
         id: form.id as string,
         skillName: form.skillName.trim(),
         skillLevel: form.skillLevel || null,
@@ -159,7 +159,7 @@ function onSaved() {
 
 /* ==================== 认证（核验） ==================== */
 
-function handleVerify(row: HrmSkill) {
+function handleVerify(row: Skill) {
   ElMessageBox.confirm(`确认核验通过技能「${row.skillName}」？核验结果由服务端盖章，不可前端回改。`, '核验技能', {
     type: 'warning',
     confirmButtonText: '确认核验',
@@ -173,7 +173,7 @@ function handleVerify(row: HrmSkill) {
     .catch(() => {})
 }
 
-function handleDelete(row: HrmSkill) {
+function handleDelete(row: Skill) {
   ElMessageBox.confirm(`确认删除技能「${row.skillName}」？删除后不可恢复。`, '删除技能', {
     type: 'warning',
     confirmButtonText: '确定',

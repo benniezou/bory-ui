@@ -10,13 +10,13 @@
  * - 列表「检查通过」由记录冻结的 5 项门禁快照还原（三个 0/1 标记 + 两个未清数量）
  */
 import type {
-  PmClosureCheck,
-  PmClosureCheckItem,
-  PmClosureQuery,
-  PmClosureRecord,
-  PmClosureSaveForm,
+  ProjectClosureCheck,
+  ProjectClosureCheckItem,
+  ProjectClosureQuery,
+  ProjectClosureRecord,
+  ProjectClosureSaveForm,
 } from '@/types/api/pm/closure'
-import type { PmProject } from '@/types/api/pm/project'
+import type { Project } from '@/types/api/pm/project'
 import { checkClosure, closeProject, getLatestClosure, listClosure, reopenProject } from '@/api/pm/closure'
 import { listProject } from '@/api/pm/project'
 import { checkPermi } from '@/utils/permission'
@@ -40,7 +40,7 @@ function loadProjectNames() {
   projectNamesRequested = true
   listProject({ pageNum: 1, pageSize: 500 })
     .then((res) => {
-      (res.rows || []).forEach((item: PmProject) => {
+      (res.rows || []).forEach((item: Project) => {
         if (item.id) projectNames[item.id] = [item.projectNo, item.projectName].filter(Boolean).join(' - ')
       })
     })
@@ -65,7 +65,7 @@ function countText(value?: number | null): string {
 }
 
 /** 由记录冻结的门禁快照还原「检查是否通过」 */
-function checkPassed(row: PmClosureRecord): boolean {
+function checkPassed(row: ProjectClosureRecord): boolean {
   return (
     row.deliverableComplete === 1 &&
     row.budgetReconciled === 1 &&
@@ -81,7 +81,7 @@ function checkRowClass({ row }: any): string {
 }
 
 /** 解析记录里的 checklist_snapshot（JSON 数组），解析失败时按无快照处理 */
-function parseSnapshot(snapshot?: string): PmClosureCheckItem[] {
+function parseSnapshot(snapshot?: string): ProjectClosureCheckItem[] {
   if (!snapshot) return []
   try {
     const parsed = JSON.parse(snapshot)
@@ -94,10 +94,10 @@ function parseSnapshot(snapshot?: string): PmClosureCheckItem[] {
 // ===== 查询与列表 =====
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmClosureRecord[]>([])
+const list = ref<ProjectClosureRecord[]>([])
 const total = ref(0)
 
-const query = reactive<PmClosureQuery>({
+const query = reactive<ProjectClosureQuery>({
   pageNum: 1,
   pageSize: 10,
   projectId: initialProjectId,
@@ -128,7 +128,7 @@ function resetQuery() {
 }
 
 // ===== 结项检查 =====
-const checkResult = ref<PmClosureCheck>({})
+const checkResult = ref<ProjectClosureCheck>({})
 const checkLoading = ref(false)
 const checkSeq = ref(0)
 const checkProjectId = ref<string>()
@@ -153,7 +153,7 @@ function runCheck(projectId: string): Promise<boolean> {
 
 const checkVisible = ref(false)
 
-function handleCheck(row: PmClosureRecord) {
+function handleCheck(row: ProjectClosureRecord) {
   if (!row.projectId) {
     proxy?.$modal.msgWarning('当前记录缺少项目ID，请刷新后重试')
     return
@@ -227,7 +227,7 @@ function submitClose() {
 
 function executeClose() {
   closeSubmitting.value = true
-  const data: PmClosureSaveForm = {
+  const data: ProjectClosureSaveForm = {
     summary: closeForm.summary?.trim() || undefined,
     lessonsLearned: closeForm.lessonsLearned?.trim() || undefined,
     residualRisk: closeForm.residualRisk?.trim() || undefined,
@@ -247,13 +247,13 @@ function executeClose() {
 const reopenVisible = ref(false)
 const reopenSubmitting = ref(false)
 const reopenFormRef = ref()
-const reopenTarget = ref<PmClosureRecord>({})
+const reopenTarget = ref<ProjectClosureRecord>({})
 const reopenForm = reactive({ reason: '' })
 const reopenRules = {
   reason: [{ required: true, message: '重开原因不能为空', trigger: 'blur' }],
 }
 
-function handleReopen(row: PmClosureRecord) {
+function handleReopen(row: ProjectClosureRecord) {
   if (!checkPermi(['pm:closure:reopen'])) return
   reopenTarget.value = row
   reopenForm.reason = ''
@@ -288,11 +288,11 @@ function submitReopen() {
 // ===== 查看最新 =====
 const latestVisible = ref(false)
 const latestLoading = ref(false)
-const latestRecord = ref<PmClosureRecord>({})
-const latestItems = ref<PmClosureCheckItem[]>([])
+const latestRecord = ref<ProjectClosureRecord>({})
+const latestItems = ref<ProjectClosureCheckItem[]>([])
 let latestSeq = 0
 
-function handleLatest(row: PmClosureRecord) {
+function handleLatest(row: ProjectClosureRecord) {
   if (!row.projectId) {
     proxy?.$modal.msgWarning('当前记录缺少项目ID，请刷新后重试')
     return

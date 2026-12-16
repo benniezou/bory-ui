@@ -10,7 +10,7 @@ import type { BaseEntity, PageDomain } from '../common'
  */
 
 /** 项目文件目录（表 pm_file_folder） */
-export interface PmFileFolder extends BaseEntity {
+export interface ProjectFileFolder extends BaseEntity {
   id?: string
   projectId?: string
   /** 父目录ID，空表示项目根目录 */
@@ -25,11 +25,11 @@ export interface PmFileFolder extends BaseEntity {
   isDeleted?: number
   version?: number
   /** 前端组树临时字段（非接口字段） */
-  children?: PmFileFolder[]
+  children?: ProjectFileFolder[]
 }
 
-/** 文件目录新建/重命名表单（PmFileFolderDTO） */
-export interface PmFileFolderForm {
+/** 文件目录新建/重命名表单（FileFolderDTO） */
+export interface ProjectFileFolderForm {
   projectId?: string
   parentFolderId?: string
   folderName?: string
@@ -39,7 +39,7 @@ export interface PmFileFolderForm {
 }
 
 /** 文件对象（表 pm_file_object，当前版本指针） */
-export interface PmFileObject extends BaseEntity {
+export interface ProjectFileObject extends BaseEntity {
   id?: string
   projectId?: string
   folderId?: string
@@ -68,7 +68,7 @@ export interface PmFileObject extends BaseEntity {
 }
 
 /** 文件版本（表 pm_file_version，只追加不覆盖） */
-export interface PmFileVersion extends BaseEntity {
+export interface ProjectFileVersion extends BaseEntity {
   id?: string
   fileId?: string
   versionNo?: number
@@ -87,13 +87,13 @@ export interface PmFileVersion extends BaseEntity {
 }
 
 /** 文件详情（{id}/meta：对象 + 全部版本，versionNo 倒序） */
-export interface PmFileDetail {
-  file?: PmFileObject
-  versions?: PmFileVersion[]
+export interface ProjectFileDetail {
+  file?: ProjectFileObject
+  versions?: ProjectFileVersion[]
 }
 
 /** 上传表单（multipart：projectId/folderId/remark/file；对象类型/ID 用于上传后补建关联） */
-export interface PmFileUploadForm {
+export interface ProjectFileUploadForm {
   projectId?: string
   folderId?: string
   remark?: string
@@ -104,23 +104,23 @@ export interface PmFileUploadForm {
 }
 
 /** 上传新版本表单（multipart：remark/file） */
-export interface PmFileVersionForm {
+export interface ProjectFileVersionForm {
   remark?: string
   file?: File
 }
 
-/** 扫描结果回写表单（PmFileScanResultDTO；PENDING 由系统置位，不可人工回写） */
-export interface PmFileScanResultForm {
+/** 扫描结果回写表单（FileScanResultDTO；PENDING 由系统置位，不可人工回写） */
+export interface ProjectFileScanResultForm {
   /** CLEAN/INFECTED/ERROR/SKIPPED */
   scanStatus?: string
   remark?: string
 }
 
 /** 文件权限码（后端固定 VIEW/DOWNLOAD/EDIT/MANAGE） */
-export type PmFilePermissionCode = 'VIEW' | 'DOWNLOAD' | 'EDIT' | 'MANAGE'
+export type ProjectFilePermissionCode = 'VIEW' | 'DOWNLOAD' | 'EDIT' | 'MANAGE'
 
 /** 文件授权（表 pm_file_permission） */
-export interface PmFilePermission extends BaseEntity {
+export interface ProjectFilePermission extends BaseEntity {
   id?: string
   projectId?: string
   /** 授权对象类型：USER/DEPT/ROLE（字典 erp_pm_file_target_type） */
@@ -140,8 +140,8 @@ export interface PmFilePermission extends BaseEntity {
   isDeleted?: number
 }
 
-/** 文件授权表单（PmFilePermissionDTO） */
-export interface PmFilePermissionForm {
+/** 文件授权表单（FilePermissionDTO） */
+export interface ProjectFilePermissionForm {
   projectId?: string
   targetType?: string
   targetId?: string
@@ -153,7 +153,7 @@ export interface PmFilePermissionForm {
 }
 
 /** 文件业务关联（表 pm_file_relation） */
-export interface PmFileRelation extends BaseEntity {
+export interface ProjectFileRelation extends BaseEntity {
   id?: string
   projectId?: string
   fileId?: string
@@ -171,8 +171,8 @@ export interface PmFileRelation extends BaseEntity {
   isDeleted?: number
 }
 
-/** 文件业务关联表单（PmFileRelationDTO） */
-export interface PmFileRelationForm {
+/** 文件业务关联表单（FileRelationDTO） */
+export interface ProjectFileRelationForm {
   projectId?: string
   objectType?: string
   objectId?: string
@@ -182,7 +182,7 @@ export interface PmFileRelationForm {
 }
 
 /** 文件访问审计（表 pm_file_access_log） */
-export interface PmFileAccessLog extends BaseEntity {
+export interface ProjectFileAccessLog extends BaseEntity {
   id?: string
   projectId?: string
   fileId?: string
@@ -201,10 +201,10 @@ export interface PmFileAccessLog extends BaseEntity {
 }
 
 /**
- * 文件分页查询（对齐控制器 PmFileObject 实体过滤字段）
+ * 文件分页查询（对齐控制器 ProjectFileObject 实体过滤字段）
  * 注意：控制器按 fileName 模糊匹配、fileStatus/scanStatus 精确匹配，folderId 为空表示不限目录
  */
-export interface PmFileQuery extends PageDomain {
+export interface ProjectFileQuery extends PageDomain {
   projectId?: string
   folderId?: string
   /** 文件名模糊（后端实体字段） */
@@ -218,14 +218,14 @@ export interface PmFileQuery extends PageDomain {
 }
 
 /** 文件关联查询（relation/list，全部参数可选） */
-export interface PmFileRelationQuery {
+export interface ProjectFileRelationQuery {
   projectId?: string
   objectType?: string
   objectId?: string
 }
 
 /** 访问日志分页查询（access-log/list） */
-export interface PmFileAccessLogQuery extends PageDomain {
+export interface ProjectFileAccessLogQuery extends PageDomain {
   projectId?: string
   fileId?: string
 }

@@ -6,7 +6,7 @@ import type { BaseEntity, PageDomain } from '../common'
  * - taskOrdered=已建工单、taskReleased=已下达，「待下达」由前端按 taskOrdered−taskReleased 现算
  * - planQty/completedQty 为 BigDecimal，序列化为 number
  */
-export interface PmcMonitorSnapshot {
+export interface MonitorSnapshot {
   id?: string
   /** 快照日期（yyyy-MM-dd） */
   snapshotDate?: string
@@ -33,7 +33,7 @@ export interface PmcMonitorSnapshot {
 }
 
 /** OPEN 预警按 (类型, 严重度) 计数行 */
-export interface PmcMonitorAlertStat {
+export interface MonitorAlertStat {
   /** 预警类型：字典 erp_pmc_alert_type */
   alertType?: string
   /** 严重程度：字典 erp_pmc_alert_severity */
@@ -42,31 +42,31 @@ export interface PmcMonitorAlertStat {
 }
 
 /** 排程任务状态漏斗行 */
-export interface PmcMonitorFunnelStat {
+export interface MonitorFunnelStat {
   /** 任务状态：字典 erp_pmc_schedule_task_status */
   taskStatus?: string
   taskCount?: number
 }
 
 /**
- * 态势总览（PmcMonitorOverviewVO）
+ * 态势总览（MonitorOverviewVO）
  *
  * - 从未生成过快照时 snapshotDate/factory/siteSnapshots 为空，前端整体走空态
  * - mrpPlanNo/mrpShortageMaterialCount 无启用计划或无成功批次时为 null
  */
-export interface PmcMonitorOverview {
+export interface MonitorOverview {
   snapshotDate?: string
-  factory?: PmcMonitorSnapshot
-  siteSnapshots?: PmcMonitorSnapshot[]
-  alertStats?: PmcMonitorAlertStat[]
+  factory?: MonitorSnapshot
+  siteSnapshots?: MonitorSnapshot[]
+  alertStats?: MonitorAlertStat[]
   openAlertTotal?: number
-  taskFunnel?: PmcMonitorFunnelStat[]
+  taskFunnel?: MonitorFunnelStat[]
   mrpPlanNo?: string
   mrpShortageMaterialCount?: number
 }
 
-/** 按日趋势点（PmcMonitorTrendVO，无快照/无新增日期由服务层补零，序列连续） */
-export interface PmcMonitorTrend {
+/** 按日趋势点（MonitorTrendVO，无快照/无新增日期由服务层补零，序列连续） */
+export interface MonitorTrend {
   /** 统计日期（yyyy-MM-dd） */
   snapshotDate?: string
   taskCompleted?: number
@@ -77,11 +77,11 @@ export interface PmcMonitorTrend {
 }
 
 /**
- * 异常预警（表 pmc_monitor_alert 的查询视图 PmcMonitorAlertVO）
+ * 异常预警（表 pmc_monitor_alert 的查询视图 MonitorAlertVO）
  *
  * - 审计时间字段名沿用后端 JSON 约定 gmtCreate/gmtModified（列 create_time/update_time 的别名）
  */
-export interface PmcMonitorAlert extends BaseEntity {
+export interface MonitorAlert extends BaseEntity {
   id?: string
   /** 预警单号（ALT-YYYYMM-XXXXX） */
   alertNo?: string
@@ -116,7 +116,7 @@ export interface PmcMonitorAlert extends BaseEntity {
 }
 
 /** 预警分页查询参数 */
-export interface PmcMonitorAlertQuery extends PageDomain {
+export interface MonitorAlertQuery extends PageDomain {
   /** 预警类型（精确） */
   alertType?: string
   /** 严重程度（精确） */

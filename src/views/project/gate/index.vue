@@ -9,8 +9,8 @@
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import useUserStore from '@/store/modules/user'
-import type { PmGateReview, PmGateReviewSaveForm } from '@/types/api/pm/phase'
-import type { PmPhase } from '@/types/api/pm/project'
+import type { ProjectGateReview, ProjectGateReviewSaveForm } from '@/types/api/pm/phase'
+import type { ProjectPhase } from '@/types/api/pm/project'
 import { listPhaseGateReviews, listProjectGateReviews, submitGateReview } from '@/api/pm/gate'
 import { listProjectPhases } from '@/api/pm/phase'
 import ProjectSelect from '../shared/ProjectSelect.vue'
@@ -30,17 +30,17 @@ const { erp_pm_phase_status, erp_pm_gate_result, erp_pm_gate_review_type } = use
 
 const projectId = ref<string>(typeof route.query.projectId === 'string' ? route.query.projectId : undefined)
 const loading = ref(false)
-const phases = ref<PmPhase[]>([])
-const reviews = ref<PmGateReview[]>([])
+const phases = ref<ProjectPhase[]>([])
+const reviews = ref<ProjectGateReview[]>([])
 const drawerVisible = ref(false)
 const drawerLoading = ref(false)
-const phaseReviews = ref<PmGateReview[]>([])
-const currentPhase = ref<PmPhase>()
+const phaseReviews = ref<ProjectGateReview[]>([])
+const currentPhase = ref<ProjectPhase>()
 
 const dialogVisible = ref(false)
 const submitting = ref(false)
 const formRef = ref()
-const form = reactive<PmGateReviewSaveForm>({
+const form = reactive<ProjectGateReviewSaveForm>({
   reviewType: 'EXIT',
   reviewResult: 'PASS',
   reviewSummary: '',
@@ -80,10 +80,10 @@ function load() {
 }
 
 function phaseName(id?: string): string {
-  return phases.value.find((item: PmPhase) => item.id === id)?.phaseName || '-'
+  return phases.value.find((item: ProjectPhase) => item.id === id)?.phaseName || '-'
 }
 
-function openDialog(phase: PmPhase) {
+function openDialog(phase: ProjectPhase) {
   currentPhase.value = phase
   Object.assign(form, {
     projectId: projectId.value,
@@ -118,7 +118,7 @@ function submit() {
     })
 }
 
-function openHistory(phase: PmPhase) {
+function openHistory(phase: ProjectPhase) {
   currentPhase.value = phase
   drawerVisible.value = true
   drawerLoading.value = true

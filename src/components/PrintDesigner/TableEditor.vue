@@ -1,21 +1,21 @@
 <script setup lang="ts" name="PrintDesignerTableEditor">
-import type { PrintFieldOption, PrintTableModel } from './types'
+import type { FieldOption, TableModel } from './types'
 
 const props = defineProps<{
   modelValue: boolean
-  table: PrintTableModel | null
+  table: TableModel | null
   /** 明细循环可绑定的字段（来自业务类型的明细字段目录） */
-  itemFields?: PrintFieldOption[]
+  itemFields?: FieldOption[]
   /** 表格元素宽度(mm)，用于「均分」列宽的默认值 */
   boxWidthMm?: number
 }>()
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: boolean): void
-  (e: 'apply', table: PrintTableModel): void
+  (e: 'apply', table: TableModel): void
 }>()
 
-const draft = reactive<PrintTableModel>({
+const draft = reactive<TableModel>({
   rows: 2,
   cols: 3,
   header: true,

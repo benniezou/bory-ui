@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /** 项目任务（表 pm_project_task） */
-export interface PmTask extends BaseEntity {
+export interface ProjectTask extends BaseEntity {
   id?: string
   projectId?: string
   phaseId?: string
@@ -30,7 +30,7 @@ export interface PmTask extends BaseEntity {
 }
 
 /** 任务分页查询参数（服务端仅消费以下字段） */
-export interface PmTaskQuery extends PageDomain {
+export interface ProjectTaskQuery extends PageDomain {
   projectId?: string
   phaseId?: string
   status?: string
@@ -41,7 +41,7 @@ export interface PmTaskQuery extends PageDomain {
 }
 
 /** 任务共同责任人/协作人（表 pm_project_task_member） */
-export interface PmTaskMember extends BaseEntity {
+export interface ProjectTaskMember extends BaseEntity {
   id?: string
   projectId?: string
   taskId?: string
@@ -59,7 +59,7 @@ export interface PmTaskMember extends BaseEntity {
 }
 
 /** 任务成员保存项（随任务新增/修改整体提交） */
-export interface PmTaskMemberForm {
+export interface ProjectTaskMemberForm {
   userId?: string
   /** RESPONSIBLE/COLLABORATOR */
   roleCode?: string
@@ -68,7 +68,7 @@ export interface PmTaskMemberForm {
 }
 
 /** 任务新增/修改表单 */
-export interface PmTaskForm {
+export interface ProjectTaskForm {
   id?: string
   version?: number
   projectId?: string
@@ -83,11 +83,11 @@ export interface PmTaskForm {
   estimatedHours?: number
   weight?: number
   sortOrder?: number
-  members?: PmTaskMemberForm[]
+  members?: ProjectTaskMemberForm[]
 }
 
 /** 任务动作表单（START/PROGRESS/BLOCK/RESUME/COMPLETE/REOPEN/CANCEL） */
-export interface PmTaskActionForm {
+export interface ProjectTaskActionForm {
   action: string
   progressPercent?: number
   blockedReason?: string
@@ -96,7 +96,7 @@ export interface PmTaskActionForm {
 }
 
 /** 任务依赖（表 pm_project_task_dependency） */
-export interface PmTaskDependency extends BaseEntity {
+export interface ProjectTaskDependency extends BaseEntity {
   id?: string
   projectId?: string
   predecessorTaskId?: string
@@ -107,7 +107,7 @@ export interface PmTaskDependency extends BaseEntity {
 }
 
 /** 任务依赖新增表单 */
-export interface PmTaskDependencyForm {
+export interface ProjectTaskDependencyForm {
   projectId?: string
   predecessorTaskId?: string
   successorTaskId?: string
@@ -116,7 +116,7 @@ export interface PmTaskDependencyForm {
 }
 
 /** 任务执行履历 */
-export interface PmTaskLog {
+export interface ProjectTaskLog {
   id?: string
   projectId?: string
   taskId?: string
@@ -133,9 +133,9 @@ export interface PmTaskLog {
 }
 
 /** 任务详情（含成员、依赖、履历） */
-export interface PmTaskDetail {
-  task?: PmTask
-  members?: PmTaskMember[]
-  dependencies?: PmTaskDependency[]
-  logs?: PmTaskLog[]
+export interface ProjectTaskDetail {
+  task?: ProjectTask
+  members?: ProjectTaskMember[]
+  dependencies?: ProjectTaskDependency[]
+  logs?: ProjectTaskLog[]
 }

@@ -8,8 +8,8 @@
  */
 import { ElMessage } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
-import type { PmPhase } from '@/types/api/pm/phase'
-import type { PmTask, PmTaskDependency } from '@/types/api/pm/task'
+import type { ProjectPhase } from '@/types/api/pm/phase'
+import type { ProjectTask, ProjectTaskDependency } from '@/types/api/pm/task'
 import { listProjectTasks, listTaskDependencies } from '@/api/pm/task'
 import { listProjectPhases } from '@/api/pm/phase'
 import ProjectSelect from '../../shared/ProjectSelect.vue'
@@ -28,9 +28,9 @@ const { erp_pm_task_status, erp_pm_phase_status, erp_pm_task_dependency_type } =
 const DAY_WIDTH = 26
 const projectId = ref<string>(typeof route.query.projectId === 'string' ? route.query.projectId : undefined)
 const loading = ref(false)
-const tasks = ref<PmTask[]>([])
-const phases = ref<PmPhase[]>([])
-const dependencies = ref<PmTaskDependency[]>([])
+const tasks = ref<ProjectTask[]>([])
+const phases = ref<ProjectPhase[]>([])
+const dependencies = ref<ProjectTaskDependency[]>([])
 const scroller = ref<HTMLElement>()
 
 watch(projectId, (val: string | undefined) => {
@@ -66,7 +66,7 @@ function diffDays(from: Date, to: Date): number {
 
 const range = computed(() => {
   const dates: Date[] = []
-  tasks.value.forEach((task: PmTask) => {
+  tasks.value.forEach((task: ProjectTask) => {
     const start = toDate(task.plannedStartAt)
     const end = toDate(task.plannedEndAt)
     if (start) dates.push(start)
@@ -134,7 +134,7 @@ interface GanttRow {
   type: 'phase' | 'task'
   key: string
   label: string
-  task?: PmTask
+  task?: ProjectTask
   bar?: { left: number; width: number; color: string; text: string }
 }
 
@@ -148,21 +148,21 @@ const statusColors: Record<string, string> = {
 
 const rows = computed<GanttRow[]>(() => {
   const result: GanttRow[] = []
-  const phaseOrder = phases.value.map((phase: PmPhase) => phase.id)
+  const phaseOrder = phases.value.map((phase: ProjectPhase) => phase.id)
   const sorted = [...tasks.value].sort((a, b) => {
     const pa = phaseOrder.indexOf(a.phaseId || '')
     const pb = phaseOrder.indexOf(b.phaseId || '')
     if (pa !== pb) return (pa < 0 ? 999 : pa) - (pb < 0 ? 999 : pb)
     return (a.plannedStartAt || '9999').localeCompare(b.plannedStartAt || '9999')
   })
-  const groups = new Map<string, PmTask[]>()
+  const groups = new Map<string, ProjectTask[]>()
   sorted.forEach((task) => {
     const key = task.phaseId || ''
     if (!groups.has(key)) groups.set(key, [])
     groups.get(key)!.push(task)
   })
   groups.forEach((groupTasks, phaseId) => {
-    const phase = phases.value.find((item: PmPhase) => item.id === phaseId)
+    const phase = phases.value.find((item: ProjectPhase) => item.id === phaseId)
     result.push({
       type: 'phase',
       key: 'phase-' + (phaseId || 'none'),
@@ -194,10 +194,10 @@ const rows = computed<GanttRow[]>(() => {
   return result
 })
 
-const unscheduled = computed(() => tasks.value.filter((task: PmTask) => !toDate(task.plannedStartAt)))
+const unscheduled = computed(() => tasks.value.filter((task: ProjectTask) => !toDate(task.plannedStartAt)))
 
 function depText(id?: string): string {
-  return tasks.value.find((task: PmTask) => task.id === id)?.taskName || id || '-'
+  return tasks.value.find((task: ProjectTask) => task.id === id)?.taskName || id || '-'
 }
 
 function scrollToToday() {

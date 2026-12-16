@@ -9,7 +9,7 @@
  * 因此提交时若留空则回填原值。
  */
 import type { FormInstance, FormRules } from 'element-plus'
-import type { HrmExtension, HrmExtensionSaveDTO } from '@/types/api/hrm'
+import type { Extension, ExtensionSaveDTO } from '@/types/api/hrm'
 import { getEmployeeExtension, saveEmployeeExtension } from '@/api/hrm/employeeExtension'
 import { maskBankAccount } from '../utils'
 import EmployeeSelect from '../components/EmployeeSelect.vue'
@@ -17,7 +17,7 @@ import EmployeeSelect from '../components/EmployeeSelect.vue'
 const { proxy } = getCurrentInstance() as any
 
 const selectedEmployeeId = ref<string | null>(null)
-const record = ref<HrmExtension | null>(null)
+const record = ref<Extension | null>(null)
 const loading = ref(false)
 const searched = ref(false)
 
@@ -108,7 +108,7 @@ function submitForm() {
     submitting.value = true
     // 留空 = 不修改：回填原值（后端为整体覆盖语义）
     const bank = form.bankAccountEncrypted.trim() ? form.bankAccountEncrypted.trim() : originalBankAccount.value
-    const payload: HrmExtensionSaveDTO = {
+    const payload: ExtensionSaveDTO = {
       employeeId: selectedEmployeeId.value as string,
       educationLevel: form.educationLevel || null,
       graduateSchool: form.graduateSchool || null,

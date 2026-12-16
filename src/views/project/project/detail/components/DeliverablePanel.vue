@@ -1,7 +1,7 @@
 <script setup lang="ts" name="ProjectDeliverablePanel">
 /** 工作台-交付物：项目交付物清单（维护入口跳转交付物页） */
 import { useRouter } from 'vue-router'
-import type { PmDeliverable } from '@/types/api/pm/deliverable'
+import type { ProjectDeliverable } from '@/types/api/pm/deliverable'
 import { listDeliverable } from '@/api/pm/deliverable'
 import { useUserOptions } from '../../../shared/useUserOptions'
 import { dictLabel, toDateText } from '../../../shared/utils'
@@ -16,7 +16,7 @@ const { erp_pm_deliverable_type, erp_pm_deliverable_review_status, erp_pm_delive
 )
 
 const loading = ref(false)
-const rows = ref<PmDeliverable[]>([])
+const rows = ref<ProjectDeliverable[]>([])
 
 function load() {
   loading.value = true

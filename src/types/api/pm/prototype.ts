@@ -6,7 +6,7 @@ import type { BaseEntity, PageDomain } from '../common'
  * 编号与轮次由服务端生成（轮次 = 项目已有最大轮次 + 1），创建时测试状态固定 PENDING；
  * BOM 版本未传时取项目生效BOM关联，故项目需先在研发管理关联 BOM。
  */
-export interface PmPrototype extends BaseEntity {
+export interface ProjectPrototype extends BaseEntity {
   id?: string
   projectId?: string
   /** 试制编号（服务端发号） */
@@ -38,7 +38,7 @@ export interface PmPrototype extends BaseEntity {
 }
 
 /** 试制分页查询参数（服务端仅消费以下字段） */
-export interface PmPrototypeQuery extends PageDomain {
+export interface ProjectPrototypeQuery extends PageDomain {
   projectId?: string
   testStatus?: string
   customerFeedbackStatus?: string
@@ -47,7 +47,7 @@ export interface PmPrototypeQuery extends PageDomain {
 }
 
 /** 试制新增/编辑表单 */
-export interface PmPrototypeForm {
+export interface ProjectPrototypeForm {
   /** 编辑时必填 */
   id?: string
   /** 编辑时必填（乐观锁） */
@@ -68,7 +68,7 @@ export interface PmPrototypeForm {
 }
 
 /** 测试状态推进表单（值取 erp_pm_prototype_test_status） */
-export interface PmPrototypeTestStatusForm {
+export interface ProjectPrototypeTestStatusForm {
   /** 必填（乐观锁） */
   version?: number
   /** PENDING/TESTING/PASSED/FAILED */
@@ -77,7 +77,7 @@ export interface PmPrototypeTestStatusForm {
 }
 
 /** 试制品质检验批次关联（表 pm_project_qa_link） */
-export interface PmQaLink extends BaseEntity {
+export interface ProjectQaLink extends BaseEntity {
   id?: string
   projectId?: string
   prototypeId?: string
@@ -93,7 +93,7 @@ export interface PmQaLink extends BaseEntity {
 }
 
 /** 品质检验批次关联表单 */
-export interface PmQaLinkForm {
+export interface ProjectQaLinkForm {
   projectId?: string
   prototypeId?: string
   inspLotId?: string

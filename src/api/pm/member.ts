@@ -1,12 +1,12 @@
 import type { AjaxResult } from '@/types'
 import request from '@/utils/request'
-import type { PmProjectMember, PmProjectMemberSaveForm } from '@/types/api/pm/phase'
+import type { ProjectMember, ProjectMemberSaveForm } from '@/types/api/pm/phase'
 
 /** 项目成员列表（可按成员状态过滤） */
 export function listProjectMembers(
   projectId: string,
   memberStatus?: string,
-): Promise<AjaxResult<PmProjectMember[]>> {
+): Promise<AjaxResult<ProjectMember[]>> {
   return request({
     url: '/pm/member/project/' + projectId,
     method: 'get',
@@ -15,17 +15,17 @@ export function listProjectMembers(
 }
 
 /** 成员详情 */
-export function getMember(id: string): Promise<AjaxResult<PmProjectMember>> {
+export function getMember(id: string): Promise<AjaxResult<ProjectMember>> {
   return request({ url: '/pm/member/' + id, method: 'get' })
 }
 
 /** 新增成员（返回成员ID；主成员唯一由服务端保证） */
-export function addMember(data: PmProjectMemberSaveForm): Promise<AjaxResult<string>> {
+export function addMember(data: ProjectMemberSaveForm): Promise<AjaxResult<string>> {
   return request({ url: '/pm/member', method: 'post', data })
 }
 
 /** 修改成员（需回传 version） */
-export function updateMember(data: PmProjectMemberSaveForm): Promise<AjaxResult> {
+export function updateMember(data: ProjectMemberSaveForm): Promise<AjaxResult> {
   return request({ url: '/pm/member', method: 'put', data })
 }
 

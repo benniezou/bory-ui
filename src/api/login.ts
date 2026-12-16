@@ -1,5 +1,5 @@
 import request from '@/utils/request'
-import type { SysRegister, LoginInfoResult, UserInfoResult, CaptchaInfoResult, AjaxResult } from '@/types'
+import type { Register, LoginInfoResult, UserInfoResult, CaptchaInfoResult, AjaxResult } from '@/types'
 
 // 登录方法
 export function login(username: string, password: string, code: string, uuid: string): Promise<LoginInfoResult> {
@@ -24,7 +24,7 @@ export function login(username: string, password: string, code: string, uuid: st
 }
 
 // 注册方法
-export function register(data: SysRegister): Promise<AjaxResult> {
+export function register(data: Register): Promise<AjaxResult> {
   return request({
     url: '/register',
     headers: {

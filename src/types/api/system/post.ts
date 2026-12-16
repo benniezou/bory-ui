@@ -11,7 +11,7 @@ export interface PostQueryParams extends PageDomain {
 }
 
 /** 岗位信息 */
-export interface SysPost extends BaseEntity {
+export interface Post extends BaseEntity {
   /** 岗位编号 */
   postId?: number;
   /** 岗位编码 */

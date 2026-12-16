@@ -6,7 +6,7 @@ import type { BaseEntity, PageDomain } from '../common'
  * 一条需求编号对应多行版本记录（versionNo 递增），同一时刻仅最新版本可编辑/修订；
  * 发生修订时旧版本由服务端置为 CLOSED，历史版本只读。
  */
-export interface PmRequirement extends BaseEntity {
+export interface ProjectRequirement extends BaseEntity {
   id?: string
   projectId?: string
   /** 需求编号（服务端编码中心发号，修订沿用同一编号） */
@@ -39,7 +39,7 @@ export interface PmRequirement extends BaseEntity {
 }
 
 /** 需求分页查询参数（服务端仅消费以下字段） */
-export interface PmRequirementQuery extends PageDomain {
+export interface ProjectRequirementQuery extends PageDomain {
   projectId?: string
   status?: string
   requirementType?: string
@@ -51,7 +51,7 @@ export interface PmRequirementQuery extends PageDomain {
 }
 
 /** 需求新增/编辑表单 */
-export interface PmRequirementForm {
+export interface ProjectRequirementForm {
   /** 编辑时必填 */
   id?: string
   /** 编辑时必填（乐观锁） */
@@ -74,7 +74,7 @@ export interface PmRequirementForm {
  * 服务端新建同 requirementNo 的下一版本（旧版本置 CLOSED），
  * 未传字段沿用旧版本值，changeReason 必填。
  */
-export interface PmRequirementReviseForm {
+export interface ProjectRequirementReviseForm {
   /** 当前版本乐观锁版本号，必填 */
   version?: number
   /** 版本变更原因，必填 */
@@ -90,7 +90,7 @@ export interface PmRequirementReviseForm {
 }
 
 /** 需求详情：当前版本 + 同需求编号的全部版本（按版本号倒序） */
-export interface PmRequirementDetail {
-  requirement?: PmRequirement
-  versions?: PmRequirement[]
+export interface ProjectRequirementDetail {
+  requirement?: ProjectRequirement
+  versions?: ProjectRequirement[]
 }

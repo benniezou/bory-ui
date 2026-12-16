@@ -1,4 +1,4 @@
-<script setup lang="ts" name="HrmJobLevel">
+<script setup lang="ts" name="JobLevel">
 /**
  * HRM 职级管理
  *
@@ -7,16 +7,16 @@
  */
 import { ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
-import type { HrmJobLevel, HrmJobLevelQuery, HrmJobLevelSaveDTO } from '@/types/api/hrm'
+import type { JobLevel, JobLevelQuery, JobLevelSaveDTO } from '@/types/api/hrm'
 import { addJobLevel, delJobLevel, listJobLevel, updateJobLevel } from '@/api/hrm/jobLevel'
 
 const { proxy } = getCurrentInstance() as any
 
-const list = ref<HrmJobLevel[]>([])
+const list = ref<JobLevel[]>([])
 const loading = ref(false)
 const total = ref(0)
 const queryRef = ref<FormInstance>()
-const query = reactive<HrmJobLevelQuery>({
+const query = reactive<JobLevelQuery>({
   pageNum: 1,
   pageSize: 10,
   levelCode: undefined,
@@ -92,7 +92,7 @@ function openCreate() {
   dialogVisible.value = true
 }
 
-function openEdit(row: HrmJobLevel) {
+function openEdit(row: JobLevel) {
   dialogMode.value = 'edit'
   resetForm()
   form.id = row.id
@@ -108,7 +108,7 @@ function submitForm() {
   formRef.value?.validate((valid: boolean) => {
     if (!valid) return
     submitting.value = true
-    const payload: HrmJobLevelSaveDTO = {
+    const payload: JobLevelSaveDTO = {
       id: form.id,
       levelCode: form.levelCode.trim(),
       levelName: form.levelName.trim(),
@@ -129,7 +129,7 @@ function submitForm() {
   })
 }
 
-function handleDelete(row: HrmJobLevel) {
+function handleDelete(row: JobLevel) {
   ElMessageBox.confirm(`确认删除职级「${row.levelName}」？删除后不可恢复。`, '删除职级', {
     type: 'warning',
     confirmButtonText: '确定',

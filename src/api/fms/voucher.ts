@@ -1,13 +1,13 @@
 import type { AjaxResult, TableDataInfo } from '@/types'
 import type {
-  FmGlVoucher,
-  FmGlVoucherQuery,
+  GlVoucher,
+  GlVoucherQuery,
   VoucherDetail,
   VoucherSaveRequest
 } from '@/types/api/fms/gl'
 import request from '@/utils/request'
 
-export function listVoucher(query: FmGlVoucherQuery): Promise<TableDataInfo<FmGlVoucher[]>> {
+export function listVoucher(query: GlVoucherQuery): Promise<TableDataInfo<GlVoucher[]>> {
   return request({ url: '/fms/gl/voucher/list', method: 'get', params: query })
 }
 

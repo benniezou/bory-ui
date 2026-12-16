@@ -1,4 +1,4 @@
-<script setup lang="ts" name="PmIssue">
+<script setup lang="ts" name="ProjectIssue">
 /**
  * 项目问题管理
  *
@@ -9,8 +9,8 @@
  * - 列表只返回 projectId/ownerUserId，项目名与责任人姓名在前端按档案解析，解析失败回退展示ID
  * - 状态动作按钮按 issueTransitions（与服务端 ISSUE_TRANSITIONS 对齐）动态渲染，避免提交非法流转
  */
-import type { PmIssue, PmIssueForm, PmIssueQuery } from '@/types/api/pm/issue'
-import type { SysUser } from '@/types/api/system/user'
+import type { ProjectIssue, ProjectIssueForm, ProjectIssueQuery } from '@/types/api/pm/issue'
+import type { User } from '@/types/api/system/user'
 import { addIssue, changeIssueStatus, delIssue, getIssue, listIssue, updateIssue } from '@/api/pm/issue'
 import { listProject } from '@/api/pm/project'
 import { listUser } from '@/api/system/user'
@@ -28,10 +28,10 @@ const { erp_pm_issue_type, erp_pm_issue_status, erp_pm_issue_severity } = useDic
 
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmIssue[]>([])
+const list = ref<ProjectIssue[]>([])
 const total = ref(0)
 
-const query = reactive<PmIssueQuery>({
+const query = reactive<ProjectIssueQuery>({
   pageNum: 1,
   pageSize: 10,
   projectId: initialProjectId,
@@ -72,7 +72,7 @@ function projectLabel(projectId?: string): string {
 
 function userName(userId?: string): string {
   if (!userId) return '-'
-  const hit = userOptions.value.find((item: SysUser) => String(item.userId) === String(userId))
+  const hit = userOptions.value.find((item: User) => String(item.userId) === String(userId))
   return hit ? hit.cnName || hit.userName : userId
 }
 
@@ -148,12 +148,12 @@ function actionsOf(status?: string): string[] {
 }
 
 /** 已关闭/已取消不可编辑（服务端同口径） */
-function canEdit(row: PmIssue): boolean {
+function canEdit(row: ProjectIssue): boolean {
   return row.status !== 'CLOSED' && row.status !== 'CANCELLED'
 }
 
 /** 仅待处理/已取消可删除（服务端同口径） */
-function canDelete(row: PmIssue): boolean {
+function canDelete(row: ProjectIssue): boolean {
   return row.status === 'OPEN' || row.status === 'CANCELLED'
 }
 
@@ -161,13 +161,13 @@ function canDelete(row: PmIssue): boolean {
 const statusVisible = ref(false)
 const statusSubmitting = ref(false)
 const statusTarget = ref('')
-const statusRow = ref<PmIssue>({})
+const statusRow = ref<ProjectIssue>({})
 const statusRemark = ref('')
 
 const statusMeta = computed<IssueActionMeta | undefined>(() => issueActions[statusTarget.value])
 const statusTitle = computed(() => (statusMeta.value ? `${statusMeta.value.label}问题` : '问题状态流转'))
 
-function openStatus(row: PmIssue, target: string) {
+function openStatus(row: ProjectIssue, target: string) {
   statusRow.value = row
   statusTarget.value = target
   statusRemark.value = ''
@@ -197,7 +197,7 @@ const formSubmitting = ref(false)
 const formRef = ref()
 const formTitle = ref('新增问题')
 
-const form = reactive<PmIssueForm>({
+const form = reactive<ProjectIssueForm>({
   id: undefined,
   version: undefined,
   projectId: undefined,
@@ -249,7 +249,7 @@ function handleAdd() {
   nextTick(() => formRef.value?.clearValidate())
 }
 
-function handleUpdate(row: PmIssue) {
+function handleUpdate(row: ProjectIssue) {
   resetFormModel()
   formTitle.value = `编辑问题（${row.issueNo || '-'}）`
   formVisible.value = true
@@ -282,7 +282,7 @@ function submitForm() {
     .then((valid: boolean) => {
       if (!valid) return
       formSubmitting.value = true
-      const payload: PmIssueForm = {
+      const payload: ProjectIssueForm = {
         id: form.id,
         version: form.version,
         projectId: form.projectId,
@@ -312,7 +312,7 @@ function submitForm() {
 }
 
 // ===== 删除 =====
-function handleDelete(row: PmIssue) {
+function handleDelete(row: ProjectIssue) {
   proxy?.$modal
     .confirm(`是否确认删除问题「${row.title || row.issueNo}」？仅待处理/已取消的问题允许删除。`)
     .then(() => delIssue(row.id!))

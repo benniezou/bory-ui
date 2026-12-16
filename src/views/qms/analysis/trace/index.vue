@@ -5,7 +5,7 @@
  * - 按批次号聚合跨业务链路（来源/消耗/产出/出货/退货/返工/关联）与检验任务、NCR、冻结
  * - 按业务对象查询一跳链路及关联不合格/冻结
  */
-import type { QmsBatchTraceResult, QmsBusinessTraceResult } from '@/types/api/qms'
+import type { BatchTraceResult, BusinessTraceResult } from '@/types/api/qms'
 import { traceByBatch, traceByBusiness } from '@/api/qms/trace'
 
 const { proxy } = getCurrentInstance()
@@ -39,7 +39,7 @@ const businessTypes = [
 /* ---------- 批次追溯 ---------- */
 const batchNo = ref('')
 const batchLoading = ref(false)
-const batchResult = ref<QmsBatchTraceResult>()
+const batchResult = ref<BatchTraceResult>()
 
 function searchBatch() {
   if (!batchNo.value) {
@@ -60,7 +60,7 @@ function searchBatch() {
 const bizType = ref('PO_RECEIPT')
 const bizId = ref('')
 const bizLoading = ref(false)
-const bizResult = ref<QmsBusinessTraceResult>()
+const bizResult = ref<BusinessTraceResult>()
 
 function searchBusiness() {
   if (!bizId.value) {

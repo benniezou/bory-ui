@@ -5,7 +5,7 @@ import type { BaseEntity, PageDomain } from '../common'
  *
  * 一个项目仅一条有效档案（服务端唯一约束），新增前应先查询是否已存在。
  */
-export interface PmRdProfile extends BaseEntity {
+export interface ProjectRdProfile extends BaseEntity {
   id?: string
   projectId?: string
   /** 客户需求编号 */
@@ -43,7 +43,7 @@ export interface PmRdProfile extends BaseEntity {
 }
 
 /** 研发档案分页查询参数（服务端仅消费以下字段） */
-export interface PmRdQuery extends PageDomain {
+export interface ProjectRdQuery extends PageDomain {
   projectId?: string
   /** 客户需求编号（模糊） */
   customerRequestNo?: string
@@ -52,7 +52,7 @@ export interface PmRdQuery extends PageDomain {
 }
 
 /** 研发档案新增/编辑表单 */
-export interface PmRdProfileForm {
+export interface ProjectRdProfileForm {
   /** 编辑时必填 */
   id?: string
   /** 编辑时必填（乐观锁） */
@@ -78,7 +78,7 @@ export interface PmRdProfileForm {
 }
 
 /** 项目生效BOM关联（表 pm_project_bom_link，一个项目仅一条有效关联） */
-export interface PmBomLink extends BaseEntity {
+export interface ProjectBomLink extends BaseEntity {
   id?: string
   projectId?: string
   /** 唯一BOM主档ID */
@@ -94,7 +94,7 @@ export interface PmBomLink extends BaseEntity {
 }
 
 /** 项目BOM版本履历（表 pm_project_bom_history，替换/解除关联时服务端写入） */
-export interface PmBomHistory {
+export interface ProjectBomHistory {
   id?: string
   projectId?: string
   bomId?: string
@@ -120,7 +120,7 @@ export interface PmBomHistory {
  * 首次关联只需 projectId + bomId + bomVersionId；
  * 已存在生效关联时再次提交视为替换，changeReason 必填且服务端写履历。
  */
-export interface PmBomLinkForm {
+export interface ProjectBomLinkForm {
   projectId?: string
   bomId?: string
   bomVersionId?: string
@@ -132,8 +132,8 @@ export interface PmBomLinkForm {
 }
 
 /** 研发概览：研发档案 + 生效BOM关联 + BOM变更履历（按变更时间倒序） */
-export interface PmRdDetail {
-  profile?: PmRdProfile
-  bomLink?: PmBomLink
-  bomHistories?: PmBomHistory[]
+export interface ProjectRdDetail {
+  profile?: ProjectRdProfile
+  bomLink?: ProjectBomLink
+  bomHistories?: ProjectBomHistory[]
 }

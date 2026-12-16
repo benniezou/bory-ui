@@ -4,7 +4,7 @@
  * V1 规则：一个项目只允许一条生效 BOM 关联；再次关联视为替换（必须填写替换原因），不关联采购订单
  */
 import { ElMessage } from 'element-plus'
-import type { PmBomLinkForm, PmRdDetail } from '@/types/api/pm/rd'
+import type { ProjectBomLinkForm, ProjectRdDetail } from '@/types/api/pm/rd'
 import { getRdDetail, linkBom, unlinkBom } from '@/api/pm/rd'
 import { dictLabel, toDateText } from '../../../shared/utils'
 
@@ -13,7 +13,7 @@ const { proxy } = getCurrentInstance() as any
 const { erp_pm_bom_relation_status } = useDict('erp_pm_bom_relation_status')
 
 const loading = ref(false)
-const detail = ref<PmRdDetail>({})
+const detail = ref<ProjectRdDetail>({})
 
 function load() {
   loading.value = true
@@ -31,7 +31,7 @@ function load() {
 const linkVisible = ref(false)
 const linkSubmitting = ref(false)
 const linkFormRef = ref()
-const linkForm = reactive<PmBomLinkForm>({})
+const linkForm = reactive<ProjectBomLinkForm>({})
 
 const positiveId = (_rule: any, value: string, callback: (error?: Error) => void) => {
   if (!value) return callback(new Error('请输入正整数ID'))

@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /** 打印机（表 print_printer） */
-export interface PrintPrinter extends BaseEntity {
+export interface Printer extends BaseEntity {
   id?: string
   /** 打印机编码 */
   printerCode?: string
@@ -24,7 +24,7 @@ export interface PrintPrinter extends BaseEntity {
 }
 
 /** 打印机查询参数 */
-export interface PrintPrinterQueryParams extends PageDomain {
+export interface PrinterQueryParams extends PageDomain {
   printerCode?: string
   printerName?: string
   connectionType?: string

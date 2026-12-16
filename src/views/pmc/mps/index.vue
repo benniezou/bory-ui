@@ -9,7 +9,7 @@
  * - 审核前拉取明细行：存在净需求>0 的行时给二次确认，全部行计划量为 0 时提示将被后端拒绝
  */
 import type { AjaxResult } from '@/types/api/common'
-import type { PmcMpsCalcResult, PmcMpsLine, PmcMpsPlan } from '@/types/api/pmc/mps'
+import type { MpsCalcResult, MpsLine, MpsPlan } from '@/types/api/pmc/mps'
 import {
   addMpsPlan,
   approveMpsPlan,
@@ -31,7 +31,7 @@ const { erp_pmc_mps_period_type, erp_pmc_mps_plan_status, erp_pmc_mps_line_statu
 
 const loading = ref(false)
 const showSearch = ref(true)
-const list = ref<PmcMpsPlan[]>([])
+const list = ref<MpsPlan[]>([])
 const total = ref(0)
 const ids = ref<string[]>([])
 const multiple = ref(true)
@@ -53,7 +53,7 @@ function getList() {
   loading.value = true
   listMpsPlan(queryParams)
     .then((res) => {
-      list.value = (res.rows ?? []) as unknown as PmcMpsPlan[]
+      list.value = (res.rows ?? []) as unknown as MpsPlan[]
       total.value = res.total ?? 0
     })
     .finally(() => {
@@ -71,7 +71,7 @@ function resetQuery() {
   handleQuery()
 }
 
-function handleSelectionChange(selection: PmcMpsPlan[]) {
+function handleSelectionChange(selection: MpsPlan[]) {
   ids.value = selection.map((item) => item.id!)
   multiple.value = !selection.length
 }
@@ -80,7 +80,7 @@ function handleSelectionChange(selection: PmcMpsPlan[]) {
 const formVisible = ref(false)
 const formTitle = ref('新建 MPS 计划')
 const submitting = ref(false)
-const form = reactive<PmcMpsPlan>({})
+const form = reactive<MpsPlan>({})
 const horizonRange = ref<string[]>([])
 
 const formRules = {
@@ -106,12 +106,12 @@ function handleAdd() {
   formVisible.value = true
 }
 
-function handleUpdate(row: PmcMpsPlan) {
+function handleUpdate(row: MpsPlan) {
   resetFormData()
   formTitle.value = '修改 MPS 计划'
   formVisible.value = true
   getMpsPlan(row.id!).then((res) => {
-    const data = (res.data || {}) as PmcMpsPlan
+    const data = (res.data || {}) as MpsPlan
     Object.assign(form, {
       id: data.id,
       planNo: data.planNo,
@@ -139,7 +139,7 @@ function submitForm() {
       return
     }
     submitting.value = true
-    const payload: PmcMpsPlan = {
+    const payload: MpsPlan = {
       id: form.id,
       planName: form.planName,
       periodType: form.periodType,
@@ -168,10 +168,10 @@ function notifyRecalc() {
 
 /** 净需求运算：行级 loading，完成后弹出统计并刷新列表（抽屉打开时同步刷新行） */
 const calcId = ref<string>()
-const calcResult = ref<PmcMpsCalcResult | null>(null)
+const calcResult = ref<MpsCalcResult | null>(null)
 const calcResultVisible = ref(false)
 
-function handleCalc(row: PmcMpsPlan) {
+function handleCalc(row: MpsPlan) {
   proxy?.$modal
     .confirm(
       `是否对计划「${row.planNo}」执行净需求运算？将按期间切桶汇总需求池毛需求并扣减可用供应，覆盖该计划全部 DRAFT 行（可重复执行）。`
@@ -180,7 +180,7 @@ function handleCalc(row: PmcMpsPlan) {
       calcId.value = row.id
       return calcMpsPlan(row.id!)
     })
-    .then((res: AjaxResult<PmcMpsCalcResult>) => {
+    .then((res: AjaxResult<MpsCalcResult>) => {
       calcResult.value = res.data || null
       calcResultVisible.value = true
       proxy?.$modal.msgSuccess('净需求运算完成')
@@ -198,10 +198,10 @@ function handleCalc(row: PmcMpsPlan) {
 /** 明细行抽屉 */
 const drawerVisible = ref(false)
 const drawerLoading = ref(false)
-const drawerPlan = ref<PmcMpsPlan | null>(null)
-const lines = ref<PmcMpsLine[]>([])
+const drawerPlan = ref<MpsPlan | null>(null)
+const lines = ref<MpsLine[]>([])
 
-function openLines(row: PmcMpsPlan) {
+function openLines(row: MpsPlan) {
   drawerPlan.value = row
   drawerVisible.value = true
   loadLines(row.id!)
@@ -221,11 +221,11 @@ function loadLines(planId: string) {
 /** 行内改 planQty/remark：仅 DRAFT 行，保存后回读 */
 const savingLineId = ref<string>()
 
-function lineEditable(row: PmcMpsLine): boolean {
+function lineEditable(row: MpsLine): boolean {
   return row.lineStatus === 'DRAFT'
 }
 
-function saveLine(row: PmcMpsLine) {
+function saveLine(row: MpsLine) {
   if (row.planQty != null && Number(row.planQty) < 0) {
     proxy?.$modal.msgError('计划数量不能为负')
     return
@@ -242,7 +242,7 @@ function saveLine(row: PmcMpsLine) {
 }
 
 /** 审核：先取行统计净需求>0 的行数做二次确认；取行失败（无查询权限）时降级为基础确认 */
-function handleApprove(row: PmcMpsPlan) {
+function handleApprove(row: MpsPlan) {
   listMpsLines(row.id!)
     .then((res) => {
       const rows = res.data || []
@@ -268,7 +268,7 @@ function handleApprove(row: PmcMpsPlan) {
     .catch(() => {})
 }
 
-function handleDelete(row?: PmcMpsPlan) {
+function handleDelete(row?: MpsPlan) {
   const targetIds = row?.id ? [row.id] : ids.value
   if (!targetIds.length) {
     proxy?.$modal.msgWarning('请先选择要删除的计划')
@@ -285,7 +285,7 @@ function handleDelete(row?: PmcMpsPlan) {
 }
 
 /** 展望期展示 */
-function formatHorizon(row: PmcMpsPlan): string {
+function formatHorizon(row: MpsPlan): string {
   if (!row.horizonStart && !row.horizonEnd) return '-'
   return `${row.horizonStart || '…'} ~ ${row.horizonEnd || '…'}`
 }

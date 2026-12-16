@@ -7,8 +7,8 @@
  * - 凭证号点击/详情按钮打开详情抽屉（凭证头 + 分录 + 辅助核算）
  */
 import type { ErpFilterField, ErpListColumn, ErpListQueryParams } from '@/components/Erp/types/query-list'
-import type { FmGlPeriod, FmGlVoucher, FmGlVoucherQuery, VoucherDetail } from '@/types/api/fms/gl'
-import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
+import type { GlPeriod, GlVoucher, GlVoucherQuery, VoucherDetail } from '@/types/api/fms/gl'
+import QueryListPage from '@/components/Erp/QueryListPage.vue'
 import { useErpHotkeys } from '@/composables/useErpHotkeys'
 import { checkPermi } from '@/utils/permission'
 import { listPeriod } from '@/api/fms/gl'
@@ -47,17 +47,17 @@ const STATUS_MAP: Record<string, { label: string; theme: 'draft' | 'pending' | '
 }
 
 const loading = ref(false)
-const list = ref<FmGlVoucher[]>([])
+const list = ref<GlVoucher[]>([])
 const total = ref(0)
-const periods = ref<FmGlPeriod[]>([])
-const query = reactive<FmGlVoucherQuery>({ pageNum: 1, pageSize: 20 })
+const periods = ref<GlPeriod[]>([])
+const query = reactive<GlVoucherQuery>({ pageNum: 1, pageSize: 20 })
 
 const drawerVisible = ref(false)
 const detailLoading = ref(false)
 const detail = ref<VoucherDetail>()
 
 const periodOptions = computed(() =>
-  periods.value.map((period: FmGlPeriod) => ({
+  periods.value.map((period: GlPeriod) => ({
     label: `${period.fiscalYear}-${String(period.periodNo).padStart(2, '0')}`,
     value: String(period.id)
   }))
@@ -132,11 +132,11 @@ function handleAdd(): void {
   router.push('/fms/voucher-edit')
 }
 
-function handleEdit(row: FmGlVoucher): void {
+function handleEdit(row: GlVoucher): void {
   router.push(`/fms/voucher-edit/${row.id}`)
 }
 
-function openDetail(row: FmGlVoucher): void {
+function openDetail(row: GlVoucher): void {
   drawerVisible.value = true
   detailLoading.value = true
   getVoucher(row.id!)
@@ -148,7 +148,7 @@ function openDetail(row: FmGlVoucher): void {
     })
 }
 
-function handleReview(row: FmGlVoucher): void {
+function handleReview(row: GlVoucher): void {
   proxy.$modal
     .confirm(`是否确认审核凭证「${row.voucherNo}」？审核后不可修改，可继续过账。`)
     .then(() => reviewVoucher(row.id!))
@@ -159,7 +159,7 @@ function handleReview(row: FmGlVoucher): void {
     .catch(() => {})
 }
 
-function handleUnreview(row: FmGlVoucher): void {
+function handleUnreview(row: GlVoucher): void {
   proxy.$modal
     .confirm(`是否确认弃审凭证「${row.voucherNo}」？弃审后回到草稿状态。`)
     .then(() => unreviewVoucher(row.id!))
@@ -170,7 +170,7 @@ function handleUnreview(row: FmGlVoucher): void {
     .catch(() => {})
 }
 
-function handlePost(row: FmGlVoucher): void {
+function handlePost(row: GlVoucher): void {
   proxy.$modal
     .confirm(`是否确认过账凭证「${row.voucherNo}」？过账后将写入明细账与科目余额。`)
     .then(() => postVoucher(row.id!))
@@ -181,7 +181,7 @@ function handlePost(row: FmGlVoucher): void {
     .catch(() => {})
 }
 
-function handleReverse(row: FmGlVoucher): void {
+function handleReverse(row: GlVoucher): void {
   proxy.$prompt('请输入冲销原因', `红字冲销 - ${row.voucherNo}`, {
     confirmButtonText: '冲销',
     cancelButtonText: '取消',
@@ -195,7 +195,7 @@ function handleReverse(row: FmGlVoucher): void {
     .catch(() => {})
 }
 
-function handleDelete(row: FmGlVoucher): void {
+function handleDelete(row: GlVoucher): void {
   proxy.$modal
     .confirm(`是否确认删除草稿凭证「${row.voucherNo}」？`)
     .then(() => delVoucher(row.id!))
@@ -226,7 +226,7 @@ useErpHotkeys({
 
 <template>
   <div class="app-container">
-    <ErpQueryListPage
+    <QueryListPage
       title="会计凭证"
       storage-key="fms-voucher-list"
       :filter-fields="filterFields"
@@ -315,7 +315,7 @@ useErpHotkeys({
           删除
         </el-button>
       </template>
-    </ErpQueryListPage>
+    </QueryListPage>
 
     <el-drawer v-model="drawerVisible" title="凭证详情" size="72%" append-to-body destroy-on-close>
       <div v-loading="detailLoading" class="voucher-detail">

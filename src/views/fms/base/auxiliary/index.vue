@@ -5,7 +5,7 @@
  * - 类型不参与分页；档案按选中类型分页查询（keyword 同时匹配编码/名称）
  * - 类型被档案引用时后端拒绝删除；档案被凭证引用时同样拒绝
  */
-import type { FmAuxiliaryItem, FmAuxiliaryType } from '@/types/api/fms/base'
+import type { AuxiliaryItem, AuxiliaryType } from '@/types/api/fms/base'
 import Pagination from '@/components/Pagination/index.vue'
 import {
   addAuxiliaryItem,
@@ -22,7 +22,7 @@ const { proxy } = getCurrentInstance()!
 
 /* ---------------- 类型 ---------------- */
 
-const types = ref<FmAuxiliaryType[]>([])
+const types = ref<AuxiliaryType[]>([])
 const activeTypeId = ref<string>()
 const typeLoading = ref(false)
 const typeDialogVisible = ref(false)
@@ -30,7 +30,7 @@ const typeSaving = ref(false)
 const typeFormRef = ref()
 const typeForm = reactive<Record<string, any>>({})
 const isTypeEdit = computed(() => Boolean(typeForm.id))
-const activeType = computed(() => types.value.find((item: FmAuxiliaryType) => String(item.id) === activeTypeId.value))
+const activeType = computed(() => types.value.find((item: AuxiliaryType) => String(item.id) === activeTypeId.value))
 
 function loadTypes(): void {
   typeLoading.value = true
@@ -47,7 +47,7 @@ function loadTypes(): void {
     })
 }
 
-function handleTypeClick(row: FmAuxiliaryType): void {
+function handleTypeClick(row: AuxiliaryType): void {
   if (String(row.id) === activeTypeId.value) return
   activeTypeId.value = String(row.id)
   itemQuery.pageNum = 1
@@ -64,7 +64,7 @@ function handleTypeAdd(): void {
   typeDialogVisible.value = true
 }
 
-function handleTypeEdit(row: FmAuxiliaryType): void {
+function handleTypeEdit(row: AuxiliaryType): void {
   resetTypeForm()
   Object.assign(typeForm, row)
   typeDialogVisible.value = true
@@ -73,7 +73,7 @@ function handleTypeEdit(row: FmAuxiliaryType): void {
 function handleTypeSubmit(): void {
   typeFormRef.value?.validate().then(() => {
     typeSaving.value = true
-    const payload: FmAuxiliaryType = {
+    const payload: AuxiliaryType = {
       id: typeForm.id,
       typeCode: typeForm.typeCode,
       typeName: typeForm.typeName,
@@ -94,7 +94,7 @@ function handleTypeSubmit(): void {
   }).catch(() => {})
 }
 
-function handleTypeDelete(row: FmAuxiliaryType): void {
+function handleTypeDelete(row: AuxiliaryType): void {
   proxy.$modal
     .confirm(`是否确认删除辅助核算类型「${row.typeName}」？存在档案或凭证引用时不允许删除。`)
     .then(() => delAuxiliaryType(row.id!))
@@ -112,7 +112,7 @@ function handleTypeDelete(row: FmAuxiliaryType): void {
 
 /* ---------------- 档案 ---------------- */
 
-const items = ref<FmAuxiliaryItem[]>([])
+const items = ref<AuxiliaryItem[]>([])
 const itemTotal = ref(0)
 const itemLoading = ref(false)
 const keyword = ref('')
@@ -165,7 +165,7 @@ function handleItemAdd(): void {
   itemDialogVisible.value = true
 }
 
-function handleItemEdit(row: FmAuxiliaryItem): void {
+function handleItemEdit(row: AuxiliaryItem): void {
   resetItemForm()
   Object.assign(itemForm, row)
   itemDialogVisible.value = true
@@ -174,7 +174,7 @@ function handleItemEdit(row: FmAuxiliaryItem): void {
 function handleItemSubmit(): void {
   itemFormRef.value?.validate().then(() => {
     itemSaving.value = true
-    const payload: FmAuxiliaryItem = {
+    const payload: AuxiliaryItem = {
       id: itemForm.id,
       typeId: itemForm.typeId,
       itemCode: itemForm.itemCode,
@@ -198,7 +198,7 @@ function handleItemSubmit(): void {
   }).catch(() => {})
 }
 
-function handleItemDelete(row: FmAuxiliaryItem): void {
+function handleItemDelete(row: AuxiliaryItem): void {
   proxy.$modal
     .confirm(`是否确认删除辅助核算档案「${row.itemCode} ${row.itemName}」？`)
     .then(() => delAuxiliaryItem(row.id!))

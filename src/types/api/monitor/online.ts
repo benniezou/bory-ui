@@ -7,7 +7,7 @@ export interface OnlineQueryParams {
 }
 
 /** 在线用户信息 */
-export interface SysUserOnline {
+export interface UserOnline {
   /** 会话编号 */
   tokenId?: string;
   /** 部门名称 */

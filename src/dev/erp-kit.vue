@@ -1,12 +1,12 @@
 <script setup lang="ts" name="ErpKitPreview">
 import { ElMessage } from 'element-plus'
 import { Moon, Sunny } from '@element-plus/icons-vue'
-import ErpQueryListPage from '@/components/Erp/ErpQueryListPage.vue'
-import ErpMasterDetailLayout from '@/components/Erp/ErpMasterDetailLayout.vue'
-import ErpEditableTable from '@/components/Erp/ErpEditableTable.vue'
+import QueryListPage from '@/components/Erp/QueryListPage.vue'
+import MasterDetailLayout from '@/components/Erp/MasterDetailLayout.vue'
+import EditableTable from '@/components/Erp/EditableTable.vue'
 import MaterialSelectorDialog from '@/components/Erp/MaterialSelectorDialog.vue'
-import ErpAuditTimeline from '@/components/Erp/ErpAuditTimeline.vue'
-import ErpRoleDashboard from '@/components/Erp/ErpRoleDashboard.vue'
+import AuditTimeline from '@/components/Erp/AuditTimeline.vue'
+import RoleDashboard from '@/components/Erp/RoleDashboard.vue'
 import { applyFontSize } from '@/utils/fontSize'
 import useSettingsStore from '@/store/modules/settings'
 import useAppStore from '@/store/modules/app'
@@ -250,7 +250,7 @@ onBeforeUnmount(() => applyFontSize(useAppStore().size))
 
     <section class="kit-section">
       <h3 class="kit-section-title">1. 查询列表页壳（DataTable + Pagination）</h3>
-      <ErpQueryListPage
+      <QueryListPage
         title="采购订单"
         storage-key="dev-erp-kit-list"
         :filter-fields="mockFilterFields"
@@ -265,7 +265,7 @@ onBeforeUnmount(() => applyFontSize(useAppStore().size))
 
     <section class="kit-section">
       <h3 class="kit-section-title">2. 全页主从布局 + 可编辑明细</h3>
-      <ErpMasterDetailLayout
+      <MasterDetailLayout
         v-model="detailForm"
         doc-title="采购订单"
         doc-no="PO202612050001"
@@ -280,7 +280,7 @@ onBeforeUnmount(() => applyFontSize(useAppStore().size))
         @save="ElMessage.success('保存草稿（预览）')"
       >
         <template #detail>
-          <ErpEditableTable
+          <EditableTable
             v-model="lines"
             :columns="lineColumns"
             :fetch-materials="mockFetchMaterials"
@@ -289,7 +289,7 @@ onBeforeUnmount(() => applyFontSize(useAppStore().size))
             height="360"
           />
         </template>
-      </ErpMasterDetailLayout>
+      </MasterDetailLayout>
     </section>
 
     <section class="kit-section">
@@ -305,12 +305,12 @@ onBeforeUnmount(() => applyFontSize(useAppStore().size))
 
     <section class="kit-section">
       <h3 class="kit-section-title">4. 审批进度 + 操作审计</h3>
-      <ErpAuditTimeline :approval-nodes="approvalNodes" :audit-logs="auditLogs" />
+      <AuditTimeline :approval-nodes="approvalNodes" :audit-logs="auditLogs" />
     </section>
 
     <section class="kit-section">
       <h3 class="kit-section-title">5. 角色工作台</h3>
-      <ErpRoleDashboard
+      <RoleDashboard
         :quick-actions="quickActions"
         :dashboard-data="dashboardData"
         @quick-create="(action: ErpQuickActionItem) => ElMessage.info(`快速新建：${action.label}`)"

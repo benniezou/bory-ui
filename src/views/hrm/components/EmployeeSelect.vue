@@ -9,7 +9,7 @@
  */
 import { getEmployee, listEmployee } from '@/api/hrm/employee'
 import type { TableDataInfo } from '@/types'
-import type { HrmEmployeeQuery, HrmEmployeeVo } from '@/types/api/hrm'
+import type { EmployeeQuery, EmployeeVo } from '@/types/api/hrm'
 
 const props = withDefaults(
   defineProps<{
@@ -23,7 +23,7 @@ const props = withDefaults(
 
 const model = defineModel<string | null | undefined>()
 
-const options = ref<HrmEmployeeVo[]>([])
+const options = ref<EmployeeVo[]>([])
 const loading = ref(false)
 
 const value = computed({
@@ -38,7 +38,7 @@ let debounceTimer: ReturnType<typeof setTimeout> | undefined
 let searchSeq = 0
 
 function listBy(field: 'employeeName' | 'employeeNo', keyword: string) {
-  const query: HrmEmployeeQuery = {
+  const query: EmployeeQuery = {
     pageNum: 1,
     pageSize: 20,
     employeeStatus: props.employeeStatus || undefined
@@ -48,10 +48,10 @@ function listBy(field: 'employeeName' | 'employeeNo', keyword: string) {
 }
 
 /** 合并结果去重，并保留当前已选项（避免新搜索顶掉选中项后回显成裸 ID） */
-function mergeOptions(rows: HrmEmployeeVo[]): HrmEmployeeVo[] {
-  const merged: HrmEmployeeVo[] = []
+function mergeOptions(rows: EmployeeVo[]): EmployeeVo[] {
+  const merged: EmployeeVo[] = []
   const seen = new Set<string>()
-  const selected = options.value.find((e: HrmEmployeeVo) => e.id === model.value)
+  const selected = options.value.find((e: EmployeeVo) => e.id === model.value)
   if (selected) {
     seen.add(selected.id)
     merged.push(selected)
@@ -66,10 +66,10 @@ function mergeOptions(rows: HrmEmployeeVo[]): HrmEmployeeVo[] {
 }
 
 /** 列表 api 泛型声明为 TableDataInfo<Vo[]>，TS 将 rows 推导为 Vo[][]（运行时实为 Vo[]），此处收敛为单层数组 */
-function rowsOf(result: PromiseSettledResult<TableDataInfo<HrmEmployeeVo[]>>): HrmEmployeeVo[] {
+function rowsOf(result: PromiseSettledResult<TableDataInfo<EmployeeVo[]>>): EmployeeVo[] {
   if (result.status !== 'fulfilled') return []
   const rows = result.value.rows || []
-  return rows as unknown as HrmEmployeeVo[]
+  return rows as unknown as EmployeeVo[]
 }
 
 async function doSearch(keyword: string) {
@@ -97,7 +97,7 @@ function remoteSearch(keyword: string) {
 
 /** 已选员工不在当前候选集时回显（编辑/详情场景） */
 function ensureOption(id?: string | null) {
-  if (!id || options.value.some((e: HrmEmployeeVo) => e.id === id)) return
+  if (!id || options.value.some((e: EmployeeVo) => e.id === id)) return
   getEmployee(id)
     .then((res) => {
       if (res.data) {

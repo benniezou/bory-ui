@@ -1,7 +1,7 @@
 <script setup lang="ts" name="ProjectIssuePanel">
 /** 工作台-问题风险：项目问题清单（维护入口跳转问题页） */
 import { useRouter } from 'vue-router'
-import type { PmIssue } from '@/types/api/pm/issue'
+import type { ProjectIssue } from '@/types/api/pm/issue'
 import { listProjectIssues } from '@/api/pm/issue'
 import { useUserOptions } from '../../../shared/useUserOptions'
 import { dictLabel } from '../../../shared/utils'
@@ -16,7 +16,7 @@ const { erp_pm_issue_status, erp_pm_issue_severity, erp_pm_issue_type } = useDic
 )
 
 const loading = ref(false)
-const issues = ref<PmIssue[]>([])
+const issues = ref<ProjectIssue[]>([])
 const statusFilter = ref<string>()
 
 function load() {
@@ -31,7 +31,7 @@ function load() {
 }
 
 const filtered = computed(() =>
-  statusFilter.value ? issues.value.filter((item: PmIssue) => item.status === statusFilter.value) : issues.value,
+  statusFilter.value ? issues.value.filter((item: ProjectIssue) => item.status === statusFilter.value) : issues.value,
 )
 
 const severityTone: Record<string, string> = { SEVERE: 'danger', HIGH: 'warning', MEDIUM: 'primary', LOW: 'info' }

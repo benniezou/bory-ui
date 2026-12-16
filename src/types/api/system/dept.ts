@@ -17,7 +17,7 @@ export interface DeptSortParams {
 }
 
 /** 部门信息 */
-export interface SysDept extends BaseEntity {
+export interface Dept extends BaseEntity {
   /** 部门ID */
   deptId?: number;
   /** 父部门ID */
@@ -33,5 +33,5 @@ export interface SysDept extends BaseEntity {
   /** 状态（0正常 1停用） */
   status?: '0' | '1';
   /** 子部门 */
-  children?: SysDept[];
+  children?: Dept[];
 }

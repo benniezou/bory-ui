@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /** 项目主档（表 pm_project） */
-export interface PmProject extends BaseEntity {
+export interface Project extends BaseEntity {
   id?: string
   companyId?: string
   /** 项目编号（创建时由编码中心发号） */
@@ -45,7 +45,7 @@ export interface PmProject extends BaseEntity {
 }
 
 /** 项目分页查询参数（服务端仅消费以下字段） */
-export interface PmProjectQuery extends PageDomain {
+export interface ProjectQuery extends PageDomain {
   projectNo?: string
   projectName?: string
   projectTypeCode?: string
@@ -56,14 +56,14 @@ export interface PmProjectQuery extends PageDomain {
 }
 
 /** 项目状态变更表单 */
-export interface PmProjectStatusForm {
+export interface ProjectStatusForm {
   /** SUBMIT/PAUSE/RESUME/CANCEL */
   action: string
   reason?: string
 }
 
 /** 项目状态履历 */
-export interface PmProjectStatusLog {
+export interface ProjectStatusLog {
   id?: string
   projectId?: string
   fromStatus?: string
@@ -77,7 +77,7 @@ export interface PmProjectStatusLog {
 }
 
 /** 项目概览统计 */
-export interface PmProjectOverview {
+export interface ProjectOverview {
   taskTotal?: number
   taskCompleted?: number
   taskInProgress?: number
@@ -93,7 +93,7 @@ export interface PmProjectOverview {
 }
 
 /** 项目里程碑（表 pm_project_milestone） */
-export interface PmMilestone extends BaseEntity {
+export interface ProjectMilestone extends BaseEntity {
   id?: string
   projectId?: string
   phaseId?: string
@@ -108,7 +108,7 @@ export interface PmMilestone extends BaseEntity {
 }
 
 /** 项目阶段（表 pm_project_phase） */
-export interface PmPhase extends BaseEntity {
+export interface ProjectPhase extends BaseEntity {
   id?: string
   projectId?: string
   phaseCode?: string
@@ -131,7 +131,7 @@ export interface PmPhase extends BaseEntity {
 }
 
 /** 项目成员（表 pm_project_member） */
-export interface PmProjectMember extends BaseEntity {
+export interface ProjectMember extends BaseEntity {
   id?: string
   projectId?: string
   userId?: string

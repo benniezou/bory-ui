@@ -1,8 +1,8 @@
 import request from '@/utils/request'
-import type { RoleQueryParams, AuthUserQueryParams, SysRole, SysUser, SysUserRole, AuthUserSelectParams, AjaxResult, RoleDeptTreeResult, TableDataInfo } from '@/types'
+import type { RoleQueryParams, AuthUserQueryParams, Role, User, UserRole, AuthUserSelectParams, AjaxResult, RoleDeptTreeResult, TableDataInfo } from '@/types'
 
 // 查询角色列表
-export function listRole(query: RoleQueryParams): Promise<TableDataInfo<SysRole[]>> {
+export function listRole(query: RoleQueryParams): Promise<TableDataInfo<Role[]>> {
   return request({
     url: '/system/role/list',
     method: 'get',
@@ -11,7 +11,7 @@ export function listRole(query: RoleQueryParams): Promise<TableDataInfo<SysRole[
 }
 
 // 查询角色详细
-export function getRole(roleId: number): Promise<AjaxResult<SysRole>> {
+export function getRole(roleId: number): Promise<AjaxResult<Role>> {
   return request({
     url: '/system/role/' + roleId,
     method: 'get'
@@ -19,7 +19,7 @@ export function getRole(roleId: number): Promise<AjaxResult<SysRole>> {
 }
 
 // 新增角色
-export function addRole(data: SysRole): Promise<AjaxResult> {
+export function addRole(data: Role): Promise<AjaxResult> {
   return request({
     url: '/system/role',
     method: 'post',
@@ -28,7 +28,7 @@ export function addRole(data: SysRole): Promise<AjaxResult> {
 }
 
 // 修改角色
-export function updateRole(data: SysRole): Promise<AjaxResult> {
+export function updateRole(data: Role): Promise<AjaxResult> {
   return request({
     url: '/system/role',
     method: 'put',
@@ -37,7 +37,7 @@ export function updateRole(data: SysRole): Promise<AjaxResult> {
 }
 
 // 角色数据权限
-export function dataScope(data: SysRole): Promise<AjaxResult> {
+export function dataScope(data: Role): Promise<AjaxResult> {
   return request({
     url: '/system/role/dataScope',
     method: 'put',
@@ -67,7 +67,7 @@ export function delRole(roleId: number | number[]): Promise<AjaxResult> {
 }
 
 // 查询角色已授权用户列表
-export function allocatedUserList(query: AuthUserQueryParams): Promise<TableDataInfo<SysUser[]>> {
+export function allocatedUserList(query: AuthUserQueryParams): Promise<TableDataInfo<User[]>> {
   return request({
     url: '/system/role/authUser/allocatedList',
     method: 'get',
@@ -76,7 +76,7 @@ export function allocatedUserList(query: AuthUserQueryParams): Promise<TableData
 }
 
 // 查询角色未授权用户列表
-export function unallocatedUserList(query: AuthUserQueryParams): Promise<TableDataInfo<SysUser[]>> {
+export function unallocatedUserList(query: AuthUserQueryParams): Promise<TableDataInfo<User[]>> {
   return request({
     url: '/system/role/authUser/unallocatedList',
     method: 'get',
@@ -85,7 +85,7 @@ export function unallocatedUserList(query: AuthUserQueryParams): Promise<TableDa
 }
 
 // 取消用户授权角色
-export function authUserCancel(data: SysUserRole): Promise<AjaxResult> {
+export function authUserCancel(data: UserRole): Promise<AjaxResult> {
   return request({
     url: '/system/role/authUser/cancel',
     method: 'put',

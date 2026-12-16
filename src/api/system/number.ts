@@ -9,9 +9,9 @@ import type {
   NumberRuleDesign,
   NumberRuleQueryParams,
   NumberRuleSegments,
-  SysNumberLog,
-  SysNumberRule,
-  SysNumberRuleSegment,
+  NumberLog,
+  NumberRule,
+  NumberRuleSegment,
   TableDataInfo
 } from '@/types'
 
@@ -63,7 +63,7 @@ function withData(res: AjaxResult, data: NumberOption[]): AjaxResult<NumberOptio
 // ---------------------------------------------------------------------------
 
 /** 规则分页列表 */
-export function listRule(query: NumberRuleQueryParams): Promise<TableDataInfo<SysNumberRule[]>> {
+export function listRule(query: NumberRuleQueryParams): Promise<TableDataInfo<NumberRule[]>> {
   return request({
     url: '/system/number/rule/list',
     method: 'get',
@@ -72,7 +72,7 @@ export function listRule(query: NumberRuleQueryParams): Promise<TableDataInfo<Sy
 }
 
 /** 规则详情（data 为规则本体，segments 在响应顶层） */
-export function getRule(id: string): Promise<AjaxResult<SysNumberRule> & NumberRuleSegments> {
+export function getRule(id: string): Promise<AjaxResult<NumberRule> & NumberRuleSegments> {
   return request({
     url: `/system/number/rule/${id}`,
     method: 'get'
@@ -80,7 +80,7 @@ export function getRule(id: string): Promise<AjaxResult<SysNumberRule> & NumberR
 }
 
 /** 某规则标识的全部版本 */
-export function listVersions(ruleCode: string): Promise<AjaxResult<SysNumberRule[]>> {
+export function listVersions(ruleCode: string): Promise<AjaxResult<NumberRule[]>> {
   return request({
     url: `/system/number/rule/versions/${ruleCode}`,
     method: 'get'
@@ -88,7 +88,7 @@ export function listVersions(ruleCode: string): Promise<AjaxResult<SysNumberRule
 }
 
 /** 规则版本的片段组合 */
-export function listSegments(ruleId: string): Promise<AjaxResult<SysNumberRuleSegment[]>> {
+export function listSegments(ruleId: string): Promise<AjaxResult<NumberRuleSegment[]>> {
   return request({
     url: `/system/number/rule/segments/${ruleId}`,
     method: 'get'
@@ -169,7 +169,7 @@ export function disableRule(id: string): Promise<AjaxResult> {
 // ---------------------------------------------------------------------------
 
 /** 日志分页 */
-export function listLog(query: NumberLogQueryParams): Promise<TableDataInfo<SysNumberLog[]>> {
+export function listLog(query: NumberLogQueryParams): Promise<TableDataInfo<NumberLog[]>> {
   return request({
     url: '/system/number/log/list',
     method: 'get',
@@ -178,7 +178,7 @@ export function listLog(query: NumberLogQueryParams): Promise<TableDataInfo<SysN
 }
 
 /** 日志详情 */
-export function getLog(id: string): Promise<AjaxResult<SysNumberLog>> {
+export function getLog(id: string): Promise<AjaxResult<NumberLog>> {
   return request({
     url: `/system/number/log/${id}`,
     method: 'get'
@@ -186,7 +186,7 @@ export function getLog(id: string): Promise<AjaxResult<SysNumberLog>> {
 }
 
 /** 按业务类型 + 业务主键查编码历史 */
-export function listLogByBusiness(businessType: string, businessId: string): Promise<AjaxResult<SysNumberLog[]>> {
+export function listLogByBusiness(businessType: string, businessId: string): Promise<AjaxResult<NumberLog[]>> {
   return request({
     url: `/system/number/log/business/${businessType}/${businessId}`,
     method: 'get'

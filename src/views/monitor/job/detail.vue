@@ -185,14 +185,14 @@
 </template>
 
 <script setup lang="ts" name="JobDetail">
-import type { SysJob } from '@/types/api/monitor/job'
-import type { SysJobLog } from '@/types/api/monitor/jobLog'
+import type { ScheduleJob } from '@/types/api/monitor/job'
+import type { ScheduleJobLog } from '@/types/api/monitor/jobLog'
 
 type DetailType = 'job' | 'log'
 
 const props = defineProps<{
   visible: boolean
-  row: SysJob | SysJobLog
+  row: ScheduleJob | ScheduleJobLog
   type?: DetailType
 }>()
 
@@ -208,8 +208,8 @@ const dialogVisible = computed({
 const { proxy } = getCurrentInstance()!
 const { sys_job_group } = useDict('sys_job_group')
 
-const jobForm = computed<SysJob>(() => props.row as SysJob)
-const logForm = computed<SysJobLog>(() => props.row as SysJobLog)
+const jobForm = computed<ScheduleJob>(() => props.row as ScheduleJob)
+const logForm = computed<ScheduleJobLog>(() => props.row as ScheduleJobLog)
 
 const costTime = computed<number>(() => {
   const { startTime, endTime } = logForm.value

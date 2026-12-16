@@ -5,9 +5,9 @@
  * 画布坐标与尺寸单位为 mm，与生成的 htmlContent 一一对应。
  */
 
-export type PrintElementType = 'text' | 'field' | 'html' | 'qr' | 'logo' | 'line' | 'table'
+export type ElementType = 'text' | 'field' | 'html' | 'qr' | 'logo' | 'line' | 'table'
 
-export interface PrintTableModel {
+export interface TableModel {
   rows: number
   cols: number
   /** 首行是否作为表头 */
@@ -23,7 +23,7 @@ export interface PrintTableModel {
   summaryRows?: string[][]
 }
 
-export interface PrintElementProps {
+export interface ElementProps {
   /** text/html 的静态内容；html 类型按原始 HTML 输出（受控文件，批准后生效） */
   text?: string
   /** field 绑定的业务字段 key */
@@ -37,26 +37,26 @@ export interface PrintElementProps {
   color?: string
   /** qr：参与二维码内容的字段，按选择顺序拼接 */
   qrFields?: string[]
-  table?: PrintTableModel
+  table?: TableModel
 }
 
-export interface PrintDesignElement {
+export interface DesignElement {
   id: string
-  type: PrintElementType
+  type: ElementType
   x: number
   y: number
   w: number
   h: number
-  props: PrintElementProps
+  props: ElementProps
 }
 
-export interface PrintDesign {
+export interface Design {
   version: 1
   page: { widthMm: number; heightMm: number }
-  elements: PrintDesignElement[]
+  elements: DesignElement[]
 }
 
-export const ELEMENT_TYPE_LABELS: Record<PrintElementType, string> = {
+export const ELEMENT_TYPE_LABELS: Record<ElementType, string> = {
   text: '文本',
   field: '业务字段',
   html: 'HTML 片段',
@@ -66,13 +66,13 @@ export const ELEMENT_TYPE_LABELS: Record<PrintElementType, string> = {
   table: '表格'
 }
 
-export interface PrintFieldOption {
+export interface FieldOption {
   key: string
   label: string
 }
 
 /** 内置字段：所有业务类型通用；pageNo/pageCount 由渲染服务逐页代入，无需业务传参 */
-const COMMON_FIELDS: PrintFieldOption[] = [
+const COMMON_FIELDS: FieldOption[] = [
   { key: 'printDate', label: '打印日期' },
   { key: 'printUser', label: '打印人' },
   { key: 'pageNo', label: '页码' },
@@ -80,7 +80,7 @@ const COMMON_FIELDS: PrintFieldOption[] = [
 ]
 
 /** 各业务类型可绑定的打印字段（与业务侧渲染参数键保持一致） */
-export const PRINT_FIELD_CATALOG: Record<string, PrintFieldOption[]> = {
+export const PRINT_FIELD_CATALOG: Record<string, FieldOption[]> = {
   PURCHASE_ORDER: [
     { key: 'poNo', label: '采购单号' },
     { key: 'supplierName', label: '供应商名称' },
@@ -138,7 +138,7 @@ export const PRINT_FIELD_CATALOG: Record<string, PrintFieldOption[]> = {
 }
 
 /** 明细行可绑定字段（明细循环表的数据行用 {{item.key}}） */
-export const PRINT_ITEM_FIELD_CATALOG: Record<string, PrintFieldOption[]> = {
+export const PRINT_ITEM_FIELD_CATALOG: Record<string, FieldOption[]> = {
   PURCHASE_ORDER: [
     { key: 'lineNo', label: '行号' },
     { key: 'materialCode', label: '物料编码' },
@@ -154,12 +154,12 @@ export const PRINT_ITEM_FIELD_CATALOG: Record<string, PrintFieldOption[]> = {
   ]
 }
 
-export function fieldsOf(bizType?: string | null): PrintFieldOption[] {
+export function fieldsOf(bizType?: string | null): FieldOption[] {
   const own = (bizType && PRINT_FIELD_CATALOG[bizType]) || PRINT_FIELD_CATALOG.OTHER
   return [...own, ...COMMON_FIELDS]
 }
 
-export function itemFieldsOf(bizType?: string | null): PrintFieldOption[] {
+export function itemFieldsOf(bizType?: string | null): FieldOption[] {
   return (bizType && PRINT_ITEM_FIELD_CATALOG[bizType]) || []
 }
 
@@ -295,7 +295,7 @@ export function sampleItemsFor(bizType?: string | null): Record<string, string>[
   return []
 }
 
-const DEFAULT_SIZE: Record<PrintElementType, { w: number; h: number }> = {
+const DEFAULT_SIZE: Record<ElementType, { w: number; h: number }> = {
   text: { w: 40, h: 8 },
   field: { w: 40, h: 8 },
   html: { w: 120, h: 30 },
@@ -312,9 +312,9 @@ export function nextElementId(): string {
   return `el_${Date.now().toString(36)}_${elementSeq}`
 }
 
-export function createElement(type: PrintElementType, x = 10, y = 10): PrintDesignElement {
+export function createElement(type: ElementType, x = 10, y = 10): DesignElement {
   const size = DEFAULT_SIZE[type]
-  const element: PrintDesignElement = {
+  const element: DesignElement = {
     id: nextElementId(),
     type,
     x,
@@ -343,18 +343,18 @@ export function createElement(type: PrintElementType, x = 10, y = 10): PrintDesi
   return element
 }
 
-export function emptyDesign(widthMm = 210, heightMm = 297): PrintDesign {
+export function emptyDesign(widthMm = 210, heightMm = 297): Design {
   return { version: 1, page: { widthMm, heightMm }, elements: [] }
 }
 
 /** 宽容解析 designJson；结构异常时退回空白设计 */
-export function parseDesign(json: string | null | undefined, widthMm = 210, heightMm = 297): PrintDesign {
+export function parseDesign(json: string | null | undefined, widthMm = 210, heightMm = 297): Design {
   const fallback = emptyDesign(widthMm, heightMm)
   if (!json) return fallback
   try {
     const raw = JSON.parse(json)
     if (!raw || typeof raw !== 'object' || !Array.isArray(raw.elements)) return fallback
-    const design: PrintDesign = {
+    const design: Design = {
       version: 1,
       page: {
         widthMm: Number(raw.page?.widthMm) || widthMm,

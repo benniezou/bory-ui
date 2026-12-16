@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /** 项目预算主档（表 pm_project_budget，一项目一预算） */
-export interface PmBudget extends BaseEntity {
+export interface ProjectBudget extends BaseEntity {
   id?: string
   projectId?: string
   budgetNo?: string
@@ -21,7 +21,7 @@ export interface PmBudget extends BaseEntity {
 }
 
 /** 预算明细（表 pm_project_budget_item） */
-export interface PmBudgetItem extends BaseEntity {
+export interface ProjectBudgetItem extends BaseEntity {
   id?: string
   budgetId?: string
   projectId?: string
@@ -40,7 +40,7 @@ export interface PmBudgetItem extends BaseEntity {
 }
 
 /** 预算明细行保存项（新增/编辑/调整共用，整表替换） */
-export interface PmBudgetItemForm {
+export interface ProjectBudgetItemForm {
   phaseId?: string
   costCategory?: string
   itemName?: string
@@ -54,17 +54,17 @@ export interface PmBudgetItemForm {
 }
 
 /** 预算新增/编辑表单 */
-export interface PmBudgetForm {
+export interface ProjectBudgetForm {
   id?: string
   version?: number
   projectId?: string
   currency?: string
   remark?: string
-  items: PmBudgetItemForm[]
+  items: ProjectBudgetItemForm[]
 }
 
 /** 预算阶段/月度分配（表 pm_project_budget_allocation） */
-export interface PmBudgetAllocation extends BaseEntity {
+export interface ProjectBudgetAllocation extends BaseEntity {
   id?: string
   projectId?: string
   budgetId?: string
@@ -77,7 +77,7 @@ export interface PmBudgetAllocation extends BaseEntity {
 }
 
 /** 分配切片（阶段与月份二选一） */
-export interface PmBudgetAllocationLine {
+export interface ProjectBudgetAllocationLine {
   phaseId?: string
   periodMonth?: string
   allocationAmount?: number
@@ -85,13 +85,13 @@ export interface PmBudgetAllocationLine {
 }
 
 /** 分配维护表单（按明细整体替换） */
-export interface PmBudgetAllocationForm {
+export interface ProjectBudgetAllocationForm {
   budgetItemId?: string
-  lines: PmBudgetAllocationLine[]
+  lines: ProjectBudgetAllocationLine[]
 }
 
 /** 预算调整履历（表 pm_project_budget_change） */
-export interface PmBudgetChangeRecord extends BaseEntity {
+export interface ProjectBudgetChangeRecord extends BaseEntity {
   id?: string
   projectId?: string
   budgetId?: string
@@ -108,27 +108,27 @@ export interface PmBudgetChangeRecord extends BaseEntity {
 }
 
 /** 预算调整表单 */
-export interface PmBudgetChangeForm {
+export interface ProjectBudgetChangeForm {
   version?: number
   changeReason?: string
-  items: PmBudgetItemForm[]
+  items: ProjectBudgetItemForm[]
 }
 
 /** 预算详情（主档 + 明细 + 分配） */
-export interface PmBudgetDetail {
-  budget?: PmBudget
-  items?: PmBudgetItem[]
-  allocations?: PmBudgetAllocation[]
+export interface ProjectBudgetDetail {
+  budget?: ProjectBudget
+  items?: ProjectBudgetItem[]
+  allocations?: ProjectBudgetAllocation[]
 }
 
 /** 预算分页查询参数 */
-export interface PmBudgetQuery extends PageDomain {
+export interface ProjectBudgetQuery extends PageDomain {
   projectId?: string
   status?: string
 }
 
 /** 预算调整履历查询参数 */
-export interface PmBudgetChangeQuery extends PageDomain {
+export interface ProjectBudgetChangeQuery extends PageDomain {
   projectId?: string
   budgetId?: string
 }

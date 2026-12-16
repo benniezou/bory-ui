@@ -1,8 +1,8 @@
 <script setup lang="ts" name="ProjectBudgetPanel">
 /** 工作台-预算成本：预算主档 + 明细 + 调整履历摘要（维护入口跳转预算中心） */
 import { useRouter } from 'vue-router'
-import type { PmBudget, PmBudgetChangeRecord, PmBudgetDetail } from '@/types/api/pm/budget'
-import type { PmProjectOverview } from '@/types/api/pm/project'
+import type { ProjectBudget, ProjectBudgetChangeRecord, ProjectBudgetDetail } from '@/types/api/pm/budget'
+import type { ProjectOverview } from '@/types/api/pm/project'
 import { getBudget, listBudget, listBudgetChanges } from '@/api/pm/budget'
 import { getProjectOverview } from '@/api/pm/project'
 import { dictLabel, fmtMoney, fmtPercent } from '../../../shared/utils'
@@ -12,10 +12,10 @@ const router = useRouter()
 const { erp_pm_budget_status, erp_pm_cost_category } = useDict('erp_pm_budget_status', 'erp_pm_cost_category')
 
 const loading = ref(false)
-const budget = ref<PmBudget>({})
-const detail = ref<PmBudgetDetail>({})
-const changes = ref<PmBudgetChangeRecord[]>([])
-const overview = ref<PmProjectOverview>({})
+const budget = ref<ProjectBudget>({})
+const detail = ref<ProjectBudgetDetail>({})
+const changes = ref<ProjectBudgetChangeRecord[]>([])
+const overview = ref<ProjectOverview>({})
 
 function load() {
   loading.value = true

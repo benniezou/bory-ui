@@ -6,12 +6,12 @@
  * 任务/预算/成本等单据使用 PM_ 前缀规则；规则的增改与发号在“编码规则管理”中完成。
  */
 import { useRouter } from 'vue-router'
-import type { SysNumberRule } from '@/types'
+import type { NumberRule } from '@/types'
 import { listRule } from '@/api/system/number'
 
 const router = useRouter()
 const loading = ref(false)
-const list = ref<SysNumberRule[]>([])
+const list = ref<NumberRule[]>([])
 const keyword = ref('')
 
 const statusLabels: Record<number, string> = { 0: '草稿', 1: '启用', 2: '停用' }
@@ -20,7 +20,7 @@ function load() {
   loading.value = true
   listRule({ pageNum: 1, pageSize: 500 })
     .then((res) => {
-      const rows = (res.rows || []) as unknown as SysNumberRule[]
+      const rows = (res.rows || []) as unknown as NumberRule[]
       list.value = rows.filter((rule) => {
         const code = rule.ruleCode || ''
         const isPm = code === 'PROJECT' || code.startsWith('PM')

@@ -4,7 +4,7 @@
  * 结项必须满足后端全部硬门禁；未通过时后端拒绝并留痕
  */
 import { ElMessage, ElMessageBox } from 'element-plus'
-import type { PmClosureCheck, PmClosureRecord, PmClosureSaveForm } from '@/types/api/pm/closure'
+import type { ProjectClosureCheck, ProjectClosureRecord, ProjectClosureSaveForm } from '@/types/api/pm/closure'
 import { checkClosure, closeProject, getLatestClosure, reopenProject } from '@/api/pm/closure'
 import { dictLabel, toDateText } from '../../../shared/utils'
 
@@ -16,8 +16,8 @@ const { erp_pm_closure_status } = useDict('erp_pm_closure_status')
 
 const loading = ref(false)
 const checking = ref(false)
-const check = ref<PmClosureCheck>({})
-const latest = ref<PmClosureRecord>({})
+const check = ref<ProjectClosureCheck>({})
+const latest = ref<ProjectClosureRecord>({})
 
 function load() {
   loading.value = true
@@ -54,7 +54,7 @@ const isClosed = computed(() => latest.value.closureStatus === 'CLOSED')
 
 const closeVisible = ref(false)
 const closeSubmitting = ref(false)
-const closeForm = reactive<PmClosureSaveForm>({})
+const closeForm = reactive<ProjectClosureSaveForm>({})
 
 function openClose() {
   Object.assign(closeForm, { summary: '', lessonsLearned: '', residualRisk: '' })

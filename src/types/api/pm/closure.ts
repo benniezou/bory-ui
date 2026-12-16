@@ -1,7 +1,7 @@
 import type { BaseEntity, PageDomain } from '../common'
 
 /** 项目结项记录（表 pm_project_closure） */
-export interface PmClosureRecord extends BaseEntity {
+export interface ProjectClosureRecord extends BaseEntity {
   id?: string
   projectId?: string
   closureNo?: string
@@ -26,7 +26,7 @@ export interface PmClosureRecord extends BaseEntity {
 }
 
 /** 结项检查单项 */
-export interface PmClosureCheckItem {
+export interface ProjectClosureCheckItem {
   code?: string
   label?: string
   /** PASS/FAIL */
@@ -35,23 +35,23 @@ export interface PmClosureCheckItem {
 }
 
 /** 结项检查结果（实时计算） */
-export interface PmClosureCheck {
+export interface ProjectClosureCheck {
   projectId?: string
   passed?: boolean
-  items?: PmClosureCheckItem[]
+  items?: ProjectClosureCheckItem[]
   unresolvedIssueCount?: number
   unconfirmedCostCount?: number
 }
 
 /** 结项提交表单 */
-export interface PmClosureSaveForm {
+export interface ProjectClosureSaveForm {
   summary?: string
   lessonsLearned?: string
   residualRisk?: string
 }
 
 /** 结项记录分页查询参数 */
-export interface PmClosureQuery extends PageDomain {
+export interface ProjectClosureQuery extends PageDomain {
   projectId?: string
   closureStatus?: string
 }

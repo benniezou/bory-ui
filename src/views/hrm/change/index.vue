@@ -1,4 +1,4 @@
-<script setup lang="ts" name="HrmChange">
+<script setup lang="ts" name="Change">
 /**
  * HRM 人事异动（审批 / 执行双轨）
  *
@@ -9,7 +9,7 @@
  */
 import { ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
-import type { HrmChange, HrmChangeQuery, HrmChangeSaveDTO } from '@/types/api/hrm'
+import type { Change, ChangeQuery, ChangeSaveDTO } from '@/types/api/hrm'
 import { addChange, approveChange, executeChange, getChange, listChange } from '@/api/hrm/change'
 import EmployeeSelect from '../components/EmployeeSelect.vue'
 import EmploymentSelect from '../components/EmploymentSelect.vue'
@@ -44,11 +44,11 @@ const approvalTagType = (v?: string) =>
   v === 'APPROVED' ? 'success' : v === 'REJECTED' ? 'danger' : v === 'PENDING' ? 'warning' : 'info'
 const executeTagType = (v?: string) => (v === 'EXECUTED' ? 'success' : v === 'FAILED' ? 'danger' : 'info')
 
-const list = ref<HrmChange[]>([])
+const list = ref<Change[]>([])
 const loading = ref(false)
 const total = ref(0)
 const queryRef = ref<FormInstance>()
-const query = reactive<HrmChangeQuery>({
+const query = reactive<ChangeQuery>({
   pageNum: 1,
   pageSize: 10,
   employeeId: undefined,
@@ -63,7 +63,7 @@ function getList() {
     .then((res) => {
       list.value = res.rows || []
       total.value = res.total || 0
-      ensureEmployeeNames(list.value.map((row: HrmChange) => row.employeeId))
+      ensureEmployeeNames(list.value.map((row: Change) => row.employeeId))
     })
     .finally(() => {
       loading.value = false
@@ -152,7 +152,7 @@ function submitForm() {
   formRef.value?.validate((valid: boolean) => {
     if (!valid) return
     submitting.value = true
-    const payload: HrmChangeSaveDTO = {
+    const payload: ChangeSaveDTO = {
       employeeId: form.employeeId as string,
       employmentId: form.employmentId || null,
       changeType: form.changeType,
@@ -174,7 +174,7 @@ function submitForm() {
 
 /* ==================== 审批 / 执行 ==================== */
 
-function handleApprove(row: HrmChange) {
+function handleApprove(row: Change) {
   ElMessageBox.confirm(`确认审批通过异动单「${row.changeNo}」？`, '审批异动单', {
     type: 'warning',
     confirmButtonText: '确定',
@@ -188,7 +188,7 @@ function handleApprove(row: HrmChange) {
     .catch(() => {})
 }
 
-function handleExecute(row: HrmChange) {
+function handleExecute(row: Change) {
   ElMessageBox.confirm(
     `确认执行异动单「${row.changeNo}」？执行将按目标快照落库（${changeTypeLabel(row.changeType)}）。`,
     '执行异动单',

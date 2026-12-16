@@ -1,8 +1,8 @@
 import request from '@/utils/request'
-import type { OnlineQueryParams, SysUserOnline, AjaxResult, TableDataInfo } from '@/types'
+import type { OnlineQueryParams, UserOnline, AjaxResult, TableDataInfo } from '@/types'
 
 // 查询在线用户列表
-export function list(query: OnlineQueryParams): Promise<TableDataInfo<SysUserOnline[]>> {
+export function list(query: OnlineQueryParams): Promise<TableDataInfo<UserOnline[]>> {
   return request({
     url: '/monitor/online/list',
     method: 'get',
