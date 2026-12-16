@@ -184,7 +184,7 @@
 import DictDataDrawer from './detail.vue'
 import useDictStore from '@/store/modules/dict'
 import { listType, getType, delType, addType, updateType, refreshCache } from "@/api/system/dict/type"
-import type { DictType, DictTypeQueryParams } from '@/types/api/system/dict'
+import type { DictType, DictTypeQueryParams } from '@/types/api/system/dict/dict'
 
 const { proxy } = getCurrentInstance()
 const { sys_normal_disable } = useDict("sys_normal_disable")

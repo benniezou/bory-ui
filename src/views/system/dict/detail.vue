@@ -74,7 +74,7 @@
 
 <script setup lang="ts">
 import { listData } from '@/api/system/dict/data'
-import type { DictData, DictType } from '@/types/api/system/dict'
+import type { DictData, DictType } from '@/types/api/system/dict/dict'
 
 const props = defineProps({
   visible: { type: Boolean, default: false },

@@ -84,7 +84,7 @@
 </template>
 
 <script setup lang="ts" name="NumberField">
-import { getDateFormats, getResetTypes, getSegmentTypes, getSequenceScopes, listBusinessTypes, listFields } from '@/api/system/number'
+import { getDateFormats, getResetTypes, getSegmentTypes, getSequenceScopes, listBusinessTypes, listFields } from '@/api/system/number/number'
 import type { NumberFieldOption, NumberOption } from '@/types'
 
 const activeTab = ref<string>('fields')

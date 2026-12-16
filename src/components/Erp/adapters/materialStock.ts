@@ -1,7 +1,7 @@
-import { listMaterial } from '@/api/material/info';
-import { pageStock } from '@/api/inv/stock';
-import type { Material, MaterialQueryParams } from '@/types/api/material/info';
-import type { InventoryBalance, StockQueryParams } from '@/types/api/inv/stock';
+import { listMaterial } from '@/api/plm/material/info';
+import { pageStock } from '@/api/erp/inv/stock/stock';
+import type { Material, MaterialQueryParams } from '@/types/api/plm/material/info';
+import type { InventoryBalance, StockQueryParams } from '@/types/api/erp/inv/stock/stock';
 import type {
   ErpBatchStockItem,
   ErpBatchStockQuery,

@@ -53,8 +53,8 @@
 </template>
 
 <script setup lang="ts">
-import { getNotice } from '@/api/system/notice'
-import type { Notice } from '@/types/api/system/notice'
+import { getNotice } from '@/api/system/setting/notice'
+import type { Notice } from '@/types/api/system/setting/notice'
 
 const visible = ref<boolean>(false)
 const loading = ref<boolean>(false)

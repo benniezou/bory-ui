@@ -6,7 +6,7 @@
  * - 紧急任务（到期最近）与最近不合格单两个工作队列，均支持直达处理页面
  */
 import type { WorkbenchOverview } from '@/types/api/qms'
-import { getWorkbenchOverview } from '@/api/qms/workbench'
+import { getWorkbenchOverview } from '@/api/qms/dashboard/workbench'
 
 const router = useRouter()
 const { proxy } = getCurrentInstance()

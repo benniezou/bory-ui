@@ -24,7 +24,7 @@ import {
   getCapa,
   listCapa,
   verifyCapa
-} from '@/api/qms/capa'
+} from '@/api/qms/capa/capa'
 
 const route = useRoute()
 const { proxy } = getCurrentInstance()

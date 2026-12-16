@@ -20,7 +20,7 @@ import {
   reverseVoucher,
   reviewVoucher,
   unreviewVoucher
-} from '@/api/fms/voucher'
+} from '@/api/fms/gl/voucher'
 
 const { proxy } = getCurrentInstance()!
 const router = useRouter()

@@ -283,7 +283,7 @@
 
 <script setup lang="ts" name="NumberRuleDesigner">
 import { addRule, getDateFormats, getResetTypes, getRule, getSegmentTypes, getSequenceScopes,
-         listBusinessTypes, listFields, previewNumber, publishRule, updateRule, validateRule } from '@/api/system/number'
+         listBusinessTypes, listFields, previewNumber, publishRule, updateRule, validateRule } from '@/api/system/number/number'
 import type { NumberCondition, NumberConditionConfig, NumberOption, NumberFieldOption,
               NumberRule, NumberRuleSegment } from '@/types'
 import { RULE_STATUS } from '@/types'

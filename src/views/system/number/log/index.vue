@@ -55,7 +55,7 @@
 </template>
 
 <script setup lang="ts" name="NumberLog">
-import { getLogStatistics, listLog } from '@/api/system/number'
+import { getLogStatistics, listLog } from '@/api/system/number/number'
 import type { NumberLogQueryParams, NumberLogStat, NumberLog } from '@/types'
 
 const loading = ref<boolean>(false)

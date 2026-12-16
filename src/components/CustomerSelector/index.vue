@@ -6,8 +6,8 @@
  * - 选项来自 /customer/info/options（仅正常状态，最多 200 条），本地过滤编码/全称/简称
  * - change 事件回传完整客户对象，便于调用方带出币种、账期等默认值
  */
-import type { Customer } from '@/types/api/customer/info'
-import { listCustomerOptions } from '@/api/customer/info'
+import type { Customer } from '@/types/api/erp/customer/info'
+import { listCustomerOptions } from '@/api/erp/customer/info'
 
 const props = withDefaults(
   defineProps<{

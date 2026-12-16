@@ -1,5 +1,5 @@
 import type { AjaxResult } from './common'
-import type { User } from './system/user'
+import type { User } from './system/access/user'
 
 // 登录响应
 export interface LoginInfoResult extends AjaxResult {

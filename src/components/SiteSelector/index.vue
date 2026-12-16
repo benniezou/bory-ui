@@ -34,8 +34,8 @@
  * - selectableLevel 可限定树层级（如仓储只允许选 3 库区 / 4 库位）
  * - change 事件回传完整节点，便于业务侧取编码快照
  */
-import { querySelectableSites } from '@/api/site'
-import type { SiteNode, SiteUsageCode } from '@/types/api/site'
+import { querySelectableSites } from '@/api/gad/site'
+import type { SiteNode, SiteUsageCode } from '@/types/api/gad/site'
 
 /** 树选择节点：附带展示文案与禁用标记 */
 interface SiteSelectorNode extends SiteNode {

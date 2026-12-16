@@ -117,7 +117,7 @@
 
 <script setup lang="ts" name="NumberRule">
 import { copyRule, delRule, disableRule, getRuleStatuses, getResetTypes, getSequenceScopes,
-         listRule, listVersions, previewNumber, publishRule } from '@/api/system/number'
+         listRule, listVersions, previewNumber, publishRule } from '@/api/system/number/number'
 import type { AjaxResult, NumberOption, NumberRuleQueryParams, NumberRule } from '@/types'
 import { RULE_STATUS } from '@/types'
 import useUserStore from '@/store/modules/user'

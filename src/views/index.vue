@@ -7,10 +7,10 @@
  * - 所有请求失败静默降级，首页不因无权限/接口异常弹错误
  * - 配色全部走 tokens.scss，暗色模式与字号档位自动跟随
  */
-import type { DashboardSummary, DashboardTodo } from '@/types/api/inv/dashboard'
-import type { Notice } from '@/types/api/system/notice'
-import { getDashboardSummary, getDashboardTodo } from '@/api/inv/dashboard'
-import { listNoticeTop, markNoticeRead } from '@/api/system/notice'
+import type { DashboardSummary, DashboardTodo } from '@/types/api/erp/inv/stock/dashboard'
+import type { Notice } from '@/types/api/system/setting/notice'
+import { getDashboardSummary, getDashboardTodo } from '@/api/erp/inv/stock/dashboard'
+import { listNoticeTop, markNoticeRead } from '@/api/system/setting/notice'
 import { checkPermi } from '@/utils/permission'
 import useUserStore from '@/store/modules/user'
 import NoticeDetailView from '@/layout/components/HeaderNotice/DetailView.vue'

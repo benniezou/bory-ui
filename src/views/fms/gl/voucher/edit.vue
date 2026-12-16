@@ -7,7 +7,7 @@
  * - 科目启用外币/现金流/辅助核算时按科目配置展开对应录入项；辅助核算必填规则由科目规则决定
  */
 import type { ErpDocStatus, ErpHeaderField, ErpStatusStampConfig } from '@/components/Erp/types/master-detail'
-import type { MdCurrency } from '@/types/api/exchangeRate'
+import type { MdCurrency } from '@/types/api/fms/exchangeRate'
 import type { AuxiliaryItem, CashFlowItem } from '@/types/api/fms/base'
 import type {
   GlSubject,
@@ -18,8 +18,8 @@ import type {
 } from '@/types/api/fms/gl'
 import { listAuxiliaryItemByType, listEnabledCashFlowItem } from '@/api/fms/base'
 import { getSubjectAuxRules, subjectTree } from '@/api/fms/gl'
-import { addVoucher, getVoucher, reviewVoucher, updateVoucher } from '@/api/fms/voucher'
-import { listCurrencyOptions } from '@/api/exchangeRate'
+import { addVoucher, getVoucher, reviewVoucher, updateVoucher } from '@/api/fms/gl/voucher'
+import { listCurrencyOptions } from '@/api/fms/exchangeRate'
 import { useErpHotkeys } from '@/composables/useErpHotkeys'
 import { checkPermi } from '@/utils/permission'
 import MasterDetailLayout from '@/components/Erp/MasterDetailLayout.vue'

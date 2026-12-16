@@ -84,7 +84,7 @@ export const constantRoutes = [
     children: [
       {
         path: 'profile/:activeTab?',
-        component: () => import('@/views/system/user/profile/index.vue'),
+        component: () => import('@/views/system/access/user/profile/index.vue'),
         name: 'Profile',
         meta: { title: '个人中心', icon: 'user' }
       }
@@ -112,7 +112,7 @@ export const dynamicRoutes = [
     children: [
       {
         path: 'role/:userId(\\d+)',
-        component: () => import('@/views/system/user/authRole.vue'),
+        component: () => import('@/views/system/access/user/authRole.vue'),
         name: 'AuthRole',
         meta: { title: '分配角色', activeMenu: '/system/user' }
       }
@@ -126,7 +126,7 @@ export const dynamicRoutes = [
     children: [
       {
         path: 'user/:roleId(\\d+)',
-        component: () => import('@/views/system/role/authUser.vue'),
+        component: () => import('@/views/system/access/role/authUser.vue'),
         name: 'AuthUser',
         meta: { title: '分配用户', activeMenu: '/system/role' }
       }
@@ -154,7 +154,7 @@ export const dynamicRoutes = [
     children: [
       {
         path: 'index/:jobId(\\d+)',
-        component: () => import('@/views/monitor/job/log.vue'),
+        component: () => import('@/views/quartz/job/log.vue'),
         name: 'JobLog',
         meta: { title: '调度日志', activeMenu: '/monitor/job' }
       }
@@ -183,7 +183,7 @@ export const dynamicRoutes = [
     children: [
       {
         path: ':id?',
-        component: () => import('@/views/purchase/order/edit.vue'),
+        component: () => import('@/views/erp/purchase/order/edit.vue'),
         name: 'PurchaseOrderEdit',
         meta: { title: '采购订单编辑', activeMenu: '/purchase/order', noCache: true }
       }
@@ -213,7 +213,7 @@ export const dynamicRoutes = [
     children: [
       {
         path: '',
-        component: () => import('@/views/hrm/employee/detail.vue'),
+        component: () => import('@/views/hrm/person/employee/detail.vue'),
         name: 'HrmEmployeeDetail',
         meta: { title: '员工详情', activeMenu: '/hrm/employee', noCache: true }
       }

@@ -6,12 +6,12 @@
  * - 开始检验自动创建执行单（同任务复检为新一轮 attemptNo）
  */
 import type { InspectionTask, TaskCreateDTO, TaskDetail, TaskQueryParams } from '@/types/api/qms'
-import { addTask, assignTask, cancelTask, getTask, listTask } from '@/api/qms/task'
-import { startOrder } from '@/api/qms/order'
-import { listMaterialOptions } from '@/api/material/info'
-import type { MaterialOption } from '@/types/api/material/info'
-import { listUser } from '@/api/system/user'
-import type { User } from '@/types/api/system/user'
+import { addTask, assignTask, cancelTask, getTask, listTask } from '@/api/qms/inspection/task'
+import { startOrder } from '@/api/qms/inspection/order'
+import { listMaterialOptions } from '@/api/plm/material/info'
+import type { MaterialOption } from '@/types/api/plm/material/info'
+import { listUser } from '@/api/system/access/user'
+import type { User } from '@/types/api/system/access/user'
 
 const router = useRouter()
 const route = useRoute()

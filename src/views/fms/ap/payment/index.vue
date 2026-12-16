@@ -15,11 +15,11 @@ import type {
   ApPaymentQuery,
   ApWriteoff
 } from '@/types/api/fms/ap'
-import type { Supplier } from '@/types/api/supplier/info'
+import type { Supplier } from '@/types/api/erp/supplier/info'
 import QueryListPage from '@/components/Erp/QueryListPage.vue'
 import { useErpHotkeys } from '@/composables/useErpHotkeys'
 import { checkPermi } from '@/utils/permission'
-import { listSupplierOptions } from '@/api/supplier/info'
+import { listSupplierOptions } from '@/api/erp/supplier/info'
 import {
   addPayment,
   delPayment,

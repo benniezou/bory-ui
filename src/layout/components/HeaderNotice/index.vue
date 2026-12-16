@@ -39,8 +39,8 @@
 
 <script setup lang="ts">
 import NoticeDetailView from './DetailView.vue'
-import { listNoticeTop, markNoticeRead, markNoticeReadAll } from '@/api/system/notice'
-import type { Notice } from '@/types/api/system/notice'
+import { listNoticeTop, markNoticeRead, markNoticeReadAll } from '@/api/system/setting/notice'
+import type { Notice } from '@/types/api/system/setting/notice'
 
 interface PopperElement extends HTMLElement {
   _noticeBound?: boolean

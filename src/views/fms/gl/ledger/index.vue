@@ -6,10 +6,10 @@
  * - 仅已过账凭证会写入明细账；本页合计仅统计当前页
  */
 import type { ErpFilterField, ErpListColumn, ErpListQueryParams } from '@/components/Erp/types/query-list'
-import type { MdCurrency } from '@/types/api/exchangeRate'
+import type { MdCurrency } from '@/types/api/fms/exchangeRate'
 import type { GlLedger, GlLedgerQuery, GlPeriod } from '@/types/api/fms/gl'
 import QueryListPage from '@/components/Erp/QueryListPage.vue'
-import { listCurrencyOptions } from '@/api/exchangeRate'
+import { listCurrencyOptions } from '@/api/fms/exchangeRate'
 import { listLedger, listPeriod, listSubject } from '@/api/fms/gl'
 
 const loading = ref(false)

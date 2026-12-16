@@ -6,9 +6,9 @@
  * - 净值法展示：期初借/贷、本期借/贷、期末借/贷
  * - 重算按期间从明细账聚合（后端幂等）
  */
-import type { MdCurrency } from '@/types/api/exchangeRate'
+import type { MdCurrency } from '@/types/api/fms/exchangeRate'
 import type { GlBalance, GlPeriod } from '@/types/api/fms/gl'
-import { listCurrencyOptions } from '@/api/exchangeRate'
+import { listCurrencyOptions } from '@/api/fms/exchangeRate'
 import { listBalance, listPeriod, listSubject, recalcBalance } from '@/api/fms/gl'
 import { parseTime } from '@/utils/ruoyi'
 

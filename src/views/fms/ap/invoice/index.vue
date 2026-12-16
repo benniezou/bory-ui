@@ -18,12 +18,12 @@ import type {
   ApWriteoff
 } from '@/types/api/fms/ap'
 import type { GlSubject } from '@/types/api/fms/gl'
-import type { Supplier } from '@/types/api/supplier/info'
+import type { Supplier } from '@/types/api/erp/supplier/info'
 import QueryListPage from '@/components/Erp/QueryListPage.vue'
 import { useErpHotkeys } from '@/composables/useErpHotkeys'
 import { checkPermi } from '@/utils/permission'
 import { subjectTree } from '@/api/fms/gl'
-import { listSupplierOptions } from '@/api/supplier/info'
+import { listSupplierOptions } from '@/api/erp/supplier/info'
 import {
   addInvoice,
   delInvoice,

@@ -10,8 +10,8 @@
 import { ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
 import type { JobLevel, Position, PositionQuery, PositionSaveDTO } from '@/types/api/hrm'
-import { addPosition, delPosition, listPosition, updatePosition } from '@/api/hrm/position'
-import { listJobLevel } from '@/api/hrm/jobLevel'
+import { addPosition, delPosition, listPosition, updatePosition } from '@/api/hrm/position/position'
+import { listJobLevel } from '@/api/hrm/position/jobLevel'
 
 const { proxy } = getCurrentInstance() as any
 

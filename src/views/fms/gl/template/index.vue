@@ -10,7 +10,7 @@ import type { ErpFilterField, ErpListColumn, ErpListQueryParams } from '@/compon
 import type { GlSubject, GlVoucherTemplate, GlVoucherTemplateQuery, VoucherRulePayload } from '@/types/api/fms/gl'
 import QueryListPage from '@/components/Erp/QueryListPage.vue'
 import { subjectTree } from '@/api/fms/gl'
-import { addTemplate, delTemplate, getTemplate, listTemplate, updateTemplate } from '@/api/fms/template'
+import { addTemplate, delTemplate, getTemplate, listTemplate, updateTemplate } from '@/api/fms/gl/template'
 
 const { proxy } = getCurrentInstance()!
 

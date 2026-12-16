@@ -26,8 +26,8 @@ import {
   reinspect,
   saveResults,
   submitOrder
-} from '@/api/qms/order'
-import { defectOptions } from '@/api/qms/master'
+} from '@/api/qms/inspection/order'
+import { defectOptions } from '@/api/qms/masterdata/master'
 
 const route = useRoute()
 const { proxy } = getCurrentInstance()

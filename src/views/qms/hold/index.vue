@@ -6,7 +6,7 @@
  * - 累计释放不得超过冻结数量；取消冻结对剩余数量记质量放行事件
  */
 import type { HoldCreateDTO, HoldDetail, HoldQueryParams, HoldReleaseDTO, QualityHold } from '@/types/api/qms'
-import { addHold, cancelHold, getHold, listHold, releaseHold } from '@/api/qms/hold'
+import { addHold, cancelHold, getHold, listHold, releaseHold } from '@/api/qms/hold/hold'
 
 const route = useRoute()
 const { proxy } = getCurrentInstance()

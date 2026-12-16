@@ -22,8 +22,8 @@ import {
   moveOrg,
   treeOrg,
   updateOrg
-} from '@/api/hrm/organization'
-import { getEmployee, listEmployee } from '@/api/hrm/employee'
+} from '@/api/hrm/organization/organization'
+import { getEmployee, listEmployee } from '@/api/hrm/person/employee'
 import { parseTime } from '@/utils/ruoyi'
 
 const { proxy } = getCurrentInstance() as any
