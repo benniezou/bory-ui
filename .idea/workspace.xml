@@ -6,288 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="1700396c-ad9e-406a-89d6-1a086a60427a" name="更改" comment="feat(hrm-ui): 人事域 13 个视图页面与聚合详情">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/dispatch/setting.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/dispatch/setting.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/fms/ap.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/fms/ap.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/fms/ar.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/fms/ar.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/fms/base.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/fms/base.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/fms/dashboard.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/fms/dashboard.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/fms/gl.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/fms/gl.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/fms/template.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/fms/template.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/fms/voucher.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/fms/voucher.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/assignment.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/assignment.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/attachment.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/attachment.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/change.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/change.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/contract.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/contract.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/employee.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/employee.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/employeeExtension.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/employeeExtension.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/employment.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/employment.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/jobLevel.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/jobLevel.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/noSequence.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/noSequence.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/orgPosition.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/orgPosition.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/organization.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/organization.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/position.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/position.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/skill.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/skill.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/hrm/teamAssignment.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/hrm/teamAssignment.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/login.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/login.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/monitor/cache.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/monitor/cache.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/monitor/job.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/monitor/job.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/monitor/jobLog.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/monitor/jobLog.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/monitor/logininfor.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/monitor/logininfor.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/monitor/online.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/monitor/online.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/monitor/operlog.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/monitor/operlog.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/budget.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/budget.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/change.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/change.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/closure.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/closure.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/cost.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/cost.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/deliverable.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/deliverable.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/file.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/file.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/gate.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/gate.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/issue.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/issue.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/member.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/member.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/milestone.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/milestone.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/phase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/phase.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/project.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/project.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/prototype.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/prototype.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/rd.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/rd.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/requirement.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/requirement.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/task.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/task.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/workbench.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/workbench.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pm/worklog.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pm/worklog.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pmc/calendar.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pmc/calendar.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pmc/change.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pmc/change.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pmc/demand.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pmc/demand.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pmc/kit.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pmc/kit.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pmc/monitor.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pmc/monitor.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pmc/mps.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pmc/mps.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/pmc/schedule.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/pmc/schedule.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/print/biz.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/print/biz.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/print/job.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/print/job.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/print/printer.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/print/printer.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/print/template.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/print/template.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/qms/capa.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/qms/capa.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/qms/hold.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/qms/hold.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/qms/master.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/qms/master.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/qms/ncr.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/qms/ncr.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/qms/order.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/qms/order.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/qms/plan.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/qms/plan.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/qms/sampling.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/qms/sampling.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/qms/task.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/qms/task.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/qms/trace.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/qms/trace.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/qms/workbench.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/qms/workbench.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/system/coderule.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/system/coderule.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/system/config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/system/config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/system/dept.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/system/dept.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/system/dict/data.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/system/dict/data.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/system/dict/type.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/system/dict/type.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/system/menu.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/system/menu.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/system/notice.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/system/notice.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/system/number.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/system/number.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/system/post.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/system/post.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/system/role.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/system/role.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/system/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/system/user.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/Erp/ErpAuditTimeline.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/Erp/ErpEditableTable.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/Erp/ErpMasterDetailLayout.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/Erp/ErpQueryListPage.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/Erp/ErpRoleDashboard.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/Print/PrintSendDialog.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/PrintDesigner/ComponentPanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PrintDesigner/ComponentPanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/PrintDesigner/DesignerCanvas.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PrintDesigner/DesignerCanvas.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/PrintDesigner/PrintDesignerDialog.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/PrintDesigner/PrintPreview.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/PrintDesigner/PropertyPanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PrintDesigner/PropertyPanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/PrintDesigner/TableEditor.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PrintDesigner/TableEditor.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/PrintDesigner/html.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PrintDesigner/html.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/PrintDesigner/types.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PrintDesigner/types.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/dev/erp-kit.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/dev/erp-kit.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/layout/components/HeaderNotice/DetailView.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/layout/components/HeaderNotice/DetailView.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/layout/components/HeaderNotice/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/layout/components/HeaderNotice/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/fms/ap.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/fms/ap.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/fms/ar.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/fms/ar.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/fms/base.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/fms/base.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/fms/gl.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/fms/gl.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/hrm.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/hrm.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/login.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/login.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/monitor/cache.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/monitor/cache.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/monitor/job.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/monitor/job.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/monitor/jobLog.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/monitor/jobLog.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/monitor/logininfor.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/monitor/logininfor.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/monitor/online.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/monitor/online.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/monitor/operlog.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/monitor/operlog.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/budget.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/budget.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/change.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/change.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/closure.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/closure.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/cost.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/cost.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/deliverable.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/deliverable.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/file.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/file.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/issue.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/issue.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/phase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/phase.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/project.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/project.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/prototype.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/prototype.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/rd.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/rd.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/requirement.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/requirement.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/task.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/task.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/workbench.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/workbench.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pm/worklog.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pm/worklog.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pmc/calendar.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pmc/calendar.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pmc/change.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pmc/change.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pmc/demand.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pmc/demand.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pmc/kit.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pmc/kit.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pmc/monitor.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pmc/monitor.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pmc/mps.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pmc/mps.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/pmc/schedule.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/pmc/schedule.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/print/job.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/print/job.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/print/printer.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/print/printer.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/print/template.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/print/template.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/qms/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/qms/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/system/coderule.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/system/coderule.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/system/config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/system/config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/system/dept.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/system/dept.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/system/dict.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/system/dict.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/system/menu.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/system/menu.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/system/notice.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/system/notice.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/system/number.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/system/number.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/system/post.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/system/post.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/system/role.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/system/role.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/api/system/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/api/system/user.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/asset/capitalization/components/CapitalizationConfirmDialog.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/asset/capitalization/components/CapitalizationConfirmDialog.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/asset/change/components/ChangeFormDialog.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/asset/change/components/ChangeFormDialog.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/asset/info/components/AssetFormDrawer.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/asset/info/components/AssetFormDrawer.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/asset/info/components/ItExtensionPanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/asset/info/components/ItExtensionPanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/dispatch/setting/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/dispatch/setting/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/ap/invoice/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/ap/invoice/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/ap/payment/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/ap/payment/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/ar/invoice/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/ar/invoice/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/ar/receipt/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/ar/receipt/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/base/auxiliary/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/base/auxiliary/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/base/cashFlow/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/base/cashFlow/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/base/policy/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/base/policy/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/base/tax/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/base/tax/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/dashboard/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/dashboard/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/gl/balance/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/gl/balance/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/gl/close/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/gl/close/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/gl/ledger/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/gl/ledger/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/gl/period/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/gl/period/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/gl/subject/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/gl/subject/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/gl/template/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/gl/template/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/gl/voucher/edit.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/gl/voucher/edit.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/fms/gl/voucher/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/fms/gl/voucher/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/assignment/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/assignment/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/attachment/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/attachment/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/change/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/change/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/components/EmployeeSelect.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/components/EmployeeSelect.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/components/EmploymentSelect.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/components/EmploymentSelect.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/contract/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/contract/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/employee/detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/employee/detail.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/employee/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/employee/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/employment/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/employment/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/extension/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/extension/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/jobLevel/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/jobLevel/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/noSequence/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/noSequence/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/orgPosition/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/orgPosition/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/organization/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/organization/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/position/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/position/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/skill/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/skill/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/hrm/teamAssignment/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/hrm/teamAssignment/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/monitor/cache/list.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/monitor/cache/list.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/monitor/job/detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/monitor/job/detail.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/monitor/job/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/monitor/job/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/monitor/job/log.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/monitor/job/log.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/monitor/logininfor/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/monitor/logininfor/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/monitor/online/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/monitor/online/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/monitor/operlog/detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/monitor/operlog/detail.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/monitor/operlog/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/monitor/operlog/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/budget/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/budget/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/change/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/change/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/closure/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/closure/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/cost/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/cost/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/deliverable/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/deliverable/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/file/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/file/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/issue/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/issue/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/project/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/project/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/prototype/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/prototype/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/rd/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/rd/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/requirement/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/requirement/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/shared/ProjectSelect.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/shared/ProjectSelect.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/task/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/task/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pm/workbench/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pm/workbench/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pmc/calendar/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pmc/calendar/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pmc/change/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pmc/change/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pmc/demand/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pmc/demand/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pmc/kit/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pmc/kit/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pmc/monitor/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pmc/monitor/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pmc/mps/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pmc/mps/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/pmc/schedule/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/pmc/schedule/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/print/job/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/print/job/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/print/printer/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/print/printer/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/print/template/TemplateFormDialog.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/print/template/TemplateFormDialog.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/print/template/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/print/template/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/budget/analysis/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/budget/analysis/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/dashboard/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/dashboard/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/gate/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/gate/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/member/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/member/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/phase/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/phase/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/project/detail/components/BomPanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/project/detail/components/BomPanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/project/detail/components/BudgetPanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/project/detail/components/BudgetPanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/project/detail/components/ChangePanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/project/detail/components/ChangePanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/project/detail/components/ClosurePanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/project/detail/components/ClosurePanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/project/detail/components/DeliverablePanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/project/detail/components/DeliverablePanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/project/detail/components/FilePanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/project/detail/components/FilePanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/project/detail/components/IssuePanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/project/detail/components/IssuePanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/project/detail/components/OverviewPanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/project/detail/components/OverviewPanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/project/detail/components/PhasePanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/project/detail/components/PhasePanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/project/detail/components/RequirementPanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/project/detail/components/RequirementPanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/project/detail/components/TaskPanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/project/detail/components/TaskPanel.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/project/detail/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/project/detail/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/project/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/project/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/setting/components/DictSetting.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/setting/components/DictSetting.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/setting/serial/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/setting/serial/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/shared/PhaseFormDialog.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/shared/PhaseFormDialog.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/shared/ProjectSelect.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/shared/ProjectSelect.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/shared/TaskFormDialog.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/shared/TaskFormDialog.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/shared/taskActionHelper.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/shared/taskActionHelper.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/shared/useUserOptions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/shared/useUserOptions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/shared/utils.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/shared/utils.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/task/gantt/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/task/gantt/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/task/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/task/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/task/log/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/task/log/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/task/my/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/task/my/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/project/worklog/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/project/worklog/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/purchase/order/edit.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/purchase/order/edit.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/purchase/order/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/purchase/order/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/qms/analysis/trace/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/qms/analysis/trace/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/qms/capa/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/qms/capa/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/qms/dashboard/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/qms/dashboard/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/qms/hold/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/qms/hold/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/qms/inspection/order/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/qms/inspection/order/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/qms/inspection/task/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/qms/inspection/task/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/qms/ncr/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/qms/ncr/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/qms/standard/defect/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/qms/standard/defect/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/qms/standard/item/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/qms/standard/item/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/qms/standard/plan/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/qms/standard/plan/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/qms/standard/sampling/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/qms/standard/sampling/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/coderule/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/coderule/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/config/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/config/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/dept/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/dept/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/dict/data.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/dict/data.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/dict/detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/dict/detail.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/dict/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/dict/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/menu/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/menu/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/notice/ReadUsers.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/notice/ReadUsers.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/notice/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/notice/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/number/log/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/number/log/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/number/rule/designer.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/number/rule/designer.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/number/rule/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/number/rule/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/post/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/post/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/role/authUser.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/role/authUser.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/role/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/role/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/role/selectUser.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/role/selectUser.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/user/authRole.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/user/authRole.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/user/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/user/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/user/profile/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/user/profile/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/user/profile/userInfo.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/user/profile/userInfo.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/user/view.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/user/view.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -335,7 +53,7 @@
     "nodejs_package_manager_path": "npm",
     "npm.dev.executor": "Run",
     "settings.editor.selected.configurable": "http.proxy",
-    "ts.external.directory.path": "/Applications/WebStorm.app/Contents/plugins/javascript-plugin/jsLanguageServicesImpl/external"
+    "ts.external.directory.path": "/Users/bennie.zou/Desktop/bory/bory-ui/node_modules/typescript/lib"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -379,7 +97,8 @@
       <workItem from="1796863335480" duration="10388000" />
       <workItem from="1796903965419" duration="5000" />
       <workItem from="1796947595864" duration="26448000" />
-      <workItem from="1797071608074" duration="34633000" />
+      <workItem from="1797071608074" duration="41376000" />
+      <workItem from="1797490976950" duration="583000" />
     </task>
     <task id="LOCAL-00001" summary="Merge pull request #1 from benniezou/feature/eam-frontend&#10;&#10;Feature/eam frontend">
       <option name="closed" value="true" />
@@ -605,7 +324,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797309085879</updated>
     </task>
-    <option name="localTasksCounter" value="29" />
+    <task id="LOCAL-00029" summary="feat(hrm-ui): 人事域 13 个视图页面与聚合详情">
+      <option name="closed" value="true" />
+      <created>1797428918951</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1797428918951</updated>
+    </task>
+    <option name="localTasksCounter" value="30" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
