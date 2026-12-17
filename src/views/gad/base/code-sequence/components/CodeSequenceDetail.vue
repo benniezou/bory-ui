@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import {
-  sequenceScopeLabel,
-  sequenceScopeTagType,
-  type CodeSequenceVO
-} from '@/types/gad/base/code-sequence'
+import type { CodeSequenceVO } from '@/types/gad/base/code-sequence'
 import { formatDateTime } from '@/utils/gad/common/display'
 
 /**
@@ -32,9 +28,6 @@ const emit = defineEmits<{
       <template v-if="detail">
         <div class="seq-detail__head">
           <h3 class="seq-detail__name">{{ detail.sequenceKey }}</h3>
-          <el-tag :type="sequenceScopeTagType(detail.sequenceScope)" size="small">
-            {{ sequenceScopeLabel(detail.sequenceScope) }}
-          </el-tag>
         </div>
         <p class="seq-detail__sub">
           当前编码预览：{{ detail.codePrefix }}{{ detail.currentValue ?? 0 }}
@@ -46,12 +39,6 @@ const emit = defineEmits<{
           </el-descriptions-item>
           <el-descriptions-item label="流水类型编码">
             {{ detail.sequenceKey || '—' }}
-          </el-descriptions-item>
-          <el-descriptions-item label="流水范围">
-            {{ sequenceScopeLabel(detail.sequenceScope) }}（{{ detail.sequenceScope }}）
-          </el-descriptions-item>
-          <el-descriptions-item label="公司ID">
-            {{ detail.companyId || '—（集团级）' }}
           </el-descriptions-item>
           <el-descriptions-item label="编码前缀">
             {{ detail.codePrefix || '—' }}

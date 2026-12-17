@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 
 import {
-  datasetScopeLabel,
   datasetStatusLabel,
   datasetStatusTagType,
   datasetTypeLabel,
@@ -43,8 +42,6 @@ function prettyJson(value?: string | null): string {
       <el-descriptions v-if="detail" :column="2" border>
         <el-descriptions-item label="数据集编码">{{ detail.datasetCode || '—' }}</el-descriptions-item>
         <el-descriptions-item label="数据集名称">{{ detail.datasetName || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="归属范围">{{ datasetScopeLabel(detail.scopeType) }}</el-descriptions-item>
-        <el-descriptions-item label="归属公司">{{ detail.companyId || '集团公共' }}</el-descriptions-item>
         <el-descriptions-item label="来源业务域">{{ detail.sourceDomain || '—' }}</el-descriptions-item>
         <el-descriptions-item label="数据集类型">{{ datasetTypeLabel(detail.datasetType) }}</el-descriptions-item>
         <el-descriptions-item label="刷新方式">{{ refreshModeLabel(detail.refreshMode) }}</el-descriptions-item>

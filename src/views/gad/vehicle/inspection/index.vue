@@ -321,7 +321,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增车辆年检记录')
+    ElMessage.warning('缺少公司信息，无法新增车辆年检记录')
     return
   }
   if (form.inspectionFee !== undefined && form.inspectionFee !== null && form.inspectionFee < 0) {
@@ -432,7 +432,7 @@ async function submitRectify(): Promise<void> {
   const row = actionRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法完成整改')
+    ElMessage.warning('缺少公司信息，无法完成整改')
     return
   }
   if (actionForm.remark.trim().length > 1000) {
@@ -480,14 +480,6 @@ onMounted(() => {
 
 <template>
   <div class="veh-inspection-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="veh-inspection-page__alert"
-      title="缺少公司上下文，无法查询车辆年检记录。请先选择或传入公司。"
-    />
 
     <el-card shadow="never" class="veh-inspection-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -814,7 +806,6 @@ onMounted(() => {
         <template v-if="detail">
           <el-descriptions :column="2" border size="small">
             <el-descriptions-item label="记录ID">{{ detail.id || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="检验类型">

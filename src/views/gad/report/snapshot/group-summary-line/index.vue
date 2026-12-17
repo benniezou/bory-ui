@@ -153,7 +153,7 @@ async function openDetail(row: ReportGroupSummaryLineVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看集团汇总明细详情')
+    ElMessage.warning('缺少公司信息，无法查看集团汇总明细详情')
     return
   }
   const seq = detailRequestSeq + 1
@@ -185,7 +185,6 @@ watch(detailVisible, (visible: boolean) => {
 // ---------------------------------------------------------------- 追加明细
 
 interface AppendItemForm {
-  companyId: string
   currencyCode: string
   metricSnapshot: string
   originalAmount: string
@@ -196,7 +195,6 @@ interface AppendItemForm {
 
 function newAppendItem(): AppendItemForm {
   return {
-    companyId: '',
     currencyCode: '',
     metricSnapshot: '',
     originalAmount: '',
@@ -247,10 +245,6 @@ function displayItemNo(index: number | string): number {
 
 function validateAppendItem(item: AppendItemForm, index: number): string {
   const prefix = `第 ${index + 1} 条明细：`
-  const companyId = item.companyId.trim()
-  if (companyId === '' || !isValidNumericId(companyId)) {
-    return `${prefix}公司ID必须为大于 0 的数字ID`
-  }
   const currencyCode = item.currencyCode.trim()
   if (currencyCode === '') return `${prefix}请填写币种代码`
   if (!CURRENCY_PATTERN.test(currencyCode)) return `${prefix}币种代码必须为 3 位大写字母`
@@ -289,7 +283,7 @@ function validateAppendItem(item: AppendItemForm, index: number): string {
 async function submitAppend(): Promise<void> {
   if (appendSubmitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法追加集团汇总明细')
+    ElMessage.warning('缺少公司信息，无法追加集团汇总明细')
     return
   }
   const batchId = appendBatchId.value.trim()
@@ -320,7 +314,7 @@ async function submitAppend(): Promise<void> {
   }
   const items: ReportGroupSummaryLineItemPayload[] = appendItems.value.map(
     (item: AppendItemForm): ReportGroupSummaryLineItemPayload => ({
-      companyId: item.companyId.trim(),
+      companyId: companyKey.value,
       currencyCode: item.currencyCode.trim(),
       metricSnapshot: item.metricSnapshot.trim(),
       originalAmount: item.originalAmount.trim() || null,
@@ -346,7 +340,7 @@ async function submitAppend(): Promise<void> {
   }
 }
 
-// ---------------------------------------------------------------- 公司上下文
+// ---------------------------------------------------------------- 公司信息
 
 watch(companyKey, (value: string, previous: string) => {
   if (value === previous) return
@@ -370,14 +364,6 @@ onMounted(() => {
 
 <template>
   <div class="group-summary-line-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="group-summary-line-page__alert"
-      title="当前未解析到公司上下文，无法查询或追加集团汇总明细。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="group-summary-line-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -409,7 +395,6 @@ onMounted(() => {
       </div>
       <el-table v-loading="loading" :data="rows" border empty-text="暂无集团汇总明细">
         <el-table-column label="汇总批次ID" prop="summaryBatchId" width="120" align="center" />
-        <el-table-column label="公司ID" prop="companyId" width="110" align="center" />
         <el-table-column label="币种" prop="currencyCode" width="90" align="center" />
         <el-table-column label="原币金额" prop="originalAmount" width="130" align="right" />
         <el-table-column label="本位币" prop="baseCurrencyCode" width="90" align="center" />
@@ -444,7 +429,6 @@ onMounted(() => {
             <el-descriptions-item label="汇总批次ID">
               {{ detail.summaryBatchId || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="币种代码">{{ detail.currencyCode || '—' }}</el-descriptions-item>
             <el-descriptions-item label="原币金额">{{ detail.originalAmount || '—' }}</el-descriptions-item>
             <el-descriptions-item label="本位币代码">
@@ -522,9 +506,6 @@ onMounted(() => {
             </div>
           </template>
           <el-form label-width="110px" @submit.prevent>
-            <el-form-item label="公司ID" required>
-              <el-input v-model="item.companyId" maxlength="19" placeholder="数字ID" style="width: 220px" />
-            </el-form-item>
             <el-form-item label="币种代码" required>
               <el-input
                 v-model="item.currencyCode"

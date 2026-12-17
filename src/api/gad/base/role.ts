@@ -32,7 +32,7 @@ function idPath(id: Id): string {
 function requireCompany(companyId?: Id): string {
   const value = companyId === null || companyId === undefined ? '' : String(companyId).trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，角色写操作必须携带公司ID用于审计与幂等归属')
+    throw new Error('缺少公司信息，角色写操作必须携带公司ID用于审计与幂等归属')
   }
   return value
 }

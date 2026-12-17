@@ -156,7 +156,7 @@ async function openDetail(row: ReportSnapshotDataVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看统计快照明细详情')
+    ElMessage.warning('缺少公司信息，无法查看统计快照明细详情')
     return
   }
   const seq = detailRequestSeq + 1
@@ -188,7 +188,6 @@ watch(detailVisible, (visible: boolean) => {
 // ---------------------------------------------------------------- 追加明细
 
 interface AppendItemForm {
-  companyId: string
   dimensionKey: string
   dimensionSnapshot: string
   metricSnapshot: string
@@ -201,7 +200,6 @@ interface AppendItemForm {
 
 function newAppendItem(): AppendItemForm {
   return {
-    companyId: '',
     dimensionKey: '',
     dimensionSnapshot: '',
     metricSnapshot: '',
@@ -266,10 +264,6 @@ function validateJsonField(label: string, text: string): string {
 
 function validateAppendItem(item: AppendItemForm, index: number): string {
   const prefix = `第 ${index + 1} 条明细：`
-  const companyId = item.companyId.trim()
-  if (companyId !== '' && !isValidNumericId(companyId)) {
-    return `${prefix}公司ID必须为大于 0 的数字ID`
-  }
   const dimensionKey = item.dimensionKey.trim()
   if (dimensionKey === '') return `${prefix}请填写维度键`
   if (dimensionKey.length > 255) return `${prefix}维度键不能超过 255 个字符`
@@ -305,7 +299,7 @@ function validateAppendItem(item: AppendItemForm, index: number): string {
 async function submitAppend(): Promise<void> {
   if (appendSubmitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法追加统计快照明细')
+    ElMessage.warning('缺少公司信息，无法追加统计快照明细')
     return
   }
   const batchId = appendBatchId.value.trim()
@@ -336,7 +330,7 @@ async function submitAppend(): Promise<void> {
   }
   const items: ReportSnapshotDataItemPayload[] = appendItems.value.map(
     (item: AppendItemForm): ReportSnapshotDataItemPayload => ({
-      companyId: item.companyId.trim() || null,
+      companyId: companyKey.value,
       dimensionKey: item.dimensionKey.trim(),
       dimensionSnapshot: item.dimensionSnapshot.trim(),
       metricSnapshot: item.metricSnapshot.trim(),
@@ -364,7 +358,7 @@ async function submitAppend(): Promise<void> {
   }
 }
 
-// ---------------------------------------------------------------- 公司上下文
+// ---------------------------------------------------------------- 公司信息
 
 watch(companyKey, (value: string, previous: string) => {
   if (value === previous) return
@@ -388,14 +382,6 @@ onMounted(() => {
 
 <template>
   <div class="snapshot-data-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="snapshot-data-page__alert"
-      title="当前未解析到公司上下文，无法查询或追加统计快照明细。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="snapshot-data-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -430,7 +416,6 @@ onMounted(() => {
       </div>
       <el-table v-loading="loading" :data="rows" border empty-text="暂无统计快照明细">
         <el-table-column label="快照批次ID" prop="snapshotBatchId" width="120" align="center" />
-        <el-table-column label="公司ID" prop="companyId" width="110" align="center" />
         <el-table-column label="维度键" prop="dimensionKey" min-width="170" show-overflow-tooltip />
         <el-table-column label="币种" prop="currencyCode" width="90" align="center" />
         <el-table-column label="原币金额" prop="originalAmount" width="130" align="right" />
@@ -466,7 +451,6 @@ onMounted(() => {
             <el-descriptions-item label="快照批次ID">
               {{ detail.snapshotBatchId || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="维度键">{{ detail.dimensionKey || '—' }}</el-descriptions-item>
             <el-descriptions-item label="币种代码">{{ detail.currencyCode || '—' }}</el-descriptions-item>
             <el-descriptions-item label="原币金额">{{ detail.originalAmount || '—' }}</el-descriptions-item>
@@ -499,7 +483,7 @@ onMounted(() => {
           :closable="false"
           show-icon
           class="snapshot-data-page__append-tip"
-          title="仅生成中状态的快照批次可追加明细；单条公司ID需与批次归属一致，批次为集团级时公司ID必填；折算视图批次必须填写本位币代码、本位币金额与汇率。"
+          title="仅生成中状态的快照批次可追加明细；折算视图批次必须填写本位币代码、本位币金额与汇率。"
         />
         <el-form label-width="110px" @submit.prevent>
           <el-form-item label="快照批次ID" required>
@@ -549,14 +533,6 @@ onMounted(() => {
             </div>
           </template>
           <el-form label-width="110px" @submit.prevent>
-            <el-form-item label="公司ID">
-              <el-input
-                v-model="item.companyId"
-                maxlength="19"
-                placeholder="选填；批次为集团级时必填"
-                style="width: 220px"
-              />
-            </el-form-item>
             <el-form-item label="维度键" required>
               <el-input
                 v-model="item.dimensionKey"

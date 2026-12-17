@@ -235,7 +235,7 @@ async function openDetail(row: ReportScheduleVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看定时计划详情')
+    ElMessage.warning('缺少公司信息，无法查看定时计划详情')
     return
   }
   const seq = detailRequestSeq + 1
@@ -423,7 +423,7 @@ async function openEdit(row: ReportScheduleVO): Promise<void> {
 async function submitForm(): Promise<void> {
   if (formSubmitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存定时计划')
+    ElMessage.warning('缺少公司信息，无法保存定时计划')
     return
   }
   if (!formRef.value) return
@@ -500,7 +500,7 @@ function openStatus(row: ReportScheduleVO): void {
 async function submitStatus(): Promise<void> {
   if (statusSubmitting.value || !statusRow.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法变更定时计划状态')
+    ElMessage.warning('缺少公司信息，无法变更定时计划状态')
     return
   }
   if (statusForm.status === '') {
@@ -554,14 +554,6 @@ onMounted(() => {
 
 <template>
   <div class="schedule-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="schedule-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护报表定时计划。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="schedule-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

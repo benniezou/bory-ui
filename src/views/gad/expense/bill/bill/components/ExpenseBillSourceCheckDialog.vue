@@ -75,7 +75,7 @@ function flagText(value?: boolean | null): string {
 async function runCheck(): Promise<void> {
   if (loading.value) return
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法进行来源校验')
+    ElMessage.warning('缺少公司信息，无法进行来源校验')
     return
   }
   const domain = form.sourceDomain.trim()
@@ -132,7 +132,7 @@ async function runCheck(): Promise<void> {
       :closable="false"
       show-icon
       class="source-check__alert"
-      title="校验条件：需提供「来源域 + 来源业务类型」或「来源事件ID」；来源域与来源业务类型提交时按大写比较；来源业务键（来源域+来源业务类型+来源业务ID+来源明细ID）与来源事件ID 在同一公司内均不可重复登记费用单。"
+      title="校验条件：需提供「来源域 + 来源业务类型」或「来源事件ID」；来源域与来源业务类型提交时按大写比较；来源业务键（来源域+来源业务类型+来源业务ID+来源明细ID）与来源事件ID 均不可重复登记费用单。"
     />
 
     <el-form label-width="120px">
@@ -201,9 +201,6 @@ async function runCheck(): Promise<void> {
         "
       />
       <el-descriptions :column="2" border size="small">
-        <el-descriptions-item label="公司ID">
-          {{ result.companyId || '—' }}
-        </el-descriptions-item>
         <el-descriptions-item label="是否重复">
           <el-tag :type="result.duplicate ? 'danger' : 'success'" size="small">
             {{ flagText(result.duplicate) }}

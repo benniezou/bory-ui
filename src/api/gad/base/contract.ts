@@ -29,7 +29,7 @@ function idPath(id: Id): string {
 function requireCompany(companyId?: Id): string {
   const value = companyId === null || companyId === undefined ? '' : String(companyId).trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，行政合同必须按公司隔离操作')
+    throw new Error('缺少公司信息，行政合同必须按公司隔离操作')
   }
   return value
 }

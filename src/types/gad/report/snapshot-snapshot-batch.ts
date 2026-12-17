@@ -126,10 +126,6 @@ export function snapshotStatusTagType(value?: string | null): TagType {
   return 'info'
 }
 
-export function snapshotScopeLabel(companyId?: string | null): string {
-  return companyId ? `公司 ${companyId}` : '集团级'
-}
-
 /** 快照批次状态机：GENERATING→SUCCESS/FAILED，SUCCESS→SUPERSEDED（由系统自动完成）。 */
 export function allowedSnapshotTargets(current?: string | null): ReportSnapshotStatus[] {
   if (current === 'GENERATING') return ['SUCCESS', 'FAILED']

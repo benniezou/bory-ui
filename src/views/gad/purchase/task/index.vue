@@ -274,7 +274,7 @@ let listRequestSeq = 0
 
 async function getList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询采购任务')
+    ElMessage.warning('缺少公司信息，无法查询采购任务')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -900,7 +900,7 @@ function emptyTaskForm(): void {
 
 function openCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新建任务')
+    ElMessage.warning('缺少公司信息，无法新建任务')
     return
   }
   formMode.value = 'create'
@@ -1078,14 +1078,6 @@ watch(companyKey, (value: string, previous: string) => {
       class="pt__alert"
       title="任务锚定请购明细分派；受理/确认是独立复核轨，变更复核 APPROVED ≠ 业务生效"
       description="任务分派只占用请购明细的分配量、不改请购数量；按钮显隐以后端下发的可执行动作为准；改派不得低于已执行量，直采授权在执行切片校验。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="pt__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
 
     <el-form :inline="true" :model="query" class="pt__filters">

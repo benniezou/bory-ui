@@ -43,9 +43,6 @@ function prettyJson(value?: string | null): string {
           {{ formatDateTime(detail.accessedAt) }}
         </el-descriptions-item>
         <el-descriptions-item label="用户ID">{{ detail.userId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="归属公司">
-          {{ detail.companyId || '集团公共' }}
-        </el-descriptions-item>
         <el-descriptions-item label="报表ID">{{ detail.reportId || '—' }}</el-descriptions-item>
         <el-descriptions-item label="报表运行ID">
           {{ detail.reportRunId || '—' }}

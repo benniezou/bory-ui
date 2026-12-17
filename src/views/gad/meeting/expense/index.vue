@@ -944,14 +944,6 @@ onMounted(() => {
 
 <template>
   <div class="meeting-expense-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="meeting-expense-page__alert"
-      title="缺少公司上下文：会议费用登记按公司隔离，请从公司范围进入页面，或通过路由参数指定 companyId。"
-    />
 
     <el-card shadow="never" class="meeting-expense-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -1672,7 +1664,7 @@ onMounted(() => {
         :closable="false"
         show-icon
         class="meeting-expense-lines__tip"
-        title="整单替换该费用的全部明细（可清空）；仅草稿/已驳回且未归集/未冲销的费用允许维护；来源服务明细ID仅做同公司只读引用校验。"
+        title="整单替换该费用的全部明细（可清空）；仅草稿/已驳回且未归集/未冲销的费用允许维护；来源服务明细ID仅做只读引用校验。"
       />
       <div v-if="lineRow" class="meeting-expense-lines__summary">
         费用登记：{{ lineRow.expenseNo || lineRow.id }}（{{ expenseRegistrationStatusLabel(lineRow.registrationStatus) }} /

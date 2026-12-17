@@ -588,14 +588,6 @@ onMounted(() => {
 
 <template>
   <div class="meeting-exception-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="meeting-exception-page__alert"
-      title="缺少公司上下文：会议现场异常按公司隔离，请从公司范围进入页面，或通过路由参数指定 companyId。"
-    />
 
     <el-card shadow="never" class="meeting-exception-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -845,9 +837,6 @@ onMounted(() => {
             </el-descriptions-item>
             <el-descriptions-item label="创建时间">
               {{ formatDateTime(detail.createdAt) }}
-            </el-descriptions-item>
-            <el-descriptions-item label="公司ID">
-              {{ detail.companyId || '—' }}
             </el-descriptions-item>
             <el-descriptions-item label="异常描述" :span="2">
               <span class="meeting-exception-detail__text">{{ detail.description || '—' }}</span>

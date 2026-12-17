@@ -192,9 +192,6 @@ watch(
           </template>
 
           <el-descriptions :column="2" border size="small">
-            <el-descriptions-item label="所属公司">
-              {{ detail.companyName || detail.companyId }}
-            </el-descriptions-item>
             <el-descriptions-item label="供应商">
               {{ detail.supplierName || (detail.supplierId ? `供应商 ${detail.supplierId}` : '—') }}
             </el-descriptions-item>

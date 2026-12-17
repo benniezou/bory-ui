@@ -22,7 +22,7 @@ const BASE_URL = '/gad/supply/stock'
 function requireCompany(companyId?: string): string {
   const value = String(companyId ?? '').trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，库存台账必须按公司隔离查询')
+    throw new Error('缺少公司信息，库存台账必须按公司隔离查询')
   }
   return value
 }

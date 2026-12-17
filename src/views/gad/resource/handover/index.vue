@@ -574,14 +574,6 @@ onMounted(() => {
 
 <template>
   <div class="ho-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="ho-page__alert"
-      title="当前未解析到公司上下文，无法加载资源交接数据，请先选择公司。"
-    />
 
     <el-card shadow="never" class="ho-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -933,7 +925,6 @@ onMounted(() => {
             </el-tag>
           </el-descriptions-item>
           <el-descriptions-item label="交接类型">{{ handoverTypeLabel(detail.handoverType) }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ textOrDash(detail.companyId) }}</el-descriptions-item>
           <el-descriptions-item label="交接时间">{{ formatDateTime(detail.handoverDate) }}</el-descriptions-item>
           <el-descriptions-item label="交出人员工ID">{{ textOrDash(detail.fromEmployeeId) }}</el-descriptions-item>
           <el-descriptions-item label="接收人员工ID">{{ textOrDash(detail.toEmployeeId) }}</el-descriptions-item>

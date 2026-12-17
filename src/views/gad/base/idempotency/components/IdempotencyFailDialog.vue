@@ -105,7 +105,7 @@ async function submit(): Promise<void> {
   if (submitting.value) return
   const companyId = (props.companyId ?? '').trim()
   if (companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法标记幂等记录失败')
+    ElMessage.warning('缺少公司信息，无法标记幂等记录失败')
     return
   }
   const instance = formRef.value

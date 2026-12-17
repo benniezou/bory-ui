@@ -128,7 +128,7 @@ let passRequestSeq = 0
 
 async function getPassList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询通行证')
+    ElMessage.warning('缺少公司信息，无法查询通行证')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -240,7 +240,7 @@ async function loadCheckinOptions(): Promise<void> {
 
 function openIssue(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法发放通行证')
+    ElMessage.warning('缺少公司信息，无法发放通行证')
     return
   }
   if (!checkPermi([PERM.issue])) {
@@ -363,7 +363,7 @@ function openExtend(row: VisitorPassVO): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法延期通行证')
+    ElMessage.warning('缺少公司信息，无法延期通行证')
     return
   }
   extendTarget.value = row
@@ -432,7 +432,7 @@ function openRevoke(row: VisitorPassVO): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法撤销通行证')
+    ElMessage.warning('缺少公司信息，无法撤销通行证')
     return
   }
   revokeTarget.value = row
@@ -490,7 +490,7 @@ function openLost(row: VisitorPassVO): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法挂失通行证')
+    ElMessage.warning('缺少公司信息，无法挂失通行证')
     return
   }
   lostTarget.value = row
@@ -528,7 +528,7 @@ async function handleLostSubmit(): Promise<void> {
 async function handleReturn(row: VisitorPassVO): Promise<void> {
   if (busy.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法归还通行证')
+    ElMessage.warning('缺少公司信息，无法归还通行证')
     return
   }
   if (!checkPermi([PERM.returnPass])) {
@@ -585,7 +585,7 @@ async function loadCredential(id: Id): Promise<void> {
 
 function openCredential(row: VisitorPassVO): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询通行凭证')
+    ElMessage.warning('缺少公司信息，无法查询通行凭证')
     return
   }
   if (!checkPermi([PERM.query])) {
@@ -649,7 +649,7 @@ let eventRequestSeq = 0
 
 async function getEventList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询门禁事件')
+    ElMessage.warning('缺少公司信息，无法查询门禁事件')
     return
   }
   if (!checkPermi([PERM.accessQuery])) {
@@ -740,7 +740,7 @@ const reportRules = reactive<FormRules>({
 
 function openReport(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法上报通行事件')
+    ElMessage.warning('缺少公司信息，无法上报通行事件')
     return
   }
   if (!checkPermi([PERM.accessReport])) {
@@ -841,14 +841,6 @@ onMounted(() => {
       class="vp__alert"
       title="通行证仅对有效（ACTIVE）状态开放凭证查询、延期、归还、撤销与挂失；门禁事件支持按条件检索与人工上报。"
       description="有效期不超过 12 小时且不超过申报离开时间由服务端裁决；撤销原因必填，挂失原因可选。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="vp__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
 
     <el-tabs v-model="activeTab" class="vp__tabs">

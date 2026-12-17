@@ -8,7 +8,6 @@ import {
   updateReportDefinition
 } from '@/api/gad/report/catalog-definition'
 import {
-  DEFINITION_SCOPE_OPTIONS,
   REPORT_DOMAIN_OPTIONS,
   REPORT_TYPE_OPTIONS,
   type ReportDefinitionScopeType,
@@ -183,7 +182,6 @@ function validateDefaultSortConfig(
 }
 
 const rules: FormRules = {
-  scopeType: [{ required: true, message: '请选择归属范围', trigger: 'change' }],
   reportCode: [
     { required: true, message: '请输入报表编码', trigger: 'blur' },
     { max: 64, message: '报表编码不能超过 64 个字符', trigger: 'blur' }
@@ -209,7 +207,7 @@ async function loadEditDetail(): Promise<void> {
     throw new Error('编辑模式缺少报表定义ID')
   }
   if (props.companyId.trim() === '') {
-    throw new Error('缺少公司上下文，无法加载报表定义详情')
+    throw new Error('缺少公司信息，无法加载报表定义详情')
   }
   const seq = detailSeq + 1
   detailSeq = seq
@@ -257,7 +255,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法保存报表定义')
+      ElMessage.warning('缺少公司信息，无法保存报表定义')
       visible.value = false
       return
     }
@@ -285,7 +283,7 @@ async function submit(): Promise<void> {
       ? loadedCompanyId.value
       : props.companyId
   if (scopeType === 'COMPANY' && (targetCompanyId === null || targetCompanyId.trim() === '')) {
-    ElMessage.warning('缺少公司上下文，无法保存公司专属报表定义')
+    ElMessage.warning('缺少公司信息，无法保存报表定义')
     return
   }
   submitting.value = true
@@ -338,26 +336,16 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="report-definition-form__alert"
-        title="仅草稿(DRAFT)状态的报表定义可修改，编码与归属范围创建后不可修改。分类必须存在且为集团公共或同公司；引用数据集如填写须存在且同公司范围，发布时数据集必须已生效(ACTIVE)。配置类字段选填，填写时必须是合法 JSON（最多 20000 字符）。"
+        title="仅草稿(DRAFT)状态的报表定义可修改，编码创建后不可修改。分类必须存在；引用数据集如填写须存在，发布时数据集必须已生效(ACTIVE)。配置类字段选填，填写时必须是合法 JSON（最多 20000 字符）。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
-        <el-form-item label="归属范围" prop="scopeType">
-          <el-select v-model="form.scopeType" :disabled="isEdit" style="width: 220px">
-            <el-option
-              v-for="item in DEFINITION_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
-        </el-form-item>
         <el-form-item label="报表编码" prop="reportCode">
           <el-input
             v-model="form.reportCode"
             :disabled="isEdit"
             maxlength="64"
-            placeholder="请输入报表编码（同归属范围唯一）"
+            placeholder="请输入报表编码"
           />
         </el-form-item>
         <el-form-item label="报表名称" prop="reportName">

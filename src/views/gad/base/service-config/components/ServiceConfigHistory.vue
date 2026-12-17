@@ -42,7 +42,7 @@ async function loadHistory(): Promise<void> {
   if (!props.modelValue) return
   if (props.configId === '') return
   if (props.companyId === '') {
-    errorMessageText.value = '缺少公司上下文，无法加载配置历史'
+    errorMessageText.value = '缺少公司信息，无法加载配置历史'
     return
   }
   const seq = requestSeq + 1

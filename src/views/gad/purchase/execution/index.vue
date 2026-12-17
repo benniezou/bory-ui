@@ -165,7 +165,7 @@ let listRequestSeq = 0
 
 async function getList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询采购执行单')
+    ElMessage.warning('缺少公司信息，无法查询采购执行单')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -536,7 +536,7 @@ async function loadTaskLines(taskId?: Id): Promise<void> {
 
 function openCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法登记执行')
+    ElMessage.warning('缺少公司信息，无法登记执行')
     return
   }
   loadSuppliers()
@@ -690,14 +690,6 @@ onMounted(() => {
       class="pe__alert"
       title="直接采购按「角色+分类+单笔金额」三重授权并做拆单规避检测；确认执行即回写请购已购量，确认与验收分属两环节"
       description="执行确认须由非经办人做出；税额缺省留空（NULL，不按 0 记账）；已确认单据只能整单红冲（生成负数冲销单）。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="pe__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
 
     <el-form :inline="true" :model="query" class="pe__filters">

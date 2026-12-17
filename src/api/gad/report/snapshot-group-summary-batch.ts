@@ -9,7 +9,7 @@ import type {
   ReportGroupSummaryBatchVO
 } from '@/types/gad/report/snapshot-group-summary-batch'
 
-/** GAD-11 集团汇总批次 API（`/gad/report/group-summary-batch`），集团级接口不含 companyId。 */
+/** GAD-11 集团汇总批次 API（`/gad/report/group-summary-batch`）。 */
 
 const BASE_URL = '/gad/report/group-summary-batch'
 

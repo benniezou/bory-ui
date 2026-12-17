@@ -495,16 +495,8 @@ onMounted(() => {
 
 <template>
   <div class="canteen-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="canteen-page__alert"
-      title="当前未解析到公司上下文：员工餐厅档案必须按公司隔离维护，请先选择公司。"
-    />
 
-    <template v-else>
+    <template>
       <el-card shadow="never" class="canteen-page__filter">
         <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
           <el-form-item label="状态">
@@ -658,7 +650,6 @@ onMounted(() => {
         <el-descriptions v-if="detail !== null" :column="2" border size="small">
           <el-descriptions-item label="餐厅编码">{{ detail.canteenCode }}</el-descriptions-item>
           <el-descriptions-item label="餐厅名称">{{ detail.canteenName }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId }}</el-descriptions-item>
           <el-descriptions-item label="位置ID">{{ detail.locationId }}</el-descriptions-item>
           <el-descriptions-item label="地址快照" :span="2">{{ detail.addressSnapshot || '—' }}</el-descriptions-item>
           <el-descriptions-item label="联系人">{{ detail.contactPerson || '—' }}</el-descriptions-item>

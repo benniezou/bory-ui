@@ -48,7 +48,7 @@ async function runValidate(): Promise<void> {
     return
   }
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法校验')
+    ElMessage.warning('缺少公司信息，无法校验')
     return
   }
   const seq = requestSeq + 1

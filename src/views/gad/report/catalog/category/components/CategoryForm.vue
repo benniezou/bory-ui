@@ -8,7 +8,6 @@ import {
   updateReportCategory
 } from '@/api/gad/report/catalog-category'
 import {
-  REPORT_SCOPE_OPTIONS,
   type ReportCategoryScopeType,
   type ReportCategoryUpsertPayload
 } from '@/types/gad/report/catalog-category'
@@ -114,7 +113,6 @@ function validateSortOrder(
 }
 
 const rules: FormRules = {
-  scopeType: [{ required: true, message: '请选择归属范围', trigger: 'change' }],
   categoryCode: [
     { required: true, message: '请输入分类编码', trigger: 'blur' },
     { max: 64, message: '分类编码不能超过 64 个字符', trigger: 'blur' }
@@ -134,7 +132,7 @@ async function loadEditDetail(): Promise<void> {
     throw new Error('编辑模式缺少报表分类ID')
   }
   if (props.companyId.trim() === '') {
-    throw new Error('缺少公司上下文，无法加载报表分类详情')
+    throw new Error('缺少公司信息，无法加载报表分类详情')
   }
   const seq = detailSeq + 1
   detailSeq = seq
@@ -176,7 +174,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法保存报表分类')
+      ElMessage.warning('缺少公司信息，无法保存报表分类')
       visible.value = false
       return
     }
@@ -204,7 +202,7 @@ async function submit(): Promise<void> {
       ? loadedCompanyId.value
       : props.companyId
   if (scopeType === 'COMPANY' && (targetCompanyId === null || targetCompanyId.trim() === '')) {
-    ElMessage.warning('缺少公司上下文，无法保存公司专属分类')
+    ElMessage.warning('缺少公司信息，无法保存报表分类')
     return
   }
   submitting.value = true
@@ -251,26 +249,16 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="report-category-form__alert"
-        title="集团公共分类对所有公司可见；公司专属分类仅归属公司可用。分类编码与归属范围创建后不可修改，上级分类须与当前分类同归属范围。"
+        title="分类编码创建后不可修改；上级分类须已存在且与当前分类匹配。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="110px">
-        <el-form-item label="归属范围" prop="scopeType">
-          <el-select v-model="form.scopeType" :disabled="isEdit" style="width: 220px">
-            <el-option
-              v-for="item in REPORT_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
-        </el-form-item>
         <el-form-item label="分类编码" prop="categoryCode">
           <el-input
             v-model="form.categoryCode"
             :disabled="isEdit"
             maxlength="64"
-            placeholder="请输入分类编码（同归属范围唯一）"
+            placeholder="请输入分类编码"
           />
         </el-form-item>
         <el-form-item label="分类名称" prop="categoryName">

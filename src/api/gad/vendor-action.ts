@@ -22,7 +22,7 @@ const BASE_URL = '/gad/base/provider'
 function requireCompany(companyId?: GadId): GadId {
   const value = (companyId ?? '').trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，服务商业务动作必须按公司隔离执行')
+    throw new Error('缺少公司信息，服务商业务动作必须按公司隔离执行')
   }
   return value
 }

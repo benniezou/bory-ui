@@ -413,7 +413,7 @@ watch(formVisible, (isVisible: boolean) => {
 async function submitForm(): Promise<void> {
   if (submitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存预算调整单')
+    ElMessage.warning('缺少公司信息，无法保存预算调整单')
     return
   }
   const instance = formRef.value
@@ -570,7 +570,7 @@ async function submitAction(): Promise<void> {
   const row = actionRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行预算调整单动作')
+    ElMessage.warning('缺少公司信息，无法执行预算调整单动作')
     return
   }
   if (actionForm.reason.trim().length > 2000) {
@@ -637,14 +637,6 @@ onMounted(() => {
 
 <template>
   <div class="adjust-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="adjust-page__alert"
-      title="当前未解析到公司上下文：预算调整单必须按公司隔离，请先选择公司后再查询与维护。"
-    />
 
     <el-card shadow="never" class="adjust-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -971,7 +963,6 @@ onMounted(() => {
       <div v-loading="detailLoading" class="adjust-page__detail">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="调整单ID">{{ detail.id || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="调整单号">{{ detail.adjustmentNo || '—' }}</el-descriptions-item>
           <el-descriptions-item label="预算ID">{{ detail.budgetId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="调整类型">

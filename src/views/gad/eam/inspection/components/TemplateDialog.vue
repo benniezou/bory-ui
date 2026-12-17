@@ -176,7 +176,7 @@ defineExpose({ open })
       <el-row :gutter="16">
         <el-col :span="8">
           <el-form-item label="模板编码" prop="templateCode">
-            <el-input v-model="form.templateCode" placeholder="公司内唯一，如 TPL-EQP-01" maxlength="64" />
+            <el-input v-model="form.templateCode" placeholder="如 TPL-EQP-01" maxlength="64" />
           </el-form-item>
         </el-col>
         <el-col :span="8">

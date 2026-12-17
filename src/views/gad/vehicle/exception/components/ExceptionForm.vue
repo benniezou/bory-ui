@@ -166,7 +166,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法保存异常记录')
+      ElMessage.warning('缺少公司信息，无法保存异常记录')
       visible.value = false
       return
     }
@@ -246,7 +246,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="exception-form__alert"
-        title="新建异常记录状态为「待处理」；仅非「已关闭」记录可修改；车辆须为同公司未报废车辆；严重程度缺省「一般」，是否要求停用车辆缺省「否」。"
+        title="新建异常记录状态为「待处理」；仅非「已关闭」记录可修改；车辆须为未报废车辆；严重程度缺省「一般」，是否要求停用车辆缺省「否」。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="140px">
@@ -254,7 +254,7 @@ async function submit(): Promise<void> {
           <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" style="width: 260px" />
         </el-form-item>
         <el-form-item label="车辆ID" prop="vehicleId">
-          <el-input v-model="form.vehicleId" maxlength="19" placeholder="数字车辆ID（同公司未报废车辆）" style="width: 260px" />
+          <el-input v-model="form.vehicleId" maxlength="19" placeholder="数字车辆ID（未报废车辆）" style="width: 260px" />
         </el-form-item>
         <el-form-item label="行程ID" prop="tripId">
           <el-input v-model="form.tripId" maxlength="19" placeholder="选填，数字ID" style="width: 260px" />

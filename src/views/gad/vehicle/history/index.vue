@@ -223,14 +223,6 @@ onMounted(() => {
 
 <template>
   <div class="veh-history-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="veh-history-page__alert"
-      title="缺少公司上下文，无法查询车辆业务历史。请先选择或传入公司。"
-    />
 
     <el-card shadow="never" class="veh-history-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -380,7 +372,6 @@ onMounted(() => {
         <template v-if="detail">
           <el-descriptions :column="2" border size="small">
             <el-descriptions-item label="历史ID">{{ detail.id || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="业务类型">
               {{ businessTypeLabel(detail.businessType) }}
             </el-descriptions-item>

@@ -337,7 +337,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存印章档案')
+    ElMessage.warning('缺少公司信息，无法保存印章档案')
     return
   }
   const payload: SealUpsertPayload = {
@@ -446,14 +446,6 @@ onMounted(() => {
 
 <template>
   <div class="seal-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="seal-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护印章档案。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="seal-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -619,7 +611,7 @@ onMounted(() => {
         />
         <el-form ref="formRef" :model="form" :rules="rules" label-width="110px">
           <el-form-item label="印章编码" prop="sealCode">
-            <el-input v-model="form.sealCode" maxlength="64" placeholder="公司内唯一，如 SEAL-001" />
+            <el-input v-model="form.sealCode" maxlength="64" placeholder="如 SEAL-001" />
           </el-form-item>
           <el-form-item label="印章名称" prop="sealName">
             <el-input v-model="form.sealName" maxlength="128" placeholder="请输入印章名称" />
@@ -733,9 +725,6 @@ onMounted(() => {
           </el-descriptions-item>
           <el-descriptions-item label="印模附件ID">
             {{ detail.imageFileRelationId || '—' }}
-          </el-descriptions-item>
-          <el-descriptions-item label="公司ID">
-            {{ detail.companyId || '—' }}
           </el-descriptions-item>
           <el-descriptions-item label="创建时间">
             {{ formatDateTime(detail.createdAt) }}

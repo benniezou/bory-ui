@@ -312,7 +312,7 @@ watch(addVisible, (value: boolean) => {
 async function submitAdd(): Promise<void> {
   if (addSubmitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增财务交接明细')
+    ElMessage.warning('缺少公司信息，无法新增财务交接明细')
     return
   }
   const instance = addFormRef.value
@@ -432,7 +432,7 @@ async function submitRemove(): Promise<void> {
   const row = removeRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法移除财务交接明细')
+    ElMessage.warning('缺少公司信息，无法移除财务交接明细')
     return
   }
   if (removeForm.reason.trim().length > 500) {
@@ -608,7 +608,7 @@ async function submitResult(): Promise<void> {
   const row = resultRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法回写明细结果')
+    ElMessage.warning('缺少公司信息，无法回写明细结果')
     return
   }
   const instance = resultFormRef.value
@@ -688,14 +688,6 @@ onMounted(() => {
 
 <template>
   <div class="fin-line-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="fin-line-page__alert"
-      title="当前未解析到公司上下文：财务交接明细必须按公司隔离，请先选择公司后再查询与维护。"
-    />
 
     <el-card shadow="never" class="fin-line-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -858,7 +850,7 @@ onMounted(() => {
           :closable="false"
           show-icon
           class="fin-line-page__form-alert"
-          title="仅 CREATED/VALIDATING/READY 批次可新增明细；费用单须同公司且处于可交接状态，明细币种须与批次及费用单一致，交接金额必须等于费用单含税金额；同一费用单不可重复交接。"
+          title="仅 CREATED/VALIDATING/READY 批次可新增明细；费用单须处于可交接状态，明细币种须与批次及费用单一致，交接金额必须等于费用单含税金额；同一费用单不可重复交接。"
         />
         <el-form ref="addFormRef" :model="addForm" :rules="addRules" label-width="120px">
           <el-form-item label="交接批次ID" prop="batchId">

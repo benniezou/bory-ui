@@ -45,9 +45,6 @@ const emit = defineEmits<{
           <el-descriptions-item label="记录ID">
             {{ detail.id || '—' }}
           </el-descriptions-item>
-          <el-descriptions-item label="公司ID">
-            {{ detail.companyId || '—' }}
-          </el-descriptions-item>
           <el-descriptions-item label="幂等键">
             {{ detail.idempotencyKey || '—' }}
           </el-descriptions-item>

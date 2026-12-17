@@ -580,14 +580,6 @@ onMounted(() => {
 
 <template>
   <div class="imp-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="imp-page__alert"
-      title="当前未解析到公司上下文，无法加载导入批次数据，请先选择公司。"
-    />
 
     <el-card shadow="never" class="imp-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -1002,7 +994,6 @@ onMounted(() => {
             </el-tag>
           </el-descriptions-item>
           <el-descriptions-item label="导入类型">{{ importTypeLabel(detail.importType) }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ textOrDash(detail.companyId) }}</el-descriptions-item>
           <el-descriptions-item label="原始文件名">{{ textOrDash(detail.fileName) }}</el-descriptions-item>
           <el-descriptions-item label="文件附件ID">{{ textOrDash(detail.fileRelationId) }}</el-descriptions-item>
           <el-descriptions-item label="文件摘要" :span="2">{{ textOrDash(detail.fileHash) }}</el-descriptions-item>

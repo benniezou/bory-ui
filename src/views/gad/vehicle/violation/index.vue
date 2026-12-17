@@ -320,7 +320,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存车辆违章')
+    ElMessage.warning('缺少公司信息，无法保存车辆违章')
     return
   }
   if (form.penaltyAmount !== undefined && form.penaltyAmount !== null && form.penaltyAmount < 0) {
@@ -484,7 +484,7 @@ async function submitAction(): Promise<void> {
   const row = actionRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行操作')
+    ElMessage.warning('缺少公司信息，无法执行操作')
     return
   }
   if (
@@ -551,14 +551,6 @@ onMounted(() => {
 
 <template>
   <div class="veh-violation-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="veh-violation-page__alert"
-      title="缺少公司上下文，无法查询车辆违章。请先选择或传入公司。"
-    />
 
     <el-card shadow="never" class="veh-violation-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -786,7 +778,7 @@ onMounted(() => {
         :closable="false"
         show-icon
         class="veh-violation-page__form-alert"
-        title="新建违章初始状态为未处理；仅未处理或申诉中的违章可编辑；车辆须为当前公司可用车辆，驾驶员、行程、费用与附件选填但须归属同公司。"
+        title="新建违章初始状态为未处理；仅未处理或申诉中的违章可编辑；车辆须为可用车辆，驾驶员、行程、费用与附件选填但须归属有效档案。"
       />
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-row :gutter="16">
@@ -935,7 +927,6 @@ onMounted(() => {
             <el-descriptions-item label="违章单号">
               {{ detail.violationNo || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="驾驶员ID">{{ detail.driverId || '—' }}</el-descriptions-item>

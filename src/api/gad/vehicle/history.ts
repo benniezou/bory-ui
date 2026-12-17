@@ -22,7 +22,7 @@ function idPath(id: Id): string {
 function requireCompany(companyId?: Id | null): string {
   const value = companyId === null || companyId === undefined ? '' : String(companyId).trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，车辆业务历史必须按公司隔离查询')
+    throw new Error('缺少公司信息，车辆业务历史必须按公司隔离查询')
   }
   return value
 }

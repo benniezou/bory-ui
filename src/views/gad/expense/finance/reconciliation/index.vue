@@ -421,7 +421,7 @@ watch(formVisible, (value: boolean) => {
 async function submitForm(): Promise<void> {
   if (submitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增财务对账记录')
+    ElMessage.warning('缺少公司信息，无法新增财务对账记录')
     return
   }
   const instance = formRef.value
@@ -590,7 +590,7 @@ async function submitAction(): Promise<void> {
   const row = actionRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行对账记录动作')
+    ElMessage.warning('缺少公司信息，无法执行对账记录动作')
     return
   }
   const differenceReason = actionForm.differenceReason.trim()
@@ -674,14 +674,6 @@ onMounted(() => {
 
 <template>
   <div class="recon-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="recon-page__alert"
-      title="当前未解析到公司上下文：财务对账记录必须按公司隔离，请先选择公司后再查询与维护。"
-    />
 
     <el-card shadow="never" class="recon-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -1052,7 +1044,6 @@ onMounted(() => {
       <div v-loading="detailLoading" class="recon-page__detail">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="对账记录ID">{{ detail.id || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="对账编号">{{ detail.reconciliationNo || '—' }}</el-descriptions-item>
           <el-descriptions-item label="对账类型">
             {{ reconciliationTypeLabel(detail.reconciliationType) }}（{{ detail.reconciliationType || '—' }}）

@@ -274,7 +274,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增叉车运行记录')
+    ElMessage.warning('缺少公司信息，无法新增叉车运行记录')
     return
   }
   if (form.startOperatingHours === undefined || form.startOperatingHours === null) {
@@ -424,7 +424,7 @@ async function submitAction(): Promise<void> {
   const row = actionRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行操作')
+    ElMessage.warning('缺少公司信息，无法执行操作')
     return
   }
   if (actionType.value === 'complete') {
@@ -556,14 +556,6 @@ onMounted(() => {
 
 <template>
   <div class="veh-forklift-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="veh-forklift-page__alert"
-      title="缺少公司上下文，无法查询叉车运行记录。请先选择或传入公司。"
-    />
 
     <el-card shadow="never" class="veh-forklift-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -789,7 +781,7 @@ onMounted(() => {
         :closable="false"
         show-icon
         class="veh-forklift-page__form-alert"
-        title="操作司机须为同公司有效叉车司机（FORKLIFT_OPERATOR/BOTH、ACTIVE、QUALIFIED），且持有作业日期内有效的叉车证；车辆不可为已报废状态。"
+        title="操作司机须为有效叉车司机（FORKLIFT_OPERATOR/BOTH、ACTIVE、QUALIFIED），且持有作业日期内有效的叉车证；车辆不可为已报废状态。"
       />
       <el-form ref="formRef" :model="form" :rules="rules" label-width="130px">
         <el-row :gutter="16">
@@ -891,7 +883,6 @@ onMounted(() => {
             <el-descriptions-item label="运行单号">
               {{ detail.operationNo || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="操作司机ID">

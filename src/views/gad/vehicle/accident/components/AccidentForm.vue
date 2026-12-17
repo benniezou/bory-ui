@@ -212,7 +212,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法保存事故记录')
+      ElMessage.warning('缺少公司信息，无法保存事故记录')
       visible.value = false
       return
     }
@@ -297,7 +297,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="accident-form__alert"
-        title="新建事故记录状态为「已报告」；仅非「已结案」记录可修改；车辆须为同公司未报废车辆，驾驶员档案须同公司存在；严重程度缺省为「轻微」。"
+        title="新建事故记录状态为「已报告」；仅非「已结案」记录可修改；车辆须为未报废车辆，驾驶员档案须存在；严重程度缺省为「轻微」。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="130px">
@@ -305,10 +305,10 @@ async function submit(): Promise<void> {
           <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" style="width: 260px" />
         </el-form-item>
         <el-form-item label="车辆ID" prop="vehicleId">
-          <el-input v-model="form.vehicleId" maxlength="19" placeholder="数字车辆ID（同公司未报废车辆）" style="width: 260px" />
+          <el-input v-model="form.vehicleId" maxlength="19" placeholder="数字车辆ID（未报废车辆）" style="width: 260px" />
         </el-form-item>
         <el-form-item label="驾驶员档案ID" prop="driverId">
-          <el-input v-model="form.driverId" maxlength="19" placeholder="选填，同公司驾驶员档案ID" style="width: 260px" />
+          <el-input v-model="form.driverId" maxlength="19" placeholder="选填，驾驶员档案ID" style="width: 260px" />
         </el-form-item>
         <el-form-item label="行程ID" prop="tripId">
           <el-input v-model="form.tripId" maxlength="19" placeholder="选填，数字ID" style="width: 260px" />

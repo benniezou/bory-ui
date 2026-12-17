@@ -427,7 +427,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存邮件快递')
+    ElMessage.warning('缺少公司信息，无法保存邮件快递')
     return
   }
   if (form.mailQuantity !== undefined && form.mailQuantity !== null && form.mailQuantity < 1) {
@@ -664,7 +664,7 @@ async function submitHandover(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法登记交接')
+    ElMessage.warning('缺少公司信息，无法登记交接')
     return
   }
   const payload: MailHandoverPayload = {
@@ -731,14 +731,6 @@ onMounted(() => {
 
 <template>
   <div class="mail-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="mail-page__alert"
-      title="当前未解析到公司上下文，无法查询或登记邮件快递。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="mail-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

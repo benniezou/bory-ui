@@ -26,7 +26,7 @@ const BASE_URL = '/gad/visitor/verification'
 function requireCompany(companyId?: Id): Id {
   const value = (companyId ?? '').trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，访客核验必须按公司隔离查询')
+    throw new Error('缺少公司信息，访客核验必须按公司隔离查询')
   }
   return value
 }

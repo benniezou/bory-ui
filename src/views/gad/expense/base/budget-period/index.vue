@@ -105,7 +105,7 @@ async function getList(): Promise<void> {
 
 function handleQuery(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查询预算期间')
+    ElMessage.warning('当前缺少公司信息，无法查询预算期间')
     return
   }
   query.pageNum = 1
@@ -221,7 +221,7 @@ async function openDetail(row: BudgetPeriodVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查看预算期间详情')
+    ElMessage.warning('当前缺少公司信息，无法查看预算期间详情')
     return
   }
   detailId.value = row.id
@@ -262,14 +262,6 @@ onMounted(() => {
 
 <template>
   <div class="period-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="period-page__alert"
-      title="当前未解析到公司上下文，无法查询与管理费用预算期间，请先选择公司。"
-    />
 
     <el-card shadow="never" class="period-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -451,9 +443,6 @@ onMounted(() => {
           </el-descriptions-item>
           <el-descriptions-item label="结束日期">
             {{ detail.endDate || '—' }}
-          </el-descriptions-item>
-          <el-descriptions-item label="公司ID">
-            {{ detail.companyId || '—' }}
           </el-descriptions-item>
           <el-descriptions-item label="创建人">
             {{ detail.createdBy || '—' }}

@@ -99,11 +99,11 @@ function handleResize() {
 }
 
 function goRepair() {
-  router.push('/eam/repair')
+  router.push('/fms/asset/eam/repair')
 }
 
 function goMaintenance() {
-  router.push('/eam/maintenance')
+  router.push('/fms/asset/eam/maintenance')
 }
 
 function getSummary() {

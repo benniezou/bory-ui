@@ -252,7 +252,7 @@ const closedPeriodsText = computed(() =>
 
 async function runQuery(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，统计报表必须按公司隔离查询')
+    ElMessage.warning('缺少公司信息，统计报表必须按公司隔离查询')
     return
   }
   if (reportCode.value === '') {
@@ -501,7 +501,7 @@ watch(reportCode, () => {
 
 onMounted(() => {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，统计报表必须按公司隔离查询')
+    ElMessage.warning('缺少公司信息，统计报表必须按公司隔离查询')
     return
   }
   void loadCatalog()
@@ -514,14 +514,6 @@ onMounted(() => {
 
 <template>
   <div class="app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      title="缺少公司上下文"
-      description="统计报表按公司隔离查询，请从带公司上下文的公司入口进入本页。"
-      type="warning"
-      :closable="false"
-      show-icon
-    />
 
     <!-- 报表选择 + 筛选 -->
     <el-form class="filter-form" inline :disabled="companyKey === ''">

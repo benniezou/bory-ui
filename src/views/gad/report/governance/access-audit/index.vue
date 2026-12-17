@@ -247,14 +247,6 @@ onMounted(() => {
 
 <template>
   <div class="report-access-audit-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="report-access-audit-page__alert"
-      title="当前未解析到公司上下文，无法查询访问审计，请先选择公司。"
-    />
 
     <el-card shadow="never" class="report-access-audit-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

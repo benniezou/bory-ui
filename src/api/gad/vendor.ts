@@ -51,7 +51,7 @@ function idPath(id: GadId): string {
 function requireCompany(companyId?: GadId): GadId {
   const value = (companyId ?? '').trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，GAD 服务商档案必须按公司隔离查询')
+    throw new Error('缺少公司信息，GAD 服务商档案必须按公司隔离查询')
   }
   return value
 }

@@ -175,7 +175,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增服务配置')
+    ElMessage.warning('缺少公司信息，无法新增服务配置')
     return
   }
   formMode.value = 'create'
@@ -189,7 +189,7 @@ function openEdit(row: ServiceConfigVO): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法修改服务配置')
+    ElMessage.warning('缺少公司信息，无法修改服务配置')
     return
   }
   formMode.value = 'edit'
@@ -233,7 +233,7 @@ async function openDetail(row: ServiceConfigVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看服务配置详情')
+    ElMessage.warning('缺少公司信息，无法查看服务配置详情')
     return
   }
   detailId.value = row.id
@@ -268,7 +268,7 @@ function openHistory(row: ServiceConfigVO): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看配置变更历史')
+    ElMessage.warning('缺少公司信息，无法查看配置变更历史')
     return
   }
   historyConfigId.value = row.id
@@ -285,7 +285,7 @@ async function toggleEnabled(row: ServiceConfigVO, target: 0 | 1): Promise<void>
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   const current = isConfigEnabled(row.isEnabled) ? 1 : 0
@@ -333,7 +333,7 @@ function openValueLookup(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法解析配置值')
+    ElMessage.warning('缺少公司信息，无法解析配置值')
     return
   }
   valueGroup.value = ''
@@ -347,7 +347,7 @@ function openValueLookup(): void {
 async function queryConfigValue(): Promise<void> {
   if (valueLoading.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   const group = valueGroup.value.trim()
@@ -416,14 +416,6 @@ onMounted(() => {
 
 <template>
   <div class="app-container config-page">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="config-page__alert"
-      title="缺少公司上下文：请从公司范围进入页面，或通过路由参数指定 companyId。"
-    />
 
     <el-card shadow="never" class="config-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -638,7 +630,7 @@ onMounted(() => {
         :closable="false"
         show-icon
         class="config-page__value-alert"
-        title="仅返回当前公司下已启用配置（配置分组 + 配置键）的当前值；停用或不存在时会返回错误。"
+        title="仅返回已启用配置（配置分组 + 配置键）的当前值；停用或不存在时会返回错误。"
       />
       <el-form :inline="true" @submit.prevent="queryConfigValue">
         <el-form-item label="配置分组">

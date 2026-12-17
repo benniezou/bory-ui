@@ -242,7 +242,7 @@ let listRequestSeq = 0
 
 async function getList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询异常工单')
+    ElMessage.warning('缺少公司信息，无法查询异常工单')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -531,7 +531,7 @@ function emptyExceptionForm(): void {
 
 function openCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新建异常工单')
+    ElMessage.warning('缺少公司信息，无法新建异常工单')
     return
   }
   formMode.value = 'create'
@@ -659,14 +659,6 @@ watch(companyKey, (value: string, previous: string) => {
       class="se__alert"
       title="异常工单按 availableActions 出按钮；状态机、自审排除、关闭检查清单均由服务端裁决"
       description="分派/升级共用 :assign，处理/结论/提交复核共用 :resolve，复核通过与退回走 :review，关闭与取消走 :close，重开走 :reopen；建单与更正共用 :add。出错原样透出服务端文案。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="se__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
 
     <el-form :inline="true" :model="query" class="se__filters">

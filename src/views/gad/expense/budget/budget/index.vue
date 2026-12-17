@@ -391,7 +391,7 @@ watch(formVisible, (isVisible: boolean) => {
 async function submitForm(): Promise<void> {
   if (submitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存行政费用预算')
+    ElMessage.warning('缺少公司信息，无法保存行政费用预算')
     return
   }
   const instance = formRef.value
@@ -550,7 +550,7 @@ async function submitAction(): Promise<void> {
   const row = actionRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行预算动作')
+    ElMessage.warning('缺少公司信息，无法执行预算动作')
     return
   }
   if (actionForm.reason.trim().length > 2000) {
@@ -623,14 +623,6 @@ onMounted(() => {
 
 <template>
   <div class="budget-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="budget-page__alert"
-      title="当前未解析到公司上下文：行政费用预算必须按公司隔离，请先选择公司后再查询与维护。"
-    />
 
     <el-card shadow="never" class="budget-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -829,7 +821,7 @@ onMounted(() => {
           :closable="false"
           show-icon
           class="budget-page__form-alert"
-          title="预算编号由系统生成；预算期间必须为当前公司 OPEN 状态；仅草稿(DRAFT)状态允许修改；成本控制模式支持不控制/超支预警/超支阻断。"
+          title="预算编号由系统生成；预算期间必须为 OPEN 状态；仅草稿(DRAFT)状态允许修改；成本控制模式支持不控制/超支预警/超支阻断。"
         />
         <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
           <el-form-item v-if="formMode === 'edit'" label="预算编号">
@@ -961,7 +953,6 @@ onMounted(() => {
       <div v-loading="detailLoading" class="budget-page__detail">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="预算ID">{{ detail.id || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="预算编号">{{ detail.budgetNo || '—' }}</el-descriptions-item>
           <el-descriptions-item label="预算名称">{{ detail.budgetName || '—' }}</el-descriptions-item>
           <el-descriptions-item label="预算期间ID">{{ detail.budgetPeriodId || '—' }}</el-descriptions-item>

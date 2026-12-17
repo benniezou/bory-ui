@@ -149,7 +149,7 @@ function validateRows(): string | null {
 async function submit(): Promise<void> {
   if (submitting.value || loading.value) return
   if (!props.companyId) {
-    ElMessage.warning('缺少公司上下文，无法配置角色权限')
+    ElMessage.warning('缺少公司信息，无法配置角色权限')
     return
   }
   const validationError = validateRows()

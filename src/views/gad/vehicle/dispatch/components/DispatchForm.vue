@@ -204,7 +204,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法保存派车单')
+      ElMessage.warning('缺少公司信息，无法保存派车单')
       visible.value = false
       return
     }
@@ -285,7 +285,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="dispatch-form__alert"
-        title="新建为草稿状态，仅草稿可编辑与确认；确认前必须填写计划出发时间与计划返回时间；驾驶员仅可选择正常（ACTIVE）状态且同公司的档案；已报废车辆不可派车。"
+        title="新建为草稿状态，仅草稿可编辑与确认；确认前必须填写计划出发时间与计划返回时间；驾驶员仅可选择正常（ACTIVE）状态的档案；已报废车辆不可派车。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
@@ -293,10 +293,10 @@ async function submit(): Promise<void> {
           <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" style="width: 260px" />
         </el-form-item>
         <el-form-item label="关联申请ID" prop="applicationId">
-          <el-input v-model="form.applicationId" maxlength="19" placeholder="选填，同公司用车申请ID" style="width: 260px" />
+          <el-input v-model="form.applicationId" maxlength="19" placeholder="选填，用车申请ID" style="width: 260px" />
         </el-form-item>
         <el-form-item label="车辆ID" prop="vehicleId">
-          <el-input v-model="form.vehicleId" maxlength="19" placeholder="数字车辆ID（同公司未报废车辆）" style="width: 260px" />
+          <el-input v-model="form.vehicleId" maxlength="19" placeholder="数字车辆ID（未报废车辆）" style="width: 260px" />
         </el-form-item>
         <el-form-item label="驾驶员ID" prop="driverId">
           <el-input v-model="form.driverId" maxlength="19" placeholder="选填，正常状态驾驶员ID" style="width: 260px" />

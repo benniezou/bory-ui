@@ -27,7 +27,7 @@ function idPath(id: Id): string {
 function requireCompany(companyId?: Id): Id {
   const value = (companyId ?? '').trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，导入批次必须按公司隔离查询')
+    throw new Error('缺少公司信息，导入批次必须按公司隔离查询')
   }
   return value
 }

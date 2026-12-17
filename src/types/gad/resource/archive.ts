@@ -328,7 +328,6 @@ export const ARCHIVE_ATTRIBUTE_FIELD_TYPE_OPTIONS: Array<{ value: ArchiveAttribu
 export const ARCHIVE_SOURCE_TYPE_OPTIONS: Array<{ value: ArchiveSourceType; label: string }> = [
   { value: 'PURCHASE', label: '采购' },
   { value: 'IMPORT', label: '导入' },
-  { value: 'COMPANY_TRANSFER', label: '公司间调拨' },
   { value: 'INTERNAL_TRANSFER', label: '内部调拨' },
   { value: 'OTHER', label: '其他' }
 ]
@@ -343,7 +342,6 @@ export const ARCHIVE_OWNER_TYPE_OPTIONS: Array<{ value: ArchiveOwnerType; label:
   { value: 'DEPARTMENT', label: '部门' },
   { value: 'PERSON', label: '人员' },
   { value: 'PUBLIC_AREA', label: '公共区域' },
-  { value: 'COMPANY', label: '公司' },
   { value: 'UNASSIGNED', label: '解除归属' }
 ]
 
@@ -429,6 +427,7 @@ export function archiveLocationRoleLabel(value?: string | null): string {
 
 export function archiveOwnerTypeLabel(value?: string | null): string {
   if (!value) return '—'
+  if (value === 'COMPANY') return '公司'
   const option = ARCHIVE_OWNER_TYPE_OPTIONS.find(
     (item: { value: ArchiveOwnerType; label: string }) => item.value === value
   )
@@ -437,6 +436,7 @@ export function archiveOwnerTypeLabel(value?: string | null): string {
 
 export function archiveSourceTypeLabel(value?: string | null): string {
   if (!value) return '—'
+  if (value === 'COMPANY_TRANSFER') return '调拨'
   const option = ARCHIVE_SOURCE_TYPE_OPTIONS.find((item: { value: ArchiveSourceType; label: string }) => item.value === value)
   return option ? option.label : value
 }

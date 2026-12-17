@@ -1037,7 +1037,6 @@ const ownershipRow = ref<ResourceArchiveVO | null>(null)
 const ownershipForm = reactive({
   relationType: 'MANAGEMENT',
   ownerType: '',
-  ownerId: '',
   deptId: '',
   employeeId: '',
   locationId: '',
@@ -1059,7 +1058,6 @@ function openOwnership(row: ResourceArchiveVO): void {
   ownershipRow.value = row
   ownershipForm.relationType = 'MANAGEMENT'
   ownershipForm.ownerType = ''
-  ownershipForm.ownerId = ''
   ownershipForm.deptId = ''
   ownershipForm.employeeId = ''
   ownershipForm.locationId = ''
@@ -1082,12 +1080,10 @@ function validateOwnershipForm(): string | null {
   if (!['MANAGEMENT', 'USAGE'].includes(ownershipForm.relationType)) {
     return '请选择合法的归属关系类型'
   }
-  const ownerId = textOf(ownershipForm.ownerId)
   const deptId = textOf(ownershipForm.deptId)
   const employeeId = textOf(ownershipForm.employeeId)
   const locationId = textOf(ownershipForm.locationId)
   const idChecks: Array<{ value: string; label: string }> = [
-    { value: ownerId, label: '所有权人ID' },
     { value: deptId, label: '归属部门ID' },
     { value: employeeId, label: '归属人员ID' },
     { value: locationId, label: '归属地点ID' },
@@ -1098,7 +1094,7 @@ function validateOwnershipForm(): string | null {
       return `${item.label}必须为正整数`
     }
   }
-  const hasAnyTarget = ownerId !== '' || deptId !== '' || employeeId !== '' || locationId !== ''
+  const hasAnyTarget = deptId !== '' || employeeId !== '' || locationId !== ''
   if (hasAnyTarget) {
     const ownerType = ownershipForm.ownerType
     if (ownerType === 'UNASSIGNED') {
@@ -1107,8 +1103,7 @@ function validateOwnershipForm(): string | null {
     if (ownerType === 'DEPARTMENT' && deptId === '') return '归属类型为部门时必须填写归属部门ID'
     if (ownerType === 'PERSON' && employeeId === '') return '归属类型为人员时必须填写归属人员ID'
     if (ownerType === 'PUBLIC_AREA' && locationId === '') return '归属类型为公共区域时必须填写归属地点ID'
-    if (ownerType === 'COMPANY' && ownerId === '') return '归属类型为公司时必须填写所有权人ID'
-    if (ownerType !== '' && !['DEPARTMENT', 'PERSON', 'PUBLIC_AREA', 'COMPANY'].includes(ownerType)) {
+    if (ownerType !== '' && !['DEPARTMENT', 'PERSON', 'PUBLIC_AREA'].includes(ownerType)) {
       return '请选择合法的归属类型'
     }
   }
@@ -1128,16 +1123,14 @@ async function handleOwnershipSubmit(): Promise<void> {
     ElMessage.warning(message)
     return
   }
-  const ownerId = trimOrNull(ownershipForm.ownerId)
   const deptId = trimOrNull(ownershipForm.deptId)
   const employeeId = trimOrNull(ownershipForm.employeeId)
   const locationId = trimOrNull(ownershipForm.locationId)
-  const hasAnyTarget = ownerId !== null || deptId !== null || employeeId !== null || locationId !== null
+  const hasAnyTarget = deptId !== null || employeeId !== null || locationId !== null
   const ownerTypeValue = hasAnyTarget && ownershipForm.ownerType !== '' ? ownershipForm.ownerType : null
   const payload: ResourceOwnershipChangePayload = {
     relationType: ownershipForm.relationType,
     ownerType: ownerTypeValue,
-    ownerId,
     deptId,
     employeeId,
     locationId,
@@ -1197,14 +1190,6 @@ onMounted(() => {
 
 <template>
   <div class="archive-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="archive-page__alert"
-      title="当前未解析到公司上下文，请先选择公司后再查询资源档案。"
-    />
 
     <el-card shadow="never" class="archive-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -1874,7 +1859,6 @@ onMounted(() => {
               <el-table-column label="归属类型" width="105" align="center">
                 <template #default="{ row }">{{ archiveOwnerTypeLabel(row.ownerType) }}</template>
               </el-table-column>
-              <el-table-column label="所有权人ID" prop="ownerId" width="105" show-overflow-tooltip />
               <el-table-column label="归属部门" prop="deptId" width="100" show-overflow-tooltip />
               <el-table-column label="归属人员" prop="employeeId" width="100" show-overflow-tooltip />
               <el-table-column label="归属地点" prop="locationId" width="100" show-overflow-tooltip />
@@ -2029,9 +2013,6 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="所有权人ID">
-          <el-input v-model="ownershipForm.ownerId" clearable maxlength="19" placeholder="公司归属时填写，正整数ID" />
-        </el-form-item>
         <el-form-item label="归属部门ID">
           <el-input v-model="ownershipForm.deptId" clearable maxlength="19" placeholder="正整数ID" />
         </el-form-item>
@@ -2046,7 +2027,7 @@ onMounted(() => {
           :closable="false"
           show-icon
           class="archive-page__form-tip"
-          title="所有权人/部门/人员/地点全部留空表示解除归属（UNASSIGNED）；存在任一归属对象时归属类型不可选择解除归属。"
+          title="部门/人员/地点全部留空表示解除归属（UNASSIGNED）；存在任一归属对象时归属类型不可选择解除归属。"
         />
         <el-form-item label="生效时间">
           <el-date-picker

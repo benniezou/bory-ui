@@ -114,7 +114,7 @@ async function getList(): Promise<void> {
 
 function handleQuery(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查询分摊单')
+    ElMessage.warning('当前缺少公司信息，无法查询分摊单')
     return
   }
   if (
@@ -271,7 +271,7 @@ async function openDetail(row: AllocationVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查看分摊单详情')
+    ElMessage.warning('当前缺少公司信息，无法查看分摊单详情')
     return
   }
   detailId.value = row.id
@@ -314,14 +314,6 @@ onMounted(() => {
 
 <template>
   <div class="allocation-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="allocation-page__alert"
-      title="当前未解析到公司上下文，无法查询与管理费用分摊单，请先选择公司。"
-    />
 
     <el-card shadow="never" class="allocation-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

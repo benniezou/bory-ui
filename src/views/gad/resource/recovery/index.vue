@@ -496,14 +496,6 @@ onMounted(() => {
 
 <template>
   <div class="rec-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="rec-page__alert"
-      title="当前未解析到公司上下文，无法加载回收单数据，请先选择公司。"
-    />
 
     <el-card shadow="never" class="rec-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -788,7 +780,6 @@ onMounted(() => {
           <el-descriptions-item label="回收时间">{{ formatDateTime(detail.recoveredAt) }}</el-descriptions-item>
           <el-descriptions-item label="确认人">{{ textOrDash(detail.confirmedBy) }}</el-descriptions-item>
           <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ textOrDash(detail.companyId) }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
         </el-descriptions>
       </div>

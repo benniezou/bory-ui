@@ -183,7 +183,7 @@ async function openDetail(row: ReportSubscriptionDeliveryVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看发送记录详情')
+    ElMessage.warning('缺少公司信息，无法查看发送记录详情')
     return
   }
   const seq = detailRequestSeq + 1
@@ -273,7 +273,7 @@ async function openCreate(): Promise<void> {
 async function submitForm(): Promise<void> {
   if (formSubmitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新建发送记录')
+    ElMessage.warning('缺少公司信息，无法新建发送记录')
     return
   }
   if (!formRef.value) return
@@ -366,7 +366,7 @@ async function openAction(
 async function submitAction(): Promise<void> {
   if (actionSubmitting.value || !actionRow.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行发送记录操作')
+    ElMessage.warning('缺少公司信息，无法执行发送记录操作')
     return
   }
   if (!actionFormRef.value) return
@@ -427,14 +427,6 @@ onMounted(() => {
 
 <template>
   <div class="delivery-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="delivery-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护订阅发送记录。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="delivery-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

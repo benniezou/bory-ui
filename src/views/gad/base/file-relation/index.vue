@@ -148,7 +148,7 @@ function openBind(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法绑定附件')
+    ElMessage.warning('缺少公司信息，无法绑定附件')
     return
   }
   bindVisible.value = true
@@ -190,7 +190,7 @@ async function openDetail(row: FileRelationVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看附件关联详情')
+    ElMessage.warning('缺少公司信息，无法查看附件关联详情')
     return
   }
   detailId.value = row.id
@@ -217,7 +217,7 @@ async function unbind(row: FileRelationVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法解绑附件')
+    ElMessage.warning('缺少公司信息，无法解绑附件')
     return
   }
   if (row.relationStatus !== 'ACTIVE') {
@@ -284,14 +284,6 @@ onMounted(() => {
 
 <template>
   <div class="fr-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="fr-page__alert"
-      title="缺少公司上下文：请从公司范围进入页面，或通过路由参数指定 companyId。"
-    />
 
     <el-card shadow="never" class="fr-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

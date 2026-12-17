@@ -153,7 +153,7 @@ async function submit(): Promise<void> {
     return
   }
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法升级版本')
+    ElMessage.warning('缺少公司信息，无法升级版本')
     return
   }
   submitting.value = true

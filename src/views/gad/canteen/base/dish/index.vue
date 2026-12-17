@@ -554,16 +554,8 @@ onMounted(() => {
 
 <template>
   <div class="dish-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="dish-page__alert"
-      title="当前未解析到公司上下文：菜品档案必须按公司隔离维护，请先选择公司。"
-    />
 
-    <template v-else>
+    <template>
       <el-card shadow="never" class="dish-page__filter">
         <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
           <el-form-item label="菜品分类">

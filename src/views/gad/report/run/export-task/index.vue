@@ -237,7 +237,7 @@ async function openDetail(row: ReportExportTaskVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看导出任务详情')
+    ElMessage.warning('缺少公司信息，无法查看导出任务详情')
     return
   }
   const seq = detailRequestSeq + 1
@@ -332,7 +332,7 @@ async function openCreate(): Promise<void> {
 async function submitForm(): Promise<void> {
   if (formSubmitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新建导出任务')
+    ElMessage.warning('缺少公司信息，无法新建导出任务')
     return
   }
   if (!formRef.value) return
@@ -495,7 +495,7 @@ async function openAction(
 async function submitAction(): Promise<void> {
   if (actionSubmitting.value || !actionRow.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行导出任务操作')
+    ElMessage.warning('缺少公司信息，无法执行导出任务操作')
     return
   }
   if (!actionFormRef.value) return
@@ -568,14 +568,6 @@ onMounted(() => {
 
 <template>
   <div class="export-task-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="export-task-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护报表导出任务。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="export-task-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

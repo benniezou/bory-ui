@@ -152,7 +152,7 @@ let listRequestSeq = 0
 
 async function getList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询供货关联')
+    ElMessage.warning('缺少公司信息，无法查询供货关联')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -312,7 +312,7 @@ function onFormItemChange(value: Id | undefined): void {
 
 function openCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增供货关联')
+    ElMessage.warning('缺少公司信息，无法新增供货关联')
     return
   }
   formMode.value = 'create'
@@ -547,7 +547,7 @@ async function loadQuotations(): Promise<void> {
 
 function openQuotations(itemId?: Id, itemLabel?: string, supplierId?: Id): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   if (!itemId) {
@@ -580,7 +580,7 @@ const quoteForm = reactive({
   remark: ''
 })
 const quoteRules = computed<FormRules>(() => ({
-  quotationNo: [{ required: true, message: '报价单号必填（公司内唯一）', trigger: 'blur' }],
+  quotationNo: [{ required: true, message: '报价单号必填', trigger: 'blur' }],
   supplierId: [{ required: true, message: '供应商 ID 必填', trigger: 'blur' }],
   quotedPrice: [
     {
@@ -729,14 +729,6 @@ watch(companyKey, (value: string, previous: string) => {
       class="ps__alert"
       title="供货关联四态：待确认 → 合作中 ⇄ 已暂停 → 已终止（终态）；建档后需他人确认方可在请购中选用（SV-E07）"
       description="同物品+供应商仅允许一条关联；默认/优选供应商各自唯一，新的设置会自动降级旧记录；报价历史只追加、不可修改，改价=再登记一笔。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="ps__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
 
     <el-form :inline="true" :model="query" class="ps__filters">
@@ -1130,7 +1122,7 @@ watch(companyKey, (value: string, previous: string) => {
         <el-row :gutter="12">
           <el-col :span="12">
             <el-form-item label="报价单号" prop="quotationNo">
-              <el-input v-model="quoteForm.quotationNo" maxlength="64" placeholder="手工录入，公司内唯一（发号规则未播种）" />
+              <el-input v-model="quoteForm.quotationNo" maxlength="64" placeholder="手工录入（发号规则未播种）" />
             </el-form-item>
           </el-col>
           <el-col :span="12">

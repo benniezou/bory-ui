@@ -243,7 +243,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法登记计量记录')
+    ElMessage.warning('缺少公司信息，无法登记计量记录')
     return
   }
   const mileage = form.mileageValue
@@ -354,7 +354,7 @@ async function handleConfirm(row: MeterVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法复核计量记录')
+    ElMessage.warning('缺少公司信息，无法复核计量记录')
     return
   }
   const tip =
@@ -410,14 +410,6 @@ onMounted(() => {
 
 <template>
   <div class="veh-meter-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="veh-meter-page__alert"
-      title="缺少公司上下文，无法查询车辆里程/仪表记录。请先选择或传入公司。"
-    />
 
     <el-card shadow="never" class="veh-meter-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -676,7 +668,7 @@ onMounted(() => {
           </el-col>
           <el-col :span="12">
             <el-form-item label="行程ID" prop="tripId">
-              <el-input v-model="form.tripId" maxlength="19" placeholder="选填，同公司行程ID" />
+              <el-input v-model="form.tripId" maxlength="19" placeholder="选填，行程ID" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
@@ -720,7 +712,6 @@ onMounted(() => {
             <el-descriptions-item label="记录单号">
               {{ detail.recordNo || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="行程ID">{{ detail.tripId || '—' }}</el-descriptions-item>

@@ -131,7 +131,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法登记检查记录')
+      ElMessage.warning('缺少公司信息，无法登记检查记录')
       visible.value = false
     }
   },

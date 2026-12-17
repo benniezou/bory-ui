@@ -741,13 +741,6 @@ onMounted(() => {
 
 <template>
   <div class="app-container purchase-stock-count">
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      title="缺少公司上下文（companyId），库存盘点查询与操作均不可用"
-    />
 
     <el-form :inline="true" :model="query" class="sc__filters" @submit.prevent>
       <el-form-item label="状态">

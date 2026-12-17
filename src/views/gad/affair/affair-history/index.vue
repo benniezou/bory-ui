@@ -364,14 +364,6 @@ onMounted(() => {
 
 <template>
   <div class="history-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="history-page__alert"
-      title="当前未解析到公司上下文，无法查询行政事务档案。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="history-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -545,9 +537,6 @@ onMounted(() => {
             </el-descriptions-item>
             <el-descriptions-item label="创建时间">
               {{ formatDateTime(detail.createdAt) }}
-            </el-descriptions-item>
-            <el-descriptions-item label="公司ID">
-              {{ detail.companyId || '—' }}
             </el-descriptions-item>
             <el-descriptions-item label="记录ID">
               {{ detail.id || '—' }}

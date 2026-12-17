@@ -340,14 +340,6 @@ onMounted(() => {
 
 <template>
   <div class="energy-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="energy-page__alert"
-      title="当前未解析到公司上下文，无法查询能源补给记录，请先选择公司。"
-    />
 
     <el-card shadow="never" class="energy-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

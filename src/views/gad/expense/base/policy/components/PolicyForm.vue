@@ -229,7 +229,7 @@ async function submit(): Promise<void> {
     }
   }
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法保存费用政策')
+    ElMessage.warning('缺少公司信息，无法保存费用政策')
     return
   }
   if (form.maxAmount !== undefined && form.maxAmount !== null) {
@@ -305,7 +305,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="policy-form__alert"
-        title="政策编码同公司+版本唯一且创建后不可修改；新建为草稿(DRAFT)，仅草稿可编辑，生效/停用请通过列表页状态变更；编辑需保持当前版本号；升级版本请使用列表页「升级版本」生成新草稿。"
+        title="政策编码同版本唯一且创建后不可修改；新建为草稿(DRAFT)，仅草稿可编辑，生效/停用请通过列表页状态变更；编辑需保持当前版本号；升级版本请使用列表页「升级版本」生成新草稿。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
@@ -327,7 +327,7 @@ async function submit(): Promise<void> {
           <el-input
             v-model="form.categoryId"
             maxlength="19"
-            placeholder="选填，同公司启用状态费用分类数字ID"
+            placeholder="选填，启用状态费用分类数字ID"
             style="width: 280px"
           />
         </el-form-item>
@@ -428,7 +428,7 @@ async function submit(): Promise<void> {
             {{
               isEdit
                 ? '编辑时携带当前政策版本号做版本校验，请通过「升级版本」生成新版本。'
-                : '选填，正整数，默认 1；编码+版本同公司内唯一。'
+                : '选填，正整数，默认 1；编码+版本唯一。'
             }}
           </p>
         </el-form-item>

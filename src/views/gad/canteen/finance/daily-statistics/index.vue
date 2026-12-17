@@ -250,7 +250,7 @@ function openGenerate(mode: GenerateMode): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法生成统计快照')
+    ElMessage.warning('缺少公司信息，无法生成统计快照')
     return
   }
   generateMode.value = mode
@@ -263,7 +263,7 @@ async function submitGenerate(): Promise<void> {
   const valid = await generateFormRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法生成统计快照')
+    ElMessage.warning('缺少公司信息，无法生成统计快照')
     return
   }
   generateSubmitting.value = true
@@ -348,7 +348,7 @@ function openDimension(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法按维度查询统计快照')
+    ElMessage.warning('缺少公司信息，无法按维度查询统计快照')
     return
   }
   dimensionForm.canteenId = ''
@@ -365,7 +365,7 @@ async function submitDimension(): Promise<void> {
   const valid = await dimensionFormRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法按维度查询统计快照')
+    ElMessage.warning('缺少公司信息，无法按维度查询统计快照')
     return
   }
   dimensionLoading.value = true
@@ -413,14 +413,6 @@ onMounted(() => {
 
 <template>
   <div class="canteen-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="canteen-page__alert"
-      title="当前未解析到公司上下文，无法查询营业日统计快照，请先选择公司。"
-    />
 
     <el-card shadow="never" class="canteen-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -567,8 +559,8 @@ onMounted(() => {
         class="canteen-page__dialog-alert"
         :title="
           generateMode === 'single'
-            ? '按公司 + 餐厅 + 统计日期 + 餐次（可空=全天）生成或刷新快照，重复生成幂等刷新。'
-            : '餐厅ID留空表示批量生成该公司全部餐厅的快照；指定餐次时必须填写餐厅ID。统计日期留空默认当天。'
+            ? '按餐厅 + 统计日期 + 餐次（可空=全天）生成或刷新快照，重复生成幂等刷新。'
+            : '餐厅ID留空表示批量生成全部餐厅的快照；指定餐次时必须填写餐厅ID。统计日期留空默认当天。'
         "
       />
       <el-form ref="generateFormRef" :model="generateForm" :rules="generateRules" label-width="100px">
@@ -707,7 +699,6 @@ onMounted(() => {
       <div v-loading="detailLoading">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="统计ID">{{ detail.id }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="餐厅ID">{{ detail.canteenId }}</el-descriptions-item>
           <el-descriptions-item label="统计日期">{{ detail.statisticsDate }}</el-descriptions-item>
           <el-descriptions-item label="餐次">{{ mealPeriodText(detail.mealPeriodId) }}</el-descriptions-item>

@@ -245,7 +245,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增导入批次')
+    ElMessage.warning('缺少公司信息，无法新增导入批次')
     return
   }
   resetForm()
@@ -257,7 +257,7 @@ async function submitForm(): Promise<void> {
   const valid = await formRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增导入批次')
+    ElMessage.warning('缺少公司信息，无法新增导入批次')
     return
   }
   formSubmitting.value = true
@@ -334,7 +334,7 @@ async function submitAction(): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行批次操作')
+    ElMessage.warning('缺少公司信息，无法执行批次操作')
     return
   }
   actionSubmitting.value = true
@@ -387,14 +387,6 @@ onMounted(() => {
 
 <template>
   <div class="canteen-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="canteen-page__alert"
-      title="当前未解析到公司上下文，无法查询导入批次，请先选择公司。"
-    />
 
     <el-card shadow="never" class="canteen-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -642,7 +634,6 @@ onMounted(() => {
       <div v-loading="detailLoading">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="批次ID">{{ detail.id }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="批次号">{{ detail.batchNo }}</el-descriptions-item>
           <el-descriptions-item label="餐厅ID">{{ detail.canteenId }}</el-descriptions-item>
           <el-descriptions-item label="来源系统">{{ detail.sourceSystem }}</el-descriptions-item>

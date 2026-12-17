@@ -18,11 +18,11 @@ function idPath(id: Id): string {
 
 function requireCompany(companyId?: Id | null): string {
   if (companyId === null || companyId === undefined) {
-    throw new Error('缺少公司上下文，无法访问会议服务执行')
+    throw new Error('缺少公司信息，无法访问会议服务执行')
   }
   const text = String(companyId).trim()
   if (text === '') {
-    throw new Error('缺少公司上下文，无法访问会议服务执行')
+    throw new Error('缺少公司信息，无法访问会议服务执行')
   }
   return text
 }

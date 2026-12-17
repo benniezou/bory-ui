@@ -174,7 +174,7 @@ function openEdit(): void {
           </el-tag>
         </div>
         <p class="detail__code">
-          {{ detail.officeLocationCode }} · {{ detail.companyName || `公司 ${detail.companyId}` }}
+          {{ detail.officeLocationCode }}
         </p>
 
         <el-tabs v-model="activeTab">
@@ -185,9 +185,6 @@ function openEdit(): void {
               </el-descriptions-item>
               <el-descriptions-item label="场所名称">
                 {{ detail.officeLocationName }}
-              </el-descriptions-item>
-              <el-descriptions-item label="所属公司">
-                {{ detail.companyName || detail.companyId }}
               </el-descriptions-item>
               <el-descriptions-item label="场所用途">
                 {{ detail.purposeName || detail.purposeCode }}
@@ -307,7 +304,7 @@ function openEdit(): void {
         </el-tabs>
       </template>
 
-      <el-empty v-else-if="!loading" :image-size="72" description="档案不存在或不属于当前公司" />
+      <el-empty v-else-if="!loading" :image-size="72" description="档案不存在" />
     </div>
 
     <template #footer>

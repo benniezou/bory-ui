@@ -189,7 +189,7 @@ let listRequestSeq = 0
 
 async function getList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询请购单')
+    ElMessage.warning('缺少公司信息，无法查询请购单')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -565,7 +565,7 @@ function lineToDraft(line: RequisitionLine): LineDraft {
 
 function openCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增请购单')
+    ElMessage.warning('缺少公司信息，无法新增请购单')
     return
   }
   formMode.value = 'create'
@@ -918,14 +918,6 @@ watch(companyKey, (value: string, previous: string) => {
       class="pr__alert"
       title="双状态并行：业务状态为权威流转，审核通过（APPROVED）不等于业务生效；按钮以服务端动作为准"
       description="草稿可反复保存；提交时全部明细物品必须已生效（快捷新增物品需他人确认后方可过闸）；审核通过后可变更（基础变更不返审、需求/成本变更返审）或整单取消。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="pr__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
 
     <el-form :inline="true" :model="query" class="pr__filters">

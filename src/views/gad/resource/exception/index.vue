@@ -498,14 +498,6 @@ onMounted(() => {
 
 <template>
   <div class="exc-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="exc-page__alert"
-      title="当前未解析到公司上下文，无法加载资源异常数据，请先选择公司。"
-    />
 
     <el-card shadow="never" class="exc-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -836,7 +828,6 @@ onMounted(() => {
             </el-tag>
           </el-descriptions-item>
           <el-descriptions-item label="资源ID">{{ textOrDash(detail.resourceId) }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ textOrDash(detail.companyId) }}</el-descriptions-item>
           <el-descriptions-item label="异常类型">{{ exceptionTypeLabel(detail.exceptionType) }}</el-descriptions-item>
           <el-descriptions-item label="严重程度">
             <el-tag :type="exceptionSeverityTagType(detail.severity)" size="small">

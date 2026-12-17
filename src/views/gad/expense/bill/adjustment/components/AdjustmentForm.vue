@@ -213,7 +213,7 @@ async function submit(): Promise<void> {
     }
   }
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法保存费用调整单')
+    ElMessage.warning('缺少公司信息，无法保存费用调整单')
     return
   }
   if (form.adjustmentAmount === undefined || form.adjustmentAmount === null) {
@@ -277,7 +277,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="adjustment-form__alert"
-        title="调整单号由系统发号（GAD-EADJ）；原费用单须同公司且状态为已确认/已过账/已关闭，创建后不可变更；调整币种必须与原费用单币种一致；已生效费用单金额不可直接修改，须通过本调整单处理。"
+        title="调整单号由系统发号（GAD-EADJ）；原费用单状态须为已确认/已过账/已关闭，创建后不可变更；调整币种必须与原费用单币种一致；已生效费用单金额不可直接修改，须通过本调整单处理。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">

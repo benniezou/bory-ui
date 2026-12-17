@@ -539,15 +539,8 @@ onMounted(() => {
 
 <template>
   <div class="gad-vehicle-expense">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      title="缺少公司上下文，无法加载车辆费用数据"
-    />
 
-    <template v-else>
+    <template>
       <el-card shadow="never" class="gad-vehicle-expense__filter">
         <el-form :inline="true" :model="query" @submit.prevent>
           <el-form-item label="关键字">

@@ -181,14 +181,6 @@ onMounted(() => {
 
 <template>
   <div class="batch-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="batch-page__alert"
-      title="当前未解析到公司上下文，请先选择公司后再查询资源批次。"
-    />
 
     <el-card shadow="never" class="batch-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

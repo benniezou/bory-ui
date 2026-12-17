@@ -14,7 +14,6 @@ import {
   REPORT_SNAPSHOT_STATUS_OPTIONS,
   REPORT_SNAPSHOT_TYPE_OPTIONS,
   snapshotCurrencyViewLabel,
-  snapshotScopeLabel,
   snapshotStatusLabel,
   snapshotStatusTagType,
   snapshotTypeLabel,
@@ -164,7 +163,7 @@ async function openDetail(row: ReportSnapshotBatchVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看统计快照批次详情')
+    ElMessage.warning('缺少公司信息，无法查看统计快照批次详情')
     return
   }
   const seq = detailRequestSeq + 1
@@ -195,10 +194,7 @@ watch(detailVisible, (visible: boolean) => {
 
 // ---------------------------------------------------------------- 新建批次
 
-type BatchScope = 'company' | 'group'
-
 interface CreateFormModel {
-  scope: BatchScope
   snapshotDomain: string
   snapshotType: ReportSnapshotType
   periodCode: string
@@ -214,7 +210,6 @@ const formSubmitting = ref(false)
 const formRef = ref<FormInstance>()
 
 const form = reactive<CreateFormModel>({
-  scope: 'company',
   snapshotDomain: '',
   snapshotType: 'DAILY',
   periodCode: '',
@@ -227,7 +222,6 @@ const form = reactive<CreateFormModel>({
 
 function resetForm(): void {
   Object.assign(form, {
-    scope: 'company',
     snapshotDomain: '',
     snapshotType: 'DAILY',
     periodCode: '',
@@ -320,7 +314,7 @@ async function openCreate(): Promise<void> {
 async function submitForm(): Promise<void> {
   if (formSubmitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新建统计快照批次')
+    ElMessage.warning('缺少公司信息，无法新建统计快照批次')
     return
   }
   if (!formRef.value) return
@@ -330,7 +324,7 @@ async function submitForm(): Promise<void> {
   try {
     const isBase = form.currencyView === 'BASE'
     await createReportSnapshotBatch({
-      companyId: form.scope === 'company' ? companyKey.value : null,
+      companyId: companyKey.value,
       snapshotDomain: form.snapshotDomain.trim(),
       snapshotType: form.snapshotType,
       periodCode: form.periodCode.trim(),
@@ -435,25 +429,24 @@ async function openAction(
 async function submitAction(): Promise<void> {
   if (actionSubmitting.value || !actionRow.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行批次操作')
+    ElMessage.warning('缺少公司信息，无法执行批次操作')
     return
   }
   if (!actionFormRef.value) return
   const valid = await actionFormRef.value.validate().catch(() => false)
   if (!valid) return
   const id = actionRow.value.id
-  const batchCompanyId = actionRow.value.companyId || null
   const reason = actionForm.reason.trim() || null
   actionSubmitting.value = true
   try {
     if (actionMode.value === 'complete') {
-      await completeReportSnapshotBatch(id, batchCompanyId, {
+      await completeReportSnapshotBatch(id, companyKey.value, {
         recordCount: actionForm.recordCount ?? null,
         reason
       })
       ElMessage.success('统计快照批次已完成')
     } else {
-      await failReportSnapshotBatch(id, batchCompanyId, {
+      await failReportSnapshotBatch(id, companyKey.value, {
         errorMessage: actionForm.errorMessage.trim(),
         reason
       })
@@ -468,7 +461,7 @@ async function submitAction(): Promise<void> {
   }
 }
 
-// ---------------------------------------------------------------- 公司上下文
+// ---------------------------------------------------------------- 公司信息
 
 watch(companyKey, (value: string, previous: string) => {
   if (value === previous) return
@@ -494,14 +487,6 @@ onMounted(() => {
 
 <template>
   <div class="snapshot-batch-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="snapshot-batch-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护统计快照批次。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="snapshot-batch-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -576,9 +561,6 @@ onMounted(() => {
         <span class="snapshot-batch-page__title">统计快照批次</span>
       </div>
       <el-table v-loading="loading" :data="rows" border empty-text="暂无统计快照批次">
-        <el-table-column label="归属范围" width="120" align="center">
-          <template #default="{ row }">{{ snapshotScopeLabel(row.companyId) }}</template>
-        </el-table-column>
         <el-table-column label="快照编号" prop="snapshotNo" min-width="180" show-overflow-tooltip />
         <el-table-column label="快照域" prop="snapshotDomain" min-width="120" show-overflow-tooltip />
         <el-table-column label="快照类型" width="100" align="center">
@@ -655,12 +637,6 @@ onMounted(() => {
     <el-drawer v-model="formVisible" title="新建统计快照批次" size="640px" append-to-body>
       <div class="snapshot-batch-page__form">
         <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
-          <el-form-item label="归属范围">
-            <el-radio-group v-model="form.scope">
-              <el-radio value="company">公司级（当前公司）</el-radio>
-              <el-radio value="group">集团级（不绑定公司）</el-radio>
-            </el-radio-group>
-          </el-form-item>
           <el-form-item label="快照域" prop="snapshotDomain">
             <el-input
               v-model="form.snapshotDomain"
@@ -751,9 +727,6 @@ onMounted(() => {
       <div v-loading="detailLoading">
         <template v-if="detail">
           <el-descriptions :column="2" border size="small">
-            <el-descriptions-item label="归属范围">
-              {{ snapshotScopeLabel(detail.companyId) }}
-            </el-descriptions-item>
             <el-descriptions-item label="快照编号">{{ detail.snapshotNo || '—' }}</el-descriptions-item>
             <el-descriptions-item label="快照域">{{ detail.snapshotDomain || '—' }}</el-descriptions-item>
             <el-descriptions-item label="快照类型">
@@ -800,9 +773,7 @@ onMounted(() => {
       :close-on-click-modal="false"
     >
       <p class="snapshot-batch-page__tip">
-        快照编号：{{ actionRow?.snapshotNo || actionRow?.id || '—' }}。归属范围：{{
-          snapshotScopeLabel(actionRow?.companyId)
-        }}。
+        快照编号：{{ actionRow?.snapshotNo || actionRow?.id || '—' }}。
       </p>
       <el-form ref="actionFormRef" :model="actionForm" :rules="actionRules" label-width="110px">
         <el-form-item v-if="actionMode === 'complete'" label="记录数" prop="recordCount">

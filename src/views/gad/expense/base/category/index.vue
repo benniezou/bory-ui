@@ -113,7 +113,7 @@ async function getList(): Promise<void> {
 
 function handleQuery(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查询费用分类')
+    ElMessage.warning('当前缺少公司信息，无法查询费用分类')
     return
   }
   const parentId = query.parentId.trim()
@@ -225,7 +225,7 @@ async function openDetail(row: ExpenseCategoryVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查看费用分类详情')
+    ElMessage.warning('当前缺少公司信息，无法查看费用分类详情')
     return
   }
   detailId.value = row.id
@@ -266,14 +266,6 @@ onMounted(() => {
 
 <template>
   <div class="category-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="category-page__alert"
-      title="当前未解析到公司上下文，无法查询与管理费用分类，请先选择公司。"
-    />
 
     <el-card shadow="never" class="category-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

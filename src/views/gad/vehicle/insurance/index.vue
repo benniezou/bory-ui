@@ -314,7 +314,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存车辆保险')
+    ElMessage.warning('缺少公司信息，无法保存车辆保险')
     return
   }
   if (form.insuredAmount !== undefined && form.insuredAmount !== null && form.insuredAmount < 0) {
@@ -437,7 +437,7 @@ async function submitCancel(): Promise<void> {
   const row = actionRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法取消车辆保险')
+    ElMessage.warning('缺少公司信息，无法取消车辆保险')
     return
   }
   if (
@@ -493,14 +493,6 @@ onMounted(() => {
 
 <template>
   <div class="veh-insurance-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="veh-insurance-page__alert"
-      title="缺少公司上下文，无法查询车辆保险。请先选择或传入公司。"
-    />
 
     <el-card shadow="never" class="veh-insurance-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -670,7 +662,7 @@ onMounted(() => {
         :closable="false"
         show-icon
         class="veh-insurance-page__form-alert"
-        title="新建保单初始状态为生效中，保单号在公司内唯一；仅生效中的保单可编辑或取消，编辑时不允许更换车辆。"
+        title="新建保单初始状态为生效中，保单号唯一；仅生效中的保单可编辑或取消，编辑时不允许更换车辆。"
       />
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-row :gutter="16">
@@ -703,7 +695,7 @@ onMounted(() => {
           </el-col>
           <el-col :span="12">
             <el-form-item label="保单号" prop="policyNo">
-              <el-input v-model="form.policyNo" maxlength="128" placeholder="公司内唯一" />
+              <el-input v-model="form.policyNo" maxlength="128" placeholder="如 POL-2026-001" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -801,7 +793,6 @@ onMounted(() => {
         <template v-if="detail">
           <el-descriptions :column="2" border size="small">
             <el-descriptions-item label="保单ID">{{ detail.id || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="险种">
               {{ insuranceTypeLabel(detail.insuranceType) }}

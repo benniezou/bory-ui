@@ -226,7 +226,7 @@ const belongingQuery = reactive({
 
 async function getBelongingList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询物品登记')
+    ElMessage.warning('缺少公司信息，无法查询物品登记')
     return
   }
   if (!checkPermi([PERM.belongingList])) {
@@ -316,7 +316,7 @@ const belongRules = reactive<FormRules>({
 
 function openBelongCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法登记物品')
+    ElMessage.warning('缺少公司信息，无法登记物品')
     return
   }
   Object.assign(belongForm, {
@@ -567,7 +567,7 @@ const vehicleQuery = reactive({
 
 async function getVehicleList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询车辆登记')
+    ElMessage.warning('缺少公司信息，无法查询车辆登记')
     return
   }
   if (!checkPermi([PERM.vehicleQuery])) {
@@ -655,7 +655,7 @@ const vehicleRules = reactive<FormRules>({
 
 function openVehicleCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法登记车辆')
+    ElMessage.warning('缺少公司信息，无法登记车辆')
     return
   }
   Object.assign(vehicleForm, {
@@ -892,14 +892,6 @@ onMounted(() => {
 
 <template>
   <div class="app-container gad-visitor-belongings">
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="vb__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
-    />
 
     <el-tabs v-model="activeTab" class="vb__tabs">
       <!-- ============================ 物品登记 ============================ -->

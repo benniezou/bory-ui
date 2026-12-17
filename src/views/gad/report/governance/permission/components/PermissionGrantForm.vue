@@ -136,7 +136,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法授予报表权限')
+      ElMessage.warning('缺少公司信息，无法授予报表权限')
       visible.value = false
     }
   },
@@ -163,7 +163,7 @@ async function submit(): Promise<void> {
     }
   }
   if (props.companyId.trim() === '') {
-    ElMessage.warning('缺少公司上下文，无法授予报表权限')
+    ElMessage.warning('缺少公司信息，无法授予报表权限')
     return
   }
   if (form.effectiveTo.trim() !== '' && validateEffectiveToError() !== '') {
@@ -220,7 +220,7 @@ function validateEffectiveToError(): string {
         :closable="false"
         show-icon
         class="report-permission-form__alert"
-        title="同一报表 + 授权对象类型 + 对象ID + 权限类型仅允许一条授权：已生效(ACTIVE)时重复授予会被拒绝；已停用(INACTIVE)时再次授予会复用原记录并刷新数据范围与有效期。报表须存在且为集团公共或同公司。"
+        title="同一报表 + 授权对象类型 + 对象ID + 权限类型仅允许一条授权：已生效(ACTIVE)时重复授予会被拒绝；已停用(INACTIVE)时再次授予会复用原记录并刷新数据范围与有效期。报表须存在。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">

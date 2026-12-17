@@ -508,15 +508,7 @@ onMounted(() => {
 <template>
   <div class="attr-field-page app-container">
     <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="attr-field-page__alert"
-      title="当前未解析到公司上下文，请先选择公司后再查询属性字段。"
-    />
-    <el-alert
-      v-else-if="query.templateId.trim() === ''"
+      v-if="query.templateId.trim() === ''"
       type="info"
       :closable="false"
       show-icon

@@ -225,7 +225,7 @@ async function submit(): Promise<void> {
     }
   }
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法保存分摊规则')
+    ElMessage.warning('缺少公司信息，无法保存分摊规则')
     return
   }
   if (!isEdit.value) {
@@ -284,7 +284,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="rule-form__alert"
-        title="规则编码在同一公司同一版本下唯一；新建默认为草稿(DRAFT)，仅草稿允许编辑，生效后可通过「升级版本」复制出新版本草稿。"
+        title="规则编码同一版本下唯一；新建默认为草稿(DRAFT)，仅草稿允许编辑，生效后可通过「升级版本」复制出新版本草稿。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
@@ -329,7 +329,7 @@ async function submit(): Promise<void> {
           <el-input
             v-model="form.expenseCategoryId"
             maxlength="19"
-            placeholder="选填，同公司费用分类数字ID"
+            placeholder="选填，费用分类数字ID"
             style="width: 260px"
           />
         </el-form-item>
@@ -371,7 +371,7 @@ async function submit(): Promise<void> {
             controls-position="right"
             style="width: 200px"
           />
-          <p class="rule-form__hint">正整数，默认 1；同一公司下 (规则编码, 版本) 唯一。</p>
+          <p class="rule-form__hint">正整数，默认 1；(规则编码, 版本) 唯一。</p>
         </el-form-item>
         <el-form-item v-else label="规则版本">
           <el-input :model-value="`v${record?.ruleVersion ?? 1}`" disabled />

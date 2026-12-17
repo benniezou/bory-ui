@@ -115,7 +115,7 @@ async function getList(): Promise<void> {
 
 function handleQuery(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查询分摊规则')
+    ElMessage.warning('当前缺少公司信息，无法查询分摊规则')
     return
   }
   query.pageNum = 1
@@ -255,7 +255,7 @@ async function openDetail(row: AllocationRuleVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查看分摊规则详情')
+    ElMessage.warning('当前缺少公司信息，无法查看分摊规则详情')
     return
   }
   detailId.value = row.id
@@ -300,14 +300,6 @@ onMounted(() => {
 
 <template>
   <div class="rule-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="rule-page__alert"
-      title="当前未解析到公司上下文，无法查询与管理费用分摊规则，请先选择公司。"
-    />
 
     <el-card shadow="never" class="rule-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -565,9 +557,6 @@ onMounted(() => {
           </el-descriptions-item>
           <el-descriptions-item label="失效日期">
             {{ detail.effectiveTo || '长期有效' }}
-          </el-descriptions-item>
-          <el-descriptions-item label="公司ID">
-            {{ detail.companyId || '—' }}
           </el-descriptions-item>
           <el-descriptions-item label="创建人">
             {{ detail.createdBy || '—' }}

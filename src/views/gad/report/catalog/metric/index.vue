@@ -9,17 +9,14 @@ import {
 } from '@/api/gad/report/catalog-metric'
 import {
   CURRENCY_MODE_OPTIONS,
-  METRIC_SCOPE_OPTIONS,
   METRIC_STATUS_OPTIONS,
   METRIC_TYPE_OPTIONS,
   allowedMetricTargets,
   currencyModeLabel,
-  metricScopeLabel,
   metricStatusLabel,
   metricStatusTagType,
   metricTypeLabel,
   type ReportCurrencyMode,
-  type ReportMetricScopeType,
   type ReportMetricStatus,
   type ReportMetricType,
   type ReportMetricVO
@@ -34,8 +31,8 @@ import MetricDetail from './components/MetricDetail.vue'
 /**
  * GAD-11 指标列表页（菜单组件 gad/report/catalog/metric/index）。
  *
- * - 列表按公司上下文查询，含集团公共与本公司专属指标；
- * - 可按归属范围/业务域/指标类型/数据集/币种模式/状态/关键字筛选；
+ * - 列表查询全部指标；
+ * - 可按业务域/指标类型/数据集/币种模式/状态/关键字筛选；
  * - 指标可编辑（提交携带版本做乐观锁校验），状态 ACTIVE ⇄ INACTIVE。
  */
 const props = defineProps<{ companyId?: string | number }>()
@@ -68,7 +65,6 @@ const query = reactive<{
   pageNum: number
   pageSize: number
   keyword: string
-  scopeType: ReportMetricScopeType | ''
   metricDomain: string
   metricType: ReportMetricType | ''
   datasetId: string
@@ -78,7 +74,6 @@ const query = reactive<{
   pageNum: 1,
   pageSize: 10,
   keyword: '',
-  scopeType: '',
   metricDomain: '',
   metricType: '',
   datasetId: '',
@@ -105,7 +100,6 @@ async function getList(): Promise<void> {
   try {
     const result = await listReportMetrics({
       companyId: companyKey.value,
-      scopeType: query.scopeType || undefined,
       metricDomain: query.metricDomain.trim() || undefined,
       metricType: query.metricType || undefined,
       datasetId: datasetId || undefined,
@@ -135,7 +129,6 @@ function handleQuery(): void {
 
 function resetQuery(): void {
   query.keyword = ''
-  query.scopeType = ''
   query.metricDomain = ''
   query.metricType = ''
   query.datasetId = ''
@@ -335,14 +328,6 @@ onMounted(() => {
 
 <template>
   <div class="report-metric-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="report-metric-page__alert"
-      title="当前未解析到公司上下文，无法查询指标，请先选择公司。"
-    />
 
     <el-card shadow="never" class="report-metric-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -355,16 +340,6 @@ onMounted(() => {
             style="width: 180px"
             @keyup.enter="handleQuery"
           />
-        </el-form-item>
-        <el-form-item label="归属范围">
-          <el-select v-model="query.scopeType" clearable placeholder="全部" style="width: 120px">
-            <el-option
-              v-for="item in METRIC_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
         </el-form-item>
         <el-form-item label="业务域">
           <el-input
@@ -445,11 +420,6 @@ onMounted(() => {
       >
         <el-table-column label="指标编码" prop="metricCode" min-width="150" show-overflow-tooltip />
         <el-table-column label="指标名称" prop="metricName" min-width="170" show-overflow-tooltip />
-        <el-table-column label="归属范围" width="100" align="center">
-          <template #default="{ row }">
-            {{ metricScopeLabel(row.scopeType) }}
-          </template>
-        </el-table-column>
         <el-table-column label="业务域" width="110" align="center" show-overflow-tooltip>
           <template #default="{ row }">
             {{ row.metricDomain || '—' }}

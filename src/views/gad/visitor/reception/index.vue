@@ -103,7 +103,7 @@ let listRequestSeq = 0
 
 async function getList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询接待安排')
+    ElMessage.warning('缺少公司信息，无法查询接待安排')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -235,7 +235,7 @@ async function loadAppointments(): Promise<void> {
 
 function openCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新建接待安排')
+    ElMessage.warning('缺少公司信息，无法新建接待安排')
     return
   }
   if (!checkPermi([PERM.add])) {
@@ -267,7 +267,7 @@ function openCreate(): void {
 async function openEdit(row: VisitorReceptionVO): Promise<void> {
   if (busy.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法编辑接待安排')
+    ElMessage.warning('缺少公司信息，无法编辑接待安排')
     return
   }
   busy.value = true
@@ -403,7 +403,7 @@ async function handleSave(): Promise<void> {
 async function handleStart(row: VisitorReceptionVO): Promise<void> {
   if (busy.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法开始接待')
+    ElMessage.warning('缺少公司信息，无法开始接待')
     return
   }
   if (!checkPermi([PERM.start])) {
@@ -449,7 +449,7 @@ const completeRules = reactive<FormRules>({
 
 function openComplete(row: VisitorReceptionVO): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法完成接待')
+    ElMessage.warning('缺少公司信息，无法完成接待')
     return
   }
   if (!checkPermi([PERM.complete])) {
@@ -507,7 +507,7 @@ async function handleCompleteSubmit(): Promise<void> {
 async function handleCancel(row: VisitorReceptionVO): Promise<void> {
   if (busy.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法取消接待')
+    ElMessage.warning('缺少公司信息，无法取消接待')
     return
   }
   if (!checkPermi([PERM.cancel])) {
@@ -601,14 +601,6 @@ onMounted(() => {
       class="vr__alert"
       title="接待安排覆盖计划、就绪、接待中、完成与取消全流程；接待人员可随单登记多名协作人员。"
       description="完成接待必须填写接待结果（不超过 2000 字）；取消仅对已计划 / 已就绪的接待开放且原因必填。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="vr__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
 
     <el-card shadow="never" class="vr__search">

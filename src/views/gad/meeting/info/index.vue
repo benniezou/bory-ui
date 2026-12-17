@@ -343,7 +343,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增正式会议')
+    ElMessage.warning('缺少公司信息，无法新增正式会议')
     return
   }
   formMode.value = 'create'
@@ -449,7 +449,7 @@ async function submitForm(): Promise<void> {
   }
   const companyId = companyKey.value
   if (companyId === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   if (formMode.value === 'edit' && form.dataVersion === null) {
@@ -591,7 +591,7 @@ async function submitAction(): Promise<void> {
   }
   const companyId = companyKey.value
   if (companyId === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   const reason = actionForm.reason.trim()
@@ -693,14 +693,6 @@ onMounted(() => {
 
 <template>
   <div class="meeting-info-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="meeting-info-page__alert"
-      title="当前未解析到公司上下文，无法加载或维护正式会议信息。"
-    />
 
     <el-card shadow="never" class="meeting-info-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -1013,7 +1005,7 @@ onMounted(() => {
           :closable="false"
           show-icon
           class="meeting-info-page__form-alert"
-          title="会议编号由系统自动发放不可指定；编辑仅允许 PLANNED/READY/POSTPONED 且必须携带 dataVersion 乐观锁；来源安排非空时必须为已确认（CONFIRMED）且同公司的安排，来源申请/预约须与来源安排一致。"
+          title="会议编号由系统自动发放不可指定；编辑仅允许 PLANNED/READY/POSTPONED 且必须携带 dataVersion 乐观锁；来源安排非空时必须为已确认（CONFIRMED）的安排，来源申请/预约须与来源安排一致。"
         />
         <el-form ref="formRef" :model="form" :rules="formRules" label-width="120px">
           <el-form-item label="会议主题" prop="meetingSubject">

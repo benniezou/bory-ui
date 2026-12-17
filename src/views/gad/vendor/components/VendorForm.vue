@@ -99,7 +99,6 @@ let detailSeq = 0
 let categorySeq = 0
 
 const rules: FormRules = {
-  companyId: [{ required: true, message: '请选择所属公司', trigger: 'change' }],
   supplierId: [{ required: true, message: '请选择或填写供应商', trigger: 'change' }],
   providerName: [
     { required: true, message: '请输入服务商名称', trigger: 'blur' },
@@ -221,7 +220,7 @@ async function loadEditDetail(): Promise<void> {
     throw new Error('编辑模式缺少服务商 ID')
   }
   if (!props.companyId) {
-    throw new Error('编辑模式缺少公司上下文，无法按公司取详情')
+    throw new Error('编辑模式缺少公司信息，无法获取详情')
   }
 
   const seq = detailSeq + 1
@@ -296,7 +295,7 @@ async function submit(): Promise<void> {
   }
 
   if (!isVendorFormReady(form)) {
-    ElMessage.warning('请先选择公司、供应商，并填写名称与服务类别')
+    ElMessage.warning('请先选择供应商，并填写名称与服务类别')
     return
   }
 
@@ -371,17 +370,6 @@ watch(
       <el-form ref="formRef" :model="form" :rules="rules" label-width="112px">
         <el-divider content-position="left">档案基本信息</el-divider>
 
-        <el-form-item label="所属公司" prop="companyId">
-          <el-input :model-value="form.companyId || companyId" disabled />
-          <p class="provider-form__hint">
-            {{
-              isEdit
-                ? '公司不允许直接切换；需要转移归属请走专用资产转移流程。'
-                : '默认取当前列表的公司上下文，跨公司建档请在目标公司下操作。'
-            }}
-          </p>
-        </el-form-item>
-
         <el-form-item label="供应商" prop="supplierId">
           <el-input
             :model-value="supplierIdInput"
@@ -442,7 +430,7 @@ watch(
 
         <el-form-item v-if="isEdit" label="服务商编号">
           <el-input :model-value="recordCode" disabled />
-          <p class="provider-form__hint">编号由后端按公司生成，不可修改。</p>
+          <p class="provider-form__hint">编号由后端自动生成，不可修改。</p>
         </el-form-item>
 
         <el-form-item v-if="isEdit" label="当前状态">

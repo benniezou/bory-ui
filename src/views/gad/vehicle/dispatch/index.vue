@@ -469,14 +469,6 @@ onMounted(() => {
 
 <template>
   <div class="dispatch-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="dispatch-page__alert"
-      title="当前未解析到公司上下文，无法查询派车单，请先选择公司。"
-    />
 
     <el-card shadow="never" class="dispatch-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

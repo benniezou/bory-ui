@@ -307,7 +307,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存服务分类')
+    ElMessage.warning('缺少公司信息，无法保存服务分类')
     return
   }
   const payload: ServiceCategoryUpsertPayload = {
@@ -415,14 +415,6 @@ onMounted(() => {
 
 <template>
   <div class="category-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="category-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护行政服务分类。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="category-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -571,7 +563,7 @@ onMounted(() => {
           :closable="false"
           show-icon
           class="category-form__alert"
-          title="分类编码在公司内唯一；上级分类须为同公司分类且不能形成循环；新增默认启用，修改不改变启停状态。"
+          title="分类编码唯一；上级分类须已存在且不能形成循环；新增默认启用，修改不改变启停状态。"
         />
         <el-form ref="formRef" :model="form" :rules="rules" label-width="110px">
           <el-form-item label="分类编码" prop="categoryCode">
@@ -658,9 +650,6 @@ onMounted(() => {
           </el-descriptions-item>
           <el-descriptions-item label="排序号">
             {{ detail.sortOrder ?? '—' }}
-          </el-descriptions-item>
-          <el-descriptions-item label="公司ID">
-            {{ detail.companyId || '—' }}
           </el-descriptions-item>
           <el-descriptions-item label="创建时间">
             {{ formatDateTime(detail.createdAt) }}

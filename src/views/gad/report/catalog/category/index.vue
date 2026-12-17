@@ -9,12 +9,9 @@ import {
 } from '@/api/gad/report/catalog-category'
 import {
   REPORT_CATEGORY_STATUS_OPTIONS,
-  REPORT_SCOPE_OPTIONS,
   allowedCategoryTargets,
   categoryStatusLabel,
   categoryStatusTagType,
-  scopeTypeLabel,
-  type ReportCategoryScopeType,
   type ReportCategoryStatus,
   type ReportCategoryVO
 } from '@/types/gad/report/catalog-category'
@@ -28,8 +25,8 @@ import CategoryDetail from './components/CategoryDetail.vue'
 /**
  * GAD-11 报表分类列表页（菜单组件 gad/report/catalog/category/index）。
  *
- * - 列表按公司上下文查询，结果包含集团公共（companyId 为空）与本公司专属分类；
- * - 可按归属范围/状态/上级分类ID/关键字筛选；
+ * - 列表查询全部分类；
+ * - 可按状态/上级分类ID/关键字筛选；
  * - 状态流转：ACTIVE ⇄ INACTIVE，按钮按权限 + 状态显隐。
  */
 const props = defineProps<{ companyId?: string | number }>()
@@ -62,14 +59,12 @@ const query = reactive<{
   pageNum: number
   pageSize: number
   keyword: string
-  scopeType: ReportCategoryScopeType | ''
   status: ReportCategoryStatus | ''
   parentId: string
 }>({
   pageNum: 1,
   pageSize: 10,
   keyword: '',
-  scopeType: '',
   status: '',
   parentId: ''
 })
@@ -93,7 +88,6 @@ async function getList(): Promise<void> {
   try {
     const result = await listReportCategories({
       companyId: companyKey.value,
-      scopeType: query.scopeType || undefined,
       status: query.status || undefined,
       parentId: parentId || undefined,
       keyword: query.keyword.trim() || undefined,
@@ -120,7 +114,6 @@ function handleQuery(): void {
 
 function resetQuery(): void {
   query.keyword = ''
-  query.scopeType = ''
   query.status = ''
   query.parentId = ''
   query.pageNum = 1
@@ -317,14 +310,6 @@ onMounted(() => {
 
 <template>
   <div class="report-category-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="report-category-page__alert"
-      title="当前未解析到公司上下文，无法查询报表分类，请先选择公司。"
-    />
 
     <el-card shadow="never" class="report-category-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -337,16 +322,6 @@ onMounted(() => {
             style="width: 180px"
             @keyup.enter="handleQuery"
           />
-        </el-form-item>
-        <el-form-item label="归属范围">
-          <el-select v-model="query.scopeType" clearable placeholder="全部" style="width: 130px">
-            <el-option
-              v-for="item in REPORT_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
         </el-form-item>
         <el-form-item label="状态">
           <el-select v-model="query.status" clearable placeholder="全部" style="width: 110px">
@@ -397,11 +372,6 @@ onMounted(() => {
       >
         <el-table-column label="分类编码" prop="categoryCode" min-width="150" show-overflow-tooltip />
         <el-table-column label="分类名称" prop="categoryName" min-width="160" show-overflow-tooltip />
-        <el-table-column label="归属范围" width="100" align="center">
-          <template #default="{ row }">
-            {{ scopeTypeLabel(row.scopeType) }}
-          </template>
-        </el-table-column>
         <el-table-column label="上级分类ID" width="110" align="center">
           <template #default="{ row }">
             {{ row.parentId || '根分类' }}

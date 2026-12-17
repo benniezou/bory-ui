@@ -34,7 +34,7 @@ function idPath(id: Id): string {
 function requireCompany(companyId?: Id | null): string {
   const value = companyId === null || companyId === undefined ? '' : String(companyId).trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，邮件快递必须按公司隔离')
+    throw new Error('缺少公司信息，邮件快递必须按公司隔离')
   }
   return value
 }

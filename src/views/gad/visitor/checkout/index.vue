@@ -204,7 +204,7 @@ const checkoutQuery = reactive({
 
 async function getCheckoutList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询离访登记')
+    ElMessage.warning('缺少公司信息，无法查询离访登记')
     return
   }
   if (!checkPermi([PERM.checkoutList])) {
@@ -295,7 +295,7 @@ const checkoutRules = reactive<FormRules>({
 
 function openCheckoutCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法登记离厂')
+    ElMessage.warning('缺少公司信息，无法登记离厂')
     return
   }
   Object.assign(checkoutForm, {
@@ -402,7 +402,7 @@ let overdueRequestSeq = 0
 
 async function loadOverdue(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询超时未离厂')
+    ElMessage.warning('缺少公司信息，无法查询超时未离厂')
     return
   }
   if (!checkPermi([PERM.checkoutList]) && !checkPermi([PERM.checkoutVerify])) {
@@ -506,7 +506,7 @@ const extensionQuery = reactive({
 
 async function getExtensionList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询访问延期')
+    ElMessage.warning('缺少公司信息，无法查询访问延期')
     return
   }
   if (!checkPermi([PERM.extensionQuery])) {
@@ -580,7 +580,7 @@ const extRules = reactive<FormRules>({
 
 function openExtensionCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法申请延期')
+    ElMessage.warning('缺少公司信息，无法申请延期')
     return
   }
   Object.assign(extForm, {
@@ -727,14 +727,6 @@ onMounted(() => {
 
 <template>
   <div class="app-container gad-visitor-checkout">
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="vc__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
-    />
 
     <el-tabs v-model="activeTab" class="vc__tabs">
       <!-- ============================ 离访登记 ============================ -->

@@ -6,7 +6,7 @@
         <el-card shadow="never">
           <template #header>
             <div class="panel-header">
-              <span class="panel-title">公司地点库</span>
+              <span class="panel-title">地点库</span>
               <span class="panel-sub">统一物理地点树（仓库/设备/生产/消防/办公复用）</span>
             </div>
           </template>

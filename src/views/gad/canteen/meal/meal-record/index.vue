@@ -413,7 +413,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增就餐记录')
+    ElMessage.warning('缺少公司信息，无法新增就餐记录')
     return
   }
   resetCreateForm()
@@ -425,7 +425,7 @@ async function submitCreate(): Promise<void> {
   const valid = await createFormRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增就餐记录')
+    ElMessage.warning('缺少公司信息，无法新增就餐记录')
     return
   }
   if (createForm.quantity === undefined || createForm.grossAmount === undefined) return
@@ -554,7 +554,7 @@ async function submitEdit(): Promise<void> {
   const valid = await editFormRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法修改就餐记录')
+    ElMessage.warning('缺少公司信息，无法修改就餐记录')
     return
   }
   editSubmitting.value = true
@@ -607,7 +607,7 @@ async function submitVoid(): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法作废就餐记录')
+    ElMessage.warning('缺少公司信息，无法作废就餐记录')
     return
   }
   voidSubmitting.value = true
@@ -653,14 +653,6 @@ onMounted(() => {
 
 <template>
   <div class="canteen-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="canteen-page__alert"
-      title="当前未解析到公司上下文，无法查询就餐记录，请先选择公司。"
-    />
 
     <el-card shadow="never" class="canteen-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -1166,7 +1158,6 @@ onMounted(() => {
       <div v-loading="detailLoading">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="记录ID">{{ detail.id }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="记录编号">{{ detail.mealRecordNo }}</el-descriptions-item>
           <el-descriptions-item label="状态">
             <el-tag :type="mealRecordStatusTagType(detail.recordStatus)" size="small">

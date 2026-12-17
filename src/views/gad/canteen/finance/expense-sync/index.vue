@@ -224,7 +224,7 @@ function openCollect(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法发起费用归集')
+    ElMessage.warning('缺少公司信息，无法发起费用归集')
     return
   }
   collectForm.expenseId = ''
@@ -237,7 +237,7 @@ async function submitCollect(): Promise<void> {
   const valid = await collectFormRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法发起费用归集')
+    ElMessage.warning('缺少公司信息，无法发起费用归集')
     return
   }
   collectSubmitting.value = true
@@ -287,7 +287,7 @@ function openCheck(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法对账检查')
+    ElMessage.warning('缺少公司信息，无法对账检查')
     return
   }
   checkForm.expenseId = ''
@@ -302,7 +302,7 @@ async function submitCheck(): Promise<void> {
   const valid = await checkFormRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法对账检查')
+    ElMessage.warning('缺少公司信息，无法对账检查')
     return
   }
   checkLoading.value = true
@@ -374,7 +374,7 @@ async function submitMarkSuccess(): Promise<void> {
   const valid = await successFormRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法成功回写')
+    ElMessage.warning('缺少公司信息，无法成功回写')
     return
   }
   successSubmitting.value = true
@@ -429,7 +429,7 @@ async function submitMarkFailed(): Promise<void> {
   const valid = await failedFormRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法失败回写')
+    ElMessage.warning('缺少公司信息，无法失败回写')
     return
   }
   failedSubmitting.value = true
@@ -483,7 +483,7 @@ async function submitReverse(): Promise<void> {
   const valid = await reverseFormRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法冲销归集记录')
+    ElMessage.warning('缺少公司信息，无法冲销归集记录')
     return
   }
   reverseSubmitting.value = true
@@ -532,14 +532,6 @@ onMounted(() => {
 
 <template>
   <div class="canteen-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="canteen-page__alert"
-      title="当前未解析到公司上下文，无法查询费用归集交接记录，请先选择公司。"
-    />
 
     <el-card shadow="never" class="canteen-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -938,7 +930,6 @@ onMounted(() => {
         <template v-if="detail">
           <el-descriptions :column="2" border>
             <el-descriptions-item label="交接记录ID">{{ detail.id }}</el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="来源类型">
               {{ expenseSyncSourceLabel(detail.sourceType) }}
             </el-descriptions-item>

@@ -40,9 +40,6 @@ function prettyJson(value?: string | null): string {
     <div v-loading="loading" class="report-dqc-detail">
       <el-descriptions v-if="detail" :column="2" border>
         <el-descriptions-item label="检查编号">{{ detail.checkNo || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="归属公司">
-          {{ detail.companyId || '集团公共' }}
-        </el-descriptions-item>
         <el-descriptions-item label="来源业务域">
           {{ detail.sourceDomain || '—' }}
         </el-descriptions-item>

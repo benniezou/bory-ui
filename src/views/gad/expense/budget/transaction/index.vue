@@ -336,7 +336,7 @@ watch(formVisible, (isVisible: boolean) => {
 async function submitForm(): Promise<void> {
   if (submitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法登记预算流水')
+    ElMessage.warning('缺少公司信息，无法登记预算流水')
     return
   }
   const instance = formRef.value
@@ -445,14 +445,6 @@ onMounted(() => {
 
 <template>
   <div class="budget-tx-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="budget-tx-page__alert"
-      title="当前未解析到公司上下文：预算流水必须按公司隔离，请先选择公司后再查询与登记。"
-    />
 
     <el-card shadow="never" class="budget-tx-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -693,7 +685,6 @@ onMounted(() => {
       <div v-loading="detailLoading" class="budget-tx-page__detail">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="流水ID">{{ detail.id || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="流水编号">{{ detail.transactionNo || '—' }}</el-descriptions-item>
           <el-descriptions-item label="预算ID">{{ detail.budgetId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="流水类型">

@@ -317,14 +317,6 @@ onMounted(() => {
 
 <template>
   <div class="doc-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="doc-page__alert"
-      title="当前未解析到公司上下文，无法查询车辆证照，请先选择公司。"
-    />
 
     <el-card shadow="never" class="doc-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

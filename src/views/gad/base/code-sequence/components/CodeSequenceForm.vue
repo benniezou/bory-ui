@@ -7,19 +7,13 @@ import {
   getCodeSequence,
   updateCodeSequence
 } from '@/api/gad/base/code-sequence'
-import {
-  CODE_SEQUENCE_SCOPE_OPTIONS,
-  sequenceScopeLabel,
-  type CodeSequenceVO,
-  type SequenceScope
-} from '@/types/gad/base/code-sequence'
+import type { CodeSequenceVO, SequenceScope } from '@/types/gad/base/code-sequence'
 import { normalizeError } from '@/utils/gad/common/error-normalizer'
 
 /**
  * 编码流水新增 / 编辑抽屉。
  *
- * - 新建：按 (sequenceKey, sequenceScope) 唯一；GLOBAL 集团级不绑定公司（companyId 必须为空），
- *   COMPANY 公司级必须填写公司ID；初始步长默认 1、当前值默认 0；
+ * - 新建：自动绑定当前公司；初始步长默认 1、当前值默认 0；
  * - 编辑：仅允许调整编码前缀与递增步长，提交当前 versionNo 做乐观锁，当前值不可在本表单修改。
  */
 const props = defineProps<{
@@ -59,7 +53,7 @@ let detailSeq = 0
 
 const form = reactive<SequenceFormModel>({
   sequenceKey: '',
-  sequenceScope: 'GLOBAL',
+  sequenceScope: 'COMPANY',
   companyId: '',
   codePrefix: '',
   stepValue: 1,
@@ -73,7 +67,7 @@ function normalizeScope(value?: string | null): SequenceScope {
 function resetForm(): void {
   Object.assign(form, {
     sequenceKey: '',
-    sequenceScope: 'GLOBAL' as SequenceScope,
+    sequenceScope: 'COMPANY' as SequenceScope,
     companyId: (props.companyId ?? '').trim(),
     codePrefix: '',
     stepValue: 1,
@@ -99,11 +93,11 @@ function validateCompanyId(
   }
   const text = (value ?? '').trim()
   if (text === '') {
-    callback(new Error('公司级流水必须填写公司ID'))
+    callback(new Error('缺少公司信息，无法创建编码流水'))
     return
   }
   if (!/^\d+$/.test(text)) {
-    callback(new Error('公司ID必须为数字'))
+    callback(new Error('基础配置信息不正确'))
     return
   }
   callback()
@@ -239,7 +233,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="seq-form__alert"
-        title="流水按 (流水类型编码, 流水范围) 唯一；GLOBAL 集团级不绑定公司，COMPANY 公司级必须指定公司ID；修改仅允许调整编码前缀与步长并递增版本，流水当前值只能通过「生成下一编码」推进。"
+        title="编码流水按流水类型编码唯一；修改仅允许调整编码前缀与步长并递增版本，流水当前值只能通过「生成下一编码」推进。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
@@ -251,39 +245,6 @@ async function submit(): Promise<void> {
             placeholder="如 GAD_CONTRACT_NO"
           />
           <p v-if="isEdit" class="seq-form__hint">流水类型编码创建后不允许修改。</p>
-        </el-form-item>
-
-        <el-form-item label="流水范围" required>
-          <el-select v-model="form.sequenceScope" :disabled="isEdit" style="width: 240px">
-            <el-option
-              v-for="item in CODE_SEQUENCE_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
-          <p v-if="!isEdit" class="seq-form__hint">
-            GLOBAL 集团级流水不绑定公司；COMPANY 公司级流水需要填写公司ID。
-          </p>
-        </el-form-item>
-
-        <el-form-item v-if="!isEdit && form.sequenceScope === 'COMPANY'" label="公司ID" prop="companyId">
-          <el-input
-            v-model="form.companyId"
-            maxlength="19"
-            placeholder="数字公司ID"
-            style="width: 260px"
-          />
-          <p class="seq-form__hint">已自动预填当前公司上下文（如有），可按需修改；必须为数字。</p>
-        </el-form-item>
-        <el-form-item v-else-if="!isEdit" label="公司ID">
-          <el-input model-value="（集团级流水不绑定公司）" disabled />
-        </el-form-item>
-        <el-form-item v-else label="公司ID">
-          <el-input
-            :model-value="record?.companyId || '（集团级流水不绑定公司）'"
-            disabled
-          />
         </el-form-item>
 
         <el-form-item label="编码前缀" prop="codePrefix">

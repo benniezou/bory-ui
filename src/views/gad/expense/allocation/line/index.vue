@@ -20,7 +20,7 @@ import AllocationLineReplaceDialog from './components/AllocationLineReplaceDialo
  * GAD-10 费用分摊明细列表页（菜单组件 gad/expense/allocation/line/index）。
  *
  * - 明细列表必须指定所属分摊单 allocationId（支持从路由 query.allocationId 预填），未填写时不发起请求；
- * - 支持按承担公司ID、关键字（成本中心/项目编码/备注）筛选；
+ * - 支持按关键字（成本中心/项目编码/备注）筛选；
  * - 动作覆盖：查看详情、新增、编辑、删除、整体替换；仅草稿状态的分摊单允许维护明细（后端强校验）；
  * - 公司上下文缺失时仅提示不发请求，公司切换时关闭抽屉/弹窗、作废在途请求并清空列表。
  */
@@ -68,7 +68,6 @@ const query = reactive({
   pageNum: 1,
   pageSize: 10,
   allocationId: initialQueryId('allocationId'),
-  targetCompanyId: '',
   keyword: ''
 })
 
@@ -101,7 +100,6 @@ async function getList(): Promise<void> {
       pageSize: query.pageSize,
       companyId,
       allocationId,
-      targetCompanyId: query.targetCompanyId.trim() || undefined,
       keyword: query.keyword.trim() || undefined
     })
     if (seq !== listRequestSeq) return
@@ -119,7 +117,7 @@ async function getList(): Promise<void> {
 
 function handleQuery(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查询分摊明细')
+    ElMessage.warning('缺少公司信息，无法查询分摊明细')
     return
   }
   const allocationId = query.allocationId.trim()
@@ -139,7 +137,6 @@ function handleQuery(): void {
 
 function resetQuery(): void {
   query.allocationId = ''
-  query.targetCompanyId = ''
   query.keyword = ''
   query.pageNum = 1
   listRequestSeq += 1
@@ -205,7 +202,7 @@ async function handleDelete(row: AllocationLineVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法删除分摊明细')
+    ElMessage.warning('当前缺少公司信息，无法删除分摊明细')
     return
   }
   try {
@@ -274,7 +271,7 @@ async function openDetail(row: AllocationLineVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查看分摊明细详情')
+    ElMessage.warning('当前缺少公司信息，无法查看分摊明细详情')
     return
   }
   detailId.value = row.id
@@ -314,14 +311,6 @@ onMounted(() => {
 
 <template>
   <div class="line-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="line-page__alert"
-      title="当前未解析到公司上下文，无法查询与管理费用分摊明细，请先选择公司。"
-    />
 
     <el-card shadow="never" class="line-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -332,16 +321,6 @@ onMounted(() => {
             maxlength="19"
             placeholder="必填，数字ID"
             style="width: 170px"
-            @keyup.enter="handleQuery"
-          />
-        </el-form-item>
-        <el-form-item label="承担公司ID">
-          <el-input
-            v-model="query.targetCompanyId"
-            clearable
-            maxlength="19"
-            placeholder="选填，数字ID"
-            style="width: 150px"
             @keyup.enter="handleQuery"
           />
         </el-form-item>
@@ -394,7 +373,6 @@ onMounted(() => {
         empty-text="请输入分摊单ID后查询分摊明细"
       >
         <el-table-column label="行号" prop="lineNo" width="70" align="center" />
-        <el-table-column label="承担公司ID" prop="targetCompanyId" min-width="130" show-overflow-tooltip />
         <el-table-column label="承担部门ID" min-width="130" show-overflow-tooltip>
           <template #default="{ row }">
             {{ row.targetDepartmentId || '—' }}
@@ -512,9 +490,6 @@ onMounted(() => {
           </el-descriptions-item>
           <el-descriptions-item label="行号">
             {{ detail.lineNo }}
-          </el-descriptions-item>
-          <el-descriptions-item label="承担公司ID">
-            {{ detail.targetCompanyId || '—' }}
           </el-descriptions-item>
           <el-descriptions-item label="承担部门ID">
             {{ detail.targetDepartmentId || '—' }}

@@ -8,18 +8,15 @@ import {
   listReportDatasets
 } from '@/api/gad/report/catalog-dataset'
 import {
-  DATASET_SCOPE_OPTIONS,
   DATASET_STATUS_OPTIONS,
   DATASET_TYPE_OPTIONS,
   REFRESH_MODE_OPTIONS,
   allowedDatasetTargets,
   canEditDataset,
-  datasetScopeLabel,
   datasetStatusLabel,
   datasetStatusTagType,
   datasetTypeLabel,
   refreshModeLabel,
-  type ReportDatasetScopeType,
   type ReportDatasetStatus,
   type ReportDatasetType,
   type ReportDatasetVO,
@@ -35,7 +32,7 @@ import DatasetDetail from './components/DatasetDetail.vue'
 /**
  * GAD-11 报表数据集列表页（菜单组件 gad/report/catalog/dataset/index）。
  *
- * - 列表按公司上下文查询，结果包含集团公共与本公司专属数据集；
+ * - 列表查询全部数据集；
  * - 仅 DRAFT 可编辑；状态流转：DRAFT → ACTIVE/INACTIVE、ACTIVE ⇄ INACTIVE；
  * - 按钮按权限 + 状态显隐。
  */
@@ -69,7 +66,6 @@ const query = reactive<{
   pageNum: number
   pageSize: number
   keyword: string
-  scopeType: ReportDatasetScopeType | ''
   sourceDomain: string
   datasetType: ReportDatasetType | ''
   refreshMode: ReportRefreshMode | ''
@@ -78,7 +74,6 @@ const query = reactive<{
   pageNum: 1,
   pageSize: 10,
   keyword: '',
-  scopeType: '',
   sourceDomain: '',
   datasetType: '',
   refreshMode: '',
@@ -99,7 +94,6 @@ async function getList(): Promise<void> {
   try {
     const result = await listReportDatasets({
       companyId: companyKey.value,
-      scopeType: query.scopeType || undefined,
       sourceDomain: query.sourceDomain.trim() || undefined,
       datasetType: query.datasetType || undefined,
       refreshMode: query.refreshMode || undefined,
@@ -128,7 +122,6 @@ function handleQuery(): void {
 
 function resetQuery(): void {
   query.keyword = ''
-  query.scopeType = ''
   query.sourceDomain = ''
   query.datasetType = ''
   query.refreshMode = ''
@@ -331,14 +324,6 @@ onMounted(() => {
 
 <template>
   <div class="report-dataset-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="report-dataset-page__alert"
-      title="当前未解析到公司上下文，无法查询报表数据集，请先选择公司。"
-    />
 
     <el-card shadow="never" class="report-dataset-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -351,16 +336,6 @@ onMounted(() => {
             style="width: 170px"
             @keyup.enter="handleQuery"
           />
-        </el-form-item>
-        <el-form-item label="归属范围">
-          <el-select v-model="query.scopeType" clearable placeholder="全部" style="width: 120px">
-            <el-option
-              v-for="item in DATASET_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
         </el-form-item>
         <el-form-item label="来源业务域">
           <el-input
@@ -431,11 +406,6 @@ onMounted(() => {
       >
         <el-table-column label="数据集编码" prop="datasetCode" min-width="150" show-overflow-tooltip />
         <el-table-column label="数据集名称" prop="datasetName" min-width="160" show-overflow-tooltip />
-        <el-table-column label="归属范围" width="95" align="center">
-          <template #default="{ row }">
-            {{ datasetScopeLabel(row.scopeType) }}
-          </template>
-        </el-table-column>
         <el-table-column label="来源业务域" prop="sourceDomain" width="110" align="center" />
         <el-table-column label="类型" width="85" align="center">
           <template #default="{ row }">

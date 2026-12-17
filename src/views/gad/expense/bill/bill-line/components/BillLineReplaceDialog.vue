@@ -181,7 +181,7 @@ async function submit(): Promise<void> {
     }
   }
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法替换费用明细')
+    ElMessage.warning('缺少公司信息，无法替换费用明细')
     return
   }
   if (props.expenseId.trim() === '') {

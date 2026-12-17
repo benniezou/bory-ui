@@ -375,7 +375,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增费用')
+    ElMessage.warning('缺少公司信息，无法新增费用')
     return
   }
   formMode.value = 'create'
@@ -415,7 +415,7 @@ async function submitForm(): Promise<void> {
   const valid = await formRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存费用')
+    ElMessage.warning('缺少公司信息，无法保存费用')
     return
   }
   if (form.expenseAmount === undefined) return
@@ -475,7 +475,7 @@ function openConfirm(row: CanteenExpenseVO): void {
 async function submitConfirm(): Promise<void> {
   if (!confirmRow.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法确认费用')
+    ElMessage.warning('缺少公司信息，无法确认费用')
     return
   }
   confirmSubmitting.value = true
@@ -541,7 +541,7 @@ async function submitCancel(): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法作废费用')
+    ElMessage.warning('缺少公司信息，无法作废费用')
     return
   }
   cancelSubmitting.value = true
@@ -588,14 +588,6 @@ onMounted(() => {
 
 <template>
   <div class="canteen-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="canteen-page__alert"
-      title="当前未解析到公司上下文，无法查询餐厅日常费用，请先选择公司。"
-    />
 
     <el-card shadow="never" class="canteen-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -995,7 +987,6 @@ onMounted(() => {
       <div v-loading="detailLoading">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="费用ID">{{ detail.id }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="费用编号">{{ detail.expenseNo }}</el-descriptions-item>
           <el-descriptions-item label="费用状态">
             <el-tag :type="expenseStatusTagType(detail.status)" size="small">

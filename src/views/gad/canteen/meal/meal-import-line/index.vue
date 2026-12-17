@@ -324,7 +324,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增导入明细')
+    ElMessage.warning('缺少公司信息，无法新增导入明细')
     return
   }
   formMode.value = 'create'
@@ -365,7 +365,7 @@ async function submitForm(): Promise<void> {
   const valid = await formRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存导入明细')
+    ElMessage.warning('缺少公司信息，无法保存导入明细')
     return
   }
   if (form.lineNo === undefined || form.lineNo === null) return
@@ -419,15 +419,7 @@ onMounted(() => {
 <template>
   <div class="canteen-page app-container">
     <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="canteen-page__alert"
-      title="当前未解析到公司上下文，无法查询导入明细，请先选择公司。"
-    />
-    <el-alert
-      v-else-if="query.batchId.trim() === ''"
+      v-if="query.batchId.trim() === ''"
       type="info"
       :closable="false"
       show-icon

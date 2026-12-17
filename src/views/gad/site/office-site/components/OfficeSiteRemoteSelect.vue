@@ -143,9 +143,9 @@ watch(
     reserve-keyword
     :remote-method="handleSearch"
     :loading="loading"
-    :disabled="disabled || companyId.trim() === ''"
+    :disabled="disabled"
     :clearable="clearable"
-    :placeholder="companyId.trim() === '' ? '请先选择公司' : placeholder"
+    :placeholder="placeholder"
     style="width: 100%"
     @visible-change="handleVisibleChange"
   >

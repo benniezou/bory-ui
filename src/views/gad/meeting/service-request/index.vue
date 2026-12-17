@@ -863,14 +863,6 @@ onMounted(() => {
 
 <template>
   <div class="meeting-service-request-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="meeting-service-request-page__alert"
-      title="缺少公司上下文：会议服务申请按公司隔离，请从公司范围进入页面，或通过路由参数指定 companyId。"
-    />
 
     <el-card shadow="never" class="meeting-service-request-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -1445,7 +1437,7 @@ onMounted(() => {
               </el-table-column>
             </el-table>
             <div class="meeting-service-request-form__lines-tip">
-              明细行号按列表顺序自动编号；明细类型、项目名称必填，数量必须大于 0；资源ID 仅做同公司引用校验。
+              明细行号按列表顺序自动编号；明细类型、项目名称必填，数量必须大于 0。
             </div>
           </div>
         </el-form>

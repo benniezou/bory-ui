@@ -162,7 +162,7 @@ async function submit(): Promise<void> {
   if (submitting.value) return
   const companyId = (props.companyId ?? '').trim()
   if (companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法占用幂等键')
+    ElMessage.warning('缺少公司信息，无法占用幂等键')
     return
   }
   const instance = formRef.value
@@ -217,7 +217,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="idem-acquire__alert"
-        title="按 (公司ID, 幂等键) 占用：新键写入 PROCESSING；已有同摘要成功记录按重放返回；已有处理中记录则拒绝重复执行；摘要不同会报冲突。"
+        title="按幂等键占用：新键写入 PROCESSING；已有同摘要成功记录按重放返回；已有处理中记录则拒绝重复执行；摘要不同会报冲突。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
@@ -303,9 +303,6 @@ async function submit(): Promise<void> {
           </el-descriptions-item>
           <el-descriptions-item label="业务动作编码">
             {{ result.record.actionCode || '—' }}
-          </el-descriptions-item>
-          <el-descriptions-item label="公司ID">
-            {{ result.record.companyId || '—' }}
           </el-descriptions-item>
           <el-descriptions-item label="创建时间">
             {{ formatDateTime(result.record.createdAt) }}

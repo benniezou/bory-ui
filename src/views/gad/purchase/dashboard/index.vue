@@ -233,7 +233,7 @@ watch(periodKey, () => {
 
 onMounted(() => {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，采购看板必须按公司隔离查询')
+    ElMessage.warning('缺少公司信息，采购看板必须按公司隔离查询')
     return
   }
   refreshAll()
@@ -242,14 +242,6 @@ onMounted(() => {
 
 <template>
   <div class="app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      title="缺少公司上下文"
-      description="采购看板按公司隔离查询，请从带公司上下文的公司入口进入本页。"
-      type="warning"
-      :closable="false"
-      show-icon
-    />
 
     <!-- 待办 -->
     <div class="section-head">

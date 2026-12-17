@@ -42,31 +42,10 @@ export interface CategoryTemplateStatusPayload {
   changeReason?: string | null
 }
 
-export const CATEGORY_TEMPLATE_BINDING_SCOPE_OPTIONS: Array<{ value: CategoryTemplateBindingScope; label: string }> = [
-  { value: 'MANDATORY', label: 'MANDATORY（强制绑定）' },
-  { value: 'DEFAULT', label: 'DEFAULT（默认绑定）' },
-  { value: 'COMPANY', label: 'COMPANY（公司级绑定）' }
-]
-
 export const CATEGORY_TEMPLATE_STATUS_OPTIONS: Array<{ value: CategoryTemplateStatus; label: string }> = [
   { value: 'ACTIVE', label: '启用' },
   { value: 'DISABLED', label: '停用' }
 ]
-
-export function categoryTemplateBindingScopeLabel(value?: string | null): string {
-  if (!value) return '—'
-  if (value === 'MANDATORY') return '强制绑定'
-  if (value === 'DEFAULT') return '默认绑定'
-  if (value === 'COMPANY') return '公司级绑定'
-  return value
-}
-
-export function categoryTemplateBindingScopeTagType(value?: string | null): TagType {
-  if (value === 'MANDATORY') return 'danger'
-  if (value === 'DEFAULT') return 'success'
-  if (value === 'COMPANY') return 'warning'
-  return 'info'
-}
 
 export function categoryTemplateStatusLabel(value?: string | null): string {
   if (!value) return '—'

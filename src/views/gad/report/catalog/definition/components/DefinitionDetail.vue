@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 
 import {
-  definitionScopeLabel,
   definitionStatusLabel,
   definitionStatusTagType,
   reportTypeLabel,
@@ -42,8 +41,6 @@ function prettyJson(value?: string | null): string {
       <el-descriptions v-if="detail" :column="2" border>
         <el-descriptions-item label="报表编码">{{ detail.reportCode || '—' }}</el-descriptions-item>
         <el-descriptions-item label="报表名称">{{ detail.reportName || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="归属范围">{{ definitionScopeLabel(detail.scopeType) }}</el-descriptions-item>
-        <el-descriptions-item label="归属公司">{{ detail.companyId || '集团公共' }}</el-descriptions-item>
         <el-descriptions-item label="分类ID">{{ detail.categoryId || '—' }}</el-descriptions-item>
         <el-descriptions-item label="报表类型">{{ reportTypeLabel(detail.reportType) }}</el-descriptions-item>
         <el-descriptions-item label="业务域">{{ detail.reportDomain || '—' }}</el-descriptions-item>

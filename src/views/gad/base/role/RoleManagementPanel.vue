@@ -152,7 +152,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增角色')
+    ElMessage.warning('缺少公司信息，无法新增角色')
     return
   }
   formMode.value = 'create'
@@ -166,7 +166,7 @@ function openEdit(row: RoleVO): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法编辑角色')
+    ElMessage.warning('缺少公司信息，无法编辑角色')
     return
   }
   formMode.value = 'edit'
@@ -241,7 +241,7 @@ function openPermissions(row: RoleVO): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法配置角色权限')
+    ElMessage.warning('缺少公司信息，无法配置角色权限')
     return
   }
   permRoleId.value = row.id
@@ -259,7 +259,7 @@ function openDataScope(row: RoleVO): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法配置数据范围')
+    ElMessage.warning('缺少公司信息，无法配置数据范围')
     return
   }
   scopeRoleId.value = row.id
@@ -276,7 +276,7 @@ async function toggleStatus(row: RoleVO, target: RoleStatus): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法变更角色状态')
+    ElMessage.warning('缺少公司信息，无法变更角色状态')
     return
   }
   if (target === 'DISABLED' && isSystemRole(row.isSystem)) {
@@ -345,14 +345,6 @@ onMounted(() => {
 
 <template>
   <div class="role-page">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="role-page__alert"
-      title="当前未解析到公司上下文：角色列表可查看，但新增/编辑/启停/权限/数据范围配置需要公司上下文用于审计与幂等归属。"
-    />
 
     <el-card shadow="never" class="role-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

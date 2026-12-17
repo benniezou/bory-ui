@@ -166,7 +166,7 @@ async function openDetail(row: ReportRunFileVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看运行结果文件详情')
+    ElMessage.warning('缺少公司信息，无法查看运行结果文件详情')
     return
   }
   const seq = detailRequestSeq + 1
@@ -296,7 +296,7 @@ async function openBind(): Promise<void> {
 async function submitForm(): Promise<void> {
   if (formSubmitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法绑定运行结果文件')
+    ElMessage.warning('缺少公司信息，无法绑定运行结果文件')
     return
   }
   if (!formRef.value) return
@@ -344,7 +344,7 @@ function openInvalidate(row: ReportRunFileVO): void {
 async function submitInvalidate(): Promise<void> {
   if (invalidateSubmitting.value || !invalidateRow.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法停用运行结果文件')
+    ElMessage.warning('缺少公司信息，无法停用运行结果文件')
     return
   }
   if (invalidateReason.value.trim().length > 1000) {
@@ -392,14 +392,6 @@ onMounted(() => {
 
 <template>
   <div class="run-file-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="run-file-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护运行结果文件。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="run-file-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

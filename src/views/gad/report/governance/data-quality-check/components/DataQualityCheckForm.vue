@@ -165,7 +165,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法登记数据质量检查')
+      ElMessage.warning('缺少公司信息，无法登记数据质量检查')
       visible.value = false
     }
   },
@@ -183,7 +183,7 @@ async function submit(): Promise<void> {
     }
   }
   if (props.companyId.trim() === '') {
-    ElMessage.warning('缺少公司上下文，无法登记数据质量检查')
+    ElMessage.warning('缺少公司信息，无法登记数据质量检查')
     return
   }
   if (
@@ -236,7 +236,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="report-dqc-form__alert"
-        title="检查编号由服务端自动生成，前端不可填写；检查记录只登记，不支持修改或删除。引用数据集选填，填写时须存在且为集团公共或同公司；检查时间留空默认服务端当前时间；检查明细选填，填写时必须是合法 JSON（最多 20000 字符）。"
+        title="检查编号由服务端自动生成，前端不可填写；检查记录只登记，不支持修改或删除。引用数据集选填，填写时须存在；检查时间留空默认服务端当前时间；检查明细选填，填写时必须是合法 JSON（最多 20000 字符）。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">

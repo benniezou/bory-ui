@@ -32,7 +32,6 @@ const visible = computed({
     <div v-loading="loading" class="report-permission-detail">
       <el-descriptions v-if="detail" :column="2" border>
         <el-descriptions-item label="报表ID">{{ detail.reportId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="归属公司">{{ detail.companyId || '集团公共' }}</el-descriptions-item>
         <el-descriptions-item label="授权对象类型">
           {{ principalTypeLabel(detail.principalType) }}
         </el-descriptions-item>

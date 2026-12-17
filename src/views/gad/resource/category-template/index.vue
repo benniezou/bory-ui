@@ -10,10 +10,7 @@ import {
   updateCategoryTemplate
 } from '@/api/gad/resource/category-template'
 import {
-  CATEGORY_TEMPLATE_BINDING_SCOPE_OPTIONS,
   CATEGORY_TEMPLATE_STATUS_OPTIONS,
-  categoryTemplateBindingScopeLabel,
-  categoryTemplateBindingScopeTagType,
   categoryTemplateStatusLabel,
   categoryTemplateStatusTagType,
   type CategoryTemplateStatus,
@@ -28,8 +25,8 @@ import { useGadCompany } from '@/composables/gad/common/useGadCompany'
 /**
  * GAD-03 资源分类模板绑定页（菜单组件 gad/resource/category-template/index）。
  *
- * - 列表支持分类ID、模板ID、绑定范围、状态筛选，按排序号与ID升序展示；
- * - 新增/编辑：分类ID与模板ID必填，绑定范围默认 DEFAULT，生效开始不得晚于结束；
+ * - 列表支持分类ID、模板ID、状态筛选，按排序号与ID升序展示；
+ * - 新增/编辑：分类ID与模板ID必填，生效开始不得晚于结束；
  * - 同一分类与模板组合唯一；状态仅支持启用↔停用互转。
  */
 const props = defineProps<{ companyId?: string | number }>()
@@ -69,7 +66,6 @@ const query = reactive({
   pageSize: 10,
   categoryId: '',
   templateId: '',
-  bindingScope: '',
   status: ''
 })
 
@@ -105,7 +101,6 @@ async function getList(): Promise<void> {
       pageSize: query.pageSize,
       categoryId: categoryId || undefined,
       templateId: templateId || undefined,
-      bindingScope: query.bindingScope.trim() || undefined,
       status: query.status.trim() || undefined
     })
     if (seq !== listRequestSeq) return
@@ -139,7 +134,6 @@ function handleQuery(): void {
 function resetQuery(): void {
   query.categoryId = ''
   query.templateId = ''
-  query.bindingScope = ''
   query.status = ''
   query.pageNum = 1
   void getList()
@@ -257,11 +251,6 @@ function validateForm(): string | null {
   const templateId = form.templateId.trim()
   if (templateId === '') return '请输入属性模板ID'
   if (!isPositiveId(templateId)) return '属性模板ID必须为正整数'
-  if (form.bindingScope !== '') {
-    if (!CATEGORY_TEMPLATE_BINDING_SCOPE_OPTIONS.some((item: { value: string; label: string }) => item.value === form.bindingScope)) {
-      return '请选择合法的绑定范围'
-    }
-  }
   if (!Number.isInteger(form.sortOrder)) return '排序号必须为整数'
   const effectiveFrom = form.effectiveFrom.trim()
   const effectiveTo = form.effectiveTo.trim()
@@ -443,14 +432,6 @@ onMounted(() => {
 
 <template>
   <div class="cat-template-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="cat-template-page__alert"
-      title="当前未解析到公司上下文，请先选择公司后再查询分类模板绑定。"
-    />
 
     <el-card shadow="never" class="cat-template-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -473,16 +454,6 @@ onMounted(() => {
             style="width: 150px"
             @keyup.enter="handleQuery"
           />
-        </el-form-item>
-        <el-form-item label="绑定范围">
-          <el-select v-model="query.bindingScope" clearable placeholder="全部" style="width: 170px">
-            <el-option
-              v-for="item in CATEGORY_TEMPLATE_BINDING_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
         </el-form-item>
         <el-form-item label="状态">
           <el-select v-model="query.status" clearable placeholder="全部" style="width: 120px">
@@ -523,13 +494,6 @@ onMounted(() => {
       >
         <el-table-column label="资源分类ID" prop="categoryId" min-width="130" show-overflow-tooltip />
         <el-table-column label="属性模板ID" prop="templateId" min-width="130" show-overflow-tooltip />
-        <el-table-column label="绑定范围" width="130" align="center">
-          <template #default="{ row }">
-            <el-tag :type="categoryTemplateBindingScopeTagType(row.bindingScope)" size="small">
-              {{ categoryTemplateBindingScopeLabel(row.bindingScope) }}
-            </el-tag>
-          </template>
-        </el-table-column>
         <el-table-column label="排序" width="75" align="center">
           <template #default="{ row }">
             {{ row.sortOrder ?? 0 }}
@@ -617,16 +581,6 @@ onMounted(() => {
         <el-form-item label="属性模板ID" required>
           <el-input v-model="form.templateId" clearable maxlength="19" placeholder="正整数ID" />
         </el-form-item>
-        <el-form-item label="绑定范围">
-          <el-select v-model="form.bindingScope" placeholder="绑定范围" style="width: 100%">
-            <el-option
-              v-for="item in CATEGORY_TEMPLATE_BINDING_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
-        </el-form-item>
         <el-form-item label="排序号">
           <el-input-number v-model="form.sortOrder" :min="0" :precision="0" controls-position="right" />
         </el-form-item>
@@ -669,11 +623,6 @@ onMounted(() => {
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="资源分类ID">{{ detail.categoryId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="属性模板ID">{{ detail.templateId || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="绑定范围">
-            <el-tag :type="categoryTemplateBindingScopeTagType(detail.bindingScope)" size="small">
-              {{ categoryTemplateBindingScopeLabel(detail.bindingScope) }}
-            </el-tag>
-          </el-descriptions-item>
           <el-descriptions-item label="排序号">{{ detail.sortOrder ?? 0 }}</el-descriptions-item>
           <el-descriptions-item label="生效开始">{{ formatDateTime(detail.effectiveFrom) }}</el-descriptions-item>
           <el-descriptions-item label="生效结束">{{ formatDateTime(detail.effectiveTo) }}</el-descriptions-item>

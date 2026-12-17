@@ -260,7 +260,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法保存能源记录')
+      ElMessage.warning('缺少公司信息，无法保存能源记录')
       visible.value = false
       return
     }
@@ -368,7 +368,7 @@ const editStatusLabel = computed(
         :closable="false"
         show-icon
         class="energy-form__alert"
-        title="新建缺省直接落「已确认」，也可选择「草稿」；仅草稿状态可修改与确认，已确认记录可冲销；同公司同来源类型下外部交易流水号不可重复；已报废车辆不可登记。"
+        title="新建缺省直接落「已确认」，也可选择「草稿」；仅草稿状态可修改与确认，已确认记录可冲销；同来源类型下外部交易流水号不可重复；已报废车辆不可登记。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="130px">
@@ -376,7 +376,7 @@ const editStatusLabel = computed(
           <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" style="width: 260px" />
         </el-form-item>
         <el-form-item label="车辆ID" prop="vehicleId">
-          <el-input v-model="form.vehicleId" maxlength="19" placeholder="数字车辆ID（同公司未报废车辆）" style="width: 260px" />
+          <el-input v-model="form.vehicleId" maxlength="19" placeholder="数字车辆ID（未报废车辆）" style="width: 260px" />
         </el-form-item>
         <el-form-item label="能源类型" prop="energyType">
           <el-select v-model="form.energyType" placeholder="请选择" style="width: 240px">
@@ -466,7 +466,7 @@ const editStatusLabel = computed(
           <el-input
             v-model="form.externalTransactionNo"
             maxlength="128"
-            placeholder="选填，同公司同来源类型下唯一"
+            placeholder="选填，同来源类型下唯一"
             style="width: 360px"
           />
         </el-form-item>

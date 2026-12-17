@@ -162,7 +162,7 @@ watch(
     if (mode === 'edit') {
       await loadEditDetail()
     } else if (!props.companyId) {
-      ElMessage.warning('缺少公司上下文，无法新增角色')
+      ElMessage.warning('缺少公司信息，无法新增角色')
     }
   },
   { immediate: true }
@@ -179,7 +179,7 @@ async function submit(): Promise<void> {
     }
   }
   if (!props.companyId) {
-    ElMessage.warning('缺少公司上下文，无法保存角色')
+    ElMessage.warning('缺少公司信息，无法保存角色')
     return
   }
   submitting.value = true
@@ -234,14 +234,10 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="role-form__alert"
-        title="角色为全局定义（不绑定公司），所属公司仅用于审计留痕与幂等归属；角色编码创建后不可修改；系统预置角色不可停用，仅允许修改角色名称与说明。"
+        title="角色编码创建后不可修改；系统预置角色不可停用，仅允许修改角色名称与说明。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="110px">
-        <el-form-item label="所属公司">
-          <el-input :model-value="displayCompanyId" disabled />
-        </el-form-item>
-
         <el-form-item v-if="isEdit && record" label="当前状态">
           <el-tag :type="roleStatusTagType(record.status)" size="small">
             {{ roleStatusLabel(record.status) }}

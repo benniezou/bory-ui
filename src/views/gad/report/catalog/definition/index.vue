@@ -10,7 +10,6 @@ import {
   publishReportDefinition
 } from '@/api/gad/report/catalog-definition'
 import {
-  DEFINITION_SCOPE_OPTIONS,
   REPORT_DEFINITION_STATUS_OPTIONS,
   REPORT_DOMAIN_OPTIONS,
   REPORT_TYPE_OPTIONS,
@@ -18,11 +17,9 @@ import {
   canEditDefinition,
   canNewVersionDefinition,
   canPublishDefinition,
-  definitionScopeLabel,
   definitionStatusLabel,
   definitionStatusTagType,
   reportTypeLabel,
-  type ReportDefinitionScopeType,
   type ReportDefinitionStatus,
   type ReportDefinitionVO,
   type ReportType
@@ -37,7 +34,7 @@ import DefinitionDetail from './components/DefinitionDetail.vue'
 /**
  * GAD-11 报表定义列表页（菜单组件 gad/report/catalog/definition/index）。
  *
- * - 列表按公司上下文查询，含集团公共与本公司专属报表定义；
+ * - 列表查询全部报表定义；
  * - 草稿可编辑/发布，已生效或已停用可版本升级，状态按规则流转（可归档）；
  * - 发布/升级/状态变更均记录原因并携带幂等键。
  */
@@ -73,7 +70,6 @@ const query = reactive<{
   pageNum: number
   pageSize: number
   keyword: string
-  scopeType: ReportDefinitionScopeType | ''
   categoryId: string
   reportType: ReportType | ''
   reportDomain: string
@@ -83,7 +79,6 @@ const query = reactive<{
   pageNum: 1,
   pageSize: 10,
   keyword: '',
-  scopeType: '',
   categoryId: '',
   reportType: '',
   reportDomain: '',
@@ -110,7 +105,6 @@ async function getList(): Promise<void> {
   try {
     const result = await listReportDefinitions({
       companyId: companyKey.value,
-      scopeType: query.scopeType || undefined,
       categoryId: categoryId || undefined,
       reportType: query.reportType || undefined,
       reportDomain: query.reportDomain || undefined,
@@ -140,7 +134,6 @@ function handleQuery(): void {
 
 function resetQuery(): void {
   query.keyword = ''
-  query.scopeType = ''
   query.categoryId = ''
   query.reportType = ''
   query.reportDomain = ''
@@ -458,14 +451,6 @@ onMounted(() => {
 
 <template>
   <div class="report-definition-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="report-definition-page__alert"
-      title="当前未解析到公司上下文，无法查询报表定义，请先选择公司。"
-    />
 
     <el-card shadow="never" class="report-definition-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -478,16 +463,6 @@ onMounted(() => {
             style="width: 180px"
             @keyup.enter="handleQuery"
           />
-        </el-form-item>
-        <el-form-item label="归属范围">
-          <el-select v-model="query.scopeType" clearable placeholder="全部" style="width: 120px">
-            <el-option
-              v-for="item in DEFINITION_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
         </el-form-item>
         <el-form-item label="分类ID">
           <el-input
@@ -568,11 +543,6 @@ onMounted(() => {
       >
         <el-table-column label="报表编码" prop="reportCode" min-width="150" show-overflow-tooltip />
         <el-table-column label="报表名称" prop="reportName" min-width="170" show-overflow-tooltip />
-        <el-table-column label="归属范围" width="100" align="center">
-          <template #default="{ row }">
-            {{ definitionScopeLabel(row.scopeType) }}
-          </template>
-        </el-table-column>
         <el-table-column label="报表类型" width="100" align="center">
           <template #default="{ row }">
             {{ reportTypeLabel(row.reportType) }}

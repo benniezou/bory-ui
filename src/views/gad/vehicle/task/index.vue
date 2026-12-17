@@ -314,7 +314,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存车辆任务')
+    ElMessage.warning('缺少公司信息，无法保存车辆任务')
     return
   }
   submitting.value = true
@@ -441,7 +441,7 @@ async function submitAssign(): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法派车')
+    ElMessage.warning('缺少公司信息，无法派车')
     return
   }
   assignSubmitting.value = true
@@ -501,7 +501,7 @@ async function runSimpleAction(row: VehicleTaskVO, action: SimpleAction): Promis
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行操作')
+    ElMessage.warning('缺少公司信息，无法执行操作')
     return
   }
   try {
@@ -562,14 +562,6 @@ onMounted(() => {
 
 <template>
   <div class="veh-task-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="veh-task-page__alert"
-      title="缺少公司上下文，无法查询车辆任务。请先选择或传入公司。"
-    />
 
     <el-card shadow="never" class="veh-task-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -817,7 +809,7 @@ onMounted(() => {
           </el-col>
           <el-col :span="12">
             <el-form-item label="司机ID" prop="driverId">
-              <el-input v-model="form.driverId" maxlength="19" placeholder="选填，同公司有效司机ID" />
+              <el-input v-model="form.driverId" maxlength="19" placeholder="选填，有效司机ID" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -902,7 +894,6 @@ onMounted(() => {
           <el-descriptions :column="2" border size="small">
             <el-descriptions-item label="任务ID">{{ detail.id || '—' }}</el-descriptions-item>
             <el-descriptions-item label="任务单号">{{ detail.taskNo || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="任务类型">
               {{ taskTypeLabel(detail.taskType) }}
@@ -976,7 +967,7 @@ onMounted(() => {
         :closable="false"
         show-icon
         class="veh-task-page__form-alert"
-        title="派车必须指定当前公司可用车辆（未删除且非已报废）；司机选填，若填写须为同公司有效司机。派车后任务状态变为已派车。"
+        title="派车必须指定可用车辆（未删除且非已报废）；司机选填，若填写须为有效司机。派车后任务状态变为已派车。"
       />
       <el-form label-width="100px">
         <el-form-item label="任务单号">

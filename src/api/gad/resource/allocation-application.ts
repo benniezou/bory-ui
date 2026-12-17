@@ -37,7 +37,7 @@ function trimText(value?: string | null): string | null {
 function requireCompany(companyId?: Id | null): string {
   const value = companyId === null || companyId === undefined ? '' : String(companyId).trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，请先选择公司')
+    throw new Error('缺少公司信息，请先选择公司')
   }
   return value
 }

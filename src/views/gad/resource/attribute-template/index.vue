@@ -10,10 +10,7 @@ import {
   updateAttributeTemplate
 } from '@/api/gad/resource/attribute-template'
 import {
-  ATTRIBUTE_TEMPLATE_SCOPE_OPTIONS,
   ATTRIBUTE_TEMPLATE_STATUS_OPTIONS,
-  attributeTemplateScopeLabel,
-  attributeTemplateScopeTagType,
   attributeTemplateStatusLabel,
   attributeTemplateStatusTagType,
   type AttributeTemplateScope,
@@ -64,7 +61,6 @@ const total = ref(0)
 const query = reactive({
   pageNum: 1,
   pageSize: 10,
-  scopeType: '',
   status: '',
   keyword: ''
 })
@@ -90,7 +86,6 @@ async function getList(): Promise<void> {
       pageNum: query.pageNum,
       pageSize: query.pageSize,
       companyId: companyKey.value,
-      scopeType: query.scopeType.trim() || undefined,
       status: query.status.trim() || undefined,
       keyword: query.keyword.trim() || undefined
     })
@@ -113,7 +108,6 @@ function handleQuery(): void {
 }
 
 function resetQuery(): void {
-  query.scopeType = ''
   query.status = ''
   query.keyword = ''
   query.pageNum = 1
@@ -151,7 +145,7 @@ interface TemplateFormState {
 const form = reactive<TemplateFormState>({
   templateCode: '',
   templateName: '',
-  scopeType: 'GROUP',
+  scopeType: 'COMPANY',
   companyId: '',
   description: '',
   originalScopeType: ''
@@ -162,8 +156,8 @@ let formRequestSeq = 0
 function resetForm(): void {
   form.templateCode = ''
   form.templateName = ''
-  form.scopeType = 'GROUP'
-  form.companyId = ''
+  form.scopeType = 'COMPANY'
+  form.companyId = companyKey.value
   form.description = ''
   form.originalScopeType = ''
 }
@@ -229,14 +223,6 @@ function handleFormVisibleChange(value: boolean): void {
   }
 }
 
-function handleScopeChange(value: string): void {
-  if (value === 'GROUP') {
-    form.companyId = ''
-  } else if (form.companyId.trim() === '') {
-    form.companyId = companyKey.value
-  }
-}
-
 function validateForm(): string | null {
   const templateCode = form.templateCode.trim()
   if (templateCode === '') return '请输入模板编码'
@@ -247,12 +233,12 @@ function validateForm(): string | null {
   if (form.scopeType !== 'GROUP' && form.scopeType !== 'COMPANY') return '请选择模板范围'
   if (form.scopeType === 'COMPANY') {
     const companyId = form.companyId.trim()
-    if (companyId === '') return '公司级模板必须填写公司ID'
-    if (!/^[1-9]\d*$/.test(companyId)) return '公司ID必须为正整数'
+    if (companyId === '') return '缺少基础配置信息'
+    if (!/^[1-9]\d*$/.test(companyId)) return '基础配置信息不正确'
   }
   if (form.description.trim().length > 500) return '模板描述长度不能超过 500 个字符'
   if (formMode.value === 'edit' && form.scopeType !== form.originalScopeType) {
-    return '模板归属公司创建后不可变更'
+    return '模板归属范围创建后不可变更'
   }
   return null
 }
@@ -431,27 +417,9 @@ onMounted(() => {
 
 <template>
   <div class="attr-template-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="attr-template-page__alert"
-      title="当前未解析到公司上下文，请先选择公司后再查询属性模板。"
-    />
 
     <el-card shadow="never" class="attr-template-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-        <el-form-item label="模板范围">
-          <el-select v-model="query.scopeType" clearable placeholder="全部" style="width: 160px">
-            <el-option
-              v-for="item in ATTRIBUTE_TEMPLATE_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
-        </el-form-item>
         <el-form-item label="状态">
           <el-select v-model="query.status" clearable placeholder="全部" style="width: 130px">
             <el-option
@@ -501,18 +469,6 @@ onMounted(() => {
       >
         <el-table-column label="模板编码" prop="templateCode" min-width="150" show-overflow-tooltip />
         <el-table-column label="模板名称" prop="templateName" min-width="170" show-overflow-tooltip />
-        <el-table-column label="范围" width="100" align="center">
-          <template #default="{ row }">
-            <el-tag :type="attributeTemplateScopeTagType(row.scopeType)" size="small">
-              {{ attributeTemplateScopeLabel(row.scopeType) }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column label="所属公司" min-width="110" show-overflow-tooltip>
-          <template #default="{ row }">
-            {{ row.companyId || '—' }}
-          </template>
-        </el-table-column>
         <el-table-column label="状态" width="90" align="center">
           <template #default="{ row }">
             <el-tag :type="attributeTemplateStatusTagType(row.status)" size="small">
@@ -596,26 +552,6 @@ onMounted(() => {
         <el-form-item label="模板名称" required>
           <el-input v-model="form.templateName" clearable maxlength="128" placeholder="最多 128 个字符" />
         </el-form-item>
-        <el-form-item label="模板范围" required>
-          <el-radio-group v-model="form.scopeType" @change="handleScopeChange">
-            <el-radio
-              v-for="item in ATTRIBUTE_TEMPLATE_SCOPE_OPTIONS"
-              :key="item.value"
-              :value="item.value"
-            >
-              {{ item.label }}
-            </el-radio>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item v-if="form.scopeType === 'COMPANY'" label="所属公司ID" required>
-          <el-input
-            v-model="form.companyId"
-            clearable
-            maxlength="19"
-            placeholder="公司ID（正整数）"
-            :disabled="formMode === 'edit'"
-          />
-        </el-form-item>
         <el-form-item label="模板描述">
           <el-input
             v-model="form.description"
@@ -645,12 +581,6 @@ onMounted(() => {
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="模板编码">{{ detail.templateCode || '—' }}</el-descriptions-item>
           <el-descriptions-item label="模板名称">{{ detail.templateName || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="模板范围">
-            <el-tag :type="attributeTemplateScopeTagType(detail.scopeType)" size="small">
-              {{ attributeTemplateScopeLabel(detail.scopeType) }}
-            </el-tag>
-          </el-descriptions-item>
-          <el-descriptions-item label="所属公司">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="状态">
             <el-tag :type="attributeTemplateStatusTagType(detail.status)" size="small">
               {{ attributeTemplateStatusLabel(detail.status) }}

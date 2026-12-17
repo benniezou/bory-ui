@@ -30,7 +30,7 @@ const BASE_URL = '/gad/supply/report'
 function requireCompany(companyId?: Id): Id {
   const value = (companyId ?? '').toString().trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，统计报表必须按公司隔离查询')
+    throw new Error('缺少公司信息，统计报表必须按公司隔离查询')
   }
   return value
 }

@@ -55,9 +55,6 @@ function openEdit(): void {
         </p>
 
         <el-descriptions :column="2" border size="small">
-          <el-descriptions-item label="所属公司">
-            {{ detail.companyId || '—' }}
-          </el-descriptions-item>
           <el-descriptions-item label="版本号">
             {{ detail.versionNo ? `v${detail.versionNo}` : '—' }}
           </el-descriptions-item>
@@ -105,7 +102,7 @@ function openEdit(): void {
         </div>
       </template>
 
-      <el-empty v-else-if="!loading" :image-size="72" description="配置不存在或不属于当前公司" />
+      <el-empty v-else-if="!loading" :image-size="72" description="配置不存在" />
     </div>
 
     <template #footer>

@@ -107,9 +107,6 @@ watch(
               <el-descriptions-item label="合同类型">
                 {{ detail.contractType || '—' }}
               </el-descriptions-item>
-              <el-descriptions-item label="所属公司">
-                {{ detail.companyId || '—' }}
-              </el-descriptions-item>
               <el-descriptions-item label="服务商 ID">
                 {{ detail.providerId || '—' }}
               </el-descriptions-item>
@@ -242,7 +239,7 @@ watch(
         </el-tabs>
       </template>
 
-      <el-empty v-else-if="!loading" :image-size="72" description="合同不存在或不属于当前公司" />
+      <el-empty v-else-if="!loading" :image-size="72" description="合同不存在" />
     </div>
 
     <template #footer>

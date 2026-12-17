@@ -14,7 +14,7 @@ import { normalizeError } from '@/utils/gad/common/error-normalizer'
  * 费用分摊明细新增 / 编辑抽屉。
  *
  * - 新增：所属分摊单必填（须为草稿状态）；行号选填正整数（留空由后端取最大行号+1，同分摊单内唯一）；
- *   承担公司必填；成本中心/项目编码≤64；比例 0~1 且≤8 位小数；依据数值≥0；分摊金额>0 且≤6 位小数；
+ *   成本中心/项目编码≤64；比例 0~1 且≤8 位小数；依据数值≥0；分摊金额>0 且≤6 位小数；
  *   币种必填 3 位字母且须与分摊单币种一致；备注≤1000；
  * - 编辑：仅草稿分摊单可改；所属分摊单与行号不可变更（禁用并沿用原值）。
  */
@@ -42,7 +42,6 @@ const title = computed(() => (isEdit.value ? '编辑分摊明细' : '新增分�
 interface LineFormModel {
   allocationId: string
   lineNo: number | undefined
-  targetCompanyId: string
   targetDepartmentId: string
   targetCostCenter: string
   targetProjectCode: string
@@ -63,7 +62,6 @@ let detailSeq = 0
 const form = reactive<LineFormModel>({
   allocationId: '',
   lineNo: undefined,
-  targetCompanyId: '',
   targetDepartmentId: '',
   targetCostCenter: '',
   targetProjectCode: '',
@@ -79,7 +77,6 @@ function resetForm(): void {
   Object.assign(form, {
     allocationId: props.allocationId ?? '',
     lineNo: undefined,
-    targetCompanyId: '',
     targetDepartmentId: '',
     targetCostCenter: '',
     targetProjectCode: '',
@@ -135,10 +132,6 @@ function validateAllocationId(
 
 const rules: FormRules = {
   allocationId: [{ validator: validateAllocationId, trigger: 'blur' }],
-  targetCompanyId: [
-    { required: true, message: '请输入承担公司ID', trigger: 'blur' },
-    { pattern: /^\d+$/, message: '承担公司ID必须为数字', trigger: 'blur' }
-  ],
   targetDepartmentId: [{ pattern: /^\d*$/, message: '承担部门ID必须为数字', trigger: 'blur' }],
   targetCostCenter: [{ max: 64, message: '成本中心编码不能超过 64 个字符', trigger: 'blur' }],
   targetProjectCode: [{ max: 64, message: '项目编码不能超过 64 个字符', trigger: 'blur' }],
@@ -162,7 +155,6 @@ async function loadEditDetail(): Promise<void> {
     Object.assign(form, {
       allocationId: detail.allocationId ?? '',
       lineNo: detail.lineNo,
-      targetCompanyId: detail.targetCompanyId ?? '',
       targetDepartmentId: detail.targetDepartmentId ?? '',
       targetCostCenter: detail.targetCostCenter ?? '',
       targetProjectCode: detail.targetProjectCode ?? '',
@@ -228,7 +220,7 @@ async function submit(): Promise<void> {
     }
   }
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法保存分摊明细')
+    ElMessage.warning('缺少公司信息，无法保存分摊明细')
     return
   }
   if (form.allocatedAmount === undefined || form.allocatedAmount === null) {
@@ -266,7 +258,7 @@ async function submit(): Promise<void> {
     companyId: props.companyId,
     allocationId: form.allocationId.trim(),
     lineNo: isEdit.value ? (record.value?.lineNo ?? undefined) : (form.lineNo ?? null),
-    targetCompanyId: form.targetCompanyId.trim(),
+    targetCompanyId: props.companyId,
     targetDepartmentId: form.targetDepartmentId.trim() || null,
     targetCostCenter: form.targetCostCenter.trim() || null,
     targetProjectCode: form.targetProjectCode.trim() || null,
@@ -311,7 +303,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="line-form__alert"
-        title="仅草稿状态的分摊单允许维护明细；承担公司可跨公司；币种必须与分摊单币种一致；明细分摊金额合计不得超过分摊单分摊总额。"
+        title="仅草稿状态的分摊单允许维护明细；币种必须与分摊单币种一致；明细分摊金额合计不得超过分摊单分摊总额。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
@@ -341,15 +333,6 @@ async function submit(): Promise<void> {
         <el-form-item v-else label="行号">
           <el-input :model-value="String(record?.lineNo ?? '')" disabled />
           <p class="line-form__hint">分摊明细行号创建后不允许修改。</p>
-        </el-form-item>
-
-        <el-form-item label="承担公司ID" prop="targetCompanyId">
-          <el-input
-            v-model="form.targetCompanyId"
-            maxlength="19"
-            placeholder="必填，数字ID（允许跨公司承担）"
-            style="width: 260px"
-          />
         </el-form-item>
 
         <el-form-item label="承担部门ID" prop="targetDepartmentId">

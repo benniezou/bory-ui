@@ -224,7 +224,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法保存车辆费用')
+      ElMessage.warning('缺少公司信息，无法保存车辆费用')
       visible.value = false
       return
     }
@@ -320,7 +320,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="expense-form__alert"
-        title="新建车辆费用为草稿状态；仅草稿可修改与确认；确认后会生成 GAD-10 费用归集交接记录；车辆须为同公司未报废车辆。"
+        title="新建车辆费用为草稿状态；仅草稿可修改与确认；确认后会生成 GAD-10 费用归集交接记录；车辆须为未报废车辆。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="130px">
@@ -328,7 +328,7 @@ async function submit(): Promise<void> {
           <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" style="width: 260px" />
         </el-form-item>
         <el-form-item label="车辆ID" prop="vehicleId">
-          <el-input v-model="form.vehicleId" maxlength="19" placeholder="数字车辆ID（同公司未报废车辆）" style="width: 260px" />
+          <el-input v-model="form.vehicleId" maxlength="19" placeholder="数字车辆ID（未报废车辆）" style="width: 260px" />
         </el-form-item>
         <el-form-item label="行程ID" prop="tripId">
           <el-input v-model="form.tripId" maxlength="19" placeholder="选填，数字ID" style="width: 260px" />

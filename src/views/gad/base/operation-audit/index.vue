@@ -175,7 +175,7 @@ async function openDetail(row: OperationAuditVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看操作审计详情')
+    ElMessage.warning('缺少公司信息，无法查看操作审计详情')
     return
   }
   detailId.value = row.id
@@ -219,14 +219,6 @@ onMounted(() => {
 
 <template>
   <div class="audit-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="audit-page__alert"
-      title="缺少公司上下文：请从公司范围进入页面，或通过路由参数指定 companyId。"
-    />
 
     <el-card shadow="never" class="audit-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

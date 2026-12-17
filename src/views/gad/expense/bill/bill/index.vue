@@ -171,7 +171,7 @@ function validateQuery(): boolean {
 
 function handleQuery(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查询费用单')
+    ElMessage.warning('当前缺少公司信息，无法查询费用单')
     return
   }
   if (!validateQuery()) return
@@ -265,7 +265,7 @@ function openSourceCheck(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法进行来源校验')
+    ElMessage.warning('当前缺少公司信息，无法进行来源校验')
     return
   }
   sourceCheckVisible.value = true
@@ -358,7 +358,7 @@ async function openDetail(row: ExpenseBillVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查看费用单详情')
+    ElMessage.warning('当前缺少公司信息，无法查看费用单详情')
     return
   }
   detailId.value = row.id
@@ -400,14 +400,6 @@ onMounted(() => {
 
 <template>
   <div class="bill-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="bill-page__alert"
-      title="当前未解析到公司上下文，无法查询与管理费用单，请先选择公司。"
-    />
 
     <el-card shadow="never" class="bill-page__filter">
       <el-form :inline="true" :model="query" class="bill-page__form" @submit.prevent="handleQuery">
@@ -558,7 +550,7 @@ onMounted(() => {
         :closable="false"
         show-icon
         class="bill-page__notice"
-        title="费用单号由系统发号（GAD-EXP）；仅草稿(DRAFT)可编辑/维护明细；提交、审核、过账、关闭按状态机流转；审核确认/驳回/退回人不得为创建人本人；已确认/过账/关闭后不可直接改金额，须走费用调整；同一公司的来源业务键与来源事件ID不可重复登记。"
+        title="费用单号由系统发号（GAD-EXP）；仅草稿(DRAFT)可编辑/维护明细；提交、审核、过账、关闭按状态机流转；审核确认/驳回/退回人不得为创建人本人；已确认/过账/关闭后不可直接改金额，须走费用调整；来源业务键与来源事件ID不可重复登记。"
       />
 
       <el-table

@@ -285,7 +285,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增会议室')
+    ElMessage.warning('缺少公司信息，无法新增会议室')
     return
   }
   formMode.value = 'create'
@@ -307,7 +307,7 @@ async function openEdit(row: MeetingRoomVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法编辑会议室')
+    ElMessage.warning('缺少公司信息，无法编辑会议室')
     return
   }
   formMode.value = 'edit'
@@ -478,7 +478,7 @@ async function submitStatus(): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   statusSubmitting.value = true
@@ -603,14 +603,6 @@ onMounted(() => {
 
 <template>
   <div class="meeting-room-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="meeting-room-page__alert"
-      title="当前未解析到公司上下文，无法加载或维护会议室档案。"
-    />
 
     <el-card shadow="never" class="meeting-room-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -818,7 +810,6 @@ onMounted(() => {
           <el-descriptions :column="2" border size="small">
             <el-descriptions-item label="会议室ID">{{ detail.id }}</el-descriptions-item>
             <el-descriptions-item label="会议室编码">{{ detail.roomCode || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="会议室类型">{{ roomTypeLabel(detail.roomType) }}</el-descriptions-item>
             <el-descriptions-item label="地点ID">{{ detail.locationId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="建筑名称">{{ detail.buildingName || '—' }}</el-descriptions-item>

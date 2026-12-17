@@ -179,7 +179,7 @@ const exceptionQuery = reactive({
 
 async function getExceptionList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询异常事件')
+    ElMessage.warning('缺少公司信息，无法查询异常事件')
     return
   }
   if (!checkPermi([PERM.exceptionList])) {
@@ -266,7 +266,7 @@ const exRules = reactive<FormRules>({
 
 function openExceptionCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法登记异常')
+    ElMessage.warning('缺少公司信息，无法登记异常')
     return
   }
   Object.assign(exForm, {
@@ -509,7 +509,7 @@ const restrictionQuery = reactive({
 
 async function getRestrictionList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询限制名单')
+    ElMessage.warning('缺少公司信息，无法查询限制名单')
     return
   }
   if (!checkPermi([PERM.restrictionQuery])) {
@@ -595,7 +595,7 @@ const rsRules = reactive<FormRules>({
 
 function openRestrictionCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法申请限制')
+    ElMessage.warning('缺少公司信息，无法申请限制')
     return
   }
   Object.assign(rsForm, {
@@ -876,14 +876,6 @@ onMounted(() => {
 
 <template>
   <div class="app-container gad-visitor-exception">
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="vx__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
-    />
 
     <el-tabs v-model="activeTab" class="vx__tabs">
       <!-- ============================ 异常事件 ============================ -->

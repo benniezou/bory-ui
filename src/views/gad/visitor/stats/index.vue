@@ -70,7 +70,7 @@ function kpiValue(key: VisitorStatsCountKey): string {
 async function loadStats(): Promise<void> {
   if (!canView.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询访客统计')
+    ElMessage.warning('缺少公司信息，无法查询访客统计')
     return
   }
   const seq = statsRequestSeq + 1
@@ -140,14 +140,6 @@ onMounted(() => {
     </el-card>
 
     <template v-else>
-      <el-alert
-        v-if="companyKey === ''"
-        type="error"
-        :closable="false"
-        show-icon
-        class="vs__alert"
-        title="缺少公司上下文（companyId），访客统计不可查询"
-      />
 
       <el-card shadow="never" class="vs__card">
         <el-form :inline="true" class="vs__filters" @submit.prevent>

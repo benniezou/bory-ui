@@ -413,7 +413,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存用印申请')
+    ElMessage.warning('缺少公司信息，无法保存用印申请')
     return
   }
   if (form.documentCount !== undefined && form.documentCount !== null && form.documentCount < 1) {
@@ -721,14 +721,6 @@ onMounted(() => {
 
 <template>
   <div class="sa-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="sa-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护用印申请。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="sa-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

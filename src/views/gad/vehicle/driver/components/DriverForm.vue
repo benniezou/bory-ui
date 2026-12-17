@@ -182,7 +182,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法保存驾驶员档案')
+      ElMessage.warning('缺少公司信息，无法保存驾驶员档案')
       visible.value = false
       return
     }
@@ -256,7 +256,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="driver-form__alert"
-        title="同一公司内员工ID不可重复；新建默认状态为正常、资格状态默认待认定；已停用档案不允许再修改。"
+        title="员工ID不可重复；新建默认状态为正常、资格状态默认待认定；已停用档案不允许再修改。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
@@ -264,7 +264,7 @@ async function submit(): Promise<void> {
           <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" style="width: 260px" />
         </el-form-item>
         <el-form-item label="员工ID" prop="employeeId">
-          <el-input v-model="form.employeeId" maxlength="19" placeholder="数字员工ID（公司内唯一）" style="width: 260px" />
+          <el-input v-model="form.employeeId" maxlength="19" placeholder="数字员工ID" style="width: 260px" />
         </el-form-item>
         <el-form-item label="员工姓名" prop="employeeName">
           <el-input v-model="form.employeeName" maxlength="128" placeholder="请输入员工姓名" />

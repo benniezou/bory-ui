@@ -207,7 +207,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增办公场所')
+    ElMessage.warning('缺少公司信息，无法新增办公场所')
     return
   }
   formRecord.value = null
@@ -492,17 +492,9 @@ onMounted(() => {
 
 <template>
   <div class="place-panel">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="place-panel__alert"
-      title="缺少公司上下文：办公场所按公司隔离，请从公司范围进入页面，或通过路由参数指定 companyId。"
-    />
 
     <el-alert
-      v-else-if="!hasPermission(PERM.list)"
+      v-if="!hasPermission(PERM.list)"
       type="warning"
       :closable="false"
       show-icon

@@ -42,7 +42,7 @@ function optionalCompany(companyId?: Id | null): string | undefined {
 function requireCompany(companyId?: Id | null): string {
   const value = optionalCompany(companyId)
   if (value === undefined) {
-    throw new Error('缺少公司上下文，公司级资源分类必须指定公司ID')
+    throw new Error('缺少公司信息，公司级资源分类必须指定公司ID')
   }
   return value
 }

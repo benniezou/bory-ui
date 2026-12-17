@@ -16,11 +16,8 @@ import {
 import { listMeetingRooms } from '@/api/gad/meeting/room'
 import {
   ROOM_CONFIG_STATUS_OPTIONS,
-  ROOM_SCOPE_TYPE_OPTIONS,
   roomConfigStatusLabel,
   roomConfigStatusTagType,
-  roomScopeTypeLabel,
-  roomScopeTypeTagType,
   type MeetingRoomCategoryRelVO,
   type MeetingRoomCategoryUpsertPayload,
   type MeetingRoomCategoryVO,
@@ -37,7 +34,7 @@ import { useGadCompany } from '@/composables/gad/common/useGadCompany'
  *
  * - 分类档案：列表、分类树、详情、新增、编辑、启停（ACTIVE/DIABLED 互转）；
  * - 分类关联：会议室与分类的绑定列表、绑定、解绑（权限码 gad:meeting:room-category-rel:*）；
- * - 分类编码在同归属范围内唯一，层级不超过 5 级，GROUP 集团级不绑定公司。
+ * - 分类编码在当前公司内唯一，层级不超过 5 级。
  */
 const props = defineProps<{ companyId?: string | number }>()
 const { companyId: companyKey } = useGadCompany(() => props.companyId)
@@ -151,7 +148,6 @@ const total = ref(0)
 const query = reactive({
   pageNum: 1,
   pageSize: 10,
-  scopeType: '',
   status: '',
   parentId: '',
   keyword: ''
@@ -179,7 +175,6 @@ async function getCategoryList(): Promise<void> {
       companyId,
       pageNum: query.pageNum,
       pageSize: query.pageSize,
-      scopeType: query.scopeType || undefined,
       status: query.status || undefined,
       parentId: query.parentId.trim() || undefined,
       keyword: query.keyword.trim() || undefined
@@ -203,7 +198,6 @@ function handleQuery(): void {
 }
 
 function resetQuery(): void {
-  query.scopeType = ''
   query.status = ''
   query.parentId = ''
   query.keyword = ''
@@ -293,7 +287,6 @@ const formLoading = ref(false)
 const formSubmitting = ref(false)
 const formRef = ref<FormInstance>()
 const currentId = ref('')
-const currentCompanyId = ref<string | null>(null)
 
 const form = reactive<CategoryFormModel>({
   scopeType: 'COMPANY',
@@ -331,7 +324,6 @@ function resetForm(): void {
     description: '',
     sortOrder: 0
   })
-  currentCompanyId.value = companyKey.value || null
 }
 
 async function openCreate(): Promise<void> {
@@ -340,7 +332,7 @@ async function openCreate(): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增会议室分类')
+    ElMessage.warning('缺少公司信息，无法新增会议室分类')
     return
   }
   formMode.value = 'create'
@@ -378,8 +370,7 @@ async function openEdit(row: MeetingRoomCategoryVO): Promise<void> {
       description: detailData.description ?? '',
       sortOrder: detailData.sortOrder ?? 0
     })
-    currentCompanyId.value = detailData.companyId ?? null
-    await nextTick(() => formRef.value?.clearValidate())
+     await nextTick(() => formRef.value?.clearValidate())
   } catch (error) {
     ElMessage.error(errorMessage(error))
     formVisible.value = false
@@ -415,7 +406,7 @@ async function submitForm(): Promise<void> {
   }
   const companyId = companyKey.value
   if (form.scopeType === 'COMPANY' && companyId === '') {
-    ElMessage.warning('缺少公司上下文，公司级分类必须指定公司ID')
+    ElMessage.warning('缺少公司信息，无法保存会议室分类')
     return
   }
   formSubmitting.value = true
@@ -502,7 +493,7 @@ async function submitStatus(): Promise<void> {
   }
   const companyId = companyKey.value
   if (companyId === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   statusSubmitting.value = true
@@ -618,7 +609,7 @@ async function openRelBind(): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   relBindForm.roomId = relQuery.roomId.trim()
@@ -708,7 +699,6 @@ watch(companyKey, (value: string, previous: string) => {
   rows.value = []
   total.value = 0
   query.pageNum = 1
-  query.scopeType = ''
   query.status = ''
   query.parentId = ''
   query.keyword = ''
@@ -754,30 +744,12 @@ onMounted(() => {
 
 <template>
   <div class="meeting-cat-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="meeting-cat-page__alert"
-      title="当前未解析到公司上下文，无法加载或维护会议室分类与分类关联。"
-    />
 
     <el-tabs v-model="activeTab" class="meeting-cat-page__tabs">
       <el-tab-pane label="分类档案" name="category">
         <el-card shadow="never" class="meeting-cat-page__filter">
           <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-            <el-form-item label="归属范围">
-              <el-select v-model="query.scopeType" clearable placeholder="全部" style="width: 130px">
-                <el-option
-                  v-for="item in ROOM_SCOPE_TYPE_OPTIONS"
-                  :key="item.value"
-                  :label="item.label"
-                  :value="item.value"
-                />
-              </el-select>
-            </el-form-item>
-            <el-form-item label="状态">
+             <el-form-item label="状态">
               <el-select v-model="query.status" clearable placeholder="全部" style="width: 120px">
                 <el-option
                   v-for="item in ROOM_CONFIG_STATUS_OPTIONS"
@@ -837,17 +809,7 @@ onMounted(() => {
           >
             <el-table-column label="分类编码" prop="categoryCode" min-width="140" show-overflow-tooltip />
             <el-table-column label="分类名称" prop="categoryName" min-width="170" show-overflow-tooltip />
-            <el-table-column label="归属范围" width="100" align="center">
-              <template #default="{ row }">
-                <el-tag :type="roomScopeTypeTagType(row.scopeType)" size="small">
-                  {{ roomScopeTypeLabel(row.scopeType) }}
-                </el-tag>
-              </template>
-            </el-table-column>
-            <el-table-column label="公司ID" width="110" show-overflow-tooltip>
-              <template #default="{ row }">{{ row.companyId || '—（集团级）' }}</template>
-            </el-table-column>
-            <el-table-column label="层级" width="70" align="center">
+             <el-table-column label="层级" width="70" align="center">
               <template #default="{ row }">{{ row.categoryLevel ?? '—' }}</template>
             </el-table-column>
             <el-table-column label="父分类ID" prop="parentId" width="100" show-overflow-tooltip />
@@ -1028,10 +990,7 @@ onMounted(() => {
         <template v-if="detail">
           <div class="meeting-cat-page__detail-head">
             <h3 class="meeting-cat-page__detail-name">{{ detail.categoryName || '—' }}</h3>
-            <el-tag :type="roomScopeTypeTagType(detail.scopeType)" size="small">
-              {{ roomScopeTypeLabel(detail.scopeType) }}
-            </el-tag>
-            <el-tag :type="roomConfigStatusTagType(detail.status)" size="small">
+             <el-tag :type="roomConfigStatusTagType(detail.status)" size="small">
               {{ roomConfigStatusLabel(detail.status) }}
             </el-tag>
           </div>
@@ -1039,9 +998,7 @@ onMounted(() => {
             <el-descriptions-item label="分类ID">{{ detail.id }}</el-descriptions-item>
             <el-descriptions-item label="分类编码">{{ detail.categoryCode || '—' }}</el-descriptions-item>
             <el-descriptions-item label="分类名称">{{ detail.categoryName || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="归属范围">{{ roomScopeTypeLabel(detail.scopeType) }}</el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—（集团级）' }}</el-descriptions-item>
-            <el-descriptions-item label="父分类ID">{{ detail.parentId || '—（根分类）' }}</el-descriptions-item>
+             <el-descriptions-item label="父分类ID">{{ detail.parentId || '—（根分类）' }}</el-descriptions-item>
             <el-descriptions-item label="分类层级">{{ detail.categoryLevel ?? '—' }}</el-descriptions-item>
             <el-descriptions-item label="排序号">{{ detail.sortOrder ?? 0 }}</el-descriptions-item>
             <el-descriptions-item label="状态">{{ roomConfigStatusLabel(detail.status) }}</el-descriptions-item>
@@ -1077,31 +1034,10 @@ onMounted(() => {
           :closable="false"
           show-icon
           class="meeting-cat-page__form-alert"
-          title="分类编码在同归属范围内唯一；父分类必须同公司或为集团级分类；分类层级最多 5 级；存在子分类时不允许调整上级分类；归属范围创建后不可修改。"
+          title="分类编码唯一；分类层级最多 5 级；存在子分类时不允许调整上级分类。"
         />
         <el-form ref="formRef" :model="form" :rules="formRules" label-width="110px">
-          <el-form-item label="归属范围" required>
-            <el-select
-              v-model="form.scopeType"
-              :disabled="formMode === 'edit'"
-              style="width: 220px"
-            >
-              <el-option
-                v-for="item in ROOM_SCOPE_TYPE_OPTIONS"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value"
-              />
-            </el-select>
-            <p class="meeting-cat-page__hint">GROUP 集团级不绑定公司；COMPANY 公司级绑定当前公司。</p>
-          </el-form-item>
-          <el-form-item label="公司ID">
-            <el-input
-              :model-value="form.scopeType === 'GROUP' ? '（集团级分类不绑定公司）' : (currentCompanyId || companyKey || '—')"
-              disabled
-            />
-          </el-form-item>
-          <el-form-item label="分类编码" prop="categoryCode">
+           <el-form-item label="分类编码" prop="categoryCode">
             <el-input v-model="form.categoryCode" maxlength="64" placeholder="请输入分类编码" />
           </el-form-item>
           <el-form-item label="分类名称" prop="categoryName">
@@ -1166,10 +1102,7 @@ onMounted(() => {
         <template #default="{ data }">
           <span class="meeting-cat-page__tree-node">
             <span>{{ data.categoryCode }} {{ data.categoryName }}</span>
-            <el-tag :type="roomScopeTypeTagType(data.scopeType)" size="small">
-              {{ roomScopeTypeLabel(data.scopeType) }}
-            </el-tag>
-            <el-tag :type="roomConfigStatusTagType(data.status)" size="small">
+             <el-tag :type="roomConfigStatusTagType(data.status)" size="small">
               {{ roomConfigStatusLabel(data.status) }}
             </el-tag>
             <span class="meeting-cat-page__tree-level">L{{ data.categoryLevel ?? 1 }}</span>

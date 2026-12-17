@@ -196,7 +196,7 @@ async function loadEditDetail(): Promise<void> {
     throw new Error('编辑模式缺少配置 ID')
   }
   if (!props.companyId) {
-    throw new Error('编辑模式缺少公司上下文，无法按公司取详情')
+    throw new Error('编辑模式缺少公司信息，无法获取详情')
   }
   const seq = detailSeq + 1
   detailSeq = seq
@@ -239,7 +239,7 @@ watch(
     if (mode === 'edit') {
       await loadEditDetail()
     } else if (!props.companyId) {
-      ElMessage.warning('缺少公司上下文，无法新增服务配置')
+      ElMessage.warning('缺少公司信息，无法新增服务配置')
     }
   },
   { immediate: true }
@@ -280,7 +280,7 @@ async function submit(): Promise<void> {
     }
   }
   if (!props.companyId) {
-    ElMessage.warning('缺少公司上下文，无法保存服务配置')
+    ElMessage.warning('缺少公司信息，无法保存服务配置')
     return
   }
   submitting.value = true
@@ -317,14 +317,10 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="config-form__alert"
-        title="按公司维护 (配置分组, 配置键) 唯一配置；修改会递增版本并记录变更历史，新值仅对后续读取生效。"
+        title="(配置分组, 配置键) 唯一配置；修改会递增版本并记录变更历史，新值仅对后续读取生效。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="110px">
-        <el-form-item label="所属公司">
-          <el-input :model-value="displayCompanyId" disabled />
-        </el-form-item>
-
         <el-form-item v-if="isEdit" label="当前状态">
           <el-tag :type="configEnabledTagType(record?.isEnabled)" size="small">
             {{ configEnabledLabel(record?.isEnabled) }}

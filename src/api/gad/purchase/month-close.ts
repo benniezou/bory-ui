@@ -42,7 +42,7 @@ function idPath(id: Id): string {
 function requireCompany(companyId?: Id): Id {
   const value = (companyId ?? '').toString().trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，月度结账与对账差异必须按公司隔离查询')
+    throw new Error('缺少公司信息，月度结账与对账差异必须按公司隔离查询')
   }
   return value
 }

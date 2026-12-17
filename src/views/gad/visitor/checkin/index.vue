@@ -109,7 +109,7 @@ let listRequestSeq = 0
 
 async function getList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询入访登记')
+    ElMessage.warning('缺少公司信息，无法查询入访登记')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -266,7 +266,7 @@ function onAppointmentChange(appointmentId: Id): void {
 
 function openCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法登记入访')
+    ElMessage.warning('缺少公司信息，无法登记入访')
     return
   }
   if (!checkPermi([PERM.add])) {
@@ -407,7 +407,7 @@ const editRules = reactive<FormRules>({
 async function openEdit(row: VisitorCheckinVO): Promise<void> {
   if (busy.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法编辑入访登记')
+    ElMessage.warning('缺少公司信息，无法编辑入访登记')
     return
   }
   busy.value = true
@@ -476,7 +476,7 @@ async function handleEditSubmit(): Promise<void> {
 async function handleEnter(row: VisitorCheckinVO): Promise<void> {
   if (busy.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法确认入厂')
+    ElMessage.warning('缺少公司信息，无法确认入厂')
     return
   }
   if (!checkPermi([PERM.enter])) {
@@ -521,7 +521,7 @@ async function promptReason(title: string, placeholder: string): Promise<string 
 async function handleReject(row: VisitorCheckinVO): Promise<void> {
   if (busy.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法拒绝入访')
+    ElMessage.warning('缺少公司信息，无法拒绝入访')
     return
   }
   if (!checkPermi([PERM.reject])) {
@@ -554,7 +554,7 @@ async function handleReject(row: VisitorCheckinVO): Promise<void> {
 async function handleAbnormal(row: VisitorCheckinVO): Promise<void> {
   if (busy.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法标记异常')
+    ElMessage.warning('缺少公司信息，无法标记异常')
     return
   }
   if (!checkPermi([PERM.abnormal])) {
@@ -632,14 +632,6 @@ onMounted(() => {
       class="vc__alert"
       title="入访登记用于记录访客到访并流转入厂状态：已登记待入厂 → 在厂 → 已离厂，或拒绝 / 标记异常。"
       description="拒绝与标记异常必须填写原因；编辑仅对已登记待入厂 / 在厂记录开放，状态动作由服务端校验版本号。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="vc__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
 
     <el-card shadow="never" class="vc__search">

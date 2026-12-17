@@ -3,12 +3,7 @@ import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
 import { nextCodeSequence } from '@/api/gad/base/code-sequence'
-import {
-  CODE_SEQUENCE_SCOPE_OPTIONS,
-  sequenceScopeLabel,
-  type CodeSequenceNextVO,
-  type SequenceScope
-} from '@/types/gad/base/code-sequence'
+import type { CodeSequenceNextVO, SequenceScope } from '@/types/gad/base/code-sequence'
 import { normalizeError } from '@/utils/gad/common/error-normalizer'
 import { formatDateTime } from '@/utils/gad/common/display'
 
@@ -41,11 +36,11 @@ let requestSeq = 0
 
 const form = reactive({
   sequenceKey: '',
-  sequenceScope: 'GLOBAL' as SequenceScope
+  sequenceScope: 'COMPANY' as SequenceScope
 })
 
 function normalizeScope(value?: string | null): SequenceScope {
-  return value === 'COMPANY' ? 'COMPANY' : 'GLOBAL'
+  return value === 'GLOBAL' ? 'GLOBAL' : 'COMPANY'
 }
 
 function errorText(error: unknown, fallback: string): string {
@@ -116,7 +111,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="next__alert"
-        title="按 (流水类型编码, 流水范围) 事务行锁推进：currentValue = 原值 + 步长，编码 = 编码前缀 + 当前值；只增不减、不回收、不补零。"
+        title="按流水类型编码事务行锁推进：currentValue = 原值 + 步长，编码 = 编码前缀 + 当前值；只增不减、不回收、不补零。"
       />
 
       <el-form label-width="120px" @submit.prevent="submit">
@@ -128,16 +123,6 @@ async function submit(): Promise<void> {
             style="width: 360px"
             @keyup.enter="submit"
           />
-        </el-form-item>
-        <el-form-item label="流水范围" required>
-          <el-select v-model="form.sequenceScope" style="width: 240px">
-            <el-option
-              v-for="item in CODE_SEQUENCE_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
         </el-form-item>
       </el-form>
 
@@ -156,12 +141,6 @@ async function submit(): Promise<void> {
         <el-descriptions :column="2" border size="small">
           <el-descriptions-item label="流水类型编码">
             {{ result.sequenceKey }}
-          </el-descriptions-item>
-          <el-descriptions-item label="流水范围">
-            {{ sequenceScopeLabel(result.sequenceScope) }}（{{ result.sequenceScope }}）
-          </el-descriptions-item>
-          <el-descriptions-item label="公司ID">
-            {{ result.companyId || '—（集团级）' }}
           </el-descriptions-item>
           <el-descriptions-item label="编码前缀">
             {{ result.codePrefix || '—' }}

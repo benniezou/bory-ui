@@ -368,7 +368,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增就餐明细')
+    ElMessage.warning('缺少公司信息，无法新增就餐明细')
     return
   }
   if (query.mealRecordId.trim() === '' || !isNumericId(query.mealRecordId.trim())) {
@@ -426,7 +426,7 @@ async function submitForm(): Promise<void> {
   const valid = await formRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存就餐明细')
+    ElMessage.warning('缺少公司信息，无法保存就餐明细')
     return
   }
   const payload = buildSinglePayload()
@@ -488,7 +488,7 @@ function openReplace(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法整体替换明细')
+    ElMessage.warning('缺少公司信息，无法整体替换明细')
     return
   }
   if (query.mealRecordId.trim() === '' || !isNumericId(query.mealRecordId.trim())) {
@@ -578,7 +578,7 @@ function validateReplaceItems(): string | null {
 
 async function submitReplace(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法整体替换明细')
+    ElMessage.warning('缺少公司信息，无法整体替换明细')
     return
   }
   const message = validateReplaceItems()
@@ -642,15 +642,7 @@ onMounted(() => {
 <template>
   <div class="canteen-page app-container">
     <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="canteen-page__alert"
-      title="当前未解析到公司上下文，无法查询菜品明细，请先选择公司。"
-    />
-    <el-alert
-      v-else-if="query.mealRecordId.trim() === ''"
+      v-if="query.mealRecordId.trim() === ''"
       type="info"
       :closable="false"
       show-icon

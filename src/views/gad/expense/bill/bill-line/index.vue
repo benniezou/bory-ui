@@ -116,7 +116,7 @@ async function getList(): Promise<void> {
 
 function handleQuery(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查询费用单明细')
+    ElMessage.warning('当前缺少公司信息，无法查询费用单明细')
     return
   }
   const expenseId = query.expenseId.trim()
@@ -164,7 +164,7 @@ const currentExpenseId = computed(() => query.expenseId.trim())
 function ensureExpenseId(): string {
   const expenseId = currentExpenseId.value
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法维护费用明细')
+    ElMessage.warning('当前缺少公司信息，无法维护费用明细')
     return ''
   }
   if (expenseId === '') {
@@ -242,7 +242,7 @@ async function handleDelete(row: ExpenseBillLineVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法删除费用明细')
+    ElMessage.warning('当前缺少公司信息，无法删除费用明细')
     return
   }
   try {
@@ -302,7 +302,7 @@ async function openDetail(row: ExpenseBillLineVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查看费用明细详情')
+    ElMessage.warning('当前缺少公司信息，无法查看费用明细详情')
     return
   }
   detailId.value = row.id
@@ -343,14 +343,6 @@ onMounted(() => {
 
 <template>
   <div class="bill-line-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="bill-line-page__alert"
-      title="当前未解析到公司上下文，无法查询与维护费用单明细，请先选择公司。"
-    />
 
     <el-card shadow="never" class="bill-line-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

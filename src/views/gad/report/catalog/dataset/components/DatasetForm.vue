@@ -8,7 +8,6 @@ import {
   updateReportDataset
 } from '@/api/gad/report/catalog-dataset'
 import {
-  DATASET_SCOPE_OPTIONS,
   DATASET_TYPE_OPTIONS,
   REFRESH_MODE_OPTIONS,
   type ReportDatasetScopeType,
@@ -205,7 +204,6 @@ function validatePermissionConfig(
 }
 
 const rules: FormRules = {
-  scopeType: [{ required: true, message: '请选择归属范围', trigger: 'change' }],
   datasetCode: [
     { required: true, message: '请输入数据集编码', trigger: 'blur' },
     { max: 64, message: '数据集编码不能超过 64 个字符', trigger: 'blur' }
@@ -231,7 +229,7 @@ async function loadEditDetail(): Promise<void> {
     throw new Error('编辑模式缺少报表数据集ID')
   }
   if (props.companyId.trim() === '') {
-    throw new Error('缺少公司上下文，无法加载报表数据集详情')
+    throw new Error('缺少公司信息，无法加载报表数据集详情')
   }
   const seq = detailSeq + 1
   detailSeq = seq
@@ -277,7 +275,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法保存报表数据集')
+      ElMessage.warning('缺少公司信息，无法保存报表数据集')
       visible.value = false
       return
     }
@@ -305,7 +303,7 @@ async function submit(): Promise<void> {
       ? loadedCompanyId.value
       : props.companyId
   if (scopeType === 'COMPANY' && (targetCompanyId === null || targetCompanyId.trim() === '')) {
-    ElMessage.warning('缺少公司上下文，无法保存公司专属数据集')
+    ElMessage.warning('缺少公司信息，无法保存报表数据集')
     return
   }
   submitting.value = true
@@ -356,26 +354,16 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="report-dataset-form__alert"
-        title="仅草稿(DRAFT)状态的数据集可修改，编码与归属范围创建后不可修改；数据集编码同归属范围唯一。字段配置必填非空 JSON 对象或数组，筛选/权限配置选填合法 JSON；查询模板仅允许受控模板标识，禁止原始 SQL。"
+        title="仅草稿(DRAFT)状态的数据集可修改，编码创建后不可修改；数据集编码唯一。字段配置必填非空 JSON 对象或数组，筛选/权限配置选填合法 JSON；查询模板仅允许受控模板标识，禁止原始 SQL。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
-        <el-form-item label="归属范围" prop="scopeType">
-          <el-select v-model="form.scopeType" :disabled="isEdit" style="width: 220px">
-            <el-option
-              v-for="item in DATASET_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
-        </el-form-item>
         <el-form-item label="数据集编码" prop="datasetCode">
           <el-input
             v-model="form.datasetCode"
             :disabled="isEdit"
             maxlength="64"
-            placeholder="请输入数据集编码（同归属范围唯一）"
+            placeholder="请输入数据集编码"
           />
         </el-form-item>
         <el-form-item label="数据集名称" prop="datasetName">

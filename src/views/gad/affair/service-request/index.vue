@@ -783,7 +783,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存服务申请')
+    ElMessage.warning('缺少公司信息，无法保存服务申请')
     return
   }
   if (form.requestedAt && form.expectedCompleteAt && form.expectedCompleteAt < form.requestedAt) {
@@ -1151,14 +1151,6 @@ onMounted(() => {
 
 <template>
   <div class="sr-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="sr-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护行政服务申请。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="sr-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

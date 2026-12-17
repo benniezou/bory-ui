@@ -629,14 +629,6 @@ onMounted(() => {
 
 <template>
   <div class="meeting-minutes-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="meeting-minutes-page__alert"
-      title="缺少公司上下文：会议纪要按公司隔离，请从公司范围进入页面，或通过路由参数指定 companyId。"
-    />
 
     <el-card shadow="never" class="meeting-minutes-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -882,9 +874,6 @@ onMounted(() => {
             </el-descriptions-item>
             <el-descriptions-item label="更新时间">
               {{ formatDateTime(detail.updatedAt) }}
-            </el-descriptions-item>
-            <el-descriptions-item label="公司ID">
-              {{ detail.companyId || '—' }}
             </el-descriptions-item>
             <el-descriptions-item label="纪要标题" :span="2">
               {{ detail.minutesTitle || '—' }}

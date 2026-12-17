@@ -182,7 +182,7 @@ let listRequestSeq = 0
 
 async function getList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询访客档案')
+    ElMessage.warning('缺少公司信息，无法查询访客档案')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -788,7 +788,7 @@ const categoryParentOptions = computed<VisitorCategoryVO[]>(() =>
 
 async function loadCategories(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询访客分类')
+    ElMessage.warning('缺少公司信息，无法查询访客分类')
     return
   }
   categoryLoading.value = true
@@ -913,7 +913,7 @@ const importFormRows = ref<ImportRowForm[]>([])
 
 async function loadImportBatches(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询导入批次')
+    ElMessage.warning('缺少公司信息，无法查询导入批次')
     return
   }
   importLoading.value = true
@@ -1124,7 +1124,7 @@ const exportForm = reactive({
 
 async function loadExportTasks(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询导出任务')
+    ElMessage.warning('缺少公司信息，无法查询导出任务')
     return
   }
   exportLoading.value = true
@@ -1287,7 +1287,7 @@ let accessRequestSeq = 0
 
 async function loadAccessLogs(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询访问日志')
+    ElMessage.warning('缺少公司信息，无法查询访问日志')
     return
   }
   const seq = accessRequestSeq + 1
@@ -1351,14 +1351,6 @@ onMounted(() => {
 
 <template>
   <div class="app-container gadget-visitor-profile">
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="vp__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
-    />
 
     <!-- 搜索卡 -->
     <el-card shadow="never" class="vp__card">
@@ -1882,7 +1874,7 @@ onMounted(() => {
     >
       <el-form ref="categoryFormRef" :model="categoryForm" :rules="categoryRules" label-width="90px">
         <el-form-item label="分类编码" prop="categoryCode">
-          <el-input v-model="categoryForm.categoryCode" maxlength="64" placeholder="如 VIP / SUPPLIER（公司内唯一）" />
+          <el-input v-model="categoryForm.categoryCode" maxlength="64" placeholder="如 VIP / SUPPLIER" />
         </el-form-item>
         <el-form-item label="分类名称" prop="categoryName">
           <el-input v-model="categoryForm.categoryName" maxlength="128" placeholder="必填" />

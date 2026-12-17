@@ -242,7 +242,7 @@ watch(bindVisible, (value: boolean) => {
 async function submitBind(): Promise<void> {
   if (bindSubmitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法绑定费用附件')
+    ElMessage.warning('缺少公司信息，无法绑定费用附件')
     return
   }
   const instance = bindFormRef.value
@@ -355,7 +355,7 @@ async function submitUnbind(): Promise<void> {
   const row = unbindRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法解绑费用附件')
+    ElMessage.warning('缺少公司信息，无法解绑费用附件')
     return
   }
   if (unbindForm.reason.trim().length > 500) {
@@ -413,14 +413,6 @@ onMounted(() => {
 
 <template>
   <div class="expense-file-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="expense-file-page__alert"
-      title="当前未解析到公司上下文：费用附件关联必须按公司隔离，请先选择公司后再查询与维护。"
-    />
 
     <el-card shadow="never" class="expense-file-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -552,7 +544,7 @@ onMounted(() => {
           :closable="false"
           show-icon
           class="expense-file-page__form-alert"
-          title="费用单须在本公司存在；同一费用单与公共附件关系已生效(ACTIVE)时拒绝重复绑定，已解绑(INACTIVE)时重新绑定将恢复生效并按本次分类更新。"
+          title="费用单须存在；同一费用单与公共附件关系已生效(ACTIVE)时拒绝重复绑定，已解绑(INACTIVE)时重新绑定将恢复生效并按本次分类更新。"
         />
         <el-form ref="bindFormRef" :model="bindForm" :rules="bindRules" label-width="140px">
           <el-form-item label="费用单ID" prop="expenseId">
@@ -652,7 +644,6 @@ onMounted(() => {
       <div v-loading="detailLoading" class="expense-file-page__detail">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="关联ID">{{ detail.id || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="费用单ID">{{ detail.expenseId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="公共附件关系ID">
             {{ detail.fileRelationId || '—' }}

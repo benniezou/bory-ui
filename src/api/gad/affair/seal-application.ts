@@ -35,7 +35,7 @@ function idPath(id: Id): string {
 function requireCompany(companyId?: Id | null): string {
   const value = companyId === null || companyId === undefined ? '' : String(companyId).trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，用印申请必须按公司隔离')
+    throw new Error('缺少公司信息，用印申请必须按公司隔离')
   }
   return value
 }

@@ -373,7 +373,7 @@ watch(formVisible, (isVisible: boolean) => {
 async function submitForm(): Promise<void> {
   if (submitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存财务交接批次')
+    ElMessage.warning('缺少公司信息，无法保存财务交接批次')
     return
   }
   const instance = formRef.value
@@ -511,7 +511,7 @@ const actionAlert = computed(() => {
 
 function openSimpleAction(row: ExpenseFinanceBatchVO, type: BatchSimpleAction): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行交接批次动作')
+    ElMessage.warning('缺少公司信息，无法执行交接批次动作')
     return
   }
   if (type === 'validate') {
@@ -561,7 +561,7 @@ async function submitSimpleAction(): Promise<void> {
   const row = actionRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行交接批次动作')
+    ElMessage.warning('缺少公司信息，无法执行交接批次动作')
     return
   }
   if (actionForm.reason.trim().length > 500) {
@@ -768,7 +768,7 @@ async function submitResult(): Promise<void> {
   const row = resultRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法回写批次结果')
+    ElMessage.warning('缺少公司信息，无法回写批次结果')
     return
   }
   const instance = resultFormRef.value
@@ -838,14 +838,6 @@ onMounted(() => {
 
 <template>
   <div class="fin-batch-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="fin-batch-page__alert"
-      title="当前未解析到公司上下文：财务交接批次必须按公司隔离，请先选择公司后再查询与维护。"
-    />
 
     <el-card shadow="never" class="fin-batch-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -1282,7 +1274,6 @@ onMounted(() => {
       <div v-loading="detailLoading" class="fin-batch-page__detail">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="批次ID">{{ detail.id || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="批次号">{{ detail.batchNo || '—' }}</el-descriptions-item>
           <el-descriptions-item label="批次状态">
             <el-tag :type="financeBatchStatusTagType(detail.batchStatus)" size="small">

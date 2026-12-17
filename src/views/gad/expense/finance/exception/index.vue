@@ -282,7 +282,7 @@ watch(formVisible, (value: boolean) => {
 async function submitForm(): Promise<void> {
   if (submitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增行政费用异常记录')
+    ElMessage.warning('缺少公司信息，无法新增行政费用异常记录')
     return
   }
   const instance = formRef.value
@@ -477,7 +477,7 @@ async function submitAction(): Promise<void> {
   const row = actionRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行异常记录动作')
+    ElMessage.warning('缺少公司信息，无法执行异常记录动作')
     return
   }
   const reason = actionForm.reason.trim()
@@ -572,14 +572,6 @@ onMounted(() => {
 
 <template>
   <div class="exception-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="exception-page__alert"
-      title="当前未解析到公司上下文：行政费用异常记录必须按公司隔离，请先选择公司后再查询与处理。"
-    />
 
     <el-card shadow="never" class="exception-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -958,7 +950,6 @@ onMounted(() => {
       <div v-loading="detailLoading" class="exception-page__detail">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="异常记录ID">{{ detail.id || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="异常编号">{{ detail.exceptionNo || '—' }}</el-descriptions-item>
           <el-descriptions-item label="异常状态">
             <el-tag :type="exceptionStatusTagType(detail.exceptionStatus)" size="small">

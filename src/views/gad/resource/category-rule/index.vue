@@ -12,12 +12,9 @@ import {
 } from '@/api/gad/resource/category-rule'
 import {
   CATEGORY_RULE_PRIORITY_OPTIONS,
-  CATEGORY_RULE_SCOPE_OPTIONS,
   CATEGORY_RULE_STATUS_OPTIONS,
   CATEGORY_RULE_TYPE_OPTIONS,
   categoryRulePriorityLabel,
-  categoryRuleScopeLabel,
-  categoryRuleScopeTagType,
   categoryRuleStatusLabel,
   categoryRuleStatusTagType,
   categoryRuleTypeLabel,
@@ -87,9 +84,7 @@ const query = reactive({
   pageSize: 10,
   categoryId: '',
   ruleType: '',
-  scopeType: '',
   status: '',
-  companyId: '',
   keyword: ''
 })
 
@@ -111,11 +106,6 @@ async function getList(): Promise<void> {
     ElMessage.warning('资源分类ID必须为正整数')
     return
   }
-  const filterCompanyId = query.companyId.trim()
-  if (filterCompanyId !== '' && !isPositiveId(filterCompanyId)) {
-    ElMessage.warning('公司ID必须为正整数')
-    return
-  }
   const seq = listRequestSeq + 1
   listRequestSeq = seq
   loading.value = true
@@ -125,9 +115,7 @@ async function getList(): Promise<void> {
       pageSize: query.pageSize,
       categoryId: categoryId || undefined,
       ruleType: query.ruleType.trim() || undefined,
-      scopeType: query.scopeType.trim() || undefined,
       status: query.status.trim() || undefined,
-      companyId: filterCompanyId || undefined,
       keyword: query.keyword.trim() || undefined
     })
     if (seq !== listRequestSeq) return
@@ -149,11 +137,6 @@ function handleQuery(): void {
     ElMessage.warning('资源分类ID必须为正整数')
     return
   }
-  const filterCompanyId = query.companyId.trim()
-  if (filterCompanyId !== '' && !isPositiveId(filterCompanyId)) {
-    ElMessage.warning('公司ID必须为正整数')
-    return
-  }
   query.pageNum = 1
   void getList()
 }
@@ -161,9 +144,7 @@ function handleQuery(): void {
 function resetQuery(): void {
   query.categoryId = ''
   query.ruleType = ''
-  query.scopeType = ''
   query.status = ''
-  query.companyId = ''
   query.keyword = ''
   query.pageNum = 1
   void getList()
@@ -209,7 +190,7 @@ const form = reactive<CategoryRuleFormState>({
   ruleType: 'LIFECYCLE',
   ruleCode: '',
   ruleName: '',
-  scopeType: 'GROUP',
+  scopeType: 'COMPANY',
   companyId: '',
   priorityLevel: 'CATEGORY',
   ruleConfig: '{}',
@@ -228,8 +209,8 @@ function resetForm(): void {
   form.ruleType = 'LIFECYCLE'
   form.ruleCode = ''
   form.ruleName = ''
-  form.scopeType = 'GROUP'
-  form.companyId = ''
+  form.scopeType = 'COMPANY'
+  form.companyId = companyKey.value
   form.priorityLevel = 'CATEGORY'
   form.ruleConfig = '{}'
   form.effectiveFrom = ''
@@ -312,14 +293,6 @@ function handleFormVisibleChange(value: boolean): void {
   }
 }
 
-function handleScopeChange(value: string): void {
-  if (value === 'COMPANY') {
-    if (form.companyId.trim() === '') form.companyId = companyKey.value
-  } else {
-    form.companyId = ''
-  }
-}
-
 function validateForm(): string | null {
   const categoryId = form.categoryId.trim()
   if (categoryId === '') return '请输入资源分类ID'
@@ -339,8 +312,8 @@ function validateForm(): string | null {
   if (!['GROUP', 'COMPANY', 'CATEGORY'].includes(form.scopeType)) return '请选择合法的规则范围'
   if (form.scopeType === 'COMPANY') {
     const companyId = form.companyId.trim()
-    if (companyId === '') return '公司级规则必须填写公司ID'
-    if (!isPositiveId(companyId)) return '公司ID必须为正整数'
+    if (companyId === '') return '缺少基础配置信息'
+    if (!isPositiveId(companyId)) return '基础配置信息不正确'
   }
   if (!CATEGORY_RULE_PRIORITY_OPTIONS.some((item: { value: string; label: string }) => item.value === form.priorityLevel)) {
     return '请选择合法的优先级'
@@ -576,14 +549,6 @@ onMounted(() => {
 
 <template>
   <div class="cat-rule-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="cat-rule-page__alert"
-      title="当前未解析到公司上下文，请先选择公司后再查询分类规则。"
-    />
 
     <el-card shadow="never" class="cat-rule-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -607,16 +572,6 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="规则范围">
-          <el-select v-model="query.scopeType" clearable placeholder="全部" style="width: 160px">
-            <el-option
-              v-for="item in CATEGORY_RULE_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
-        </el-form-item>
         <el-form-item label="状态">
           <el-select v-model="query.status" clearable placeholder="全部" style="width: 120px">
             <el-option
@@ -626,16 +581,6 @@ onMounted(() => {
               :value="item.value"
             />
           </el-select>
-        </el-form-item>
-        <el-form-item label="公司ID">
-          <el-input
-            v-model="query.companyId"
-            clearable
-            maxlength="19"
-            placeholder="选填，数字ID"
-            style="width: 140px"
-            @keyup.enter="handleQuery"
-          />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -680,18 +625,6 @@ onMounted(() => {
         <el-table-column label="规则类型" width="110" align="center">
           <template #default="{ row }">
             {{ categoryRuleTypeLabel(row.ruleType) }}
-          </template>
-        </el-table-column>
-        <el-table-column label="规则范围" width="110" align="center">
-          <template #default="{ row }">
-            <el-tag :type="categoryRuleScopeTagType(row.scopeType)" size="small">
-              {{ categoryRuleScopeLabel(row.scopeType) }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column label="所属公司" min-width="100" show-overflow-tooltip>
-          <template #default="{ row }">
-            {{ row.companyId || '—' }}
           </template>
         </el-table-column>
         <el-table-column label="优先级" width="170" align="center">
@@ -805,20 +738,6 @@ onMounted(() => {
         <el-form-item label="规则名称" required>
           <el-input v-model="form.ruleName" clearable maxlength="128" placeholder="最多 128 个字符" />
         </el-form-item>
-        <el-form-item label="规则范围" required>
-          <el-radio-group v-model="form.scopeType" @change="handleScopeChange">
-            <el-radio
-              v-for="item in CATEGORY_RULE_SCOPE_OPTIONS"
-              :key="item.value"
-              :value="item.value"
-            >
-              {{ item.label }}
-            </el-radio>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item v-if="form.scopeType === 'COMPANY'" label="所属公司ID" required>
-          <el-input v-model="form.companyId" clearable maxlength="19" placeholder="公司ID（正整数）" />
-        </el-form-item>
         <el-form-item label="优先级">
           <el-select v-model="form.priorityLevel" placeholder="优先级" style="width: 100%">
             <el-option
@@ -898,12 +817,6 @@ onMounted(() => {
               <el-descriptions-item label="规则名称">{{ detail.ruleName || '—' }}</el-descriptions-item>
               <el-descriptions-item label="资源分类ID">{{ detail.categoryId || '—' }}</el-descriptions-item>
               <el-descriptions-item label="规则类型">{{ categoryRuleTypeLabel(detail.ruleType) }}</el-descriptions-item>
-              <el-descriptions-item label="规则范围">
-                <el-tag :type="categoryRuleScopeTagType(detail.scopeType)" size="small">
-                  {{ categoryRuleScopeLabel(detail.scopeType) }}
-                </el-tag>
-              </el-descriptions-item>
-              <el-descriptions-item label="所属公司">{{ detail.companyId || '—' }}</el-descriptions-item>
               <el-descriptions-item label="优先级">{{ categoryRulePriorityLabel(detail.priorityLevel) }}</el-descriptions-item>
               <el-descriptions-item label="版本号">v{{ detail.versionNo ?? 0 }}</el-descriptions-item>
               <el-descriptions-item label="状态">

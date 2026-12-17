@@ -283,13 +283,6 @@ function textOrDash(value?: string | null): string {
 
 <template>
   <div class="app-container purchase-order-link">
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      title="缺少公司上下文（companyId），采购订单关联查询与操作均不可用"
-    />
 
     <el-form :inline="true" :model="query" class="ol__filters" @submit.prevent>
       <el-form-item label="请购单 ID">

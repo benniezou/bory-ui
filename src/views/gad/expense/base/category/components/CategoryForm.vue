@@ -178,7 +178,7 @@ async function submit(): Promise<void> {
     }
   }
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法保存费用分类')
+    ElMessage.warning('缺少公司信息，无法保存费用分类')
     return
   }
   if (form.defaultTaxRate !== undefined && form.defaultTaxRate !== null) {
@@ -245,7 +245,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="category-form__alert"
-        title="分类编码同公司内唯一且创建后不可修改；新增默认为启用(ACTIVE)，启停请通过列表页操作；停用分类被费用政策/费用单/明细引用时禁止修改与停用；变更上级要求无下级且不得成环（最多 20 层）。"
+        title="分类编码唯一且创建后不可修改；新增默认为启用(ACTIVE)，启停请通过列表页操作；停用分类被费用政策/费用单/明细引用时禁止修改与停用；变更上级要求无下级且不得成环（最多 20 层）。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
@@ -267,11 +267,11 @@ async function submit(): Promise<void> {
           <el-input
             v-model="form.parentId"
             maxlength="19"
-            placeholder="选填，同公司上级分类数字ID"
+            placeholder="选填，上级分类数字ID"
             style="width: 260px"
           />
           <p class="category-form__hint">
-            留空表示顶级分类；上级分类须存在且同公司，不能选择自身或其下级；存在下级分类时不允许调整上级。
+            留空表示顶级分类；上级分类须存在，不能选择自身或其下级；存在下级分类时不允许调整上级。
           </p>
         </el-form-item>
 

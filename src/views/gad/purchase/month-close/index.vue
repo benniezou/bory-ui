@@ -188,7 +188,7 @@ let closeRequestSeq = 0
 
 async function loadCloseList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询月度结账')
+    ElMessage.warning('缺少公司信息，无法查询月度结账')
     return
   }
   if (!checkPermi([PERM.closeList])) {
@@ -264,7 +264,7 @@ const runRules = reactive<FormRules>({
 
 function openRun(periodKey = '', batchType: MonthCloseBatchType = 'PROVISIONAL'): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法生成结账批次')
+    ElMessage.warning('缺少公司信息，无法生成结账批次')
     return
   }
   runForm.periodKey = periodKey
@@ -489,7 +489,7 @@ let reconRequestSeq = 0
 
 async function loadReconList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询对账差异')
+    ElMessage.warning('缺少公司信息，无法查询对账差异')
     return
   }
   if (!checkPermi([PERM.reconcile])) {
@@ -593,7 +593,7 @@ function validateRightAmount(_rule: unknown, value: string, callback: (error?: E
 
 function openDiffCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法登记差异')
+    ElMessage.warning('缺少公司信息，无法登记差异')
     return
   }
   diffMode.value = 'create'
@@ -799,14 +799,6 @@ onMounted(() => {
       class="mc__alert"
       title="月度结账是人工触发：生成快照固化四类金额（采购/验收/发票/付款分别存不混算），复核通过后期间锁写；对账差异滚动，连续超 3 期由服务端升级并生成异常工单。"
       description="已复核（生效）批次重跑须先反结账并填写原因；财务付款缺失显示为「—」，不按 0 计。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="mc__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
     <el-alert
       v-if="closedPeriods.size > 0"

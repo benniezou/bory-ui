@@ -254,7 +254,7 @@ async function submit(): Promise<void> {
     }
   }
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法保存费用明细')
+    ElMessage.warning('缺少公司信息，无法保存费用明细')
     return
   }
   if (form.lineNo !== undefined && form.lineNo !== null) {
@@ -345,7 +345,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="bill-line-form__alert"
-        title="仅草稿(DRAFT)费用单允许维护明细；行号在费用单内唯一，留空新增时自动取最大行号+1；费用分类须为同公司启用分类（编辑保持原分类除外）；含税金额自动等于不含税金额+税额；保存后费用单金额合计联动重算。"
+        title="仅草稿(DRAFT)费用单允许维护明细；行号在费用单内唯一，留空新增时自动取最大行号+1；费用分类须为启用分类（编辑保持原分类除外）；含税金额自动等于不含税金额+税额；保存后费用单金额合计联动重算。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
@@ -394,7 +394,7 @@ async function submit(): Promise<void> {
           <el-input
             v-model="form.expenseCategoryId"
             maxlength="19"
-            placeholder="必填，同公司启用状态费用分类数字ID"
+            placeholder="必填，启用状态费用分类数字ID"
             style="width: 280px"
           />
         </el-form-item>

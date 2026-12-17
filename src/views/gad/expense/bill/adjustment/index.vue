@@ -112,7 +112,7 @@ async function getList(): Promise<void> {
 
 function handleQuery(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查询费用调整单')
+    ElMessage.warning('当前缺少公司信息，无法查询费用调整单')
     return
   }
   const originalId = query.originalExpenseId.trim()
@@ -251,7 +251,7 @@ async function openDetail(row: ExpenseAdjustmentVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('当前缺少公司上下文，无法查看费用调整单详情')
+    ElMessage.warning('当前缺少公司信息，无法查看费用调整单详情')
     return
   }
   detailId.value = row.id
@@ -292,14 +292,6 @@ onMounted(() => {
 
 <template>
   <div class="adjustment-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="adjustment-page__alert"
-      title="当前未解析到公司上下文，无法查询与管理费用调整单，请先选择公司。"
-    />
 
     <el-card shadow="never" class="adjustment-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -550,9 +542,6 @@ onMounted(() => {
           </el-descriptions-item>
           <el-descriptions-item label="创建时间">
             {{ formatDateTime(detail.createdAt) }}
-          </el-descriptions-item>
-          <el-descriptions-item label="公司ID">
-            {{ detail.companyId || '—' }}
           </el-descriptions-item>
           <el-descriptions-item label="调整原因" :span="2">
             {{ detail.adjustmentReason || '—' }}

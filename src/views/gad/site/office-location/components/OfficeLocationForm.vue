@@ -295,7 +295,7 @@ async function handleSubmit(): Promise<void> {
       type="info"
       :closable="false"
       show-icon
-      title="新建为草稿；同一公司下同一地点同一用途只能有一个档案；编辑不能改地点和用途"
+      title="新建为草稿；同一地点同一用途只能有一个档案；编辑不能改地点和用途"
       class="form__alert"
     />
 
@@ -306,10 +306,6 @@ async function handleSubmit(): Promise<void> {
       label-width="112px"
       @submit.prevent="handleSubmit"
     >
-      <el-form-item label="所属公司">
-        <el-input :model-value="companyName || companyId" disabled />
-      </el-form-item>
-
       <el-form-item label="关联地点" prop="locationId">
         <el-input
           v-if="locationLocked"
@@ -328,7 +324,7 @@ async function handleSubmit(): Promise<void> {
           @update:model-value="handleLocationUpdate"
         />
         <p class="form__hint">
-          地点来自地点主档（site），GAD 只引用不复制；切换公司会清空已选地点。
+          地点来自地点主档（site），GAD 只引用不复制。
         </p>
       </el-form-item>
 
@@ -388,7 +384,7 @@ async function handleSubmit(): Promise<void> {
           @update:model-value="handleEmployeeUpdate"
         />
         <p class="form__hint">
-          只保存 HRM 员工 ID，不复制员工姓名与部门；切换公司会清空已选责任人。
+          只保存 HRM 员工 ID，不复制员工姓名与部门。
         </p>
       </el-form-item>
 

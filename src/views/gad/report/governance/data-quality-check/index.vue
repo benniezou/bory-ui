@@ -233,14 +233,6 @@ onMounted(() => {
 
 <template>
   <div class="report-dqc-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="report-dqc-page__alert"
-      title="当前未解析到公司上下文，无法查询数据质量检查，请先选择公司。"
-    />
 
     <el-card shadow="never" class="report-dqc-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

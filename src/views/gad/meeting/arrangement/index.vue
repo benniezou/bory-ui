@@ -303,7 +303,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增会议安排')
+    ElMessage.warning('缺少公司信息，无法新增会议安排')
     return
   }
   formMode.value = 'create'
@@ -442,7 +442,7 @@ async function submitForm(): Promise<void> {
   }
   const companyId = companyKey.value
   if (companyId === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   formSubmitting.value = true
@@ -539,7 +539,7 @@ async function submitAction(): Promise<void> {
   if (!target) return
   const companyId = companyKey.value
   if (companyId === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   const reason = actionForm.reason.trim()
@@ -615,14 +615,6 @@ onMounted(() => {
 
 <template>
   <div class="arrangement-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="arrangement-page__alert"
-      title="当前未解析到公司上下文，无法加载或维护会议安排。"
-    />
 
     <el-card shadow="never" class="arrangement-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

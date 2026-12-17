@@ -236,7 +236,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法保存用车申请')
+      ElMessage.warning('缺少公司信息，无法保存用车申请')
       visible.value = false
       return
     }

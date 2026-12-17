@@ -105,7 +105,7 @@ let listRequestSeq = 0
 
 async function getList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询来访审核')
+    ElMessage.warning('缺少公司信息，无法查询来访审核')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -226,7 +226,7 @@ let detailRequestSeq = 0
 
 async function loadDetail(id: string): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法加载详情')
+    ElMessage.warning('缺少公司信息，无法加载详情')
     return
   }
   const seq = detailRequestSeq + 1
@@ -266,14 +266,6 @@ onMounted(() => {
 
 <template>
   <div class="app-container gadget-visitor-review">
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="vr__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
-    />
 
     <!-- 搜索卡 -->
     <el-card shadow="never" class="vr__card">

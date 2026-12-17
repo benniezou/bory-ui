@@ -247,7 +247,7 @@ async function openDetail(row: ReportQueryProfileVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看查询方案详情')
+    ElMessage.warning('缺少公司信息，无法查看查询方案详情')
     return
   }
   const seq = detailRequestSeq + 1
@@ -394,7 +394,7 @@ async function openEdit(row: ReportQueryProfileVO): Promise<void> {
 async function submitForm(): Promise<void> {
   if (formSubmitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存查询方案')
+    ElMessage.warning('缺少公司信息，无法保存查询方案')
     return
   }
   if (!formRef.value) return
@@ -464,7 +464,7 @@ function openSetDefault(row: ReportQueryProfileVO): void {
 async function submitSetDefault(): Promise<void> {
   if (defaultSubmitting.value || !defaultRow.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法设置默认方案')
+    ElMessage.warning('缺少公司信息，无法设置默认方案')
     return
   }
   if (defaultReason.value.trim().length > 1000) {
@@ -535,7 +535,7 @@ function openStatus(row: ReportQueryProfileVO): void {
 async function submitStatus(): Promise<void> {
   if (statusSubmitting.value || !statusRow.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法变更查询方案状态')
+    ElMessage.warning('缺少公司信息，无法变更查询方案状态')
     return
   }
   if (statusForm.status === '') {
@@ -591,14 +591,6 @@ onMounted(() => {
 
 <template>
   <div class="query-profile-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="query-profile-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护用户查询方案。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="query-profile-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

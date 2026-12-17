@@ -3,12 +3,7 @@ import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
 import { getCodeSequence, listCodeSequences } from '@/api/gad/base/code-sequence'
-import {
-  CODE_SEQUENCE_SCOPE_OPTIONS,
-  sequenceScopeLabel,
-  sequenceScopeTagType,
-  type CodeSequenceVO
-} from '@/types/gad/base/code-sequence'
+import type { CodeSequenceVO } from '@/types/gad/base/code-sequence'
 import { normalizeError } from '@/utils/gad/common/error-normalizer'
 import { formatDateTime } from '@/utils/gad/common/display'
 import { checkPermi } from '@/utils/permission'
@@ -20,9 +15,8 @@ import CodeSequenceNextDialog from './components/CodeSequenceNextDialog.vue'
 /**
  * GAD-01 公共编码流水列表页（菜单组件 gad/base/code-sequence/index）。
  *
- * - 列表为全局视角（含 GLOBAL 与 COMPANY 流水），可按流水键模糊、范围、公司ID 筛选；
- * - 公司上下文仅用于新增公司级流水时预填公司ID，不强制要求；
- * - 新增按 (sequenceKey, sequenceScope) 唯一；编辑仅允许调整前缀与步长（乐观锁版本号）；
+ * - 列表可按流水类型编码模糊筛选；
+ * - 新增自动绑定当前公司；编辑仅允许调整前缀与步长（乐观锁版本号）；
  * - 生成下一编码走事务行锁，只增不减，弹窗展示最新编码与流水值。
  */
 const props = defineProps<{ companyId?: string | number }>()
@@ -56,9 +50,7 @@ const total = ref(0)
 const query = reactive({
   pageNum: 1,
   pageSize: 10,
-  sequenceKey: '',
-  sequenceScope: '',
-  companyId: ''
+  sequenceKey: ''
 })
 
 let listRequestSeq = 0
@@ -69,11 +61,6 @@ async function getList(): Promise<void> {
     total.value = 0
     return
   }
-  const companyId = query.companyId.trim()
-  if (companyId !== '' && !/^\d+$/.test(companyId)) {
-    ElMessage.warning('公司ID必须为数字')
-    return
-  }
   const seq = listRequestSeq + 1
   listRequestSeq = seq
   loading.value = true
@@ -81,9 +68,7 @@ async function getList(): Promise<void> {
     const result = await listCodeSequences({
       pageNum: query.pageNum,
       pageSize: query.pageSize,
-      sequenceKey: query.sequenceKey.trim() || undefined,
-      sequenceScope: query.sequenceScope || undefined,
-      companyId: companyId || undefined
+      sequenceKey: query.sequenceKey.trim() || undefined
     })
     if (seq !== listRequestSeq) return
     rows.value = result.rows
@@ -105,8 +90,6 @@ function handleQuery(): void {
 
 function resetQuery(): void {
   query.sequenceKey = ''
-  query.sequenceScope = ''
-  query.companyId = ''
   query.pageNum = 1
   void getList()
 }
@@ -237,14 +220,6 @@ onMounted(() => {
 
 <template>
   <div class="seq-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="seq-page__alert"
-      title="当前未解析到公司上下文：编码流水列表为全局视角，不受公司上下文限制；新增公司级流水时请手工填写公司ID，集团级流水无需公司。"
-    />
 
     <el-card shadow="never" class="seq-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -255,26 +230,6 @@ onMounted(() => {
             maxlength="80"
             placeholder="模糊匹配"
             style="width: 190px"
-            @keyup.enter="handleQuery"
-          />
-        </el-form-item>
-        <el-form-item label="流水范围">
-          <el-select v-model="query.sequenceScope" clearable placeholder="全部" style="width: 170px">
-            <el-option
-              v-for="item in CODE_SEQUENCE_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="公司ID">
-          <el-input
-            v-model="query.companyId"
-            clearable
-            maxlength="19"
-            placeholder="选填，数字ID"
-            style="width: 160px"
             @keyup.enter="handleQuery"
           />
         </el-form-item>
@@ -314,18 +269,6 @@ onMounted(() => {
           min-width="180"
           show-overflow-tooltip
         />
-        <el-table-column label="流水范围" width="105" align="center">
-          <template #default="{ row }">
-            <el-tag :type="sequenceScopeTagType(row.sequenceScope)" size="small">
-              {{ sequenceScopeLabel(row.sequenceScope) }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column label="公司ID" min-width="150" show-overflow-tooltip>
-          <template #default="{ row }">
-            {{ row.companyId || '—（集团级）' }}
-          </template>
-        </el-table-column>
         <el-table-column label="编码前缀" prop="codePrefix" min-width="110" show-overflow-tooltip />
         <el-table-column label="当前流水值" width="110" align="right">
           <template #default="{ row }">

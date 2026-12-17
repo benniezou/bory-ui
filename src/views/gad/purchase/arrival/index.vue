@@ -103,7 +103,7 @@ let listRequestSeq = 0
 
 async function getList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询到货登记')
+    ElMessage.warning('缺少公司信息，无法查询到货登记')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -336,7 +336,7 @@ function onSourceModeChange(): void {
 
 function openCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新建到货登记')
+    ElMessage.warning('缺少公司信息，无法新建到货登记')
     return
   }
   editMode.value = 'create'
@@ -580,14 +580,6 @@ onMounted(() => {
       class="ar__alert"
       title="到货登记只记实物到达，验收数量与结论在采购验收页处理；已取消不可恢复。"
       description="本页不动库存：入库动作在库存入库页处理；作废仅对未进入验收的登记开放。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="ar__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
 
     <el-form :inline="true" :model="query" class="ar__filters" @submit.prevent>

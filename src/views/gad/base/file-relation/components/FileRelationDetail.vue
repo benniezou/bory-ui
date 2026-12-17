@@ -46,9 +46,6 @@ const emit = defineEmits<{
           <el-descriptions-item label="关联ID">
             {{ detail.id || '—' }}
           </el-descriptions-item>
-          <el-descriptions-item label="所属公司">
-            {{ detail.companyId || '—' }}
-          </el-descriptions-item>
           <el-descriptions-item label="业务域">
             {{ detail.businessDomain || '—' }}
           </el-descriptions-item>
@@ -103,7 +100,7 @@ const emit = defineEmits<{
         </el-descriptions>
       </template>
 
-      <el-empty v-else-if="!loading" :image-size="72" description="附件关联不存在或不属于当前公司" />
+      <el-empty v-else-if="!loading" :image-size="72" description="附件关联不存在" />
     </div>
 
     <template #footer>

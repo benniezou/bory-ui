@@ -216,7 +216,7 @@ async function loadEditDetail(): Promise<void> {
     throw new Error('编辑模式缺少数据集字段ID')
   }
   if (props.companyId.trim() === '') {
-    throw new Error('缺少公司上下文，无法加载数据集字段详情')
+    throw new Error('缺少公司信息，无法加载数据集字段详情')
   }
   const seq = detailSeq + 1
   detailSeq = seq
@@ -266,7 +266,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法保存数据集字段')
+      ElMessage.warning('缺少公司信息，无法保存数据集字段')
       visible.value = false
       return
     }

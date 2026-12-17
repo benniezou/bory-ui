@@ -230,7 +230,7 @@ async function openDetail(row: ReportRunVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看报表运行详情')
+    ElMessage.warning('缺少公司信息，无法查看报表运行详情')
     return
   }
   const seq = detailRequestSeq + 1
@@ -398,7 +398,7 @@ async function openCreate(): Promise<void> {
 async function submitForm(): Promise<void> {
   if (formSubmitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法创建报表运行记录')
+    ElMessage.warning('缺少公司信息，无法创建报表运行记录')
     return
   }
   if (!formRef.value) return
@@ -481,7 +481,7 @@ function openAction(row: ReportRunVO, mode: RunActionMode, code: string): void {
 async function submitAction(): Promise<void> {
   if (actionSubmitting.value || !actionRow.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行该操作')
+    ElMessage.warning('缺少公司信息，无法执行该操作')
     return
   }
   if (!actionFormRef.value) return
@@ -545,14 +545,6 @@ onMounted(() => {
 
 <template>
   <div class="run-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="run-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护报表运行记录。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="run-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

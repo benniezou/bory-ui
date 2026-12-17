@@ -95,7 +95,7 @@ let listRequestSeq = 0
 
 async function getList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询零星采购限额')
+    ElMessage.warning('缺少公司信息，无法查询零星采购限额')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -353,7 +353,7 @@ const rules = reactive<FormRules>({
 
 function openCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新建限额')
+    ElMessage.warning('缺少公司信息，无法新建限额')
     return
   }
   formMode.value = 'create'
@@ -472,14 +472,6 @@ onMounted(() => {
       class="pd__alert"
       title="限额驱动直接采购授权：角色 + 分类 + 单笔金额三重校验，任一超限即拒绝；供应商/月度上限用于拆单规避检测"
       description="上限留空 = 对应拆单检测式不启用；同一角色 + 分类的重复配置会被服务端拒绝。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="pd__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
 
     <el-form :inline="true" :model="query" class="pd__filters">

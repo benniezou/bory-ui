@@ -92,7 +92,7 @@ let listRequestSeq = 0
 
 async function getList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询核验候选')
+    ElMessage.warning('缺少公司信息，无法查询核验候选')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -186,7 +186,7 @@ watch(
 
 function openVerify(row: VisitorVerificationVO): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法进行身份核验')
+    ElMessage.warning('缺少公司信息，无法进行身份核验')
     return
   }
   if (!canOpenVerify()) {
@@ -212,7 +212,7 @@ function openVerify(row: VisitorVerificationVO): void {
 async function handleMatch(): Promise<void> {
   if (matching.value || verifying.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法匹配档案')
+    ElMessage.warning('缺少公司信息，无法匹配档案')
     return
   }
   if (!checkPermi([PERM.match])) {
@@ -245,7 +245,7 @@ async function handleVerifySubmit(): Promise<void> {
   const target = verifyTarget.value
   if (!target) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法确认核验')
+    ElMessage.warning('缺少公司信息，无法确认核验')
     return
   }
   if (!checkPermi([PERM.verify])) {
@@ -323,14 +323,6 @@ onMounted(() => {
       class="vv__alert"
       title="身份核验面向已确认来访单：可先匹配档案再确认核验建档，未匹配也可直接核验。"
       description="同一证件号命中既有档案时复用档案，未命中时新建访客档案；命中限制名单的访客禁止入厂。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="vv__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
 
     <el-card shadow="never" class="vv__search">

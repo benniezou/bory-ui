@@ -174,7 +174,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法登记访问审计')
+      ElMessage.warning('缺少公司信息，无法登记访问审计')
       visible.value = false
     }
   },
@@ -202,7 +202,7 @@ async function submit(): Promise<void> {
     }
   }
   if (props.companyId.trim() === '') {
-    ElMessage.warning('缺少公司上下文，无法登记访问审计')
+    ElMessage.warning('缺少公司信息，无法登记访问审计')
     return
   }
   const failureRequired = isFailureReasonRequired(form.accessResult)

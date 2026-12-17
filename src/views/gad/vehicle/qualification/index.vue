@@ -300,7 +300,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存资格证照')
+    ElMessage.warning('缺少公司信息，无法保存资格证照')
     return
   }
   submitting.value = true
@@ -421,7 +421,7 @@ async function submitStatus(): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法变更资格证照状态')
+    ElMessage.warning('缺少公司信息，无法变更资格证照状态')
     return
   }
   if (statusForm.reason.trim().length > 1000 || statusForm.comment.trim().length > 1000) {
@@ -464,7 +464,7 @@ async function handleVerify(row: QualificationVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法核验证照')
+    ElMessage.warning('缺少公司信息，无法核验证照')
     return
   }
   try {
@@ -517,14 +517,6 @@ onMounted(() => {
 
 <template>
   <div class="veh-qual-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="veh-qual-page__alert"
-      title="缺少公司上下文，无法查询驾驶员资格证照。请先选择或传入公司。"
-    />
 
     <el-card shadow="never" class="veh-qual-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -704,7 +696,7 @@ onMounted(() => {
         :closable="false"
         show-icon
         class="veh-qual-page__form-alert"
-        title="证照编号按（公司 + 资格类型）唯一；新建初始状态为有效；编辑不允许更换驾驶员；已吊销证照不可编辑。"
+        title="证照编号按资格类型唯一；新建初始状态为有效；编辑不允许更换驾驶员；已吊销证照不可编辑。"
       />
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-row :gutter="16">
@@ -809,7 +801,6 @@ onMounted(() => {
         <template v-if="detail">
           <el-descriptions :column="2" border size="small">
             <el-descriptions-item label="证照ID">{{ detail.id || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="驾驶员ID">{{ detail.driverId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="资格类型">
               {{ qualificationTypeLabel(detail.qualificationType) }}

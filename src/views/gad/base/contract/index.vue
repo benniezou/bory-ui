@@ -237,7 +237,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增合同')
+    ElMessage.warning('缺少公司信息，无法新增合同')
     return
   }
   formMode.value = 'create'
@@ -295,7 +295,7 @@ async function openDetail(row: ContractVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看合同详情')
+    ElMessage.warning('缺少公司信息，无法查看合同详情')
     return
   }
   detailId.value = row.id
@@ -350,7 +350,7 @@ async function submitAction(): Promise<void> {
   const row = actionRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   const meta = actionMeta.value
@@ -391,7 +391,7 @@ async function handleSubmitContract(row: ContractVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   const confirmed = await confirmBox(
@@ -449,7 +449,7 @@ function openExpiring(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询到期提醒')
+    ElMessage.warning('缺少公司信息，无法查询到期提醒')
     return
   }
   expiringDays.value = 30
@@ -503,14 +503,6 @@ onMounted(() => {
 
 <template>
   <div class="app-container contract-page">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="contract-page__alert"
-      title="缺少公司上下文：请从公司范围进入页面，或通过路由参数指定 companyId。"
-    />
 
     <el-card shadow="never" class="contract-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

@@ -236,7 +236,7 @@ async function loadEditDetail(): Promise<void> {
     throw new Error('编辑模式缺少合同 ID')
   }
   if (!props.companyId) {
-    throw new Error('编辑模式缺少公司上下文，无法按公司取详情')
+    throw new Error('编辑模式缺少公司信息，无法获取详情')
   }
   const seq = detailSeq + 1
   detailSeq = seq
@@ -295,7 +295,7 @@ watch(
     if (mode === 'edit') {
       await loadEditDetail()
     } else if (!props.companyId) {
-      ElMessage.warning('缺少公司上下文，无法新增合同')
+      ElMessage.warning('缺少公司信息，无法新增合同')
     }
   },
   { immediate: true }
@@ -343,7 +343,7 @@ async function submit(): Promise<void> {
     }
   }
   if (!props.companyId) {
-    ElMessage.warning('缺少公司上下文，无法保存合同')
+    ElMessage.warning('缺少公司信息，无法保存合同')
     return
   }
   submitting.value = true
@@ -386,11 +386,6 @@ async function submit(): Promise<void> {
       <el-form ref="formRef" :model="form" :rules="rules" label-width="110px">
         <el-divider content-position="left">合同基本信息</el-divider>
 
-        <el-form-item label="所属公司">
-          <el-input :model-value="displayCompanyId" disabled />
-          <p class="contract-form__hint">按当前公司上下文隔离，不支持在表单内切换公司。</p>
-        </el-form-item>
-
         <el-form-item v-if="isEdit" label="合同编号">
           <el-input :model-value="record?.contractCode || '—'" disabled />
         </el-form-item>
@@ -426,7 +421,7 @@ async function submit(): Promise<void> {
             placeholder="选填，填写 GAD 服务商数字 ID"
           />
           <p class="contract-form__hint">
-            服务商选择器尚未接入，本轮按数字 ID 关联；同一公司同一服务商同一合同类型在有效期间内不可重叠。
+            服务商选择器尚未接入，本轮按数字 ID 关联；同一服务商同一合同类型在有效期间内不可重叠。
           </p>
         </el-form-item>
 

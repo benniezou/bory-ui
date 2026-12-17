@@ -27,7 +27,7 @@ function idPath(id: Id): string {
 function requireCompany(companyId?: Id | null): string {
   const value = companyId === null || companyId === undefined ? '' : String(companyId).trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，就餐记录必须按公司隔离操作')
+    throw new Error('缺少公司信息，就餐记录必须按公司隔离操作')
   }
   return value
 }

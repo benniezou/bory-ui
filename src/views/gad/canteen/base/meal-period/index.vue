@@ -517,16 +517,8 @@ onMounted(() => {
 
 <template>
   <div class="meal-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="meal-page__alert"
-      title="当前未解析到公司上下文：餐厅餐次必须按公司隔离维护，请先选择公司。"
-    />
 
-    <template v-else>
+    <template>
       <el-card shadow="never" class="meal-page__filter">
         <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
           <el-form-item label="所属餐厅">

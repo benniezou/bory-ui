@@ -11,7 +11,7 @@ import { normalizeError } from '@/utils/gad/common/error-normalizer'
  *
  * - 仅草稿(DRAFT)分摊单允许整批替换；提交项按顺序由后端自动重排 1..n 行号，最多 200 行；
  * - 允许提交空列表（将清空该分摊单全部分摊明细）；整体明细分摊金额合计不得超过分摊单分摊总额；
- * - 每行校验：承担公司必填、比例 0~1≤8 位、依据数值≥0≤6 位、分摊金额>0≤6 位、币种 3 位字母、备注≤1000。
+ * - 每行校验：比例 0~1≤8 位、依据数值≥0≤6 位、分摊金额>0≤6 位、币种 3 位字母、备注≤1000。
  */
 const props = defineProps<{
   modelValue: boolean
@@ -30,7 +30,6 @@ const visible = computed({
 })
 
 interface ReplaceItemForm {
-  targetCompanyId: string
   targetDepartmentId: string
   targetCostCenter: string
   targetProjectCode: string
@@ -59,7 +58,6 @@ function errorText(error: unknown, fallback: string): string {
 
 function createEmptyItem(): ReplaceItemForm {
   return {
-    targetCompanyId: '',
     targetDepartmentId: '',
     targetCostCenter: '',
     targetProjectCode: '',
@@ -96,7 +94,7 @@ watch(
 async function submit(): Promise<void> {
   if (submitting.value) return
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法整体替换')
+    ElMessage.warning('缺少公司信息，无法整体替换')
     return
   }
   if (props.allocationId.trim() === '') {
@@ -111,15 +109,6 @@ async function submit(): Promise<void> {
   for (let index = 0; index < form.items.length; index += 1) {
     const item = form.items[index]
     const rowNo = index + 1
-    const targetCompanyId = item.targetCompanyId.trim()
-    if (targetCompanyId === '') {
-      ElMessage.warning(`第 ${rowNo} 行请填写承担公司ID`)
-      return
-    }
-    if (!/^\d+$/.test(targetCompanyId)) {
-      ElMessage.warning(`第 ${rowNo} 行承担公司ID必须为数字`)
-      return
-    }
     if (item.targetDepartmentId.trim() !== '' && !/^\d+$/.test(item.targetDepartmentId.trim())) {
       ElMessage.warning(`第 ${rowNo} 行承担部门ID必须为数字`)
       return
@@ -162,7 +151,7 @@ async function submit(): Promise<void> {
       return
     }
     items.push({
-      targetCompanyId,
+      targetCompanyId: props.companyId,
       targetDepartmentId: item.targetDepartmentId.trim() || null,
       targetCostCenter: item.targetCostCenter.trim() || null,
       targetProjectCode: item.targetProjectCode.trim() || null,
@@ -229,11 +218,6 @@ async function submit(): Promise<void> {
         <el-table-column label="行号" width="56" align="center">
           <template #default="{ $index }">
             {{ $index + 1 }}
-          </template>
-        </el-table-column>
-        <el-table-column label="承担公司ID *" min-width="130">
-          <template #default="{ row }">
-            <el-input v-model="row.targetCompanyId" maxlength="19" placeholder="数字ID" />
           </template>
         </el-table-column>
         <el-table-column label="承担部门ID" min-width="120">

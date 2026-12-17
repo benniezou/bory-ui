@@ -261,7 +261,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增冲销记录')
+    ElMessage.warning('缺少公司信息，无法新增冲销记录')
     return
   }
   resetCreateForm()
@@ -273,7 +273,7 @@ async function submitCreate(): Promise<void> {
   const valid = await createFormRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增冲销记录')
+    ElMessage.warning('缺少公司信息，无法新增冲销记录')
     return
   }
   if (createForm.reversalAmount === undefined) return
@@ -323,14 +323,6 @@ onMounted(() => {
 
 <template>
   <div class="canteen-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="canteen-page__alert"
-      title="当前未解析到公司上下文，无法查询就餐冲销记录，请先选择公司。"
-    />
 
     <el-card shadow="never" class="canteen-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -515,7 +507,6 @@ onMounted(() => {
       <div v-loading="detailLoading">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="冲销记录ID">{{ detail.id }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="冲销单号">{{ detail.reversalNo }}</el-descriptions-item>
           <el-descriptions-item label="冲销状态">
             <el-tag :type="mealReversalStatusTagType(detail.reversalStatus)" size="small">

@@ -542,7 +542,7 @@ async function submitRecordForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存失物招领记录')
+    ElMessage.warning('缺少公司信息，无法保存失物招领记录')
     return
   }
   const retentionUntil = recordForm.retentionUntil.trim()
@@ -769,7 +769,7 @@ async function submitClaimForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法提交认领申请')
+    ElMessage.warning('缺少公司信息，无法提交认领申请')
     return
   }
   const payload: LostFoundClaimPayload = {
@@ -1031,14 +1031,6 @@ onMounted(() => {
 
 <template>
   <div class="lf-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="lf-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护失物招领数据。请先选择公司后再操作。"
-    />
 
     <el-tabs v-model="activeTab" class="lf-page__tabs" @tab-change="handleTabChange">
       <el-tab-pane label="失物招领记录" name="records">

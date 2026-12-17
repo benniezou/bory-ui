@@ -590,7 +590,7 @@ getRecordList()
         <el-row :gutter="16">
           <el-col :span="12">
             <el-form-item label="项目编码" prop="itemCode">
-              <el-input v-model="itemForm.itemCode" placeholder="公司内唯一，如 ITEM-TEMP-01" maxlength="64" />
+              <el-input v-model="itemForm.itemCode" placeholder="如 ITEM-TEMP-01" maxlength="64" />
             </el-form-item>
           </el-col>
           <el-col :span="12">

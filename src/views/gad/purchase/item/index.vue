@@ -183,7 +183,7 @@ let listRequestSeq = 0
 
 async function getList(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询物品档案')
+    ElMessage.warning('缺少公司信息，无法查询物品档案')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -593,7 +593,7 @@ function fillForm(source: SupplyItem): void {
 
 function openCreate(): void {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增物品')
+    ElMessage.warning('缺少公司信息，无法新增物品')
     return
   }
   formMode.value = 'create'
@@ -693,14 +693,6 @@ watch(companyKey, (value: string, previous: string) => {
       class="pi__alert"
       title="物品编码由系统发号自动生成；建档后需提交并由他人确认方可生效（F6）"
       description="按钮显隐以后端下发的可执行动作为准；判重命中时请优先使用已有物品，避免重复建档。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="pi__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
 
     <el-row :gutter="12">

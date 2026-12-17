@@ -4,7 +4,6 @@ import { computed } from 'vue'
 import {
   categoryStatusLabel,
   categoryStatusTagType,
-  scopeTypeLabel,
   type ReportCategoryVO
 } from '@/types/gad/report/catalog-category'
 import { formatDateTime } from '@/utils/gad/common/display'
@@ -31,8 +30,6 @@ const visible = computed({
       <el-descriptions v-if="detail" :column="2" border>
         <el-descriptions-item label="分类编码">{{ detail.categoryCode || '—' }}</el-descriptions-item>
         <el-descriptions-item label="分类名称">{{ detail.categoryName || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="归属范围">{{ scopeTypeLabel(detail.scopeType) }}</el-descriptions-item>
-        <el-descriptions-item label="归属公司">{{ detail.companyId || '集团公共' }}</el-descriptions-item>
         <el-descriptions-item label="上级分类ID">{{ detail.parentId || '根分类' }}</el-descriptions-item>
         <el-descriptions-item label="分类层级">{{ detail.categoryLevel ?? '—' }}</el-descriptions-item>
         <el-descriptions-item label="分类路径" :span="2">

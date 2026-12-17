@@ -164,7 +164,7 @@ function validate(): string | null {
 async function submit(): Promise<void> {
   if (submitting.value) return
   if (!props.companyId) {
-    ElMessage.warning('缺少公司上下文，无法绑定附件')
+    ElMessage.warning('缺少公司信息，无法绑定附件')
     return
   }
   const validationError = validate()
@@ -225,9 +225,6 @@ async function submit(): Promise<void> {
       />
 
       <el-form label-width="120px" class="bind__base" @submit.prevent="submit">
-        <el-form-item label="所属公司">
-          <el-input :model-value="companyId || '—'" disabled />
-        </el-form-item>
         <el-form-item label="业务域" required>
           <el-input
             v-model="form.businessDomain"

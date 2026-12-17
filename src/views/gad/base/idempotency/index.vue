@@ -187,7 +187,7 @@ async function openDetail(row: IdempotencyRecordVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看幂等记录详情')
+    ElMessage.warning('缺少公司信息，无法查看幂等记录详情')
     return
   }
   detailId.value = row.id
@@ -221,7 +221,7 @@ function openAcquire(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法占用幂等键')
+    ElMessage.warning('缺少公司信息，无法占用幂等键')
     return
   }
   acquireVisible.value = true
@@ -233,7 +233,7 @@ function openComplete(row?: IdempotencyRecordVO): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法标记幂等记录成功')
+    ElMessage.warning('缺少公司信息，无法标记幂等记录成功')
     return
   }
   if (row && row.processStatus !== 'PROCESSING') {
@@ -251,7 +251,7 @@ function openFail(row?: IdempotencyRecordVO): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法标记幂等记录失败')
+    ElMessage.warning('缺少公司信息，无法标记幂等记录失败')
     return
   }
   if (row && row.processStatus !== 'PROCESSING') {
@@ -296,14 +296,6 @@ onMounted(() => {
 
 <template>
   <div class="idem-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="idem-page__alert"
-      title="缺少公司上下文：幂等记录按公司隔离，请从公司范围进入页面，或通过路由参数指定 companyId。"
-    />
 
     <el-card shadow="never" class="idem-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

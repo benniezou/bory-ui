@@ -425,14 +425,6 @@ onMounted(() => {
 
 <template>
   <div class="qp-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="qp-page__alert"
-      title="当前未解析到公司上下文，无法加载查询方案数据，请先选择公司。"
-    />
 
     <el-card shadow="never" class="qp-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -665,7 +657,6 @@ onMounted(() => {
               {{ queryProfileDefaultLabel(detail.isDefault) }}
             </el-tag>
           </el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ textOrDash(detail.companyId) }}</el-descriptions-item>
           <el-descriptions-item label="方案ID">{{ textOrDash(detail.id) }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>

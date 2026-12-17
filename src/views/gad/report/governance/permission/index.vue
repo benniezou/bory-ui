@@ -298,14 +298,6 @@ onMounted(() => {
 
 <template>
   <div class="report-permission-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="report-permission-page__alert"
-      title="当前未解析到公司上下文，无法查询报表权限，请先选择公司。"
-    />
 
     <el-card shadow="never" class="report-permission-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

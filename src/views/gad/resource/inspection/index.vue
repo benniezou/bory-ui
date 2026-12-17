@@ -441,14 +441,6 @@ onMounted(() => {
 
 <template>
   <div class="ins-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="ins-page__alert"
-      title="当前未解析到公司上下文，无法加载资源巡检数据，请先选择公司。"
-    />
 
     <el-card shadow="never" class="ins-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -772,7 +764,6 @@ onMounted(() => {
             </el-tag>
           </el-descriptions-item>
           <el-descriptions-item label="资源ID">{{ textOrDash(detail.resourceId) }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ textOrDash(detail.companyId) }}</el-descriptions-item>
           <el-descriptions-item label="检查类型">{{ inspectionTypeLabel(detail.inspectionType) }}</el-descriptions-item>
           <el-descriptions-item label="检查结果">
             <el-tag :type="inspectionResultStatusTagType(detail.resultStatus)" size="small">

@@ -31,7 +31,7 @@ function idPath(id: Id): string {
 function requireCompany(companyId?: Id | null): string {
   const value = companyId === null || companyId === undefined ? '' : String(companyId).trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，公司级编码流水必须指定公司ID')
+    throw new Error('缺少公司信息，公司级编码流水必须指定公司ID')
   }
   return value
 }

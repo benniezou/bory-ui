@@ -60,7 +60,7 @@ let treeRequestSeq = 0
 
 async function loadTree(): Promise<void> {
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查询物品分类')
+    ElMessage.warning('缺少公司信息，无法查询物品分类')
     return
   }
   if (!checkPermi([PERM.list])) {
@@ -308,14 +308,6 @@ onMounted(() => {
       class="pic__alert"
       title="分类编码按层级串接自动生成，最多五级；物品只能挂末级启用分类"
       description="变更父节点仅在该分类没有物品且没有子级时允许（IT-E13）；停用要求子树无在用物品。"
-    />
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      class="pic__alert"
-      title="缺少公司上下文（companyId），本页查询与写入均不可用"
     />
 
     <el-form :inline="true" class="pic__filters">

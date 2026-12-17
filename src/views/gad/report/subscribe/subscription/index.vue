@@ -220,7 +220,7 @@ async function openDetail(row: ReportSubscriptionVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看报表订阅详情')
+    ElMessage.warning('缺少公司信息，无法查看报表订阅详情')
     return
   }
   const seq = detailRequestSeq + 1
@@ -347,7 +347,7 @@ async function openEdit(row: ReportSubscriptionVO): Promise<void> {
 async function submitForm(): Promise<void> {
   if (formSubmitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存报表订阅')
+    ElMessage.warning('缺少公司信息，无法保存报表订阅')
     return
   }
   if (!formRef.value) return
@@ -422,7 +422,7 @@ function openStatus(row: ReportSubscriptionVO): void {
 async function submitStatus(): Promise<void> {
   if (statusSubmitting.value || !statusRow.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法变更报表订阅状态')
+    ElMessage.warning('缺少公司信息，无法变更报表订阅状态')
     return
   }
   if (statusForm.status === '') {
@@ -476,14 +476,6 @@ onMounted(() => {
 
 <template>
   <div class="subscription-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="subscription-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护报表订阅。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="subscription-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

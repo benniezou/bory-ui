@@ -1,5 +1,5 @@
 <script setup name="GadReportGroupSummaryBatch" lang="ts">
-import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
+import { nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
 import {
@@ -23,7 +23,7 @@ import { formatDateTime } from '@/utils/gad/common/display'
 import { checkPermi } from '@/utils/permission'
 import { useGadCompany } from '@/composables/gad/common/useGadCompany'
 
-/** GAD-11 报表中心 - 集团汇总批次页面（菜单组件 gad/report/snapshot/group-summary-batch/index），接口为集团级无 companyId。 */
+/** GAD-11 报表中心 - 集团汇总批次页面（菜单组件 gad/report/snapshot/group-summary-batch/index），接口无需 companyId。 */
 const props = defineProps<{ companyId?: string | number }>()
 const { companyId: companyKey } = useGadCompany(() => props.companyId)
 
@@ -180,7 +180,7 @@ async function openDetail(row: ReportGroupSummaryBatchVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法查看集团汇总批次详情')
+    ElMessage.warning('缺少公司信息，无法查看汇总批次详情')
     return
   }
   const seq = detailRequestSeq + 1
@@ -217,7 +217,6 @@ interface CreateFormModel {
   summaryMode: ReportGroupSummaryMode
   baseCurrencyCode: string
   exchangeRateDate: string
-  companyCount: number | undefined
   reason: string
 }
 
@@ -231,7 +230,6 @@ const form = reactive<CreateFormModel>({
   summaryMode: 'ORIGINAL_CURRENCY',
   baseCurrencyCode: '',
   exchangeRateDate: '',
-  companyCount: undefined,
   reason: ''
 })
 
@@ -242,7 +240,6 @@ function resetForm(): void {
     summaryMode: 'ORIGINAL_CURRENCY',
     baseCurrencyCode: '',
     exchangeRateDate: '',
-    companyCount: undefined,
     reason: ''
   })
 }
@@ -306,22 +303,6 @@ const rules: FormRules = {
       trigger: 'change'
     }
   ],
-  companyCount: [
-    {
-      validator: (_rule: unknown, value: number | undefined, callback: (error?: string | Error) => void) => {
-        if (value === null || value === undefined) {
-          callback()
-          return
-        }
-        if (!Number.isInteger(value) || value < 0) {
-          callback(new Error('汇总公司数必须为大于等于 0 的整数'))
-          return
-        }
-        callback()
-      },
-      trigger: 'change'
-    }
-  ],
   reason: [{ max: 1000, message: '操作原因不能超过 1000 个字符', trigger: 'blur' }]
 }
 
@@ -339,7 +320,7 @@ async function openCreate(): Promise<void> {
 async function submitForm(): Promise<void> {
   if (formSubmitting.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新建集团汇总批次')
+    ElMessage.warning('缺少公司信息，无法新建汇总批次')
     return
   }
   if (!formRef.value) return
@@ -354,7 +335,7 @@ async function submitForm(): Promise<void> {
       summaryMode: form.summaryMode,
       baseCurrencyCode: isBase ? form.baseCurrencyCode.trim() : null,
       exchangeRateDate: isBase ? form.exchangeRateDate.trim() : null,
-      companyCount: form.companyCount ?? null,
+      companyCount: 1,
       reason: form.reason.trim() || null
     })
     ElMessage.success('集团汇总批次已创建')
@@ -378,45 +359,18 @@ const actionRow = ref<ReportGroupSummaryBatchVO | null>(null)
 const actionFormRef = ref<FormInstance>()
 
 const actionForm = reactive({
-  companyCount: undefined as number | undefined,
   reason: ''
 })
 
 function resetActionForm(): void {
   Object.assign(actionForm, {
-    companyCount: undefined,
     reason: ''
   })
 }
 
-const actionRules = computed<FormRules>(() => {
-  const base: FormRules = {
-    reason: [{ max: 1000, message: '操作原因不能超过 1000 个字符', trigger: 'blur' }]
-  }
-  if (actionMode.value === 'complete') {
-    base.companyCount = [
-      {
-        validator: (
-          _rule: unknown,
-          value: number | undefined,
-          callback: (error?: string | Error) => void
-        ) => {
-          if (value === null || value === undefined) {
-            callback()
-            return
-          }
-          if (!Number.isInteger(value) || value < 0) {
-            callback(new Error('汇总公司数必须为大于等于 0 的整数'))
-            return
-          }
-          callback()
-        },
-        trigger: 'change'
-      }
-    ]
-  }
-  return base
-})
+const actionRules: FormRules = {
+  reason: [{ max: 1000, message: '操作原因不能超过 1000 个字符', trigger: 'blur' }]
+}
 
 async function openAction(
   row: ReportGroupSummaryBatchVO,
@@ -444,7 +398,7 @@ async function openAction(
 async function submitAction(): Promise<void> {
   if (actionSubmitting.value || !actionRow.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行批次操作')
+    ElMessage.warning('缺少公司信息，无法执行批次操作')
     return
   }
   if (!actionFormRef.value) return
@@ -455,10 +409,7 @@ async function submitAction(): Promise<void> {
   actionSubmitting.value = true
   try {
     if (actionMode.value === 'complete') {
-      await completeReportGroupSummaryBatch(id, {
-        companyCount: actionForm.companyCount ?? null,
-        reason
-      })
+      await completeReportGroupSummaryBatch(id, { reason })
       ElMessage.success('集团汇总批次已完成')
     } else {
       await failReportGroupSummaryBatch(id, { reason })
@@ -473,7 +424,7 @@ async function submitAction(): Promise<void> {
   }
 }
 
-// ---------------------------------------------------------------- 公司上下文
+// ---------------------------------------------------------------- 公司信息
 
 watch(companyKey, (value: string, previous: string) => {
   if (value === previous) return
@@ -499,14 +450,6 @@ onMounted(() => {
 
 <template>
   <div class="group-summary-batch-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="group-summary-batch-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护集团汇总批次。请先选择公司后再操作。"
-    />
 
     <el-card shadow="never" class="group-summary-batch-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -568,7 +511,6 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="本位币" prop="baseCurrencyCode" width="90" align="center" />
         <el-table-column label="汇率日期" prop="exchangeRateDate" width="110" align="center" />
-        <el-table-column label="公司数" prop="companyCount" width="90" align="center" />
         <el-table-column label="批次状态" width="100" align="center">
           <template #default="{ row }">
             <el-tag :type="groupSummaryStatusTagType(row.summaryStatus)" size="small">
@@ -671,17 +613,6 @@ onMounted(() => {
               />
             </el-form-item>
           </template>
-          <el-form-item label="汇总公司数" prop="companyCount">
-            <el-input-number
-              v-model="form.companyCount"
-              :min="0"
-              :step="1"
-              :precision="0"
-              controls-position="right"
-              placeholder="选填"
-              style="width: 200px"
-            />
-          </el-form-item>
           <el-form-item label="操作原因" prop="reason">
             <el-input
               v-model="form.reason"
@@ -723,7 +654,6 @@ onMounted(() => {
             <el-descriptions-item label="汇率日期">
               {{ detail.exchangeRateDate || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="公司数">{{ detail.companyCount ?? '—' }}</el-descriptions-item>
             <el-descriptions-item label="生成人ID">{{ detail.generatedBy || '—' }}</el-descriptions-item>
             <el-descriptions-item label="生成时间">
               {{ formatDateTime(detail.generatedAt) }}
@@ -746,21 +676,10 @@ onMounted(() => {
     >
       <p class="group-summary-batch-page__tip">
         汇总单号：{{ actionRow?.summaryNo || actionRow?.id || '—' }}。{{
-          actionMode === 'fail' ? '标记失败后该批次不可恢复。' : '完成后将写入汇总公司数与生成时间。'
+          actionMode === 'fail' ? '标记失败后该批次不可恢复。' : '完成后将写入生成时间。'
         }}
       </p>
       <el-form ref="actionFormRef" :model="actionForm" :rules="actionRules" label-width="110px">
-        <el-form-item v-if="actionMode === 'complete'" label="汇总公司数" prop="companyCount">
-          <el-input-number
-            v-model="actionForm.companyCount"
-            :min="0"
-            :step="1"
-            :precision="0"
-            controls-position="right"
-            placeholder="选填"
-            style="width: 200px"
-          />
-        </el-form-item>
         <el-form-item label="操作原因" prop="reason">
           <el-input
             v-model="actionForm.reason"

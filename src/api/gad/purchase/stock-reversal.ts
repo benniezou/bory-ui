@@ -19,7 +19,7 @@ function idPath(id: Id): string {
 function requireCompany(companyId?: Id): Id {
   const value = String(companyId ?? '').trim()
   if (value === '') {
-    throw new Error('缺少公司上下文，业务冲销必须按公司隔离访问')
+    throw new Error('缺少公司信息，业务冲销必须按公司隔离访问')
   }
   return value
 }

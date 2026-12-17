@@ -284,7 +284,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增会议室关联')
+    ElMessage.warning('缺少公司信息，无法新增会议室关联')
     return
   }
   formMode.value = 'create'
@@ -357,7 +357,7 @@ async function submitForm(): Promise<void> {
   }
   const companyId = companyKey.value
   if (companyId === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   formSubmitting.value = true
@@ -451,14 +451,6 @@ onMounted(() => {
 
 <template>
   <div class="meeting-rel-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="meeting-rel-page__alert"
-      title="当前未解析到公司上下文，无法加载或维护会议会议室关联。"
-    />
 
     <el-card shadow="never" class="meeting-rel-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -679,7 +671,7 @@ onMounted(() => {
           :closable="false"
           show-icon
           class="meeting-rel-page__form-alert"
-          title="会议处于已取消/已完成状态时不允许维护关联；同会议同会议室同开始时间唯一；后端会校验会议室同公司、开放可用、布局归属及跨关联/预约/安排占用冲突。"
+          title="会议处于已取消/已完成状态时不允许维护关联；同会议同会议室同开始时间唯一；后端会校验会议室开放可用、布局归属及跨关联/预约/安排占用冲突。"
         />
         <el-form ref="formRef" :model="form" :rules="formRules" label-width="100px">
           <el-form-item label="会议" prop="meetingId">

@@ -150,14 +150,6 @@ onMounted(() => {
 
 <template>
   <div class="att-history-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="att-history-page__alert"
-      title="缺少公司上下文：参会人员变更历史按公司隔离，请从公司范围进入页面，或通过路由参数指定 companyId。"
-    />
 
     <el-card shadow="never" class="att-history-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

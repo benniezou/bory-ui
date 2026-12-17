@@ -276,7 +276,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增会议室资源')
+    ElMessage.warning('缺少公司信息，无法新增会议室资源')
     return
   }
   formMode.value = 'create'
@@ -360,7 +360,7 @@ async function submitForm(): Promise<void> {
   }
   const companyId = companyKey.value
   if (companyId === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   formSubmitting.value = true
@@ -449,7 +449,7 @@ async function submitStatus(): Promise<void> {
   }
   const companyId = companyKey.value
   if (companyId === '') {
-    ElMessage.warning('缺少公司上下文')
+    ElMessage.warning('缺少公司信息')
     return
   }
   statusSubmitting.value = true
@@ -507,14 +507,6 @@ onMounted(() => {
 
 <template>
   <div class="meeting-res-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="meeting-res-page__alert"
-      title="当前未解析到公司上下文，无法加载或维护会议室资源。"
-    />
 
     <el-card shadow="never" class="meeting-res-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

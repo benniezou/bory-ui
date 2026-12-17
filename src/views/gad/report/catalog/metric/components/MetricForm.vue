@@ -9,7 +9,6 @@ import {
 } from '@/api/gad/report/catalog-metric'
 import {
   CURRENCY_MODE_OPTIONS,
-  METRIC_SCOPE_OPTIONS,
   METRIC_TYPE_OPTIONS,
   type ReportCurrencyMode,
   type ReportMetricScopeType,
@@ -162,7 +161,6 @@ function validateDatasetId(
 }
 
 const rules: FormRules = {
-  scopeType: [{ required: true, message: '请选择归属范围', trigger: 'change' }],
   metricCode: [
     { required: true, message: '请输入指标编码', trigger: 'blur' },
     { max: 64, message: '指标编码不能超过 64 个字符', trigger: 'blur' }
@@ -192,7 +190,7 @@ async function loadEditDetail(): Promise<void> {
     throw new Error('编辑模式缺少指标ID')
   }
   if (props.companyId.trim() === '') {
-    throw new Error('缺少公司上下文，无法加载指标详情')
+    throw new Error('缺少公司信息，无法加载指标详情')
   }
   const seq = detailSeq + 1
   detailSeq = seq
@@ -240,7 +238,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法保存指标')
+      ElMessage.warning('缺少公司信息，无法保存指标')
       visible.value = false
       return
     }
@@ -268,7 +266,7 @@ async function submit(): Promise<void> {
       ? loadedCompanyId.value
       : props.companyId
   if (scopeType === 'COMPANY' && (targetCompanyId === null || targetCompanyId.trim() === '')) {
-    ElMessage.warning('缺少公司上下文，无法保存公司专属指标')
+    ElMessage.warning('缺少公司信息，无法保存指标')
     return
   }
   if (!Number.isInteger(form.precisionScale) || form.precisionScale < 0 || form.precisionScale > 10) {
@@ -325,26 +323,16 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="report-metric-form__alert"
-        title="指标编码与归属范围创建后不可修改；表达式配置必须是合法的非空 JSON 对象或数组（最多 20000 字符），且不允许包含分号、SQL 注释或 SQL 关键字。保存时后端递增指标版本，编辑提交会校验版本一致性。"
+        title="指标编码创建后不可修改；表达式配置必须是合法的非空 JSON 对象或数组（最多 20000 字符），且不允许包含分号、SQL 注释或 SQL 关键字。保存时后端递增指标版本，编辑提交会校验版本一致性。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
-        <el-form-item label="归属范围" prop="scopeType">
-          <el-select v-model="form.scopeType" :disabled="isEdit" style="width: 220px">
-            <el-option
-              v-for="item in METRIC_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
-        </el-form-item>
         <el-form-item label="指标编码" prop="metricCode">
           <el-input
             v-model="form.metricCode"
             :disabled="isEdit"
             maxlength="64"
-            placeholder="请输入指标编码（同归属范围唯一）"
+            placeholder="请输入指标编码"
           />
         </el-form-item>
         <el-form-item label="指标名称" prop="metricName">

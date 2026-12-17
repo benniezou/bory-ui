@@ -506,13 +506,6 @@ onMounted(() => {
 
 <template>
   <div class="app-container purchase-stock-scrap">
-    <el-alert
-      v-if="companyKey === ''"
-      type="error"
-      :closable="false"
-      show-icon
-      title="缺少公司上下文（companyId），库存报废查询与操作均不可用"
-    />
 
     <el-form :inline="true" :model="query" class="ss__filters" @submit.prevent>
       <el-form-item label="状态">

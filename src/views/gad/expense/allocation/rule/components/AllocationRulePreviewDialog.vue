@@ -14,7 +14,7 @@ import { normalizeError } from '@/utils/gad/common/error-normalizer'
 /**
  * 分摊规则试算预览弹窗。
  *
- * - 输入分摊总额与目标行（承担公司必填，部门/成本中心/项目/依据数值/比例选填），行数 1~200；
+ * - 输入分摊总额与目标行（部门/成本中心/项目/依据数值/比例选填），行数 1~200；
  * - EQUAL 自动均分；QUANTITY/HEADCOUNT 每行必须提供 >0 的依据数值；
  * - FIXED_RATIO/CUSTOM 每行比例 0~1，全部为空时按 ruleConfig.ratios 回退，合计须精确等于 1；
  * - 试算为只读 POST，成功返回逐行比例与分摊金额（尾差归最后一行）。
@@ -35,7 +35,6 @@ const visible = computed({
 })
 
 interface PreviewItemForm {
-  targetCompanyId: string
   targetDepartmentId: string
   targetCostCenter: string
   targetProjectCode: string
@@ -83,7 +82,6 @@ function errorText(error: unknown, fallback: string): string {
 
 function createEmptyItem(): PreviewItemForm {
   return {
-    targetCompanyId: '',
     targetDepartmentId: '',
     targetCostCenter: '',
     targetProjectCode: '',
@@ -136,7 +134,7 @@ async function submit(): Promise<void> {
     return
   }
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法试算')
+    ElMessage.warning('缺少公司信息，无法试算')
     return
   }
   if (form.totalAmount === undefined || form.totalAmount === null) {
@@ -159,11 +157,6 @@ async function submit(): Promise<void> {
   for (let index = 0; index < form.items.length; index += 1) {
     const item = form.items[index]
     const rowNo = index + 1
-    const targetCompanyId = item.targetCompanyId.trim()
-    if (targetCompanyId === '') {
-      ElMessage.warning(`第 ${rowNo} 行请填写承担公司ID`)
-      return
-    }
     if (item.targetCostCenter.trim().length > 64) {
       ElMessage.warning(`第 ${rowNo} 行承担成本中心编码不能超过 64 个字符`)
       return
@@ -191,7 +184,7 @@ async function submit(): Promise<void> {
       }
     }
     items.push({
-      targetCompanyId,
+      targetCompanyId: props.companyId,
       targetDepartmentId: item.targetDepartmentId.trim() || null,
       targetCostCenter: item.targetCostCenter.trim() || null,
       targetProjectCode: item.targetProjectCode.trim() || null,
@@ -276,16 +269,6 @@ function confirmClose(): void {
       <el-table-column label="行号" width="56" align="center">
         <template #default="{ $index }">
           {{ $index + 1 }}
-        </template>
-      </el-table-column>
-      <el-table-column label="承担公司ID *" min-width="140">
-        <template #default="{ row }">
-          <el-input
-            v-model="row.targetCompanyId"
-            maxlength="19"
-            placeholder="数字ID"
-            @input="clearResult"
-          />
         </template>
       </el-table-column>
       <el-table-column label="承担部门ID" min-width="130">
@@ -376,7 +359,6 @@ function confirmClose(): void {
       </el-descriptions>
       <el-table :data="result.lines" border size="small" class="preview-dialog__result-table">
         <el-table-column label="行号" prop="lineNo" width="60" align="center" />
-        <el-table-column label="承担公司ID" prop="targetCompanyId" min-width="130" />
         <el-table-column label="承担部门ID" min-width="120">
           <template #default="{ row }">
             {{ row.targetDepartmentId || '—' }}

@@ -202,10 +202,6 @@ async function handleSubmit(): Promise<void> {
       label-width="110px"
       @submit.prevent="handleSubmit"
     >
-      <el-form-item label="所属公司">
-        <el-input :model-value="companyId" disabled />
-      </el-form-item>
-
       <el-form-item label="关联地点" prop="locationId">
         <el-input
           v-if="isEdit"
@@ -248,7 +244,7 @@ async function handleSubmit(): Promise<void> {
             :disabled="item.disabled"
           />
         </el-select>
-        <p class="form__hint">同一公司下同一地点同一用途只能有一个档案，重复创建会被后端拒绝。</p>
+        <p class="form__hint">同一地点同一用途只能有一个档案，重复创建会被后端拒绝。</p>
       </el-form-item>
 
       <el-form-item label="场所类型">

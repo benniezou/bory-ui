@@ -100,7 +100,7 @@ watch(
           </el-tag>
         </div>
         <p class="detail__code">
-          {{ detail.officeLocationNo }} · {{ detail.companyName || `公司 ${detail.companyId}` }}
+          {{ detail.officeLocationNo }}
         </p>
 
         <el-tabs v-model="activeTab">
@@ -111,9 +111,6 @@ watch(
               </el-descriptions-item>
               <el-descriptions-item label="场所名称">
                 {{ detail.officeLocationName }}
-              </el-descriptions-item>
-              <el-descriptions-item label="所属公司">
-                {{ detail.companyName || detail.companyId }}
               </el-descriptions-item>
               <el-descriptions-item label="场所用途">
                 {{ detail.purposeName || detail.purposeCode }}
@@ -199,7 +196,7 @@ watch(
         </el-tabs>
       </template>
 
-      <el-empty v-else-if="!loading" :image-size="72" description="档案不存在或不属于当前公司" />
+      <el-empty v-else-if="!loading" :image-size="72" description="档案不存在" />
     </div>
 
     <template #footer>

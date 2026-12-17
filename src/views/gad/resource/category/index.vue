@@ -15,15 +15,12 @@ import {
 import {
   RESOURCE_CATEGORY_STATUS_OPTIONS,
   RESOURCE_MANAGEMENT_MODE_OPTIONS,
-  RESOURCE_SCOPE_OPTIONS,
   categoryActionLabel,
   managementModeLabel,
   managementModesText,
   parseManagementModes,
   resourceCategoryStatusLabel,
   resourceCategoryStatusTagType,
-  resourceScopeLabel,
-  resourceScopeTagType,
   type ResourceCategoryLifecycleVO,
   type ResourceCategoryScope,
   type ResourceCategoryStatus,
@@ -87,7 +84,6 @@ const total = ref(0)
 const query = reactive({
   pageNum: 1,
   pageSize: 10,
-  scopeType: '',
   status: '',
   keyword: ''
 })
@@ -113,7 +109,6 @@ async function getList(): Promise<void> {
       pageNum: query.pageNum,
       pageSize: query.pageSize,
       companyId: companyKey.value,
-      scopeType: query.scopeType.trim() || undefined,
       status: query.status.trim() || undefined,
       keyword: query.keyword.trim() || undefined
     })
@@ -136,7 +131,6 @@ function handleQuery(): void {
 }
 
 function resetQuery(): void {
-  query.scopeType = ''
   query.status = ''
   query.keyword = ''
   query.pageNum = 1
@@ -183,7 +177,7 @@ const form = reactive<CategoryFormState>({
   managementModes: [],
   defaultMode: '',
   description: '',
-  scopeType: 'GROUP',
+  scopeType: 'COMPANY',
   companyId: '',
   sortOrder: 0,
   originalScopeType: ''
@@ -204,8 +198,8 @@ function resetForm(): void {
   form.managementModes = []
   form.defaultMode = ''
   form.description = ''
-  form.scopeType = 'GROUP'
-  form.companyId = ''
+  form.scopeType = 'COMPANY'
+  form.companyId = companyKey.value
   form.sortOrder = 0
   form.originalScopeType = ''
 }
@@ -282,14 +276,6 @@ function handleFormVisibleChange(value: boolean): void {
   }
 }
 
-function handleScopeChange(value: string): void {
-  if (value === 'GROUP') {
-    form.companyId = ''
-  } else if (form.companyId.trim() === '') {
-    form.companyId = companyKey.value
-  }
-}
-
 function handleModesChange(): void {
   if (form.defaultMode !== '' && !form.managementModes.includes(form.defaultMode)) {
     form.defaultMode = ''
@@ -310,8 +296,8 @@ function validateForm(): string | null {
   if (form.scopeType !== 'GROUP' && form.scopeType !== 'COMPANY') return '请选择分类范围'
   if (form.scopeType === 'COMPANY') {
     const companyId = form.companyId.trim()
-    if (companyId === '') return '公司级分类必须填写公司ID'
-    if (!/^[1-9]\d*$/.test(companyId)) return '公司ID必须为正整数'
+    if (companyId === '') return '缺少基础配置信息'
+    if (!/^[1-9]\d*$/.test(companyId)) return '基础配置信息不正确'
   }
   if (form.managementModes.length === 0) return '请至少选择一种管理模式'
   const invalidMode = form.managementModes.find(
@@ -324,7 +310,7 @@ function validateForm(): string | null {
   if (form.description.trim().length > 1000) return '分类描述长度不能超过 1000 个字符'
   if (!Number.isInteger(form.sortOrder)) return '排序号必须为整数'
   if (formMode.value === 'edit' && form.scopeType !== form.originalScopeType) {
-    return '分类归属公司创建后不可变更'
+    return '分类归属范围创建后不可变更'
   }
   return null
 }
@@ -636,27 +622,9 @@ onMounted(() => {
 
 <template>
   <div class="category-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="category-page__alert"
-      title="当前未解析到公司上下文，请先选择公司后再查询资源分类。"
-    />
 
     <el-card shadow="never" class="category-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-        <el-form-item label="分类范围">
-          <el-select v-model="query.scopeType" clearable placeholder="全部" style="width: 160px">
-            <el-option
-              v-for="item in RESOURCE_SCOPE_OPTIONS"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
-        </el-form-item>
         <el-form-item label="状态">
           <el-select v-model="query.status" clearable placeholder="全部" style="width: 130px">
             <el-option
@@ -706,18 +674,6 @@ onMounted(() => {
       >
         <el-table-column label="分类编码" prop="categoryCode" min-width="140" show-overflow-tooltip />
         <el-table-column label="分类名称" prop="categoryName" min-width="150" show-overflow-tooltip />
-        <el-table-column label="范围" width="100" align="center">
-          <template #default="{ row }">
-            <el-tag :type="resourceScopeTagType(row.scopeType)" size="small">
-              {{ resourceScopeLabel(row.scopeType) }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column label="所属公司" min-width="110" show-overflow-tooltip>
-          <template #default="{ row }">
-            {{ row.companyId || '—' }}
-          </template>
-        </el-table-column>
         <el-table-column label="管理模式" min-width="150" show-overflow-tooltip>
           <template #default="{ row }">
             {{ managementModesText(row.managementModes) }}
@@ -827,26 +783,6 @@ onMounted(() => {
         <el-form-item label="分类名称" required>
           <el-input v-model="form.categoryName" clearable maxlength="128" placeholder="最多 128 个字符" />
         </el-form-item>
-        <el-form-item label="分类范围" required>
-          <el-radio-group v-model="form.scopeType" @change="handleScopeChange">
-            <el-radio
-              v-for="item in RESOURCE_SCOPE_OPTIONS"
-              :key="item.value"
-              :value="item.value"
-            >
-              {{ item.label }}
-            </el-radio>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item v-if="form.scopeType === 'COMPANY'" label="所属公司ID" required>
-          <el-input
-            v-model="form.companyId"
-            clearable
-            maxlength="19"
-            placeholder="公司ID（正整数）"
-            :disabled="formMode === 'edit'"
-          />
-        </el-form-item>
         <el-form-item label="管理模式" required>
           <el-checkbox-group v-model="form.managementModes" @change="handleModesChange">
             <el-checkbox
@@ -902,12 +838,6 @@ onMounted(() => {
             <el-descriptions v-if="detail" :column="2" border>
               <el-descriptions-item label="分类编码">{{ detail.categoryCode || '—' }}</el-descriptions-item>
               <el-descriptions-item label="分类名称">{{ detail.categoryName || '—' }}</el-descriptions-item>
-              <el-descriptions-item label="分类范围">
-                <el-tag :type="resourceScopeTagType(detail.scopeType)" size="small">
-                  {{ resourceScopeLabel(detail.scopeType) }}
-                </el-tag>
-              </el-descriptions-item>
-              <el-descriptions-item label="所属公司">{{ detail.companyId || '—' }}</el-descriptions-item>
               <el-descriptions-item label="上级分类">{{ detail.parentId || '—' }}</el-descriptions-item>
               <el-descriptions-item label="分类层级">{{ detail.categoryLevel ?? '—' }}</el-descriptions-item>
               <el-descriptions-item label="分类路径" :span="2">{{ detail.categoryPath || '—' }}</el-descriptions-item>

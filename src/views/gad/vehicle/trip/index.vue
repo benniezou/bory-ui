@@ -313,7 +313,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存车辆行程')
+    ElMessage.warning('缺少公司信息，无法保存车辆行程')
     return
   }
   submitting.value = true
@@ -452,7 +452,7 @@ async function openStops(row: TripVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法维护停靠点')
+    ElMessage.warning('缺少公司信息，无法维护停靠点')
     return
   }
   const seq = stopsLoadSeq + 1
@@ -491,7 +491,7 @@ async function submitStops(): Promise<void> {
   const row = stopsRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存停靠点')
+    ElMessage.warning('缺少公司信息，无法保存停靠点')
     return
   }
   const seen = new Set<number>()
@@ -635,7 +635,7 @@ async function submitAction(): Promise<void> {
   const row = actionRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行操作')
+    ElMessage.warning('缺少公司信息，无法执行操作')
     return
   }
   if (actionType.value === 'depart') {
@@ -778,7 +778,7 @@ async function runSimpleAction(row: TripVO, action: SimpleAction): Promise<void>
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行操作')
+    ElMessage.warning('缺少公司信息，无法执行操作')
     return
   }
   const title = action === 'complete' ? '完成行程' : '取消行程'
@@ -850,14 +850,6 @@ onMounted(() => {
 
 <template>
   <div class="veh-trip-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="veh-trip-page__alert"
-      title="缺少公司上下文，无法查询车辆行程。请先选择或传入公司。"
-    />
 
     <el-card shadow="never" class="veh-trip-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -1120,7 +1112,7 @@ onMounted(() => {
         :closable="false"
         show-icon
         class="veh-trip-page__form-alert"
-        title="新建行程初始状态为已准备；仅已准备状态可编辑；车辆须为同公司可用车辆（非已报废）；调度/任务/用车申请/司机若填写须归属同公司。"
+        title="新建行程初始状态为已准备；仅已准备状态可编辑；车辆须为可用车辆（非已报废）；调度/任务/用车申请/司机若填写须归属有效档案。"
       />
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-row :gutter="16">
@@ -1160,7 +1152,7 @@ onMounted(() => {
           </el-col>
           <el-col :span="12">
             <el-form-item label="司机ID" prop="driverId">
-              <el-input v-model="form.driverId" maxlength="19" placeholder="选填，同公司有效司机ID" />
+              <el-input v-model="form.driverId" maxlength="19" placeholder="选填，有效司机ID" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -1202,7 +1194,6 @@ onMounted(() => {
           <el-descriptions :column="2" border size="small">
             <el-descriptions-item label="行程ID">{{ detail.id || '—' }}</el-descriptions-item>
             <el-descriptions-item label="行程单号">{{ detail.tripNo || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="司机ID">{{ detail.driverId || '—' }}</el-descriptions-item>

@@ -173,7 +173,7 @@ async function submit(): Promise<void> {
     }
   }
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法保存分摊单')
+    ElMessage.warning('缺少公司信息，无法保存分摊单')
     return
   }
   if (form.totalAmount === undefined || form.totalAmount === null) {
@@ -233,7 +233,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="allocation-form__alert"
-        title="分摊单号由系统自动生成；来源费用单须同公司且状态为已确认/已过账/已关闭，分摊币种须与来源费用单一致；仅草稿状态可编辑，确认人不得为创建人本人。"
+        title="分摊单号由系统自动生成；来源费用单状态须为已确认/已过账/已关闭，分摊币种须与来源费用单一致；仅草稿状态可编辑，确认人不得为创建人本人。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
@@ -252,7 +252,7 @@ async function submit(): Promise<void> {
           <el-input
             v-model="form.ruleId"
             maxlength="19"
-            placeholder="选填，同公司分摊规则数字ID"
+            placeholder="选填，分摊规则数字ID"
             style="width: 280px"
           />
           <p class="allocation-form__hint">指定分摊规则时后端会记录该规则的当前版本号快照。</p>

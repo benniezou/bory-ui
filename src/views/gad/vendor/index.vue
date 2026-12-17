@@ -356,11 +356,6 @@ onMounted(() => {
     <el-table v-loading="loading" :data="rows" row-key="id" border>
       <el-table-column prop="providerCode" label="服务商编号" width="160" show-overflow-tooltip />
       <el-table-column prop="providerName" label="服务商名称" min-width="180" show-overflow-tooltip />
-      <el-table-column label="所属公司" width="140" show-overflow-tooltip>
-        <template #default="{ row }">
-          {{ row.companyName || row.companyId }}
-        </template>
-      </el-table-column>
       <el-table-column label="供应商（只读）" min-width="200" show-overflow-tooltip>
         <template #default="{ row }">
           {{ vendorSupplierText(row) }}

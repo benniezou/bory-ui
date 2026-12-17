@@ -3,7 +3,6 @@ import { computed } from 'vue'
 
 import {
   currencyModeLabel,
-  metricScopeLabel,
   metricStatusLabel,
   metricStatusTagType,
   metricTypeLabel,
@@ -43,8 +42,6 @@ function prettyJson(value?: string | null): string {
       <el-descriptions v-if="detail" :column="2" border>
         <el-descriptions-item label="指标编码">{{ detail.metricCode || '—' }}</el-descriptions-item>
         <el-descriptions-item label="指标名称">{{ detail.metricName || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="归属范围">{{ metricScopeLabel(detail.scopeType) }}</el-descriptions-item>
-        <el-descriptions-item label="归属公司">{{ detail.companyId || '集团公共' }}</el-descriptions-item>
         <el-descriptions-item label="指标业务域">{{ detail.metricDomain || '—' }}</el-descriptions-item>
         <el-descriptions-item label="指标类型">{{ metricTypeLabel(detail.metricType) }}</el-descriptions-item>
         <el-descriptions-item label="引用数据集ID">{{ detail.datasetId || '—' }}</el-descriptions-item>

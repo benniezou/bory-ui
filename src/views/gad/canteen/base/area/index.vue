@@ -487,16 +487,8 @@ onMounted(() => {
 
 <template>
   <div class="area-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="area-page__alert"
-      title="当前未解析到公司上下文：餐厅区域必须按公司隔离维护，请先选择公司。"
-    />
 
-    <template v-else>
+    <template>
       <el-card shadow="never" class="area-page__filter">
         <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
           <el-form-item label="所属餐厅">

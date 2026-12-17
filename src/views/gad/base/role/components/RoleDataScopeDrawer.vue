@@ -157,7 +157,7 @@ function validateForm(): string | null {
 async function submit(): Promise<void> {
   if (submitting.value || loading.value) return
   if (!props.companyId) {
-    ElMessage.warning('缺少公司上下文，无法配置数据范围')
+    ElMessage.warning('缺少公司信息，无法配置数据范围')
     return
   }
   const validationError = validateForm()

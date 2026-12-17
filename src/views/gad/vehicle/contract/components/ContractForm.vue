@@ -197,7 +197,7 @@ watch(
     await nextTick()
     formRef.value?.clearValidate()
     if (props.companyId.trim() === '') {
-      ElMessage.warning('缺少公司上下文，无法保存车辆合同')
+      ElMessage.warning('缺少公司信息，无法保存车辆合同')
       visible.value = false
       return
     }
@@ -289,7 +289,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="contract-form__alert"
-        title="合同编号在公司内唯一；新建为草稿状态，仅草稿可编辑与生效；生效后可终止且必须填写终止原因。"
+        title="合同编号唯一；新建为草稿状态，仅草稿可编辑与生效；生效后可终止且必须填写终止原因。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
@@ -317,7 +317,7 @@ async function submit(): Promise<void> {
           </el-select>
         </el-form-item>
         <el-form-item label="合同编号" prop="contractNo">
-          <el-input v-model="form.contractNo" maxlength="64" placeholder="公司内唯一" />
+          <el-input v-model="form.contractNo" maxlength="64" placeholder="如 HT-2026-001" />
         </el-form-item>
         <el-form-item label="供应商ID" prop="supplierId">
           <el-input v-model="form.supplierId" maxlength="19" placeholder="选填，数字ID" style="width: 260px" />

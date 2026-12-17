@@ -181,7 +181,7 @@ async function submit(): Promise<void> {
     }
   }
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法保存预算期间')
+    ElMessage.warning('缺少公司信息，无法保存预算期间')
     return
   }
   if (form.startDate !== '' && form.endDate !== '' && form.endDate < form.startDate) {
@@ -231,7 +231,7 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="period-form__alert"
-        title="期间编码同公司内唯一且创建后不可修改；新建默认开放(OPEN)；同公司内预算期间日期区间不可重叠；关闭后不可修改。"
+        title="期间编码唯一且创建后不可修改；新建默认开放(OPEN)；预算期间日期区间不可重叠；关闭后不可修改。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="110px">

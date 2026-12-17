@@ -364,7 +364,7 @@ async function submitForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存车辆维修保养单')
+    ElMessage.warning('缺少公司信息，无法保存车辆维修保养单')
     return
   }
   if (form.actualStartAt !== '' && form.actualEndAt !== '' && form.actualEndAt < form.actualStartAt) {
@@ -545,7 +545,7 @@ async function openLines(row: VehicleMaintenanceVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法维护维修明细')
+    ElMessage.warning('缺少公司信息，无法维护维修明细')
     return
   }
   const seq = linesLoadSeq + 1
@@ -584,7 +584,7 @@ async function submitLines(): Promise<void> {
   const row = linesRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法维护维修明细')
+    ElMessage.warning('缺少公司信息，无法维护维修明细')
     return
   }
   const seen = new Set<number>()
@@ -678,7 +678,7 @@ async function runConfirm(row: VehicleMaintenanceVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行操作')
+    ElMessage.warning('缺少公司信息，无法执行操作')
     return
   }
   try {
@@ -709,7 +709,7 @@ async function runAccept(row: VehicleMaintenanceVO): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行操作')
+    ElMessage.warning('缺少公司信息，无法执行操作')
     return
   }
   try {
@@ -819,7 +819,7 @@ async function submitAction(): Promise<void> {
   const row = actionRow.value
   if (!row) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法执行操作')
+    ElMessage.warning('缺少公司信息，无法执行操作')
     return
   }
   if (actionType.value === 'start') {
@@ -952,14 +952,6 @@ onMounted(() => {
 
 <template>
   <div class="veh-maint-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="veh-maint-page__alert"
-      title="缺少公司上下文，无法查询车辆维修保养单。请先选择或传入公司。"
-    />
 
     <el-card shadow="never" class="veh-maint-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -1227,7 +1219,7 @@ onMounted(() => {
         :closable="false"
         show-icon
         class="veh-maint-page__form-alert"
-        title="新建维修保养单初始状态为已登记；车辆须为同公司可用车辆（非已报废）；实际完成时间不得早于实际开始时间；维修金额不得为负数。"
+        title="新建维修保养单初始状态为已登记；车辆须为可用车辆（非已报废）；实际完成时间不得早于实际开始时间；维修金额不得为负数。"
       />
       <el-form ref="formRef" :model="form" :rules="rules" label-width="130px">
         <el-row :gutter="16">
@@ -1434,7 +1426,6 @@ onMounted(() => {
           <el-descriptions :column="2" border size="small">
             <el-descriptions-item label="维修单ID">{{ detail.id || '—' }}</el-descriptions-item>
             <el-descriptions-item label="维修单号">{{ detail.maintenanceNo || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="维修状态">

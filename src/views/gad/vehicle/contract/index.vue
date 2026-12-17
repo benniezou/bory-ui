@@ -357,14 +357,6 @@ onMounted(() => {
 
 <template>
   <div class="contract-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="contract-page__alert"
-      title="当前未解析到公司上下文，无法查询车辆合同，请先选择公司。"
-    />
 
     <el-card shadow="never" class="contract-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

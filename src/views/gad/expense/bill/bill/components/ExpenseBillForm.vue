@@ -357,7 +357,7 @@ async function submit(): Promise<void> {
     }
   }
   if (props.companyId === '') {
-    ElMessage.warning('缺少公司上下文，无法保存费用单')
+    ElMessage.warning('缺少公司信息，无法保存费用单')
     return
   }
   const expenseDate = (form.expenseDate ?? '').trim()
@@ -472,10 +472,10 @@ async function submit(): Promise<void> {
         class="bill-form__alert"
         :title="
           isFromSourceCreate
-            ? '来源归集新增必须提供来源业务ID；来源业务键（来源域+来源业务类型+来源业务ID+来源明细ID）与来源事件ID 同公司内不可重复登记；费用单号由系统发号（GAD-EXP），新建为草稿(DRAFT)。'
+            ? '来源归集新增必须提供来源业务ID；来源业务键（来源域+来源业务类型+来源业务ID+来源明细ID）与来源事件ID 不可重复登记；费用单号由系统发号（GAD-EXP），新建为草稿(DRAFT)。'
             : isEdit
               ? '仅草稿(DRAFT)费用单允许修改；若该费用单已维护明细，金额必须与明细合计一致，否则需先到「费用单明细」调整明细；来源业务键与来源事件ID不可与其他费用单重复；费用单号不可变更。'
-              : '费用单号由系统发号（GAD-EXP），新建为草稿(DRAFT)；来源域/来源业务类型提交时转为大写；来源业务键（来源域+来源业务类型+来源业务ID+来源明细ID）与来源事件ID 同公司内不可重复登记；费用分类须为同公司启用分类。'
+              : '费用单号由系统发号（GAD-EXP），新建为草稿(DRAFT)；来源域/来源业务类型提交时转为大写；来源业务键（来源域+来源业务类型+来源业务ID+来源明细ID）与来源事件ID 不可重复登记；费用分类须为启用分类。'
         "
       />
 
@@ -509,7 +509,7 @@ async function submit(): Promise<void> {
               <el-input
                 v-model="form.expenseCategoryId"
                 maxlength="19"
-                placeholder="必填，同公司启用分类数字ID"
+                placeholder="必填，启用分类数字ID"
               />
             </el-form-item>
           </el-col>

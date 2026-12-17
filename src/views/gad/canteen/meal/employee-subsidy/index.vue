@@ -318,7 +318,7 @@ function openCreate(): void {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法新增补贴资格')
+    ElMessage.warning('缺少公司信息，无法新增补贴资格')
     return
   }
   formMode.value = 'create'
@@ -359,7 +359,7 @@ async function submitForm(): Promise<void> {
   const valid = await formRef.value.validate().catch(() => false)
   if (!valid) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存补贴资格')
+    ElMessage.warning('缺少公司信息，无法保存补贴资格')
     return
   }
   formSubmitting.value = true
@@ -427,7 +427,7 @@ function openConfirm(row: CanteenEmployeeSubsidyVO): void {
 async function submitConfirm(): Promise<void> {
   if (!confirmRow.value) return
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法确认')
+    ElMessage.warning('缺少公司信息，无法确认')
     return
   }
   confirmSubmitting.value = true
@@ -481,7 +481,7 @@ async function submitStatus(): Promise<void> {
     return
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法变更状态')
+    ElMessage.warning('缺少公司信息，无法变更状态')
     return
   }
   statusSubmitting.value = true
@@ -527,14 +527,6 @@ onMounted(() => {
 
 <template>
   <div class="canteen-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="canteen-page__alert"
-      title="当前未解析到公司上下文，无法查询员工补贴资格，请先选择公司。"
-    />
 
     <el-card shadow="never" class="canteen-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -859,7 +851,6 @@ onMounted(() => {
       <div v-loading="detailLoading">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="资格ID">{{ detail.id }}</el-descriptions-item>
-          <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="员工ID">{{ detail.employeeId }}</el-descriptions-item>
           <el-descriptions-item label="员工姓名">{{ detail.employeeName }}</el-descriptions-item>
           <el-descriptions-item label="补贴标准ID">{{ detail.subsidyRuleId }}</el-descriptions-item>

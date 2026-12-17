@@ -143,14 +143,6 @@ onMounted(() => {
 
 <template>
   <div class="review-history-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="review-history-page__alert"
-      title="缺少公司上下文：审核历史按公司隔离，请从公司范围进入页面，或通过路由参数指定 companyId。"
-    />
 
     <el-card shadow="never" class="review-history-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -194,7 +186,7 @@ onMounted(() => {
         :closable="false"
         show-icon
         class="review-history-page__tip"
-        title="按业务ID查询审核历史时必须指定业务类型；不填业务ID时按业务类型返回当前公司下的全部审核记录。"
+        title="按业务ID查询审核历史时必须指定业务类型；不填业务ID时按业务类型返回全部审核记录。"
       />
 
       <el-table
@@ -268,9 +260,6 @@ onMounted(() => {
         <el-descriptions :column="2" border size="small">
           <el-descriptions-item label="记录ID">
             {{ detailRow.id || '—' }}
-          </el-descriptions-item>
-          <el-descriptions-item label="公司ID">
-            {{ detailRow.companyId || '—' }}
           </el-descriptions-item>
           <el-descriptions-item label="业务类型">
             {{ reviewBusinessTypeLabel(detailRow.businessType) }}

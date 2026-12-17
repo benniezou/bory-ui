@@ -544,14 +544,6 @@ onMounted(() => {
 
 <template>
   <div class="booking-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="booking-page__alert"
-      title="当前未解析到公司上下文，请先选择公司后再查询资源预约。"
-    />
 
     <el-card shadow="never" class="booking-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">

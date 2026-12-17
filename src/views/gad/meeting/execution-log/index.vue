@@ -521,14 +521,6 @@ onMounted(() => {
 
 <template>
   <div class="meeting-exec-log-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="meeting-exec-log-page__alert"
-      title="缺少公司上下文：会议执行日志按公司隔离，请从公司范围进入页面，或通过路由参数指定 companyId。"
-    />
 
     <el-card shadow="never" class="meeting-exec-log-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
@@ -705,9 +697,6 @@ onMounted(() => {
           <el-descriptions :column="2" border size="small">
             <el-descriptions-item label="日志ID">
               {{ detail.id || '—' }}
-            </el-descriptions-item>
-            <el-descriptions-item label="公司ID">
-              {{ detail.companyId || '—' }}
             </el-descriptions-item>
             <el-descriptions-item label="会议ID">
               {{ detail.meetingId || '—' }}

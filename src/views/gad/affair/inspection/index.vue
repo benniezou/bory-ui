@@ -487,7 +487,7 @@ async function submitPlanForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存巡检计划')
+    ElMessage.warning('缺少公司信息，无法保存巡检计划')
     return
   }
   if (planForm.effectiveFrom && planForm.effectiveTo && planForm.effectiveFrom > planForm.effectiveTo) {
@@ -1218,7 +1218,7 @@ async function submitRecordForm(): Promise<void> {
     }
   }
   if (companyKey.value === '') {
-    ElMessage.warning('缺少公司上下文，无法保存巡检记录')
+    ElMessage.warning('缺少公司信息，无法保存巡检记录')
     return
   }
   const resultError = validateRecordResults()
@@ -1663,14 +1663,6 @@ onMounted(() => {
 
 <template>
   <div class="ins-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="ins-page__alert"
-      title="当前未解析到公司上下文，无法查询或维护行政巡检数据。请先选择公司后再操作。"
-    />
 
     <el-tabs v-model="activeTab" class="ins-page__tabs" @tab-change="handleTabChange">
       <!-- ============================== 巡检计划 ============================== -->
@@ -2256,7 +2248,7 @@ onMounted(() => {
         />
         <el-form ref="planFormRef" :model="planForm" :rules="planRules" label-width="115px">
           <el-form-item label="计划编码" prop="planCode">
-            <el-input v-model="planForm.planCode" maxlength="64" placeholder="公司内唯一，如 INS-2026-001" />
+            <el-input v-model="planForm.planCode" maxlength="64" placeholder="如 INS-2026-001" />
           </el-form-item>
           <el-form-item label="计划名称" prop="planName">
             <el-input v-model="planForm.planName" maxlength="128" placeholder="请输入计划名称" />

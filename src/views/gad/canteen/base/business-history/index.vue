@@ -215,16 +215,8 @@ onMounted(() => {
 
 <template>
   <div class="history-page app-container">
-    <el-alert
-      v-if="companyKey === ''"
-      type="info"
-      :closable="false"
-      show-icon
-      class="history-page__alert"
-      title="当前未解析到公司上下文：业务历史必须按公司隔离查询，请先选择公司。"
-    />
 
-    <template v-else>
+    <template>
       <el-card shadow="never" class="history-page__filter">
         <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
           <el-form-item label="业务类型">
@@ -327,7 +319,6 @@ onMounted(() => {
             <el-descriptions-item label="操作人ID">{{ detail.operatorId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="操作时间">{{ formatDateTime(detail.operatedAt) }}</el-descriptions-item>
             <el-descriptions-item label="记录时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
-            <el-descriptions-item label="公司ID">{{ detail.companyId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="变更原因" :span="2">{{ detail.changeReason || '—' }}</el-descriptions-item>
           </el-descriptions>
 
