@@ -39,8 +39,6 @@ import useAppStore from '@/store/modules/app'
 import useSettingsStore from '@/store/modules/settings'
 import usePermissionStore from '@/store/modules/permission'
 
-// 顶部栏初始数
-const visibleNumber = ref<number | null>(null)
 // 当前激活菜单的 index
 const currentIndex = ref<string | null>(null)
 // 隐藏侧边栏路由
@@ -51,6 +49,9 @@ const settingsStore = useSettingsStore()
 const permissionStore = usePermissionStore()
 const route = useRoute()
 const router = useRouter()
+
+// 顶部栏初始数
+const visibleNumber = ref<number>(settingsStore.topMenuCount)
 
 // 主题颜色
 const theme = computed(() => settingsStore.theme)
@@ -114,7 +115,8 @@ const activeMenu = computed(() => {
 
 function setVisibleNumber(): void {
   const width = document.body.getBoundingClientRect().width / 3
-  visibleNumber.value = Math.max(1, parseInt(String(width / 85)))
+  const autoNumber = Math.max(1, parseInt(String(width / 85)))
+  visibleNumber.value = Math.max(settingsStore.topMenuCount, autoNumber)
 }
 
 function handleSelect(key: string, keyPath: string[]): void {

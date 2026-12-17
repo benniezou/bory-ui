@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 import {
-  gadEmployeeSelectorLoader,
-  gadLocationSelectorLoader
+  employeeSelectorLoader,
+  locationSelectorLoader
 } from '@/api/gad/common/selector'
 import type {
   OfficeSiteActionRequest,
@@ -161,7 +161,7 @@ export async function listOfficeSiteLocationOptions(params: {
   companyId: string
   keyword?: string
 }): Promise<OfficeSiteSelectOption[]> {
-  return gadLocationSelectorLoader.search(params)
+  return locationSelectorLoader.search(params)
 }
 
 /**
@@ -173,5 +173,5 @@ export async function listOfficeSiteEmployeeOptions(params: {
   companyId: string
   keyword?: string
 }): Promise<OfficeSiteSelectOption[]> {
-  return gadEmployeeSelectorLoader.search(params)
+  return employeeSelectorLoader.search(params)
 }

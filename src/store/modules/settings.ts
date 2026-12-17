@@ -7,7 +7,7 @@ import { applyDensity, normalizeDensity } from '@/utils/density'
 const isDark = useDark()
 const toggleDark = useToggle(isDark)
 
-const { sideTheme, showSettings, navType, tagsView, tagsViewPersist, tagsIcon, tagsViewStyle, density, fixedHeader, sidebarLogo, dynamicTitle, footerVisible, footerContent } = defaultSettings
+const { sideTheme, showSettings, navType, topMenuCount, tagsView, tagsViewPersist, tagsIcon, tagsViewStyle, density, fixedHeader, sidebarLogo, dynamicTitle, footerVisible, footerContent } = defaultSettings
 
 const storageSetting = JSON.parse(localStorage.getItem('layout-setting') || '{}') || {} 
 
@@ -17,6 +17,7 @@ interface SettingsState {
   sideTheme: string
   showSettings: boolean
   navType: number
+  topMenuCount: number
   tagsView: boolean
   tagsViewPersist: boolean
   tagsViewStyle: string
@@ -42,6 +43,7 @@ const useSettingsStore = defineStore(
       sideTheme: storageSetting.sideTheme || sideTheme,
       showSettings: showSettings,
       navType: storageSetting.navType === undefined ? navType : storageSetting.navType,
+      topMenuCount: storageSetting.topMenuCount === undefined ? topMenuCount : storageSetting.topMenuCount,
       tagsView: storageSetting.tagsView === undefined ? tagsView : storageSetting.tagsView,
       tagsViewPersist: storageSetting.tagsViewPersist === undefined ? tagsViewPersist : storageSetting.tagsViewPersist,
       tagsIcon: storageSetting.tagsIcon === undefined ? tagsIcon : storageSetting.tagsIcon,

@@ -33,7 +33,7 @@ const activeMenu = computed(() => {
   return path
 })
 
-const visibleNumber = ref<number>(5)
+const visibleNumber = ref<number>(settingsStore.topMenuCount)
 const topMenus = computed(() => {
   return permissionStore.sidebarRouters.filter((f: any) => !f.hidden).slice(0, visibleNumber.value)
 })
@@ -42,7 +42,8 @@ const moreRoutes = computed(() => {
 })
 function setVisibleNumber(): void {
   const width = document.body.getBoundingClientRect().width / 3
-  visibleNumber.value = Math.max(1, parseInt(String(width / 85)))
+  const autoNumber = Math.max(1, parseInt(String(width / 85)))
+  visibleNumber.value = Math.max(settingsStore.topMenuCount, autoNumber)
 }
 
 onMounted(() => {

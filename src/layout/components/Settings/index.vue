@@ -207,6 +207,7 @@ function saveSetting(): void {
   }
   const layoutSetting = {
     "navType": storeSettings.value.navType,
+    "topMenuCount": storeSettings.value.topMenuCount,
     "tagsView": storeSettings.value.tagsView,
     "tagsIcon": storeSettings.value.tagsIcon,
     "tagsViewStyle": storeSettings.value.tagsViewStyle,

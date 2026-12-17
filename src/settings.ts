@@ -18,7 +18,12 @@ export default {
   /**
    * 菜单导航模式 1、纯左侧 2、混合（左侧+顶部） 3、纯顶部
    */
-  navType: 1,
+  navType: 2,
+
+  /**
+   * 顶部横向菜单默认显示数量（宽屏下按可视宽度自动增加）
+   */
+  topMenuCount: 8,
 
   /**
    * 是否显示 tagsView
@@ -58,7 +63,7 @@ export default {
   /**
    * 是否显示动态标题
    */
-  dynamicTitle: false,
+  dynamicTitle: true,
 
   /**
    * 是否显示底部版权

@@ -56,46 +56,65 @@
          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
       </el-row>
 
+      <!-- visibleRows 已是扁平可见行，tree-props 指向不存在字段避免 el-table 再按 children 递归渲染 -->
       <el-table
-         v-if="refreshTable"
          v-loading="loading"
-         :data="menuList"
+         :data="visibleRows"
          row-key="menuId"
-         :default-expand-all="isExpandAll"
-         :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+         :tree-props="{ children: '__treeChildren', hasChildren: '__treeHasChildren' }"
       >
          <el-table-column prop="menuName" label="菜单名称" :show-overflow-tooltip="true" width="220">
             <template #default="scope">
-               <svg-icon :icon-class="scope.row.icon" />
-               <span class="ml5">{{ scope.row.menuName }}</span>
+               <span class="menu-name-cell" :style="{ paddingLeft: (scope.row.__level || 0) * 16 + 'px' }">
+                  <button
+                     v-if="scope.row.__hasChildren"
+                     type="button"
+                     class="expand-toggle"
+                     :aria-label="isExpanded(scope.row) ? '折叠' : '展开'"
+                     @click.stop="toggleExpand(scope.row)"
+                  >
+                     <span class="expand-arrow" :class="{ 'is-expanded': isExpanded(scope.row) }"></span>
+                  </button>
+                  <span v-else class="expand-placeholder"></span>
+                  <svg class="svg-icon menu-icon" aria-hidden="true">
+                     <use :xlink:href="'#icon-' + scope.row.icon" />
+                  </svg>
+                  <span class="ml5 menu-name-text">{{ scope.row.menuName }}</span>
+               </span>
             </template>
          </el-table-column>
          <el-table-column prop="menuName" label="类型" :show-overflow-tooltip="true" width="100">
             <template #default="scope">
-               <el-tag v-if="scope.row.menuType === 'M' && scope.row.isFrame === '0'" type="danger" size="small">外链</el-tag>
-               <el-tag v-else-if="scope.row.menuType === 'M'" type="primary" size="small">目录</el-tag>
-               <el-tag v-else-if="scope.row.menuType === 'C' && scope.row.isFrame === '0'" type="danger" size="small">外链</el-tag>
-               <el-tag v-else-if="scope.row.menuType === 'C'" type="success" size="small">菜单</el-tag>
-               <el-tag v-else-if="scope.row.menuType === 'F'" type="warning" size="small">按钮</el-tag>
+               <span class="menu-type-tag" :class="menuTypeClass(scope.row)">{{ menuTypeLabel(scope.row) }}</span>
             </template>
          </el-table-column>
          <el-table-column prop="orderNum" label="排序" width="200">
             <template #default="scope">
-               <el-input-number v-model="scope.row.orderNum" controls-position="right" :min="0" style="width: 88px" />
+               <el-input-number
+                  v-if="editingOrderMenuId === scope.row.menuId"
+                  ref="orderInputRef"
+                  v-model="scope.row.orderNum"
+                  controls-position="right"
+                  :min="0"
+                  style="width: 88px"
+                  @blur="finishEditOrder"
+                  @keyup.enter="finishEditOrder"
+               />
+               <span v-else class="order-num-text" title="点击修改排序" @click="startEditOrder(scope.row)">{{ scope.row.orderNum }}</span>
             </template>
          </el-table-column>
          <el-table-column prop="perms" label="权限标识" :show-overflow-tooltip="true" />
          <el-table-column prop="component" label="组件路径" :show-overflow-tooltip="true" />
          <el-table-column prop="status" label="状态" width="80">
             <template #default="scope">
-               <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+               <span class="menu-status-tag" :class="scope.row.status === '0' ? 'is-normal' : 'is-disabled'">{{ statusLabel(scope.row.status) }}</span>
             </template>
          </el-table-column>
          <el-table-column label="操作" align="center" width="210" class-name="small-padding fixed-width">
             <template #default="scope">
-               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:menu:edit']">修改</el-button>
-               <el-button link type="primary" icon="Plus" @click="handleAdd(scope.row)" v-hasPermi="['system:menu:add']">新增</el-button>
-               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['system:menu:remove']">删除</el-button>
+               <button type="button" class="row-action" @click="handleUpdate(scope.row)" v-hasPermi="['system:menu:edit']">修改</button>
+               <button type="button" class="row-action" @click="handleAdd(scope.row)" v-hasPermi="['system:menu:add']">新增</button>
+               <button type="button" class="row-action" @click="handleDelete(scope.row)" v-hasPermi="['system:menu:remove']">删除</button>
             </template>
          </el-table-column>
       </el-table>
@@ -315,13 +334,17 @@ const { proxy } = getCurrentInstance()
 const { sys_show_hide, sys_normal_disable } = useDict("sys_show_hide", "sys_normal_disable")
 
 const menuList = ref<any[]>([])
+const rootMenus = ref<any[]>([])
+const childrenMap = ref<Map<number, any[]>>(new Map())
 const open = ref<boolean>(false)
 const loading = ref<boolean>(true)
 const showSearch = ref<boolean>(true)
 const title = ref<string>("")
 const menuOptions = ref<any[]>([])
 const isExpandAll = ref<boolean>(false)
-const refreshTable = ref<boolean>(true)
+const expandedKeys = ref<Set<number>>(new Set())
+const editingOrderMenuId = ref<number | null>(null)
+const orderInputRef = ref<any>(null)
 const iconSelectRef = ref<any | null>(null)
 const originalOrders = ref<Record<number, number>>({})
 
@@ -340,12 +363,125 @@ const data = reactive({
 
 const { queryParams, form, rules } = toRefs(data)
 
+/** 构建扁平节点索引，避免表格深度监听嵌套 children 遍历整棵树 */
+function buildMenuIndex(rows: any[]) {
+  const idSet = new Set<number>()
+  rows.forEach(row => {
+    delete row.children
+    idSet.add(row.menuId)
+  })
+  const childMap = new Map<number, any[]>()
+  const roots: any[] = []
+  rows.forEach(row => {
+    if (idSet.has(row.parentId)) {
+      const children = childMap.get(row.parentId)
+      if (children) {
+        children.push(row)
+      } else {
+        childMap.set(row.parentId, [row])
+      }
+    } else {
+      roots.push(row)
+    }
+  })
+  const annotate = (list: any[], level: number) => {
+    list.forEach(row => {
+      row.__level = level
+      row.__hasChildren = childMap.has(row.menuId)
+      if (row.__hasChildren) {
+        annotate(childMap.get(row.menuId) || [], level + 1)
+      }
+    })
+  }
+  annotate(roots, 0)
+  rootMenus.value = roots
+  childrenMap.value = childMap
+}
+
+/** 收集所有可展开节点ID */
+function collectExpandableIds(rows: any[]): number[] {
+  return rows.filter(row => row.__hasChildren).map(row => row.menuId)
+}
+
+/** 仅收集已展开分支的可见行 */
+function collectVisibleRows(nodes: any[], rows: any[] = []): any[] {
+  nodes.forEach(node => {
+    rows.push(node)
+    if (node.__hasChildren && expandedKeys.value.has(node.menuId)) {
+      const children = childrenMap.value.get(node.menuId)
+      if (children) {
+        collectVisibleRows(children, rows)
+      }
+    }
+  })
+  return rows
+}
+
+const visibleRows = computed(() => collectVisibleRows(rootMenus.value))
+
+function isExpanded(row: any): boolean {
+  return expandedKeys.value.has(row.menuId)
+}
+
+/** 菜单类型文案与样式 */
+function menuTypeLabel(row: any): string {
+  if (row.isFrame === '0' && (row.menuType === 'M' || row.menuType === 'C')) {
+    return '外链'
+  }
+  if (row.menuType === 'M') return '目录'
+  if (row.menuType === 'C') return '菜单'
+  if (row.menuType === 'F') return '按钮'
+  return ''
+}
+
+function menuTypeClass(row: any): string {
+  if (row.isFrame === '0' && (row.menuType === 'M' || row.menuType === 'C')) return 'is-danger'
+  if (row.menuType === 'M') return 'is-primary'
+  if (row.menuType === 'C') return 'is-success'
+  if (row.menuType === 'F') return 'is-warning'
+  return ''
+}
+
+/** 状态字典文案 */
+function statusLabel(value: any): string {
+  const options = sys_normal_disable.value || []
+  const item = options.find((dict: any) => String(dict.value) === String(value))
+  return item?.label ?? value
+}
+
+/** 展开/折叠指定节点 */
+function toggleExpand(row: any) {
+  const next = new Set(expandedKeys.value)
+  if (next.has(row.menuId)) {
+    next.delete(row.menuId)
+  } else {
+    next.add(row.menuId)
+  }
+  expandedKeys.value = next
+  isExpandAll.value = false
+}
+
 /** 查询菜单列表 */
 function getList() {
   loading.value = true
+  editingOrderMenuId.value = null
   listMenu(queryParams.value).then(response => {
-    menuList.value = proxy.handleTree(response.data, "menuId")
-    recordOriginalOrders(menuList.value)
+    menuList.value = response.data || []
+    const rows = menuList.value
+    buildMenuIndex(rows)
+    const expandableIdSet = new Set(collectExpandableIds(rows))
+    if (isExpandAll.value) {
+      expandedKeys.value = new Set(expandableIdSet)
+    } else {
+      const nextExpanded = new Set<number>()
+      expandedKeys.value.forEach((id: number) => {
+        if (expandableIdSet.has(id)) {
+          nextExpanded.add(id)
+        }
+      })
+      expandedKeys.value = nextExpanded
+    }
+    recordOriginalOrders(rows)
     loading.value = false
   })
 }
@@ -419,11 +555,28 @@ function handleAdd(row?: Menu) {
 
 /** 展开/折叠操作 */
 function toggleExpandAll() {
-  refreshTable.value = false
-  isExpandAll.value = !isExpandAll.value
+  const expandableIds = collectExpandableIds(menuList.value)
+  const allExpanded = expandableIds.length > 0 && expandableIds.every(id => expandedKeys.value.has(id))
+  if (allExpanded) {
+    expandedKeys.value = new Set()
+    isExpandAll.value = false
+  } else {
+    expandedKeys.value = new Set(expandableIds)
+    isExpandAll.value = true
+  }
+}
+
+/** 点击排序值进入行内编辑 */
+function startEditOrder(row: any) {
+  editingOrderMenuId.value = row.menuId
   nextTick(() => {
-    refreshTable.value = true
+    orderInputRef.value?.focus?.()
   })
+}
+
+/** 结束排序行内编辑 */
+function finishEditOrder() {
+  editingOrderMenuId.value = null
 }
 
 /** 修改按钮操作 */
@@ -458,13 +611,10 @@ function submitForm() {
   })
 }
 
-/** 递归记录原始排序 */
+/** 记录原始排序 */
 function recordOriginalOrders(list: Menu[]) {
   list.forEach(item => {
     originalOrders.value[item.menuId!] = item.orderNum
-    if (item.children && item.children.length) {
-      recordOriginalOrders(item.children)
-    }
   })
 }
 
@@ -477,9 +627,6 @@ function handleSaveSort() {
       if (String(originalOrders.value[item.menuId!]) !== String(item.orderNum)) {
         changedMenuIds.push(item.menuId!)
         changedOrderNums.push(item.orderNum!)
-      }
-      if (item.children && item.children.length) {
-        collectChanged(item.children)
       }
     })
   }
@@ -506,3 +653,149 @@ function handleDelete(row: Menu) {
 
 getList()
 </script>
+
+<style lang="scss" scoped>
+.menu-name-cell {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.menu-icon {
+  flex: none;
+}
+
+.menu-name-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expand-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--el-text-color-secondary);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--el-color-primary);
+  }
+
+  .expand-arrow {
+    width: 6px;
+    height: 6px;
+    margin-right: 1px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+
+    &.is-expanded {
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.expand-placeholder {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  margin-right: 2px;
+}
+
+.order-num-text {
+  display: inline-block;
+  min-width: 48px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--el-fill-color-light);
+  color: var(--el-color-primary);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    background: var(--el-color-primary-light-9);
+  }
+}
+
+.row-action {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--el-color-primary);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+
+  & + .row-action {
+    margin-left: 12px;
+  }
+
+  &:hover {
+    color: var(--el-color-primary-light-3);
+  }
+}
+
+.menu-type-tag,
+.menu-status-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.menu-type-tag {
+  &.is-primary {
+    color: var(--el-color-primary);
+    background: var(--el-color-primary-light-9);
+    border-color: var(--el-color-primary-light-8);
+  }
+
+  &.is-success {
+    color: var(--el-color-success);
+    background: var(--el-color-success-light-9);
+    border-color: var(--el-color-success-light-8);
+  }
+
+  &.is-warning {
+    color: var(--el-color-warning);
+    background: var(--el-color-warning-light-9);
+    border-color: var(--el-color-warning-light-8);
+  }
+
+  &.is-danger {
+    color: var(--el-color-danger);
+    background: var(--el-color-danger-light-9);
+    border-color: var(--el-color-danger-light-8);
+  }
+}
+
+.menu-status-tag {
+  &.is-normal {
+    color: var(--el-color-success);
+    background: var(--el-color-success-light-9);
+    border-color: var(--el-color-success-light-8);
+  }
+
+  &.is-disabled {
+    color: var(--el-color-danger);
+    background: var(--el-color-danger-light-9);
+    border-color: var(--el-color-danger-light-8);
+  }
+}
+</style>

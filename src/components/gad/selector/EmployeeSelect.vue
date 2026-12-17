@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import GadRemoteSelect from './RemoteSelect.vue'
 import type { GadId } from '@/types/gad/selector'
 import type { GadRemoteSelectLoader } from '@/composables/gad/useRemoteSelect'
-import { gadEmployeeSelectorLoader } from '@/api/gad/common/selector'
+import { employeeSelectorLoader } from '@/api/gad/common/selector'
 
 /**
  * 员工选择器（HRM）。
@@ -43,7 +43,7 @@ function handleUpdate(value: GadId | GadId[] | null): void {
   emit('update:modelValue', value)
 }
 
-const resolvedLoader = computed(() => props.loader ?? gadEmployeeSelectorLoader)
+const resolvedLoader = computed(() => props.loader ?? employeeSelectorLoader)
 const isDisabled = computed(() => props.disabled || !props.companyId)
 const resolvedPlaceholder = computed(() =>
   props.companyId ? props.placeholder : '请先选择公司'
