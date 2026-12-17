@@ -1,4 +1,5 @@
 <script setup name="GadResourceConversion" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -657,12 +658,12 @@ onMounted(() => {
         <el-table-column label="转换原因" prop="conversionReason" min-width="180" show-overflow-tooltip />
         <el-table-column label="申请人" min-width="100">
           <template #default="{ row }">
-            {{ textOrDash(row.applicantId) }}
+            <GadRefLabel kind="person" :value="row.applicantId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="审核人" min-width="100">
           <template #default="{ row }">
-            {{ textOrDash(row.reviewerId) }}
+            <GadRefLabel kind="person" :value="row.reviewerId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="审核时间" width="165">
@@ -942,8 +943,8 @@ onMounted(() => {
           <el-descriptions-item label="转换原因" :span="2">
             {{ textOrDash(detail.conversionReason) }}
           </el-descriptions-item>
-          <el-descriptions-item label="申请人">{{ textOrDash(detail.applicantId) }}</el-descriptions-item>
-          <el-descriptions-item label="审核人">{{ textOrDash(detail.reviewerId) }}</el-descriptions-item>
+          <el-descriptions-item label="申请人"><GadRefLabel kind="person" :value="detail.applicantId" :company-id="companyKey" /></el-descriptions-item>
+          <el-descriptions-item label="审核人"><GadRefLabel kind="person" :value="detail.reviewerId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="审核时间">{{ formatDateTime(detail.reviewedAt) }}</el-descriptions-item>
           <el-descriptions-item label="审核结果">{{ textOrDash(detail.reviewResult) }}</el-descriptions-item>
           <el-descriptions-item label="完成时间">{{ formatDateTime(detail.completedAt) }}</el-descriptions-item>

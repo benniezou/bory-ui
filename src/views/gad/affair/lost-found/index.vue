@@ -1,4 +1,6 @@
 <script setup name="GadAffairLostFound" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -1250,15 +1252,8 @@ onMounted(() => {
                 @keyup.enter="handleClaimQuery"
               />
             </el-form-item>
-            <el-form-item label="认领人ID">
-              <el-input
-                v-model="claimQuery.claimantEmployeeId"
-                clearable
-                maxlength="19"
-                placeholder="员工ID"
-                style="width: 130px"
-                @keyup.enter="handleClaimQuery"
-              />
+            <el-form-item label="认领人">
+              <GadRefInput v-model="claimQuery.claimantEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择认领人" style="width: 130px" @keyup.enter="handleClaimQuery" />
             </el-form-item>
             <el-form-item label="关键字">
               <el-input
@@ -1463,13 +1458,8 @@ onMounted(() => {
               placeholder="选填，物品特征描述"
             />
           </el-form-item>
-          <el-form-item label="地点ID" prop="foundLocationId">
-            <el-input
-              v-model="recordForm.foundLocationId"
-              maxlength="19"
-              placeholder="选填，数字地点ID"
-              style="width: 240px"
-            />
+          <el-form-item label="地点" prop="foundLocationId">
+            <GadRefInput v-model="recordForm.foundLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 240px" />
           </el-form-item>
           <el-form-item label="地点描述" prop="foundLocationSnapshot">
             <el-input v-model="recordForm.foundLocationSnapshot" maxlength="500" placeholder="选填" />
@@ -1483,13 +1473,8 @@ onMounted(() => {
               style="width: 220px"
             />
           </el-form-item>
-          <el-form-item label="失主员工ID" prop="ownerEmployeeId">
-            <el-input
-              v-model="recordForm.ownerEmployeeId"
-              maxlength="19"
-              placeholder="选填，数字员工ID"
-              style="width: 240px"
-            />
+          <el-form-item label="失主员工" prop="ownerEmployeeId">
+            <GadRefInput v-model="recordForm.ownerEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择失主员工" style="width: 240px" />
           </el-form-item>
           <el-form-item label="失主姓名" prop="ownerName">
             <el-input v-model="recordForm.ownerName" maxlength="128" placeholder="选填" style="width: 240px" />
@@ -1568,8 +1553,8 @@ onMounted(() => {
             <el-descriptions-item label="拾得/遗失时间">
               {{ formatDateTime(recordDetail.foundAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="地点ID">
-              {{ recordDetail.foundLocationId || '—' }}
+            <el-descriptions-item label="地点">
+              <GadRefLabel kind="location" :value="recordDetail.foundLocationId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="地点描述">
               {{ recordDetail.foundLocationSnapshot || '—' }}
@@ -1577,14 +1562,14 @@ onMounted(() => {
             <el-descriptions-item label="失主姓名">
               {{ recordDetail.ownerName || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="失主员工ID">
-              {{ recordDetail.ownerEmployeeId || '—' }}
+            <el-descriptions-item label="失主员工">
+              <GadRefLabel kind="employee" :value="recordDetail.ownerEmployeeId" :company-id="companyKey" />
             </el-descriptions-item>
-            <el-descriptions-item label="存放位置ID">
-              {{ recordDetail.storageLocationId || '—' }}
+            <el-descriptions-item label="存放位置">
+              <GadRefLabel kind="location" :value="recordDetail.storageLocationId" :company-id="companyKey" />
             </el-descriptions-item>
-            <el-descriptions-item label="保管人ID">
-              {{ recordDetail.custodianId || '—' }}
+            <el-descriptions-item label="保管人">
+              <GadRefLabel kind="person" :value="recordDetail.custodianId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="入库时间">
               {{ formatDateTime(recordDetail.storageAt) }}
@@ -1592,8 +1577,8 @@ onMounted(() => {
             <el-descriptions-item label="保管期限">
               {{ recordDetail.retentionUntil || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="登记人ID">
-              {{ recordDetail.reportedBy || '—' }}
+            <el-descriptions-item label="登记人">
+              <GadRefLabel kind="person" :value="recordDetail.reportedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="附件ID">
               {{ recordDetail.fileRelationId || '—' }}
@@ -1662,17 +1647,17 @@ onMounted(() => {
           <el-descriptions-item label="认领人">
             {{ claimDetail.claimantName || '—' }}
           </el-descriptions-item>
-          <el-descriptions-item label="认领人ID">
-            {{ claimDetail.claimantEmployeeId || '—' }}
+          <el-descriptions-item label="认领人">
+            <GadRefLabel kind="employee" :value="claimDetail.claimantEmployeeId" :company-id="companyKey" />
           </el-descriptions-item>
-          <el-descriptions-item label="认领部门ID">
-            {{ claimDetail.claimantDepartmentId || '—' }}
+          <el-descriptions-item label="认领部门">
+            <GadRefLabel kind="department" :value="claimDetail.claimantDepartmentId" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="身份核验">
             {{ claimDetail.identityVerified === 1 ? '已核验' : '未核验' }}
           </el-descriptions-item>
-          <el-descriptions-item label="核验人ID">
-            {{ claimDetail.verificationBy || '—' }}
+          <el-descriptions-item label="核验人">
+            <GadRefLabel kind="person" :value="claimDetail.verificationBy" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="核验时间">
             {{ formatDateTime(claimDetail.verificationAt) }}
@@ -1682,14 +1667,14 @@ onMounted(() => {
               {{ lostFoundReviewResultLabel(claimDetail.reviewResult) }}
             </el-tag>
           </el-descriptions-item>
-          <el-descriptions-item label="审核人ID">
-            {{ claimDetail.reviewedBy || '—' }}
+          <el-descriptions-item label="审核人">
+            <GadRefLabel kind="person" :value="claimDetail.reviewedBy" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="审核时间">
             {{ formatDateTime(claimDetail.reviewedAt) }}
           </el-descriptions-item>
-          <el-descriptions-item label="发放人ID">
-            {{ claimDetail.deliveredBy || '—' }}
+          <el-descriptions-item label="发放人">
+            <GadRefLabel kind="person" :value="claimDetail.deliveredBy" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="发放时间">
             {{ formatDateTime(claimDetail.deliveredAt) }}
@@ -1728,21 +1713,11 @@ onMounted(() => {
       </p>
       <el-form label-width="105px" @submit.prevent>
         <template v-if="recActionMode === 'store'">
-          <el-form-item label="存放位置ID">
-            <el-input
-              v-model="recActionForm.storageLocationId"
-              maxlength="19"
-              placeholder="与保管人ID至少填一项"
-              style="width: 240px"
-            />
+          <el-form-item label="存放位置">
+            <GadRefInput v-model="recActionForm.storageLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择存放位置" style="width: 240px" />
           </el-form-item>
-          <el-form-item label="保管人ID">
-            <el-input
-              v-model="recActionForm.custodianId"
-              maxlength="19"
-              placeholder="与存放位置ID至少填一项"
-              style="width: 240px"
-            />
+          <el-form-item label="保管人">
+            <GadRefInput v-model="recActionForm.custodianId" kind="user" :company-id="companyKey" clearable placeholder="请选择保管人" style="width: 240px" />
           </el-form-item>
           <el-form-item label="保管期限">
             <el-date-picker
@@ -1800,24 +1775,14 @@ onMounted(() => {
         目标物品：{{ claimTargetRecord?.itemName || '—' }}（记录编号：{{ claimTargetRecord?.recordNo || '—' }}），仅已入库物品且无在途认领时可提交。
       </p>
       <el-form ref="claimFormRef" :model="claimForm" :rules="claimRules" label-width="105px">
-        <el-form-item label="认领人ID" prop="claimantEmployeeId">
-          <el-input
-            v-model="claimForm.claimantEmployeeId"
-            maxlength="19"
-            placeholder="数字员工ID"
-            style="width: 240px"
-          />
+        <el-form-item label="认领人" prop="claimantEmployeeId">
+          <GadRefInput v-model="claimForm.claimantEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择认领人" style="width: 240px" />
         </el-form-item>
         <el-form-item label="认领人姓名" prop="claimantName">
           <el-input v-model="claimForm.claimantName" maxlength="128" placeholder="请输入认领人姓名" style="width: 240px" />
         </el-form-item>
-        <el-form-item label="认领部门ID" prop="claimantDepartmentId">
-          <el-input
-            v-model="claimForm.claimantDepartmentId"
-            maxlength="19"
-            placeholder="选填，数字部门ID"
-            style="width: 240px"
-          />
+        <el-form-item label="认领部门" prop="claimantDepartmentId">
+          <GadRefInput v-model="claimForm.claimantDepartmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择认领部门" style="width: 240px" />
         </el-form-item>
         <el-form-item label="认领说明" prop="claimDescription">
           <el-input

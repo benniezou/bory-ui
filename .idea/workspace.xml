@@ -6,20 +6,193 @@
   <component name="ChangeListManager">
     <list default="true" id="1700396c-ad9e-406a-89d6-1a086a60427a" name="更改" comment="feat(hrm-ui): 人事域 13 个视图页面与聚合详情">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/gad/base/code-sequence.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/gad/office-site.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/gad/office-site.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/gad/selector/EmployeeSelect.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/gad/selector/EmployeeSelect.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/layout/components/Settings/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/layout/components/Settings/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/layout/components/TopBar/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/layout/components/TopBar/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/layout/components/TopNav/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/layout/components/TopNav/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/settings.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/settings.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/store/modules/settings.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/store/modules/settings.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/gad/base/code-sequence.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/base/code-sequence/components/CodeSequenceDetail.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/base/code-sequence/components/CodeSequenceForm.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/base/code-sequence/components/CodeSequenceNextDialog.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/base/code-sequence/index.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/system/access/menu/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/system/access/menu/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/gad/common/selector.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/gad/common/selector.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/gad/selector/LocationSelect.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/gad/selector/LocationSelect.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/affair/affair-history/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/affair/affair-history/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/affair/inspection/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/affair/inspection/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/affair/lost-found/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/affair/lost-found/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/affair/mail/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/affair/mail/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/affair/seal-application/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/affair/seal-application/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/affair/seal/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/affair/seal/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/affair/service-item/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/affair/service-item/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/affair/service-request/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/affair/service-request/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/asset/base/change/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/asset/base/change/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/asset/base/depreciation/components/DepreciationDetailDrawer.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/asset/base/depreciation/components/DepreciationDetailDrawer.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/asset/base/scrap/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/asset/base/scrap/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/base/contract/components/ContractDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/base/contract/components/ContractDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/base/contract/components/ContractForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/base/contract/components/ContractForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/base/file-relation/components/FileRelationDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/base/file-relation/components/FileRelationDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/base/operation-audit/components/OperationAuditDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/base/operation-audit/components/OperationAuditDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/base/operation-audit/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/base/operation-audit/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/base/role/components/RoleDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/base/role/components/RoleDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/base/service-config/components/ServiceConfigDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/base/service-config/components/ServiceConfigDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/base/service-config/components/ServiceConfigHistory.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/base/service-config/components/ServiceConfigHistory.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/area/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/area/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/business-history/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/business-history/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/canteen/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/canteen/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/eligibility-rule/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/eligibility-rule/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/employee-eligibility/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/employee-eligibility/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/menu/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/menu/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/service-plan/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/service-plan/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/finance/expense/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/finance/expense/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/meal/employee-subsidy/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/meal/employee-subsidy/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/meal/meal-import-batch/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/meal/meal-import-batch/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/meal/meal-record/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/meal/meal-record/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/meal/meal-reversal/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/meal/meal-reversal/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/meal/subsidy-rule/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/meal/subsidy-rule/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/eam/inspection/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/eam/inspection/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/allocation/allocation/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/allocation/allocation/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/allocation/line/components/AllocationLineForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/allocation/line/components/AllocationLineForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/allocation/line/components/AllocationLineReplaceDialog.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/allocation/line/components/AllocationLineReplaceDialog.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/allocation/line/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/allocation/line/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/allocation/rule/components/AllocationRulePreviewDialog.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/allocation/rule/components/AllocationRulePreviewDialog.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/allocation/rule/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/allocation/rule/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/base/budget-period/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/base/budget-period/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/base/category/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/base/category/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/base/policy/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/base/policy/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/bill/adjustment/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/bill/adjustment/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/bill/bill-line/components/BillLineForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/bill/bill-line/components/BillLineForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/bill/bill-line/components/BillLineReplaceDialog.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/bill/bill-line/components/BillLineReplaceDialog.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/bill/bill-line/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/bill/bill-line/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/bill/bill/components/ExpenseBillForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/bill/bill/components/ExpenseBillForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/bill/bill/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/bill/bill/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/budget/adjustment/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/budget/adjustment/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/budget/budget/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/budget/budget/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/finance/batch/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/finance/batch/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/finance/exception/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/finance/exception/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/finance/file/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/finance/file/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/expense/finance/reconciliation/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/expense/finance/reconciliation/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/application/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/application/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/arrangement/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/arrangement/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/attendee-history/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/attendee-history/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/attendee/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/attendee/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/booking/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/booking/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/exception/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/exception/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/execution-log/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/execution-log/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/expense/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/expense/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/info/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/info/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/minutes/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/minutes/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/notification/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/notification/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/resolution/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/resolution/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/review-history/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/review-history/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/room-calendar/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/room-calendar/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/room/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/room/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/service-execution/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/service-execution/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/meeting/service-request/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/meeting/service-request/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/office-location/components/OfficeLocationDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/office-location/components/OfficeLocationDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/office-location/components/OfficeLocationHistory.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/office-location/components/OfficeLocationHistory.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/office-location/components/OfficeLocationStatusHistory.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/office-location/components/OfficeLocationStatusHistory.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/office-location/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/office-location/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/acceptance/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/acceptance/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/arrival/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/arrival/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/exception/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/exception/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/execution/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/execution/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/month-close/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/month-close/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/report/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/report/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/requisition/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/requisition/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/return/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/return/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/stock-count/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/stock-count/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/stock-freeze/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/stock-freeze/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/stock-period-close/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/stock-period-close/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/stock-reversal/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/stock-reversal/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/stock-scrap/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/stock-scrap/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/stock-transfer/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/stock-transfer/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/stock-warning/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/stock-warning/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/stock/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/stock/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/purchase/supplier/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/purchase/supplier/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/catalog/category/components/CategoryDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/catalog/category/components/CategoryDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/catalog/dataset/components/DatasetDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/catalog/dataset/components/DatasetDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/catalog/definition-version/components/DefinitionVersionDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/catalog/definition-version/components/DefinitionVersionDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/catalog/definition-version/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/catalog/definition-version/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/catalog/definition/components/DefinitionDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/catalog/definition/components/DefinitionDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/catalog/metric/components/MetricDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/catalog/metric/components/MetricDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/governance/access-audit/components/AccessAuditDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/governance/access-audit/components/AccessAuditDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/governance/access-audit/components/AccessAuditForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/governance/access-audit/components/AccessAuditForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/governance/access-audit/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/governance/access-audit/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/governance/permission/components/PermissionDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/governance/permission/components/PermissionDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/governance/permission/components/PermissionGrantForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/governance/permission/components/PermissionGrantForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/governance/permission/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/governance/permission/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/run/export-task/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/run/export-task/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/run/query-profile/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/run/query-profile/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/run/run/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/run/run/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/run/schedule/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/run/schedule/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/snapshot/group-summary-batch/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/snapshot/group-summary-batch/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/snapshot/snapshot-batch/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/snapshot/snapshot-batch/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/report/subscribe/subscription/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/report/subscribe/subscription/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/allocation-application/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/allocation-application/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/allocation/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/allocation/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/archive/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/archive/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/attribute-template/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/attribute-template/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/booking/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/booking/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/category-rule/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/category-rule/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/category/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/category/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/conversion/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/conversion/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/exception/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/exception/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/export-task/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/export-task/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/handover/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/handover/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/import-batch/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/import-batch/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/inspection/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/inspection/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/loan/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/loan/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/maintenance/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/maintenance/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/query-profile/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/query-profile/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/resource/recovery/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/resource/recovery/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/site/office-location/components/OfficeLocationDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/site/office-location/components/OfficeLocationDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/site/office-location/components/OfficeLocationHistory.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/site/office-location/components/OfficeLocationHistory.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/site/office-location/components/OfficeLocationPanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/site/office-location/components/OfficeLocationPanel.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/site/office-location/components/OfficeLocationStatusHistory.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/site/office-location/components/OfficeLocationStatusHistory.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/site/office-location/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/site/office-location/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/site/office-site/components/OfficeSiteDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/site/office-site/components/OfficeSiteDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/site/office-site/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/site/office-site/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/accident/components/AccidentDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/accident/components/AccidentDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/accident/components/AccidentForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/accident/components/AccidentForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/accident/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/accident/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/application/components/ApplicationDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/application/components/ApplicationDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/application/components/ApplicationForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/application/components/ApplicationForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/application/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/application/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/car/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/car/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/check/components/CheckDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/check/components/CheckDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/check/components/CheckForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/check/components/CheckForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/check/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/check/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/contract/components/ContractDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/contract/components/ContractDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/contract/components/ContractForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/contract/components/ContractForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/dispatch/components/DispatchDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/dispatch/components/DispatchDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/dispatch/components/DispatchForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/dispatch/components/DispatchForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/dispatch/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/dispatch/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/driver/components/DriverDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/driver/components/DriverDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/driver/components/DriverForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/driver/components/DriverForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/driver/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/driver/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/energy/components/EnergyDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/energy/components/EnergyDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/energy/components/EnergyForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/energy/components/EnergyForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/energy/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/energy/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/exception/components/ExceptionDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/exception/components/ExceptionDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/exception/components/ExceptionForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/exception/components/ExceptionForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/exception/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/exception/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/expense/components/ExpenseDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/expense/components/ExpenseDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/expense/components/ExpenseForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/expense/components/ExpenseForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/expense/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/expense/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/forklift/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/forklift/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/history/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/history/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/inspection/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/inspection/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/insurance/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/insurance/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/maintenance/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/maintenance/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/meter/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/meter/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/qualification/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/qualification/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/task/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/task/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/trip/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/trip/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/violation/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/violation/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vendor/components/VendorHistory.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vendor/components/VendorHistory.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/vendor/components/VendorStatusHistory.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vendor/components/VendorStatusHistory.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/visitor/application/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/visitor/application/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/visitor/appointment/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/visitor/appointment/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/visitor/belongings/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/visitor/belongings/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/visitor/checkin/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/visitor/checkin/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/visitor/checkout/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/visitor/checkout/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/visitor/exception/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/visitor/exception/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/visitor/pass/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/visitor/pass/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/visitor/profile/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/visitor/profile/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/visitor/reception/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/visitor/reception/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/visitor/review/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/visitor/review/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/visitor/verification/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/visitor/verification/index.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -112,7 +285,7 @@
       <workItem from="1796903965419" duration="5000" />
       <workItem from="1796947595864" duration="26448000" />
       <workItem from="1797071608074" duration="41376000" />
-      <workItem from="1797490976950" duration="5140000" />
+      <workItem from="1797490976950" duration="6152000" />
     </task>
     <task id="LOCAL-00001" summary="Merge pull request #1 from benniezou/feature/eam-frontend&#10;&#10;Feature/eam frontend">
       <option name="closed" value="true" />
@@ -354,7 +527,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797497325482</updated>
     </task>
-    <option name="localTasksCounter" value="31" />
+    <task id="LOCAL-00031" summary="feat(hrm-ui): 人事域 13 个视图页面与聚合详情">
+      <option name="closed" value="true" />
+      <created>1797515691353</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1797515691353</updated>
+    </task>
+    <option name="localTasksCounter" value="32" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

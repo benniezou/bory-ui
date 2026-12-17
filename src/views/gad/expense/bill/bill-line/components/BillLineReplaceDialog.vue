@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -330,7 +331,7 @@ async function submit(): Promise<void> {
             </div>
             <div class="line-replace__field">
               <span class="line-replace__label">部门ID</span>
-              <el-input v-model="row.departmentId" maxlength="19" placeholder="选填，数字ID" />
+              <GadRefInput v-model="row.departmentId" kind="department" :company-id="props.companyId" clearable />
             </div>
 
             <div class="line-replace__field">

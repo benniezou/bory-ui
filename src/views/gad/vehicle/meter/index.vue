@@ -1,4 +1,6 @@
 <script setup name="GadVehicleMeter" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -413,15 +415,8 @@ onMounted(() => {
 
     <el-card shadow="never" class="veh-meter-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-        <el-form-item label="站点ID">
-          <el-input
-            v-model="query.siteId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 125px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="站点">
+          <GadRefInput v-model="query.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" style="width: 125px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="车辆ID">
           <el-input
@@ -492,7 +487,7 @@ onMounted(() => {
       >
         <el-table-column label="记录单号" prop="recordNo" width="160" show-overflow-tooltip />
         <el-table-column label="车辆ID" prop="vehicleId" width="105" show-overflow-tooltip />
-        <el-table-column label="站点ID" prop="siteId" width="105" show-overflow-tooltip />
+        <el-table-column label="站点" prop="siteId" width="105" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.siteId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="记录类型" width="105" align="center">
           <template #default="{ row }">
             <el-tag :type="meterRecordTypeTagType(row.recordType)" size="small">
@@ -532,7 +527,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="复核人" width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.confirmedBy || '—' }}
+            <GadRefLabel kind="person" :value="row.confirmedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="复核时间" width="165">
@@ -595,8 +590,8 @@ onMounted(() => {
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="站点ID" prop="siteId">
-              <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" />
+            <el-form-item label="站点" prop="siteId">
+              <GadRefInput v-model="form.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -712,7 +707,7 @@ onMounted(() => {
             <el-descriptions-item label="记录单号">
               {{ detail.recordNo || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="站点"><GadRefLabel kind="location" :value="detail.siteId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="行程ID">{{ detail.tripId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="记录类型">
@@ -741,14 +736,14 @@ onMounted(() => {
             <el-descriptions-item label="来源标识">
               {{ detail.sourceReference || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="登记人ID">
-              {{ detail.recordedBy || '—' }}
+            <el-descriptions-item label="登记人">
+              <GadRefLabel kind="person" :value="detail.recordedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="创建时间">
               {{ formatDateTime(detail.createdAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="复核人ID">
-              {{ detail.confirmedBy || '—' }}
+            <el-descriptions-item label="复核人">
+              <GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="复核时间">
               {{ formatDateTime(detail.confirmedAt) }}

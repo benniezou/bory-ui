@@ -1,4 +1,6 @@
 <script setup name="GadExpenseAllocationLine" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -315,14 +317,7 @@ onMounted(() => {
     <el-card shadow="never" class="line-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
         <el-form-item label="分摊单ID" required>
-          <el-input
-            v-model="query.allocationId"
-            clearable
-            maxlength="19"
-            placeholder="必填，数字ID"
-            style="width: 170px"
-            @keyup.enter="handleQuery"
-          />
+          <GadRefInput v-model="query.allocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择分摊单ID" style="width: 170px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -373,9 +368,9 @@ onMounted(() => {
         empty-text="请输入分摊单ID后查询分摊明细"
       >
         <el-table-column label="行号" prop="lineNo" width="70" align="center" />
-        <el-table-column label="承担部门ID" min-width="130" show-overflow-tooltip>
+        <el-table-column label="承担部门" min-width="130" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.targetDepartmentId || '—' }}
+            <GadRefLabel kind="department" :value="row.targetDepartmentId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="成本中心编码" min-width="130" show-overflow-tooltip>
@@ -486,13 +481,13 @@ onMounted(() => {
       <div v-loading="detailLoading" class="line-page__detail">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="所属分摊单ID">
-            {{ detail.allocationId || '—' }}
+            <GadRefLabel kind="location" :value="detail.allocationId" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="行号">
             {{ detail.lineNo }}
           </el-descriptions-item>
-          <el-descriptions-item label="承担部门ID">
-            {{ detail.targetDepartmentId || '—' }}
+          <el-descriptions-item label="承担部门">
+            <GadRefLabel kind="department" :value="detail.targetDepartmentId" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="成本中心编码">
             {{ detail.targetCostCenter || '—' }}

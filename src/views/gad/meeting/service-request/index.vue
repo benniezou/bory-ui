@@ -1,4 +1,6 @@
 <script setup name="GadMeetingServiceRequest" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormItemRule, type FormRules } from 'element-plus'
 
@@ -896,25 +898,11 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="申请人ID">
-          <el-input
-            v-model="query.requestedBy"
-            clearable
-            maxlength="19"
-            placeholder="申请人ID"
-            style="width: 140px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="申请人">
+          <GadRefInput v-model="query.requestedBy" kind="user" :company-id="companyKey" clearable placeholder="请选择申请人" style="width: 140px" @keyup.enter="handleQuery" />
         </el-form-item>
-        <el-form-item label="责任人ID">
-          <el-input
-            v-model="query.assignedTo"
-            clearable
-            maxlength="19"
-            placeholder="执行责任人ID"
-            style="width: 140px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="责任人">
+          <GadRefInput v-model="query.assignedTo" kind="user" :company-id="companyKey" clearable placeholder="请选择责任人" style="width: 140px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -972,14 +960,14 @@ onMounted(() => {
             {{ formatDateTime(row.requiredAt) }}
           </template>
         </el-table-column>
-        <el-table-column label="申请人ID" prop="requestedBy" min-width="100" show-overflow-tooltip>
+        <el-table-column label="申请人" prop="requestedBy" min-width="100" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.requestedBy || '—' }}
+            <GadRefLabel kind="person" :value="row.requestedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
-        <el-table-column label="执行责任人ID" prop="assignedTo" min-width="110" show-overflow-tooltip>
+        <el-table-column label="执行责任人" prop="assignedTo" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.assignedTo || '—' }}
+            <GadRefLabel kind="person" :value="row.assignedTo" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="预计费用" prop="estimatedCost" width="110" align="right">
@@ -1143,14 +1131,14 @@ onMounted(() => {
             <el-descriptions-item label="服务类型">
               {{ serviceTypeLabel(detail.serviceType) }}
             </el-descriptions-item>
-            <el-descriptions-item label="申请人ID">
-              {{ detail.requestedBy || '—' }}
+            <el-descriptions-item label="申请人">
+              <GadRefLabel kind="person" :value="detail.requestedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="要求完成时间">
               {{ formatDateTime(detail.requiredAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="服务地点ID">
-              {{ detail.serviceLocationId || '—' }}
+            <el-descriptions-item label="服务地点">
+              <GadRefLabel kind="location" :value="detail.serviceLocationId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="预计费用">
               {{ detail.estimatedCost ?? '—' }}
@@ -1158,11 +1146,11 @@ onMounted(() => {
             <el-descriptions-item label="币种">
               {{ detail.currencyCode || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="执行责任人ID">
-              {{ detail.assignedTo || '—' }}
+            <el-descriptions-item label="执行责任人">
+              <GadRefLabel kind="person" :value="detail.assignedTo" :company-id="companyKey" />
             </el-descriptions-item>
-            <el-descriptions-item label="确认人ID">
-              {{ detail.confirmedBy || '—' }}
+            <el-descriptions-item label="确认人">
+              <GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="确认时间">
               {{ formatDateTime(detail.confirmedAt) }}
@@ -1286,13 +1274,8 @@ onMounted(() => {
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="申请人ID" prop="requestedBy">
-                <el-input
-                  v-model="form.requestedBy"
-                  maxlength="19"
-                  clearable
-                  placeholder="可选，留空默认当前操作人"
-                />
+              <el-form-item label="申请人" prop="requestedBy">
+                <GadRefInput v-model="form.requestedBy" kind="user" :company-id="companyKey" clearable placeholder="请选择申请人" />
               </el-form-item>
             </el-col>
             <el-col :span="12">
@@ -1308,8 +1291,8 @@ onMounted(() => {
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="服务地点ID" prop="serviceLocationId">
-                <el-input v-model="form.serviceLocationId" maxlength="19" clearable placeholder="可选，服务地点ID" />
+              <el-form-item label="服务地点" prop="serviceLocationId">
+                <GadRefInput v-model="form.serviceLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择服务地点" />
               </el-form-item>
             </el-col>
             <el-col :span="12">
@@ -1472,8 +1455,8 @@ onMounted(() => {
             {{ actionRow.serviceNo || actionRow.id }}（{{ serviceRequestStatusLabel(actionRow.status) }}）
           </span>
         </el-form-item>
-        <el-form-item v-if="actionType === 'assign'" label="执行责任人ID" prop="assignedTo">
-          <el-input v-model="actionForm.assignedTo" maxlength="19" placeholder="必填，执行责任人ID" />
+        <el-form-item v-if="actionType === 'assign'" label="执行责任人" prop="assignedTo">
+          <GadRefInput v-model="actionForm.assignedTo" kind="user" :company-id="companyKey" clearable placeholder="请选择执行责任人" />
         </el-form-item>
         <el-form-item v-if="actionType === 'complete'" label="执行结果" prop="resultDescription">
           <el-input

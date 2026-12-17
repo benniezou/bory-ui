@@ -1,4 +1,5 @@
 <script setup name="GadPurchaseStockReversal" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -509,8 +510,8 @@ onMounted(() => {
             <el-descriptions-item label="冲销类型">{{ stockReversalTypeLabel(detail.reversalType) }}</el-descriptions-item>
             <el-descriptions-item label="冲销数量">{{ detail.reversalQty || '—' }}</el-descriptions-item>
             <el-descriptions-item label="冲销原因" :span="2">{{ detail.reversalReason || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="申请人">{{ detail.applicantId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="审核人">{{ detail.reviewerId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="申请人"><GadRefLabel kind="person" :value="detail.applicantId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="审核人"><GadRefLabel kind="person" :value="detail.reviewerId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="审核结论">{{ reviewResultLabel(detail.reviewResult) }}</el-descriptions-item>
             <el-descriptions-item label="审核时间">{{ formatDateTime(detail.reviewedAt) }}</el-descriptions-item>
             <el-descriptions-item label="过账时间">{{ formatDateTime(detail.postedAt) }}</el-descriptions-item>

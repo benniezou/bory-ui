@@ -1,4 +1,5 @@
 <script setup name="GadMeetingExpense" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormItemRule, type FormRules } from 'element-plus'
 
@@ -1077,14 +1078,14 @@ onMounted(() => {
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="登记人ID" prop="registeredBy" min-width="110" show-overflow-tooltip>
+        <el-table-column label="登记人" prop="registeredBy" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.registeredBy || '—' }}
+            <GadRefLabel kind="person" :value="row.registeredBy" :company-id="companyKey" />
           </template>
         </el-table-column>
-        <el-table-column label="确认人ID" prop="confirmedBy" min-width="110" show-overflow-tooltip>
+        <el-table-column label="确认人" prop="confirmedBy" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.confirmedBy || '—' }}
+            <GadRefLabel kind="person" :value="row.confirmedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="创建时间" width="165">
@@ -1260,14 +1261,14 @@ onMounted(() => {
                 {{ expenseRegistrationStatusLabel(detail.registrationStatus) }}
               </el-tag>
             </el-descriptions-item>
-            <el-descriptions-item label="登记人ID">
-              {{ detail.registeredBy || '—' }}
+            <el-descriptions-item label="登记人">
+              <GadRefLabel kind="person" :value="detail.registeredBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="登记时间">
               {{ formatDateTime(detail.registeredAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="确认人ID">
-              {{ detail.confirmedBy || '—' }}
+            <el-descriptions-item label="确认人">
+              <GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="确认时间">
               {{ formatDateTime(detail.confirmedAt) }}

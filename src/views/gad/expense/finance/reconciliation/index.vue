@@ -1,4 +1,5 @@
 <script setup name="GadExpenseReconciliation" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -801,7 +802,7 @@ onMounted(() => {
         <el-table-column label="交接批次ID" prop="batchId" width="130" show-overflow-tooltip />
         <el-table-column label="财务期间" prop="accountingPeriod" width="100" align="center" />
         <el-table-column label="差异原因" prop="differenceReason" min-width="170" show-overflow-tooltip />
-        <el-table-column label="处理人" prop="handledBy" width="110" show-overflow-tooltip />
+        <el-table-column label="处理人" prop="handledBy" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.handledBy" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="处理时间" width="165">
           <template #default="{ row }">
             {{ formatDateTime(row.handledAt) }}
@@ -1066,7 +1067,7 @@ onMounted(() => {
           <el-descriptions-item label="财务系统金额">{{ detail.externalAmount ?? '—' }}</el-descriptions-item>
           <el-descriptions-item label="差异金额">{{ detail.differenceAmount ?? '—' }}</el-descriptions-item>
           <el-descriptions-item label="币种">{{ detail.currencyCode || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="处理人">{{ detail.handledBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="处理人"><GadRefLabel kind="person" :value="detail.handledBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="处理时间">{{ formatDateTime(detail.handledAt) }}</el-descriptions-item>
           <el-descriptions-item label="创建时间" :span="2">
             {{ formatDateTime(detail.createdAt) }}

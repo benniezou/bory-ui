@@ -1,4 +1,5 @@
 <script setup name="GadResourceCategory" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -850,9 +851,9 @@ onMounted(() => {
               </el-descriptions-item>
               <el-descriptions-item label="版本号">v{{ detail.versionNo ?? 0 }}</el-descriptions-item>
               <el-descriptions-item label="排序号">{{ detail.sortOrder ?? 0 }}</el-descriptions-item>
-              <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+              <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
               <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
-              <el-descriptions-item label="更新人">{{ detail.updatedBy || '—' }}</el-descriptions-item>
+              <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="detail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
               <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
               <el-descriptions-item label="分类描述" :span="2">{{ detail.description || '—' }}</el-descriptions-item>
             </el-descriptions>
@@ -869,7 +870,7 @@ onMounted(() => {
               <el-table-column label="分类路径" prop="categoryPath" min-width="160" show-overflow-tooltip />
               <el-table-column label="变更原因" prop="changeReason" min-width="160" show-overflow-tooltip />
               <el-table-column label="操作人" width="100" show-overflow-tooltip>
-                <template #default="{ row }">{{ row.operatorId || '—' }}</template>
+                <template #default="{ row }"><GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" /></template>
               </el-table-column>
               <el-table-column label="操作时间" width="160">
                 <template #default="{ row }">{{ formatDateTime(row.operatedAt) }}</template>
@@ -896,10 +897,10 @@ onMounted(() => {
               <el-table-column label="动作原因" prop="actionReason" min-width="150" show-overflow-tooltip />
               <el-table-column label="影响快照" prop="impactSnapshot" min-width="160" show-overflow-tooltip />
               <el-table-column label="操作人" width="100" show-overflow-tooltip>
-                <template #default="{ row }">{{ row.operatorId || '—' }}</template>
+                <template #default="{ row }"><GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" /></template>
               </el-table-column>
               <el-table-column label="复核人" width="100" show-overflow-tooltip>
-                <template #default="{ row }">{{ row.reviewerId || '—' }}</template>
+                <template #default="{ row }"><GadRefLabel kind="person" :value="row.reviewerId" :company-id="companyKey" /></template>
               </el-table-column>
               <el-table-column label="复核结果" width="100" show-overflow-tooltip>
                 <template #default="{ row }">{{ row.reviewResult || '—' }}</template>

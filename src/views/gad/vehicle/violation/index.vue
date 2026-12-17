@@ -1,4 +1,6 @@
 <script setup name="GadVehicleViolation" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -554,15 +556,8 @@ onMounted(() => {
 
     <el-card shadow="never" class="veh-violation-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-        <el-form-item label="站点ID">
-          <el-input
-            v-model="query.siteId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 115px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="站点">
+          <GadRefInput v-model="query.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" style="width: 115px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="车辆ID">
           <el-input
@@ -574,15 +569,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="驾驶员ID">
-          <el-input
-            v-model="query.driverId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 115px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="驾驶员">
+          <GadRefInput v-model="query.driverId" kind="driver" :company-id="companyKey" clearable placeholder="请选择驾驶员" style="width: 115px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="处理状态">
           <el-select v-model="query.handlingStatus" clearable placeholder="全部" style="width: 130px">
@@ -643,7 +631,7 @@ onMounted(() => {
       >
         <el-table-column label="违章单号" prop="violationNo" width="160" show-overflow-tooltip />
         <el-table-column label="车辆ID" prop="vehicleId" width="105" show-overflow-tooltip />
-        <el-table-column label="驾驶员ID" prop="driverId" width="105" show-overflow-tooltip />
+        <el-table-column label="驾驶员" prop="driverId" width="105" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="driver" :value="row.driverId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="违章时间" width="165">
           <template #default="{ row }">
             {{ formatDateTime(row.violationAt) }}
@@ -673,7 +661,7 @@ onMounted(() => {
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="处理人ID" prop="handledBy" width="105" show-overflow-tooltip />
+        <el-table-column label="处理人" prop="handledBy" width="105" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.handledBy" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="处理时间" width="165">
           <template #default="{ row }">
             {{ formatDateTime(row.handledAt) }}
@@ -783,8 +771,8 @@ onMounted(() => {
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="站点ID" prop="siteId">
-              <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" />
+            <el-form-item label="站点" prop="siteId">
+              <GadRefInput v-model="form.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -793,8 +781,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="驾驶员ID" prop="driverId">
-              <el-input v-model="form.driverId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="驾驶员" prop="driverId">
+              <GadRefInput v-model="form.driverId" kind="driver" :company-id="companyKey" clearable placeholder="请选择驾驶员" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -927,9 +915,9 @@ onMounted(() => {
             <el-descriptions-item label="违章单号">
               {{ detail.violationNo || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="站点"><GadRefLabel kind="location" :value="detail.siteId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="驾驶员ID">{{ detail.driverId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="驾驶员"><GadRefLabel kind="driver" :value="detail.driverId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="行程ID">{{ detail.tripId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="违章时间">
               {{ formatDateTime(detail.violationAt) }}
@@ -954,8 +942,8 @@ onMounted(() => {
             <el-descriptions-item label="责任类型">
               {{ responsibilityTypeLabel(detail.responsibilityType) }}
             </el-descriptions-item>
-            <el-descriptions-item label="处理人ID">
-              {{ detail.handledBy || '—' }}
+            <el-descriptions-item label="处理人">
+              <GadRefLabel kind="person" :value="detail.handledBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="处理时间">
               {{ formatDateTime(detail.handledAt) }}
@@ -966,8 +954,8 @@ onMounted(() => {
             <el-descriptions-item label="附件关联ID">
               {{ detail.fileRelationId || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="创建人ID">
-              {{ detail.createdBy || '—' }}
+            <el-descriptions-item label="创建人">
+              <GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="创建时间">
               {{ formatDateTime(detail.createdAt) }}

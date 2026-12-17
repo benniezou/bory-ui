@@ -1,4 +1,5 @@
 <script setup name="GadExpenseAllocationRule" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -559,7 +560,7 @@ onMounted(() => {
             {{ detail.effectiveTo || '长期有效' }}
           </el-descriptions-item>
           <el-descriptions-item label="创建人">
-            {{ detail.createdBy || '—' }}
+            <GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="创建时间">
             {{ formatDateTime(detail.createdAt) }}

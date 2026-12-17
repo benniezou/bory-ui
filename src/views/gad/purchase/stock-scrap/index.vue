@@ -1,4 +1,6 @@
 <script setup name="GadPurchaseStockScrap" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -522,7 +524,7 @@ onMounted(() => {
         <el-input v-model="query.keyword" clearable placeholder="单号/原因" style="width: 160px" />
       </el-form-item>
       <el-form-item label="申请人">
-        <el-input v-model="query.applicantId" clearable placeholder="用户 ID" style="width: 110px" />
+        <GadRefInput v-model="query.applicantId" kind="user" :company-id="companyKey" clearable placeholder="请选择申请人" style="width: 110px" />
       </el-form-item>
       <el-form-item label="报废日期">
         <el-date-picker
@@ -633,8 +635,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="申请人 ID">
-              <el-input v-model="editForm.applicantId" maxlength="20" placeholder="选填，默认当前用户" />
+            <el-form-item label="申请人">
+              <GadRefInput v-model="editForm.applicantId" kind="user" :company-id="companyKey" clearable placeholder="请选择申请人" />
             </el-form-item>
           </el-col>
           <el-col :span="8">
@@ -687,7 +689,7 @@ onMounted(() => {
             </el-table-column>
             <el-table-column label="仓位 ID" width="105">
               <template #default="{ row }">
-                <el-input v-model="row.locationId" maxlength="20" placeholder="数字" />
+                <GadRefInput v-model="row.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择仓位 ID" />
               </template>
             </el-table-column>
             <el-table-column label="批次号" width="120">
@@ -734,14 +736,14 @@ onMounted(() => {
               </el-tag>
             </el-descriptions-item>
             <el-descriptions-item label="报废日期">{{ formatDateTime(detail.scrapDate) }}</el-descriptions-item>
-            <el-descriptions-item label="申请人">{{ detail.applicantId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="申请人"><GadRefLabel kind="person" :value="detail.applicantId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="处置方式">{{ stockScrapDisposalMethodLabel(detail.disposalMethod) }}</el-descriptions-item>
             <el-descriptions-item label="审核结论">{{ reviewResultLabel(detail.reviewResult) }}</el-descriptions-item>
             <el-descriptions-item label="报废原因" :span="2">{{ detail.scrapReason || '—' }}</el-descriptions-item>
             <el-descriptions-item label="审核意见" :span="2">{{ detail.reviewComment || '—' }}</el-descriptions-item>
             <el-descriptions-item label="提交时间">{{ formatDateTime(detail.submittedAt) }}</el-descriptions-item>
             <el-descriptions-item label="处置时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
-            <el-descriptions-item label="处置人">{{ detail.confirmedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="处置人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
             <el-descriptions-item label="备注" :span="2">{{ detail.remark || '—' }}</el-descriptions-item>
           </el-descriptions>
@@ -749,7 +751,7 @@ onMounted(() => {
             <el-table-column prop="lineNo" label="行号" width="60" align="center" />
             <el-table-column prop="itemCode" label="物品编码" width="130" />
             <el-table-column prop="itemName" label="物品名称" min-width="140" show-overflow-tooltip />
-            <el-table-column prop="locationId" label="仓位" width="85" />
+            <el-table-column prop="locationId" label="仓位" width="85"><template #default="{ row }"><GadRefLabel kind="location" :value="row.locationId" :company-id="companyKey" /></template></el-table-column>
             <el-table-column prop="lotNo" label="批次" width="110" />
             <el-table-column prop="unitCode" label="单位" width="70" />
             <el-table-column prop="scrapQty" label="报废数量" width="95" />

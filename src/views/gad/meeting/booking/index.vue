@@ -1,4 +1,6 @@
 <script setup name="GadMeetingBooking" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -771,15 +773,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="申请人ID">
-          <el-input
-            v-model="query.applicantId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 110px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="申请人">
+          <GadRefInput v-model="query.applicantId" kind="user" :company-id="companyKey" clearable placeholder="请选择申请人" style="width: 110px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -850,7 +845,7 @@ onMounted(() => {
         <el-table-column label="重复" width="80" align="center">
           <template #default="{ row }">{{ recurrenceTypeLabel(row.recurrenceType) }}</template>
         </el-table-column>
-        <el-table-column label="申请人ID" prop="applicantId" width="100" show-overflow-tooltip />
+        <el-table-column label="申请人" prop="applicantId" width="100" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.applicantId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="预计人数" width="85" align="center">
           <template #default="{ row }">{{ row.expectedAttendeeCount ?? '—' }}</template>
         </el-table-column>
@@ -952,14 +947,14 @@ onMounted(() => {
             <el-descriptions-item label="预约类型">{{ bookingTypeLabel(detail.bookingType) }}</el-descriptions-item>
             <el-descriptions-item label="会议类型">{{ meetingTypeLabel(detail.meetingType) }}</el-descriptions-item>
             <el-descriptions-item label="会议方式">{{ meetingModeLabel(detail.meetingMode) }}</el-descriptions-item>
-            <el-descriptions-item label="申请人ID">{{ detail.applicantId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="申请部门ID">{{ detail.applicantDeptId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="申请人"><GadRefLabel kind="person" :value="detail.applicantId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="申请部门"><GadRefLabel kind="department" :value="detail.applicantDeptId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="预计参会人数">{{ detail.expectedAttendeeCount ?? '—' }}</el-descriptions-item>
             <el-descriptions-item label="开始时间">{{ formatDateTime(detail.startAt) }}</el-descriptions-item>
             <el-descriptions-item label="结束时间">{{ formatDateTime(detail.endAt) }}</el-descriptions-item>
             <el-descriptions-item label="重复类型">{{ recurrenceTypeLabel(detail.recurrenceType) }}</el-descriptions-item>
             <el-descriptions-item label="提交时间">{{ formatDateTime(detail.submittedAt) }}</el-descriptions-item>
-            <el-descriptions-item label="审核人ID">{{ detail.reviewerId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="审核人"><GadRefLabel kind="person" :value="detail.reviewerId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="审核时间">{{ formatDateTime(detail.reviewedAt) }}</el-descriptions-item>
             <el-descriptions-item label="审核结果">
               <el-tag
@@ -1044,8 +1039,8 @@ onMounted(() => {
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="申请部门ID">
-            <el-input v-model="form.applicantDeptId" maxlength="19" placeholder="选填，数字ID" />
+          <el-form-item label="申请部门">
+            <GadRefInput v-model="form.applicantDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择申请部门" />
           </el-form-item>
           <el-form-item label="会议主题" prop="meetingSubject">
             <el-input v-model="form.meetingSubject" maxlength="255" placeholder="请输入会议主题" />

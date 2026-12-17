@@ -1,4 +1,6 @@
 <script setup name="GadResourceException" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -607,12 +609,12 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="报告人" min-width="100">
           <template #default="{ row }">
-            {{ textOrDash(row.reportedBy) }}
+            <GadRefLabel kind="person" :value="row.reportedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="处理人" min-width="100">
           <template #default="{ row }">
-            {{ textOrDash(row.assignedTo) }}
+            <GadRefLabel kind="person" :value="row.assignedTo" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="创建时间" width="165">
@@ -782,8 +784,8 @@ onMounted(() => {
         <el-form-item label="异常单号">
           <el-input :model-value="assignTarget?.exceptionNo ?? ''" disabled />
         </el-form-item>
-        <el-form-item label="处理人ID" required>
-          <el-input v-model="assignForm.assignedTo" maxlength="19" placeholder="处理人员工数字ID" />
+        <el-form-item label="处理人" required>
+          <GadRefInput v-model="assignForm.assignedTo" kind="user" :company-id="companyKey" clearable placeholder="请选择处理人" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -835,17 +837,17 @@ onMounted(() => {
             </el-tag>
           </el-descriptions-item>
           <el-descriptions-item label="发生时间">{{ formatDateTime(detail.occurredAt) }}</el-descriptions-item>
-          <el-descriptions-item label="报告人">{{ textOrDash(detail.reportedBy) }}</el-descriptions-item>
+          <el-descriptions-item label="报告人"><GadRefLabel kind="person" :value="detail.reportedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="异常描述" :span="2">
             {{ textOrDash(detail.description) }}
           </el-descriptions-item>
-          <el-descriptions-item label="处理人">{{ textOrDash(detail.assignedTo) }}</el-descriptions-item>
-          <el-descriptions-item label="解决人">{{ textOrDash(detail.resolvedBy) }}</el-descriptions-item>
+          <el-descriptions-item label="处理人"><GadRefLabel kind="person" :value="detail.assignedTo" :company-id="companyKey" /></el-descriptions-item>
+          <el-descriptions-item label="解决人"><GadRefLabel kind="person" :value="detail.resolvedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="解决说明" :span="2">
             {{ textOrDash(detail.resolution) }}
           </el-descriptions-item>
           <el-descriptions-item label="解决时间">{{ formatDateTime(detail.resolvedAt) }}</el-descriptions-item>
-          <el-descriptions-item label="复核人">{{ textOrDash(detail.verifiedBy) }}</el-descriptions-item>
+          <el-descriptions-item label="复核人"><GadRefLabel kind="person" :value="detail.verifiedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="复核时间">{{ formatDateTime(detail.verifiedAt) }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
         </el-descriptions>

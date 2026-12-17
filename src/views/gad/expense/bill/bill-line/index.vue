@@ -1,4 +1,5 @@
 <script setup name="GadExpenseBillLine" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -583,8 +584,8 @@ onMounted(() => {
           <el-descriptions-item label="含税金额">
             {{ detail.grossAmount ?? '0' }}
           </el-descriptions-item>
-          <el-descriptions-item label="部门ID">
-            {{ detail.departmentId || '—' }}
+          <el-descriptions-item label="部门">
+            <GadRefLabel kind="department" :value="detail.departmentId" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="成本中心编码">
             {{ detail.costCenterCode || '—' }}

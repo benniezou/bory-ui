@@ -1,4 +1,6 @@
 <script setup name="GadResourceAllocation" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -464,25 +466,11 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="目标部门ID">
-          <el-input
-            v-model="query.targetDeptId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 130px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="目标部门">
+          <GadRefInput v-model="query.targetDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择目标部门" style="width: 130px" @keyup.enter="handleQuery" />
         </el-form-item>
-        <el-form-item label="目标人员ID">
-          <el-input
-            v-model="query.targetEmployeeId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 130px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="目标人员">
+          <GadRefInput v-model="query.targetEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择目标人员" style="width: 130px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -526,13 +514,13 @@ onMounted(() => {
           <template #default="{ row }">{{ resourceAllocationTargetTypeLabel(row.targetType) }}</template>
         </el-table-column>
         <el-table-column label="目标部门" min-width="100" show-overflow-tooltip>
-          <template #default="{ row }">{{ row.targetDeptId || '—' }}</template>
+          <template #default="{ row }"><GadRefLabel kind="department" :value="row.targetDeptId" :company-id="companyKey" /></template>
         </el-table-column>
         <el-table-column label="目标人员" min-width="100" show-overflow-tooltip>
-          <template #default="{ row }">{{ row.targetEmployeeId || '—' }}</template>
+          <template #default="{ row }"><GadRefLabel kind="employee" :value="row.targetEmployeeId" :company-id="companyKey" /></template>
         </el-table-column>
         <el-table-column label="目标地点" min-width="100" show-overflow-tooltip>
-          <template #default="{ row }">{{ row.targetLocationId || '—' }}</template>
+          <template #default="{ row }"><GadRefLabel kind="location" :value="row.targetLocationId" :company-id="companyKey" /></template>
         </el-table-column>
         <el-table-column label="分配数量" width="90" align="right">
           <template #default="{ row }">{{ row.allocatedQty ?? '—' }}</template>
@@ -632,9 +620,9 @@ onMounted(() => {
             <el-descriptions-item label="申请行ID">{{ detail.applicationLineId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="分配类型">{{ detail.allocationType || '—' }}</el-descriptions-item>
             <el-descriptions-item label="目标类型">{{ resourceAllocationTargetTypeLabel(detail.targetType) }}</el-descriptions-item>
-            <el-descriptions-item label="目标部门">{{ detail.targetDeptId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="目标人员">{{ detail.targetEmployeeId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="目标地点">{{ detail.targetLocationId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="目标部门"><GadRefLabel kind="department" :value="detail.targetDeptId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="目标人员"><GadRefLabel kind="employee" :value="detail.targetEmployeeId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="目标地点"><GadRefLabel kind="location" :value="detail.targetLocationId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="分配数量">{{ detail.allocatedQty ?? '—' }}</el-descriptions-item>
             <el-descriptions-item label="状态">
               <el-tag :type="resourceAllocationStatusTagType(detail.status)" size="small">
@@ -643,11 +631,11 @@ onMounted(() => {
             </el-descriptions-item>
             <el-descriptions-item label="生效开始">{{ formatDateTime(detail.validFrom) }}</el-descriptions-item>
             <el-descriptions-item label="生效结束">{{ formatDateTime(detail.validTo) }}</el-descriptions-item>
-            <el-descriptions-item label="管理部门">{{ detail.managerDeptId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="管理人员">{{ detail.managerEmployeeId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="确认人">{{ detail.confirmedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="管理部门"><GadRefLabel kind="department" :value="detail.managerDeptId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="管理人员"><GadRefLabel kind="employee" :value="detail.managerEmployeeId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
-            <el-descriptions-item label="终止人">{{ detail.endedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="终止人"><GadRefLabel kind="person" :value="detail.endedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="终止时间">{{ formatDateTime(detail.endedAt) }}</el-descriptions-item>
             <el-descriptions-item label="终止原因" :span="2">{{ detail.endReason || '—' }}</el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
@@ -655,7 +643,7 @@ onMounted(() => {
 
           <div class="allocation-page__section-title">多部门使用范围</div>
           <el-table :data="detail.departments ?? []" border stripe size="small" empty-text="暂无多部门使用范围">
-            <el-table-column label="部门ID" prop="deptId" min-width="120" show-overflow-tooltip />
+            <el-table-column label="部门" prop="deptId" min-width="120" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="department" :value="row.deptId" :company-id="companyKey" /></template></el-table-column>
             <el-table-column label="使用范围" prop="usageScope" min-width="120" show-overflow-tooltip />
             <el-table-column label="生效开始" width="160">
               <template #default="{ row }">{{ formatDateTime(row.validFrom) }}</template>
@@ -730,14 +718,7 @@ onMounted(() => {
           />
         </el-form-item>
         <el-form-item label="调拨单ID">
-          <el-input
-            v-model="historyQuery.allocationId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 130px"
-            @keyup.enter="handleHistoryQuery"
-          />
+          <GadRefInput v-model="historyQuery.allocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择调拨单ID" style="width: 130px" @keyup.enter="handleHistoryQuery" />
         </el-form-item>
         <el-form-item label="变更类型">
           <el-select v-model="historyQuery.changeType" clearable placeholder="全部" style="width: 130px">
@@ -768,13 +749,13 @@ onMounted(() => {
           <template #default="{ row }">{{ resourceAllocationChangeTypeLabel(row.changeType) }}</template>
         </el-table-column>
         <el-table-column label="资源ID" prop="resourceId" min-width="100" show-overflow-tooltip />
-        <el-table-column label="调拨单ID" prop="allocationId" min-width="100" show-overflow-tooltip />
+        <el-table-column label="调拨单ID" prop="allocationId" min-width="100" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.allocationId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="变更原因" prop="changeReason" min-width="160" show-overflow-tooltip />
         <el-table-column label="变更前快照" prop="beforeSnapshot" min-width="180" show-overflow-tooltip />
         <el-table-column label="变更后快照" prop="afterSnapshot" min-width="180" show-overflow-tooltip />
         <el-table-column label="来源类型" prop="sourceType" width="100" show-overflow-tooltip />
         <el-table-column label="来源ID" prop="sourceId" width="100" show-overflow-tooltip />
-        <el-table-column label="操作人" prop="operatorId" width="100" show-overflow-tooltip />
+        <el-table-column label="操作人" prop="operatorId" width="100" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="操作时间" width="160">
           <template #default="{ row }">{{ formatDateTime(row.operatedAt) }}</template>
         </el-table-column>

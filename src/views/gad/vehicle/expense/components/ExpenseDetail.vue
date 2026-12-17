@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed } from 'vue'
 
 import {
@@ -26,6 +27,8 @@ const visible = computed({
   get: () => props.modelValue,
   set: (value: boolean) => emit('update:modelValue', value)
 })
+
+const company = computed(() => (props.detail?.companyId ? String(props.detail.companyId) : ''))
 </script>
 
 <template>
@@ -41,7 +44,7 @@ const visible = computed({
         <el-descriptions-item label="费用类型">{{ expenseTypeLabel(detail.expenseType) }}</el-descriptions-item>
         <el-descriptions-item label="费用发生日期">{{ detail.expenseDate || '—' }}</el-descriptions-item>
         <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="站点"><GadRefLabel kind="location" :value="detail.siteId" :company-id="props.companyId" /></el-descriptions-item>
         <el-descriptions-item label="行程ID">{{ detail.tripId || '—' }}</el-descriptions-item>
         <el-descriptions-item label="供应商ID">{{ detail.supplierId || '—' }}</el-descriptions-item>
         <el-descriptions-item label="来源类型">{{ expenseSourceTypeLabel(detail.sourceType) }}</el-descriptions-item>
@@ -50,16 +53,16 @@ const visible = computed({
           {{ detail.amount ?? '—' }} {{ detail.currencyCode || '' }}
         </el-descriptions-item>
         <el-descriptions-item label="税额">{{ detail.taxAmount ?? '—' }}</el-descriptions-item>
-        <el-descriptions-item label="费用承担部门ID">{{ detail.costDepartmentId || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="费用承担部门"><GadRefLabel kind="department" :value="detail.costDepartmentId" :company-id="company" /></el-descriptions-item>
         <el-descriptions-item label="GAD-10 归集状态">
           <el-tag :type="expenseCollectStatusTagType(detail.gad10CollectStatus)" size="small">
             {{ expenseCollectStatusLabel(detail.gad10CollectStatus) }}
           </el-tag>
         </el-descriptions-item>
         <el-descriptions-item label="GAD-10 费用ID">{{ detail.gad10ExpenseId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="确认人">{{ detail.confirmedBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="company" /></el-descriptions-item>
         <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
-        <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="company" /></el-descriptions-item>
         <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
         <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
         <el-descriptions-item label="费用说明" :span="2">{{ detail.expenseDescription || '—' }}</el-descriptions-item>

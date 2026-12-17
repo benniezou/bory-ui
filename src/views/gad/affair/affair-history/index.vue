@@ -1,4 +1,6 @@
 <script setup name="GadAffairAffairHistory" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -397,15 +399,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="操作人ID">
-          <el-input
-            v-model="query.operatorId"
-            clearable
-            maxlength="19"
-            placeholder="员工ID"
-            style="width: 130px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="操作人">
+          <GadRefInput v-model="query.operatorId" kind="user" :company-id="companyKey" clearable placeholder="请选择操作人" style="width: 130px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="操作时间">
           <el-date-picker
@@ -461,9 +456,9 @@ onMounted(() => {
             {{ row.changeReason || '—' }}
           </template>
         </el-table-column>
-        <el-table-column label="操作人ID" width="110" align="center">
+        <el-table-column label="操作人" width="110" align="center">
           <template #default="{ row }">
-            {{ row.operatorId || '—' }}
+            <GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="操作时间" width="165">
@@ -529,8 +524,8 @@ onMounted(() => {
                 {{ affairChangeTypeLabel(detail.changeType) }}
               </el-tag>
             </el-descriptions-item>
-            <el-descriptions-item label="操作人ID">
-              {{ detail.operatorId || '—' }}
+            <el-descriptions-item label="操作人">
+              <GadRefLabel kind="person" :value="detail.operatorId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="操作时间">
               {{ formatDateTime(detail.operatedAt) }}

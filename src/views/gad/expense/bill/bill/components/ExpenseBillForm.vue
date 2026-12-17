@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -615,13 +616,13 @@ async function submit(): Promise<void> {
         <el-divider content-position="left">归属与责任人</el-divider>
         <el-row :gutter="12">
           <el-col :span="12">
-            <el-form-item label="站点ID" prop="siteId">
-              <el-input v-model="form.siteId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="站点" prop="siteId">
+              <GadRefInput v-model="form.siteId" kind="location" :company-id="props.companyId" clearable placeholder="请选择站点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="部门ID" prop="departmentId">
-              <el-input v-model="form.departmentId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="部门" prop="departmentId">
+              <GadRefInput v-model="form.departmentId" kind="department" :company-id="props.companyId" clearable placeholder="请选择部门" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -630,12 +631,8 @@ async function submit(): Promise<void> {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="责任人ID" prop="responsibleEmployeeId">
-              <el-input
-                v-model="form.responsibleEmployeeId"
-                maxlength="19"
-                placeholder="选填，数字ID"
-              />
+            <el-form-item label="责任人" prop="responsibleEmployeeId">
+              <GadRefInput v-model="form.responsibleEmployeeId" kind="employee" :company-id="props.companyId" clearable placeholder="请选择责任人" />
             </el-form-item>
           </el-col>
           <el-col :span="12">

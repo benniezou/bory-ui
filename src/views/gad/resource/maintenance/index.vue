@@ -1,4 +1,6 @@
 <script setup name="GadResourceMaintenance" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -918,7 +920,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="负责人" min-width="95">
           <template #default="{ row }">
-            {{ textOrDash(row.responsibleId) }}
+            <GadRefLabel kind="person" :value="row.responsibleId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="状态" width="105" align="center">
@@ -936,7 +938,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="创建人" min-width="95">
           <template #default="{ row }">
-            {{ textOrDash(row.createdBy) }}
+            <GadRefLabel kind="person" :value="row.createdBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="创建时间" width="165">
@@ -1109,8 +1111,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="负责人ID">
-              <el-input v-model="form.responsibleId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="负责人">
+              <GadRefInput v-model="form.responsibleId" kind="user" :company-id="companyKey" clearable placeholder="请选择负责人" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -1365,7 +1367,7 @@ onMounted(() => {
           <el-descriptions-item label="实际开始时间">{{ formatDateTime(detail.actualStartAt) }}</el-descriptions-item>
           <el-descriptions-item label="实际结束时间">{{ formatDateTime(detail.actualEndAt) }}</el-descriptions-item>
           <el-descriptions-item label="服务商ID">{{ textOrDash(detail.providerId) }}</el-descriptions-item>
-          <el-descriptions-item label="负责人ID">{{ textOrDash(detail.responsibleId) }}</el-descriptions-item>
+          <el-descriptions-item label="负责人"><GadRefLabel kind="person" :value="detail.responsibleId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="费用金额">{{ textOrDash(detail.costAmount) }}</el-descriptions-item>
           <el-descriptions-item label="币种编码">{{ textOrDash(detail.currencyCode) }}</el-descriptions-item>
           <el-descriptions-item label="维护内容" :span="2">
@@ -1374,10 +1376,10 @@ onMounted(() => {
           <el-descriptions-item label="结果说明" :span="2">
             {{ textOrDash(detail.resultDescription) }}
           </el-descriptions-item>
-          <el-descriptions-item label="验收人">{{ textOrDash(detail.acceptedBy) }}</el-descriptions-item>
+          <el-descriptions-item label="验收人"><GadRefLabel kind="person" :value="detail.acceptedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="验收时间">{{ formatDateTime(detail.acceptedAt) }}</el-descriptions-item>
           <el-descriptions-item label="规则版本">{{ textOrDash(detail.ruleVersion) }}</el-descriptions-item>
-          <el-descriptions-item label="创建人">{{ textOrDash(detail.createdBy) }}</el-descriptions-item>
+          <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
         </el-descriptions>

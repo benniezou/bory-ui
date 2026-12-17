@@ -1,4 +1,6 @@
 <script setup name="GadVisitorReception" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -633,14 +635,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="接待人员ID">
-          <el-input
-            v-model="query.receptionEmployeeId"
-            clearable
-            placeholder="receptionEmployeeId"
-            style="width: 150px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="接待人员">
+          <GadRefInput v-model="query.receptionEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择接待人员" style="width: 150px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="日期">
           <el-date-picker
@@ -679,15 +675,15 @@ onMounted(() => {
         <el-table-column label="接待类型" width="100" align="center">
           <template #default="scope">{{ receptionTypeLabel(scope.row.receptionType) }}</template>
         </el-table-column>
-        <el-table-column prop="receptionEmployeeId" label="接待人员ID" width="110" show-overflow-tooltip />
-        <el-table-column prop="backupEmployeeId" label="备选人员ID" width="110" show-overflow-tooltip />
+        <el-table-column prop="receptionEmployeeId" label="接待人员" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="employee" :value="row.receptionEmployeeId" :company-id="companyKey" /></template></el-table-column>
+        <el-table-column prop="backupEmployeeId" label="备选人员" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="employee" :value="row.backupEmployeeId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="计划开始" width="160">
           <template #default="scope">{{ formatDateTime(scope.row.plannedStartAt) }}</template>
         </el-table-column>
         <el-table-column label="计划结束" width="160">
           <template #default="scope">{{ formatDateTime(scope.row.plannedEndAt) }}</template>
         </el-table-column>
-        <el-table-column prop="receptionLocationId" label="接待地点ID" width="110" show-overflow-tooltip />
+        <el-table-column prop="receptionLocationId" label="接待地点" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.receptionLocationId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="状态" width="90" align="center">
           <template #default="scope">
             <el-tag :type="receptionStatusTagType(scope.row.status)" size="small">
@@ -814,23 +810,23 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="接待部门ID">
-              <el-input v-model="form.receptionDeptId" clearable placeholder="接待部门 receptionDeptId（选填）" />
+            <el-form-item label="接待部门">
+              <GadRefInput v-model="form.receptionDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择接待部门" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="接待人员ID" prop="receptionEmployeeId">
-              <el-input v-model="form.receptionEmployeeId" clearable placeholder="主接待人 employeeId" />
+            <el-form-item label="接待人员" prop="receptionEmployeeId">
+              <GadRefInput v-model="form.receptionEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择接待人员" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="备选人员ID">
-              <el-input v-model="form.backupEmployeeId" clearable placeholder="备选接待人 backupEmployeeId（选填）" />
+            <el-form-item label="备选人员">
+              <GadRefInput v-model="form.backupEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择备选人员" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="接待地点ID">
-              <el-input v-model="form.receptionLocationId" clearable placeholder="接待地点 receptionLocationId（选填）" />
+            <el-form-item label="接待地点">
+              <GadRefInput v-model="form.receptionLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择接待地点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -864,9 +860,9 @@ onMounted(() => {
         </el-form-item>
         <el-form-item label="接待人员">
           <el-table :data="staffRows" border size="small" style="width: 100%">
-            <el-table-column label="员工ID（必填）" min-width="130">
+            <el-table-column label="员工（必填）" min-width="130">
               <template #default="scope">
-                <el-input v-model="scope.row.employeeId" placeholder="employeeId" />
+                <GadRefInput v-model="scope.row.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择员工（必填）" />
               </template>
             </el-table-column>
             <el-table-column label="角色" width="130">
@@ -971,10 +967,10 @@ onMounted(() => {
             </el-descriptions-item>
             <el-descriptions-item label="预约ID">{{ detail.appointmentId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="接待类型">{{ receptionTypeLabel(detail.receptionType) }}</el-descriptions-item>
-            <el-descriptions-item label="接待部门ID">{{ detail.receptionDeptId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="接待人员ID">{{ detail.receptionEmployeeId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="备选人员ID">{{ detail.backupEmployeeId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="接待地点ID">{{ detail.receptionLocationId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="接待部门"><GadRefLabel kind="department" :value="detail.receptionDeptId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="接待人员"><GadRefLabel kind="employee" :value="detail.receptionEmployeeId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="备选人员"><GadRefLabel kind="employee" :value="detail.backupEmployeeId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="接待地点"><GadRefLabel kind="location" :value="detail.receptionLocationId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="计划开始时间">{{ formatDateTime(detail.plannedStartAt) }}</el-descriptions-item>
             <el-descriptions-item label="计划结束时间">{{ formatDateTime(detail.plannedEndAt) }}</el-descriptions-item>
             <el-descriptions-item label="实际开始时间">{{ formatDateTime(detail.actualStartAt) }}</el-descriptions-item>
@@ -982,15 +978,15 @@ onMounted(() => {
             <el-descriptions-item label="接待计划" :span="2">{{ detail.receptionPlan || '—' }}</el-descriptions-item>
             <el-descriptions-item label="接待结果" :span="2">{{ detail.receptionResult || '—' }}</el-descriptions-item>
             <el-descriptions-item label="备注" :span="2">{{ detail.remark || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
-            <el-descriptions-item label="更新人">{{ detail.updatedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="detail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
           </el-descriptions>
 
           <div class="vr__section-title">接待人员</div>
           <el-table :data="detail.staff || []" border size="small">
-            <el-table-column prop="employeeId" label="员工ID" min-width="120" show-overflow-tooltip />
+            <el-table-column prop="employeeId" label="员工" min-width="120" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="employee" :value="row.employeeId" :company-id="companyKey" /></template></el-table-column>
             <el-table-column prop="staffRole" label="角色" width="110" />
             <el-table-column label="开始时间" width="160">
               <template #default="scope">{{ formatDateTime(scope.row.startAt) }}</template>

@@ -1,4 +1,6 @@
 <script setup name="GadMeetingException" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormItemRule, type FormRules } from 'element-plus'
 
@@ -632,14 +634,7 @@ onMounted(() => {
           </el-select>
         </el-form-item>
         <el-form-item label="处理责任人">
-          <el-input
-            v-model="query.assignedTo"
-            clearable
-            maxlength="19"
-            placeholder="责任人ID"
-            style="width: 160px"
-            @keyup.enter="handleQuery"
-          />
+          <GadRefInput v-model="query.assignedTo" kind="user" :company-id="companyKey" clearable placeholder="请选择处理责任人" style="width: 160px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -716,14 +711,14 @@ onMounted(() => {
             {{ formatDateTime(row.occurredAt) }}
           </template>
         </el-table-column>
-        <el-table-column label="报告人ID" prop="reportedBy" min-width="110" show-overflow-tooltip>
+        <el-table-column label="报告人" prop="reportedBy" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.reportedBy || '—' }}
+            <GadRefLabel kind="person" :value="row.reportedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
-        <el-table-column label="处理责任人ID" prop="assignedTo" min-width="120" show-overflow-tooltip>
+        <el-table-column label="处理责任人" prop="assignedTo" min-width="120" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.assignedTo || '—' }}
+            <GadRefLabel kind="person" :value="row.assignedTo" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="创建时间" width="165">
@@ -829,11 +824,11 @@ onMounted(() => {
             <el-descriptions-item label="发生时间">
               {{ formatDateTime(detail.occurredAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="报告人ID">
-              {{ detail.reportedBy || '—' }}
+            <el-descriptions-item label="报告人">
+              <GadRefLabel kind="person" :value="detail.reportedBy" :company-id="companyKey" />
             </el-descriptions-item>
-            <el-descriptions-item label="处理责任人ID">
-              {{ detail.assignedTo || '—' }}
+            <el-descriptions-item label="处理责任人">
+              <GadRefLabel kind="person" :value="detail.assignedTo" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="创建时间">
               {{ formatDateTime(detail.createdAt) }}
@@ -844,14 +839,14 @@ onMounted(() => {
             <el-descriptions-item label="处理结果" :span="2">
               <span class="meeting-exception-detail__text">{{ detail.resolution || '—' }}</span>
             </el-descriptions-item>
-            <el-descriptions-item label="解决人ID">
-              {{ detail.resolvedBy || '—' }}
+            <el-descriptions-item label="解决人">
+              <GadRefLabel kind="person" :value="detail.resolvedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="解决时间">
               {{ formatDateTime(detail.resolvedAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="复核人ID">
-              {{ detail.verifiedBy || '—' }}
+            <el-descriptions-item label="复核人">
+              <GadRefLabel kind="person" :value="detail.verifiedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="复核时间">
               {{ formatDateTime(detail.verifiedAt) }}
@@ -935,21 +930,11 @@ onMounted(() => {
           />
         </el-form-item>
         <template v-if="!isEdit">
-          <el-form-item label="报告人ID" prop="reportedBy">
-            <el-input
-              v-model="form.reportedBy"
-              maxlength="19"
-              clearable
-              placeholder="留空默认当前操作人"
-            />
+          <el-form-item label="报告人" prop="reportedBy">
+            <GadRefInput v-model="form.reportedBy" kind="user" :company-id="companyKey" clearable placeholder="请选择报告人" />
           </el-form-item>
-          <el-form-item label="处理责任人ID" prop="assignedTo">
-            <el-input
-              v-model="form.assignedTo"
-              maxlength="19"
-              clearable
-              placeholder="可选，后续亦可通过指派调整"
-            />
+          <el-form-item label="处理责任人" prop="assignedTo">
+            <GadRefInput v-model="form.assignedTo" kind="user" :company-id="companyKey" clearable placeholder="请选择处理责任人" />
           </el-form-item>
         </template>
       </el-form>
@@ -979,8 +964,8 @@ onMounted(() => {
         :title="`异常编号：${actionRow.exceptionNo || actionRow.id}，当前状态：${meetingExceptionStatusLabel(actionRow.status)}`"
       />
       <el-form ref="actionRef" :model="actionForm" :rules="actionRules" label-width="120px">
-        <el-form-item v-if="actionType === 'assign'" label="处理责任人ID" prop="assignedTo">
-          <el-input v-model="actionForm.assignedTo" maxlength="19" placeholder="请输入处理责任人ID" />
+        <el-form-item v-if="actionType === 'assign'" label="处理责任人" prop="assignedTo">
+          <GadRefInput v-model="actionForm.assignedTo" kind="user" :company-id="companyKey" clearable placeholder="请选择处理责任人" />
         </el-form-item>
         <el-form-item v-if="actionType === 'resolve'" label="处理结果" prop="resolution">
           <el-input

@@ -1,4 +1,5 @@
 <script setup name="GadMeetingRoomCalendar" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -479,7 +480,7 @@ onMounted(() => {
           <template #default="{ row }">{{ row.endTime || '—' }}</template>
         </el-table-column>
         <el-table-column label="原因说明" prop="reason" min-width="180" show-overflow-tooltip />
-        <el-table-column label="创建人" prop="createdBy" width="120" show-overflow-tooltip />
+        <el-table-column label="创建人" prop="createdBy" width="120" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.createdBy" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="创建时间" width="165">
           <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
         </el-table-column>

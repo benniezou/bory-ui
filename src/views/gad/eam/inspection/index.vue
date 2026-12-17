@@ -1,4 +1,5 @@
 <script setup lang="ts" name="EamInspection">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 /**
  * 点检管理（模板 / 检查项库 / 记录）
  *
@@ -563,7 +564,7 @@ getRecordList()
               <el-tag :type="resultTagType(scope.row.inspectionResult)" size="small">{{ resultLabel(scope.row.inspectionResult) }}</el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="点检人ID" prop="inspectorId" width="100" align="center" />
+          <el-table-column label="点检人" prop="inspectorId" width="100" align="center"><template #default="{ row }"><GadRefLabel kind="person" :value="row.inspectorId" /></template></el-table-column>
           <el-table-column label="操作" align="center" width="90" fixed="right" class-name="small-padding fixed-width">
             <template #default="scope">
               <el-button link type="primary" icon="View" @click="handleRecordDetail(scope.row)" v-hasPermi="['eam:inspectionRecord:query']">详情</el-button>
@@ -665,7 +666,7 @@ getRecordList()
           <el-descriptions-item label="设备名称">{{ detail.record?.equipName || '-' }}</el-descriptions-item>
           <el-descriptions-item label="业务类型">{{ businessTypeLabel(detail.record?.businessType) }}</el-descriptions-item>
           <el-descriptions-item label="点检时间">{{ detail.record?.inspectionDate || '-' }}</el-descriptions-item>
-          <el-descriptions-item label="点检人ID">{{ detail.record?.inspectorId || '-' }}</el-descriptions-item>
+          <el-descriptions-item label="点检人"><GadRefLabel kind="person" :value="detail.record?.inspectorId" /></el-descriptions-item>
           <el-descriptions-item label="异常项数">{{ detail.record?.abnormalCount ?? 0 }}</el-descriptions-item>
         </el-descriptions>
 

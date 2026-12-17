@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -500,22 +501,12 @@ async function submit(): Promise<void> {
 
         <el-divider content-position="left">管理与续约</el-divider>
 
-        <el-form-item label="负责部门 ID" prop="responsibleDeptId">
-          <el-input
-            v-model="form.responsibleDeptId"
-            clearable
-            maxlength="32"
-            placeholder="选填，填写部门数字 ID"
-          />
+        <el-form-item label="负责部门" prop="responsibleDeptId">
+          <GadRefInput v-model="form.responsibleDeptId" kind="department" :company-id="props.companyId" clearable placeholder="请选择负责部门" />
         </el-form-item>
 
-        <el-form-item label="负责人 ID" prop="responsibleUserId">
-          <el-input
-            v-model="form.responsibleUserId"
-            clearable
-            maxlength="32"
-            placeholder="选填，填写负责人数字 ID"
-          />
+        <el-form-item label="负责人" prop="responsibleUserId">
+          <GadRefInput v-model="form.responsibleUserId" kind="user" :company-id="props.companyId" clearable placeholder="请选择负责人" />
         </el-form-item>
 
         <el-form-item label="允许续约">

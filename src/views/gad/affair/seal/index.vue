@@ -1,4 +1,6 @@
 <script setup name="GadAffairSeal" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -469,15 +471,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="保管人ID">
-          <el-input
-            v-model="query.custodianEmployeeId"
-            clearable
-            maxlength="19"
-            placeholder="员工ID"
-            style="width: 140px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="保管人">
+          <GadRefInput v-model="query.custodianEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择保管人" style="width: 140px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -523,7 +518,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="保管人" min-width="120" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.custodianName || row.custodianEmployeeId || '—' }}
+            <template v-if="row.custodianName">{{ row.custodianName }}</template><GadRefLabel v-else kind="employee" :value="row.custodianEmployeeId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="状态" width="90" align="center">
@@ -629,24 +624,14 @@ onMounted(() => {
           <el-form-item label="印章编号" prop="sealNumber">
             <el-input v-model="form.sealNumber" maxlength="128" placeholder="选填，公安备案编号等" />
           </el-form-item>
-          <el-form-item label="保管人ID" prop="custodianEmployeeId">
-            <el-input
-              v-model="form.custodianEmployeeId"
-              maxlength="19"
-              placeholder="数字员工ID"
-              style="width: 260px"
-            />
+          <el-form-item label="保管人" prop="custodianEmployeeId">
+            <GadRefInput v-model="form.custodianEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择保管人" style="width: 260px" />
           </el-form-item>
           <el-form-item label="保管人姓名" prop="custodianName">
             <el-input v-model="form.custodianName" maxlength="128" placeholder="请输入保管人姓名" />
           </el-form-item>
-          <el-form-item label="存放位置ID" prop="storageLocationId">
-            <el-input
-              v-model="form.storageLocationId"
-              maxlength="19"
-              placeholder="选填，数字位置ID"
-              style="width: 260px"
-            />
+          <el-form-item label="存放位置" prop="storageLocationId">
+            <GadRefInput v-model="form.storageLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择存放位置" style="width: 260px" />
           </el-form-item>
           <el-form-item label="印模附件ID" prop="imageFileRelationId">
             <el-input
@@ -711,11 +696,11 @@ onMounted(() => {
           <el-descriptions-item label="保管人">
             {{ detail.custodianName || '—' }}
           </el-descriptions-item>
-          <el-descriptions-item label="保管人ID">
-            {{ detail.custodianEmployeeId || '—' }}
+          <el-descriptions-item label="保管人">
+            <GadRefLabel kind="employee" :value="detail.custodianEmployeeId" :company-id="companyKey" />
           </el-descriptions-item>
-          <el-descriptions-item label="存放位置ID">
-            {{ detail.storageLocationId || '—' }}
+          <el-descriptions-item label="存放位置">
+            <GadRefLabel kind="location" :value="detail.storageLocationId" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="启用日期">
             {{ detail.enabledDate || '—' }}

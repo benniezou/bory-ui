@@ -1,4 +1,5 @@
 <script setup name="GadVehicleInsurance" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -821,8 +822,8 @@ onMounted(() => {
             <el-descriptions-item label="附件关联ID">
               {{ detail.fileRelationId || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="创建人ID">
-              {{ detail.createdBy || '—' }}
+            <el-descriptions-item label="创建人">
+              <GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="创建时间">
               {{ formatDateTime(detail.createdAt) }}

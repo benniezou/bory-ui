@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -485,13 +486,8 @@ async function submit(): Promise<void> {
           <p class="bill-line-form__hint">自动计算：不含税金额 + 税额（后端强制含税金额=不含税+税额）。</p>
         </el-form-item>
 
-        <el-form-item label="部门ID" prop="departmentId">
-          <el-input
-            v-model="form.departmentId"
-            maxlength="19"
-            placeholder="选填，数字ID"
-            style="width: 240px"
-          />
+        <el-form-item label="部门" prop="departmentId">
+          <GadRefInput v-model="form.departmentId" kind="department" :company-id="props.companyId" clearable placeholder="请选择部门" style="width: 240px" />
         </el-form-item>
 
         <el-form-item label="成本中心编码" prop="costCenterCode">

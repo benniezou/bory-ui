@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -121,7 +122,7 @@ function validateEffectiveTo(
 const rules: FormRules = {
   reportId: [{ validator: positiveIdValidator('报表ID'), trigger: 'blur' }],
   principalType: [{ required: true, message: '请选择授权对象类型', trigger: 'change' }],
-  principalId: [{ validator: positiveIdValidator('授权对象ID'), trigger: 'blur' }],
+  principalId: [{ validator: positiveIdValidator('授权对象'), trigger: 'blur' }],
   permissionType: [{ required: true, message: '请选择权限类型', trigger: 'change' }],
   dataScopeType: [{ required: true, message: '请选择数据范围', trigger: 'change' }],
   effectiveTo: [{ validator: validateEffectiveTo, trigger: 'change' }],
@@ -141,6 +142,13 @@ watch(
     }
   },
   { immediate: true }
+)
+
+watch(
+  () => form.principalType,
+  () => {
+    form.principalId = ''
+  }
 )
 
 watch(
@@ -242,11 +250,32 @@ function validateEffectiveToError(): string {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="授权对象ID" prop="principalId">
-          <el-input
+        <el-form-item label="授权对象" prop="principalId">
+          <GadRefInput
+            v-if="form.principalType === 'USER'"
             v-model="form.principalId"
-            maxlength="19"
-            placeholder="必填，用户/角色/部门数字ID"
+            kind="user"
+            :company-id="props.companyId"
+            clearable
+            placeholder="请选择用户"
+            style="width: 260px"
+          />
+          <GadRefInput
+            v-else-if="form.principalType === 'DEPARTMENT'"
+            v-model="form.principalId"
+            kind="department"
+            :company-id="props.companyId"
+            clearable
+            placeholder="请选择部门"
+            style="width: 260px"
+          />
+          <GadRefInput
+            v-else
+            v-model="form.principalId"
+            kind="role"
+            :company-id="props.companyId"
+            clearable
+            placeholder="请选择角色"
             style="width: 260px"
           />
         </el-form-item>

@@ -1,4 +1,6 @@
 <script setup name="GadCanteenBusinessHistory" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -232,8 +234,8 @@ onMounted(() => {
               <el-option v-for="item in HISTORY_CHANGE_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </el-form-item>
-          <el-form-item label="操作人ID">
-            <el-input v-model="query.operatorId" clearable maxlength="20" placeholder="正整数" style="width: 120px" @keyup.enter="handleQuery" />
+          <el-form-item label="操作人">
+            <GadRefInput v-model="query.operatorId" kind="user" :company-id="companyKey" clearable placeholder="请选择操作人" style="width: 120px" @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item label="操作时间">
             <el-date-picker
@@ -277,8 +279,8 @@ onMounted(() => {
           <el-table-column label="变更原因" min-width="200" show-overflow-tooltip>
             <template #default="{ row }">{{ row.changeReason || '—' }}</template>
           </el-table-column>
-          <el-table-column label="操作人ID" width="100" align="center">
-            <template #default="{ row }">{{ row.operatorId || '—' }}</template>
+          <el-table-column label="操作人" width="100" align="center">
+            <template #default="{ row }"><GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" /></template>
           </el-table-column>
           <el-table-column label="操作时间" width="165">
             <template #default="{ row }">{{ formatDateTime(row.operatedAt) }}</template>
@@ -316,7 +318,7 @@ onMounted(() => {
             <el-descriptions-item label="变更类型">
               <el-tag :type="historyChangeTypeTagType(detail.changeType)" size="small">{{ historyChangeTypeLabel(detail.changeType) }}</el-tag>
             </el-descriptions-item>
-            <el-descriptions-item label="操作人ID">{{ detail.operatorId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="操作人"><GadRefLabel kind="person" :value="detail.operatorId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="操作时间">{{ formatDateTime(detail.operatedAt) }}</el-descriptions-item>
             <el-descriptions-item label="记录时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
             <el-descriptions-item label="变更原因" :span="2">{{ detail.changeReason || '—' }}</el-descriptions-item>

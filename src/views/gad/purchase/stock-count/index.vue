@@ -1,4 +1,6 @@
 <script setup name="GadPurchaseStockCount" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -777,10 +779,10 @@ onMounted(() => {
         <el-input v-model="query.keyword" clearable placeholder="单号/备注" style="width: 150px" />
       </el-form-item>
       <el-form-item label="仓位">
-        <el-input v-model="query.locationId" clearable placeholder="仓位 ID" style="width: 110px" />
+        <GadRefInput v-model="query.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择仓位" style="width: 110px" />
       </el-form-item>
       <el-form-item label="负责人">
-        <el-input v-model="query.ownerId" clearable placeholder="用户 ID" style="width: 110px" />
+        <GadRefInput v-model="query.ownerId" kind="user" :company-id="companyKey" clearable placeholder="请选择负责人" style="width: 110px" />
       </el-form-item>
       <el-form-item label="计划时间">
         <el-date-picker
@@ -912,11 +914,7 @@ onMounted(() => {
         <el-row :gutter="16">
           <el-col :span="12">
             <el-form-item label="仓位 ID" :required="editForm.countScope === 'LOCATION'">
-              <el-input
-                v-model="editForm.locationId"
-                maxlength="20"
-                :placeholder="editForm.countScope === 'LOCATION' ? '按仓位盘点必填（数字）' : '选填（数字）'"
-              />
+              <GadRefInput v-model="editForm.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择仓位 ID" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -942,8 +940,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="负责人 ID">
-              <el-input v-model="editForm.ownerId" maxlength="20" placeholder="选填，默认当前用户" />
+            <el-form-item label="负责人">
+              <GadRefInput v-model="editForm.ownerId" kind="user" :company-id="companyKey" clearable placeholder="请选择负责人" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -1018,7 +1016,7 @@ onMounted(() => {
         <el-table-column label="物品" min-width="170">
           <template #default="{ row }">{{ row.itemCode }} {{ row.itemName }}</template>
         </el-table-column>
-        <el-table-column prop="locationId" label="仓位" width="90" />
+        <el-table-column prop="locationId" label="仓位" width="90"><template #default="{ row }"><GadRefLabel kind="location" :value="row.locationId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column prop="lotNo" label="批次" width="110" />
         <el-table-column label="账面数量" width="100">
           <template #default="{ row }">{{ row.bookQty ?? '—' }}</template>
@@ -1059,7 +1057,7 @@ onMounted(() => {
         <el-table-column label="物品" min-width="170">
           <template #default="{ row }">{{ row.itemCode }} {{ row.itemName }}</template>
         </el-table-column>
-        <el-table-column prop="locationId" label="仓位" width="90" />
+        <el-table-column prop="locationId" label="仓位" width="90"><template #default="{ row }"><GadRefLabel kind="location" :value="row.locationId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column prop="lotNo" label="批次" width="110" />
         <el-table-column label="账面数量" width="100">
           <template #default="{ row }">{{ row.bookQty ?? '—' }}</template>
@@ -1094,15 +1092,15 @@ onMounted(() => {
             </el-descriptions-item>
             <el-descriptions-item label="盘点类型">{{ stockCountTypeLabel(detail.countType) }}</el-descriptions-item>
             <el-descriptions-item label="盘点范围">{{ stockCountScopeLabel(detail.countScope) }}</el-descriptions-item>
-            <el-descriptions-item label="仓位">{{ detail.locationId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="仓位"><GadRefLabel kind="location" :value="detail.locationId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="分类">{{ detail.categoryId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="计划盘点时间">{{ formatDateTime(detail.plannedAt) }}</el-descriptions-item>
             <el-descriptions-item label="快照时间">{{ formatDateTime(detail.snapshotAt) }}</el-descriptions-item>
             <el-descriptions-item label="冻结库存">{{ detail.freezeStock === 0 ? '否' : '是' }}</el-descriptions-item>
-            <el-descriptions-item label="负责人">{{ detail.ownerId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="负责人"><GadRefLabel kind="person" :value="detail.ownerId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="审核结论">{{ reviewResultLabel(detail.reviewResult) }}</el-descriptions-item>
             <el-descriptions-item label="审核意见">{{ detail.reviewComment || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="提交人">{{ detail.submittedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="提交人"><GadRefLabel kind="person" :value="detail.submittedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="提交时间">{{ formatDateTime(detail.submittedAt) }}</el-descriptions-item>
             <el-descriptions-item label="过账时间">{{ formatDateTime(detail.postedAt) }}</el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
@@ -1112,7 +1110,7 @@ onMounted(() => {
             <el-table-column prop="lineNo" label="行号" width="56" align="center" />
             <el-table-column prop="itemCode" label="物品编码" width="120" />
             <el-table-column prop="itemName" label="物品名称" min-width="130" show-overflow-tooltip />
-            <el-table-column prop="locationId" label="仓位" width="80" />
+            <el-table-column prop="locationId" label="仓位" width="80"><template #default="{ row }"><GadRefLabel kind="location" :value="row.locationId" :company-id="companyKey" /></template></el-table-column>
             <el-table-column prop="lotNo" label="批次" width="100" />
             <el-table-column label="账面数量" width="85">
               <template #default="{ row }">{{ row.bookQty ?? '—' }}</template>

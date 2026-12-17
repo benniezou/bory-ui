@@ -1,4 +1,5 @@
 <script setup name="GadResourceImportBatch" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -676,7 +677,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="申请人" min-width="100">
           <template #default="{ row }">
-            {{ textOrDash(row.operatorId) }}
+            <GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="预检时间" width="165">
@@ -1001,9 +1002,9 @@ onMounted(() => {
           <el-descriptions-item label="有效行数">{{ textOrDash(detail.validRows) }}</el-descriptions-item>
           <el-descriptions-item label="异常行数">{{ textOrDash(detail.errorRows) }}</el-descriptions-item>
           <el-descriptions-item label="成功行数">{{ textOrDash(detail.successRows) }}</el-descriptions-item>
-          <el-descriptions-item label="申请人">{{ textOrDash(detail.operatorId) }}</el-descriptions-item>
+          <el-descriptions-item label="申请人"><GadRefLabel kind="person" :value="detail.operatorId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="预检时间">{{ formatDateTime(detail.precheckAt) }}</el-descriptions-item>
-          <el-descriptions-item label="确认人">{{ textOrDash(detail.confirmedBy) }}</el-descriptions-item>
+          <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
           <el-descriptions-item label="完成时间">{{ formatDateTime(detail.completedAt) }}</el-descriptions-item>
           <el-descriptions-item label="错误报告文件ID">{{ textOrDash(detail.errorReportFileId) }}</el-descriptions-item>

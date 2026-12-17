@@ -1,4 +1,6 @@
 <script setup name="GadCanteenMealReversal" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -386,13 +388,13 @@ onMounted(() => {
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="确认人ID" prop="confirmedBy" width="110" show-overflow-tooltip />
+        <el-table-column label="确认人" prop="confirmedBy" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.confirmedBy" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="确认时间" width="165">
           <template #default="{ row }">
             {{ formatDateTime(row.confirmedAt) }}
           </template>
         </el-table-column>
-        <el-table-column label="创建人ID" prop="createdBy" width="110" show-overflow-tooltip />
+        <el-table-column label="创建人" prop="createdBy" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.createdBy" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="创建时间" width="165">
           <template #default="{ row }">
             {{ formatDateTime(row.createdAt) }}
@@ -464,12 +466,8 @@ onMounted(() => {
         <el-form-item label="冲销状态">
           <el-input model-value="已确认（CONFIRMED）" disabled />
         </el-form-item>
-        <el-form-item label="确认人ID" prop="confirmedBy">
-          <el-input
-            v-model="createForm.confirmedBy"
-            maxlength="19"
-            placeholder="数字ID，不得为申请人本人或原记录制单人"
-          />
+        <el-form-item label="确认人" prop="confirmedBy">
+          <GadRefInput v-model="createForm.confirmedBy" kind="user" :company-id="companyKey" clearable placeholder="请选择确认人" />
         </el-form-item>
         <el-form-item label="冲销原因" prop="reversalReason">
           <el-input
@@ -516,9 +514,9 @@ onMounted(() => {
           <el-descriptions-item label="就餐记录ID">{{ detail.mealRecordId }}</el-descriptions-item>
           <el-descriptions-item label="冲销金额">{{ detail.reversalAmount }}</el-descriptions-item>
           <el-descriptions-item label="币种">{{ detail.currencyCode || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="确认人ID">{{ detail.confirmedBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
-          <el-descriptions-item label="创建人ID">{{ detail.createdBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           <el-descriptions-item label="冲销原因" :span="2">{{ detail.reversalReason || '—' }}</el-descriptions-item>
         </el-descriptions>

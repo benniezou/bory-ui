@@ -1,4 +1,5 @@
 <script setup name="GadMeetingAttendeeHistory" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -163,7 +164,7 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="参会人员ID">
+        <el-form-item label="参会人员">
           <el-input
             v-model="query.attendeeId"
             clearable
@@ -226,7 +227,7 @@ onMounted(() => {
             {{ row.meetingId || '—' }}
           </template>
         </el-table-column>
-        <el-table-column label="参会人员ID" prop="attendeeId" min-width="130" show-overflow-tooltip>
+        <el-table-column label="参会人员" prop="attendeeId" min-width="130" show-overflow-tooltip>
           <template #default="{ row }">
             {{ row.attendeeId || '—' }}
           </template>
@@ -236,9 +237,9 @@ onMounted(() => {
             {{ row.changeReason || '—' }}
           </template>
         </el-table-column>
-        <el-table-column label="操作人ID" prop="operatorId" min-width="120" show-overflow-tooltip>
+        <el-table-column label="操作人" prop="operatorId" min-width="120" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.operatorId || '—' }}
+            <GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="操作时间" width="165">
@@ -281,11 +282,11 @@ onMounted(() => {
           <el-descriptions-item label="会议ID">
             {{ detailRow.meetingId || '—' }}
           </el-descriptions-item>
-          <el-descriptions-item label="参会人员ID">
+          <el-descriptions-item label="参会人员">
             {{ detailRow.attendeeId || '—' }}
           </el-descriptions-item>
-          <el-descriptions-item label="操作人ID">
-            {{ detailRow.operatorId || '—' }}
+          <el-descriptions-item label="操作人">
+            <GadRefLabel kind="person" :value="detailRow.operatorId" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="操作时间">
             {{ formatDateTime(detailRow.operatedAt) }}

@@ -1,4 +1,5 @@
 <script setup name="GadCanteenExpense" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -1010,9 +1011,9 @@ onMounted(() => {
           <el-descriptions-item label="GAD-10 同步时间">
             {{ formatDateTime(detail.gad10SyncedAt) }}
           </el-descriptions-item>
-          <el-descriptions-item label="确认人ID">{{ detail.confirmedBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
-          <el-descriptions-item label="创建人ID">{{ detail.createdBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
           <el-descriptions-item label="费用说明" :span="2">{{ detail.expenseDescription || '—' }}</el-descriptions-item>

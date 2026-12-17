@@ -1,4 +1,6 @@
 <script setup name="GadBaseOperationAudit" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -270,15 +272,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="操作人ID">
-          <el-input
-            v-model="query.operatorId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 140px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="操作人">
+          <GadRefInput v-model="query.operatorId" kind="user" :company-id="companyKey" clearable placeholder="请选择操作人" style="width: 140px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="操作人名称">
           <el-input
@@ -343,7 +338,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="操作人" min-width="120" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.operatorName || row.operatorId || '—' }}
+            <template v-if="row.operatorName">{{ row.operatorName }}</template><GadRefLabel v-else kind="person" :value="row.operatorId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="操作原因" prop="changeReason" min-width="180" show-overflow-tooltip>

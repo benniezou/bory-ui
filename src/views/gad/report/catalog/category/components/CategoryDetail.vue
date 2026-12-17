@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed } from 'vue'
 
 import {
@@ -41,9 +42,9 @@ const visible = computed({
             {{ categoryStatusLabel(detail.status) }}
           </el-tag>
         </el-descriptions-item>
-        <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" /></el-descriptions-item>
         <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
-        <el-descriptions-item label="更新人">{{ detail.updatedBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="detail.updatedBy" /></el-descriptions-item>
         <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
         <el-descriptions-item label="备注" :span="2">{{ detail.remark || '—' }}</el-descriptions-item>
       </el-descriptions>

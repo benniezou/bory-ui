@@ -1,4 +1,5 @@
 <script setup name="GadExpenseBudgetPeriod" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -342,7 +343,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="创建人" min-width="120" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.createdBy || '—' }}
+            <GadRefLabel kind="person" :value="row.createdBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="更新时间" width="165">
@@ -445,7 +446,7 @@ onMounted(() => {
             {{ detail.endDate || '—' }}
           </el-descriptions-item>
           <el-descriptions-item label="创建人">
-            {{ detail.createdBy || '—' }}
+            <GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="创建时间">
             {{ formatDateTime(detail.createdAt) }}

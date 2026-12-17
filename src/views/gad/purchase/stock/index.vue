@@ -1,4 +1,6 @@
 <script setup name="PurchaseStock" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -615,13 +617,13 @@ watch(
         </el-row>
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="领用人ID">
-              <el-input v-model="editForm.applicantId" placeholder="选填，默认当前用户上下文" />
+            <el-form-item label="领用人">
+              <GadRefInput v-model="editForm.applicantId" kind="user" :company-id="companyKey" clearable placeholder="请选择领用人" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="接收人ID">
-              <el-input v-model="editForm.recipientId" placeholder="选填，默认同领用人" />
+            <el-form-item label="接收人">
+              <GadRefInput v-model="editForm.recipientId" kind="user" :company-id="companyKey" clearable placeholder="请选择接收人" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -684,7 +686,7 @@ watch(
           <el-descriptions-item label="事由" :span="2">{{ detail.purpose }}</el-descriptions-item>
           <el-descriptions-item label="审核结论">{{ detail.reviewResult || '-' }}</el-descriptions-item>
           <el-descriptions-item label="审核意见">{{ detail.reviewComment || '-' }}</el-descriptions-item>
-          <el-descriptions-item label="发放人">{{ detail.issuedBy || '-' }}</el-descriptions-item>
+          <el-descriptions-item label="发放人"><GadRefLabel kind="person" :value="detail.issuedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="发放时间">{{ formatDateTime(detail.issuedAt) }}</el-descriptions-item>
         </el-descriptions>
         <el-table :data="detail.lines || []" border size="small" style="margin-top: 16px">

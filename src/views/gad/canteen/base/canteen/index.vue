@@ -1,4 +1,6 @@
 <script setup name="GadCanteenCanteen" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -530,7 +532,7 @@ onMounted(() => {
         <el-table v-loading="loading" :data="rows" border stripe row-key="id" empty-text="暂无餐厅数据">
           <el-table-column label="餐厅编码" prop="canteenCode" min-width="140" show-overflow-tooltip />
           <el-table-column label="餐厅名称" prop="canteenName" min-width="150" show-overflow-tooltip />
-          <el-table-column label="位置ID" prop="locationId" width="140" show-overflow-tooltip />
+          <el-table-column label="位置" prop="locationId" width="140" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.locationId" :company-id="companyKey" /></template></el-table-column>
           <el-table-column label="地址快照" prop="addressSnapshot" min-width="180" show-overflow-tooltip>
             <template #default="{ row }">{{ row.addressSnapshot || '—' }}</template>
           </el-table-column>
@@ -592,8 +594,8 @@ onMounted(() => {
           <el-form-item label="餐厅名称" prop="canteenName">
             <el-input v-model="form.canteenName" maxlength="128" placeholder="请输入餐厅名称" />
           </el-form-item>
-          <el-form-item label="位置ID" prop="locationId">
-            <el-input v-model="form.locationId" :disabled="lockLocation" maxlength="19" placeholder="数字位置ID" />
+          <el-form-item label="位置" prop="locationId">
+            <GadRefInput v-model="form.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择位置" :disabled="lockLocation" />
             <p v-if="lockLocation" class="canteen-page__hint">非草稿餐厅不允许变更地点与服务方式。</p>
           </el-form-item>
           <el-form-item label="地址快照" prop="addressSnapshot">
@@ -650,7 +652,7 @@ onMounted(() => {
         <el-descriptions v-if="detail !== null" :column="2" border size="small">
           <el-descriptions-item label="餐厅编码">{{ detail.canteenCode }}</el-descriptions-item>
           <el-descriptions-item label="餐厅名称">{{ detail.canteenName }}</el-descriptions-item>
-          <el-descriptions-item label="位置ID">{{ detail.locationId }}</el-descriptions-item>
+          <el-descriptions-item label="位置"><GadRefLabel kind="location" :value="detail.locationId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="地址快照" :span="2">{{ detail.addressSnapshot || '—' }}</el-descriptions-item>
           <el-descriptions-item label="联系人">{{ detail.contactPerson || '—' }}</el-descriptions-item>
           <el-descriptions-item label="联系电话">{{ detail.contactMobile || '—' }}</el-descriptions-item>
@@ -661,7 +663,7 @@ onMounted(() => {
           <el-descriptions-item label="状态">
             <el-tag :type="canteenStatusTagType(detail.status)" size="small">{{ canteenStatusLabel(detail.status) }}</el-tag>
           </el-descriptions-item>
-          <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="备注" :span="2">{{ detail.remark || '—' }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>

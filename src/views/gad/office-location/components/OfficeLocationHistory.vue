@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { ref, watch } from 'vue'
 
 import { listOfficeLocationHistory } from '@/api/gad/office-location'
@@ -112,7 +113,7 @@ watch(
               {{ item.actionLabel }}
             </el-tag>
             <span class="history__operator">
-              {{ item.operatorName || `用户 ${item.operatorId}` }}
+              <template v-if="item.operatorName">{{ item.operatorName }}</template><GadRefLabel v-else kind="person" :value="item.operatorId" />
             </span>
             <span v-if="item.remark" class="history__summary">{{ item.remark }}</span>
           </div>

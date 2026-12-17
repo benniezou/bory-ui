@@ -1,4 +1,6 @@
 <script setup name="GadVisitorProfile" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -1553,16 +1555,16 @@ onMounted(() => {
               {{ detail.primaryVerifyStatus || '—' }}
             </el-descriptions-item>
             <el-descriptions-item label="合并去向">
-              {{ detail.mergedIntoId || '—' }}
+              <GadRefLabel kind="visitor" :value="detail.mergedIntoId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="匿名化时间">
               {{ formatDateTime(detail.anonymizedAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="创建时间">
               {{ formatDateTime(detail.createdAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="更新人">{{ detail.updatedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="detail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="更新时间">
               {{ formatDateTime(detail.updatedAt) }}
             </el-descriptions-item>
@@ -1795,14 +1797,14 @@ onMounted(() => {
         :closable="false"
         show-icon
         class="vp__alert"
-        title="合并后当前档案将标记为已合并（MERGED），不可再编辑或删除，请确认目标档案 ID。"
+        title="合并后当前档案将标记为已合并（MERGED），不可再编辑或删除，请确认目标档案。"
       />
       <el-form ref="mergeFormRef" :model="mergeForm" :rules="mergeRules" label-width="100px">
         <el-form-item label="当前档案">
           <span>{{ mergeTarget?.visitorName || '—' }}（{{ mergeTarget?.visitorCode || '—' }}）</span>
         </el-form-item>
-        <el-form-item label="目标档案ID" prop="targetVisitorId">
-          <el-input v-model="mergeForm.targetVisitorId" clearable placeholder="保留的目标访客档案 ID" />
+        <el-form-item label="目标档案" prop="targetVisitorId">
+          <GadRefInput v-model="mergeForm.targetVisitorId" kind="visitor" :company-id="companyKey" clearable placeholder="请选择目标档案" />
         </el-form-item>
         <el-form-item label="合并原因" prop="mergeReason">
           <el-input
@@ -2002,7 +2004,7 @@ onMounted(() => {
             <el-descriptions-item label="有效 / 无效">
               {{ importDetail.successCount ?? 0 }} / {{ importDetail.failureCount ?? 0 }}
             </el-descriptions-item>
-            <el-descriptions-item label="上传人">{{ importDetail.uploadedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="上传人"><GadRefLabel kind="person" :value="importDetail.uploadedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="上传时间">
               {{ formatDateTime(importDetail.uploadedAt) }}
             </el-descriptions-item>
@@ -2268,14 +2270,8 @@ onMounted(() => {
     <!-- 访问日志对话框 -->
     <el-dialog v-model="accessVisible" title="敏感数据访问日志" width="1040px">
       <el-form :inline="true" :model="accessQuery" @submit.prevent>
-        <el-form-item label="访客ID">
-          <el-input
-            v-model="accessQuery.visitorId"
-            clearable
-            placeholder="访客档案 ID"
-            style="width: 150px"
-            @keyup.enter="handleAccessQuery"
-          />
+        <el-form-item label="访客">
+          <GadRefInput v-model="accessQuery.visitorId" kind="visitor" :company-id="companyKey" clearable placeholder="请选择访客" style="width: 150px" @keyup.enter="handleAccessQuery" />
         </el-form-item>
         <el-form-item label="数据类型">
           <el-select v-model="accessQuery.dataType" clearable placeholder="全部" style="width: 130px">
@@ -2306,8 +2302,8 @@ onMounted(() => {
         <el-table-column label="访问时间" width="150">
           <template #default="scope">{{ formatDateTime(scope.row.accessedAt) }}</template>
         </el-table-column>
-        <el-table-column label="访客ID" width="120" show-overflow-tooltip>
-          <template #default="scope">{{ scope.row.visitorId || '—' }}</template>
+        <el-table-column label="访客" width="120" show-overflow-tooltip>
+          <template #default="scope"><GadRefLabel kind="visitor" :value="scope.row.visitorId" :company-id="companyKey" /></template>
         </el-table-column>
         <el-table-column label="数据类型" width="100">
           <template #default="scope">
@@ -2322,8 +2318,8 @@ onMounted(() => {
         <el-table-column label="访问原因" min-width="180" show-overflow-tooltip>
           <template #default="scope">{{ scope.row.accessReason || '—' }}</template>
         </el-table-column>
-        <el-table-column label="操作人ID" width="110" show-overflow-tooltip>
-          <template #default="scope">{{ scope.row.operatorId || '—' }}</template>
+        <el-table-column label="操作人" width="110" show-overflow-tooltip>
+          <template #default="scope"><GadRefLabel kind="person" :value="scope.row.operatorId" :company-id="companyKey" /></template>
         </el-table-column>
         <el-table-column label="访问结果" width="90">
           <template #default="scope">{{ scope.row.accessResult || '—' }}</template>

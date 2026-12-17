@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -271,14 +273,9 @@ function confirmClose(): void {
           {{ $index + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="承担部门ID" min-width="130">
+      <el-table-column label="承担部门" min-width="130">
         <template #default="{ row }">
-          <el-input
-            v-model="row.targetDepartmentId"
-            maxlength="19"
-            placeholder="选填"
-            @input="clearResult"
-          />
+          <GadRefInput v-model="row.targetDepartmentId" kind="department" :company-id="props.companyId" clearable placeholder="请选择承担部门" @input="clearResult" />
         </template>
       </el-table-column>
       <el-table-column label="成本中心编码" min-width="140">
@@ -359,9 +356,9 @@ function confirmClose(): void {
       </el-descriptions>
       <el-table :data="result.lines" border size="small" class="preview-dialog__result-table">
         <el-table-column label="行号" prop="lineNo" width="60" align="center" />
-        <el-table-column label="承担部门ID" min-width="120">
+        <el-table-column label="承担部门" min-width="120">
           <template #default="{ row }">
-            {{ row.targetDepartmentId || '—' }}
+            <GadRefLabel kind="department" :value="row.targetDepartmentId" :company-id="props.companyId" />
           </template>
         </el-table-column>
         <el-table-column label="成本中心" min-width="120">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import {
   auditActionLabel,
   auditActionTagType,
@@ -57,8 +58,8 @@ const emit = defineEmits<{
           <el-descriptions-item label="操作类型">
             {{ auditActionLabel(detail.actionCode) }}（{{ detail.actionCode || '—' }}）
           </el-descriptions-item>
-          <el-descriptions-item label="操作人 ID">
-            {{ detail.operatorId || '—' }}
+          <el-descriptions-item label="操作人">
+            <GadRefLabel kind="person" :value="detail.operatorId" />
           </el-descriptions-item>
           <el-descriptions-item label="操作人名称">
             {{ detail.operatorName || '—' }}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -567,7 +568,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="责任人" width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.responsibleEmployeeName || (row.responsibleEmployeeId ? `员工 ${row.responsibleEmployeeId}` : '—') }}
+            <template v-if="row.responsibleEmployeeName">{{ row.responsibleEmployeeName }}</template><GadRefLabel v-else kind="employee" :value="row.responsibleEmployeeId" />
           </template>
         </el-table-column>
         <el-table-column label="状态" width="82" align="center">

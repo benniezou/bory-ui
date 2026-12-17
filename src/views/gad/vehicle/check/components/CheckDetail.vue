@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed } from 'vue'
 
 import {
@@ -24,6 +25,8 @@ const visible = computed({
   get: () => props.modelValue,
   set: (value: boolean) => emit('update:modelValue', value)
 })
+
+const company = computed(() => (props.detail?.companyId ? String(props.detail.companyId) : ''))
 </script>
 
 <template>
@@ -33,10 +36,11 @@ const visible = computed({
         <el-descriptions-item label="检查编号">{{ detail.checkNo || '—' }}</el-descriptions-item>
         <el-descriptions-item label="检查类型">{{ checkTypeLabel(detail.checkType) }}</el-descriptions-item>
         <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="站点"><GadRefLabel kind="location" :value="detail.siteId" :company-id="company" /></el-descriptions-item>
         <el-descriptions-item label="检查时间">{{ formatDateTime(detail.checkAt) }}</el-descriptions-item>
         <el-descriptions-item label="检查人">
-          {{ detail.checkerName || '—' }}（ID：{{ detail.checkerId || '—' }}）
+          <template v-if="detail.checkerName">{{ detail.checkerName }}</template>
+          <GadRefLabel v-else kind="person" :value="detail.checkerId" :company-id="company" />
         </el-descriptions-item>
         <el-descriptions-item label="检查结果">
           <el-tag :type="checkResultTagType(detail.checkResult)" size="small">
@@ -56,7 +60,7 @@ const visible = computed({
             {{ detail.confirmedBy ? '已复核' : '未复核' }}
           </el-tag>
         </el-descriptions-item>
-        <el-descriptions-item label="复核人ID">{{ detail.confirmedBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="复核人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="company" /></el-descriptions-item>
         <el-descriptions-item label="复核时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
         <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
         <el-descriptions-item label="备注" :span="2">{{ detail.remark || '—' }}</el-descriptions-item>

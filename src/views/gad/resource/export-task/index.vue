@@ -1,4 +1,5 @@
 <script setup name="GadResourceExportTask" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -514,7 +515,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="申请人" min-width="100">
           <template #default="{ row }">
-            {{ textOrDash(row.operatorId) }}
+            <GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="申请时间" width="165">
@@ -730,7 +731,7 @@ onMounted(() => {
             </el-tag>
           </el-descriptions-item>
           <el-descriptions-item label="导出类型">{{ exportTypeLabel(detail.exportType) }}</el-descriptions-item>
-          <el-descriptions-item label="申请人">{{ textOrDash(detail.operatorId) }}</el-descriptions-item>
+          <el-descriptions-item label="申请人"><GadRefLabel kind="person" :value="detail.operatorId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="申请时间">{{ formatDateTime(detail.requestedAt) }}</el-descriptions-item>
           <el-descriptions-item label="总行数">{{ textOrDash(detail.totalRows) }}</el-descriptions-item>
           <el-descriptions-item label="文件关联ID">{{ textOrDash(detail.fileRelationId) }}</el-descriptions-item>

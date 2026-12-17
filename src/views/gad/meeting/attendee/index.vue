@@ -1,4 +1,6 @@
 <script setup name="GadMeetingAttendee" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -813,11 +815,11 @@ onMounted(() => {
           </el-table-column>
           <el-table-column label="关联ID" width="110" show-overflow-tooltip>
             <template #default="{ row }">
-              {{ row.attendeeType === 'INTERNAL' ? (row.employeeId || '—') : (row.visitorId || '—') }}
+              <template v-if="row.attendeeType === 'INTERNAL'"><GadRefLabel kind="employee" :value="row.employeeId" :company-id="companyKey" /></template><GadRefLabel v-else kind="visitor" :value="row.visitorId" :company-id="companyKey" />
             </template>
           </el-table-column>
-          <el-table-column label="部门ID" width="95" show-overflow-tooltip>
-            <template #default="{ row }">{{ row.deptId || '—' }}</template>
+          <el-table-column label="部门" width="95" show-overflow-tooltip>
+            <template #default="{ row }"><GadRefLabel kind="department" :value="row.deptId" :company-id="companyKey" /></template>
           </el-table-column>
           <el-table-column label="联系方式" prop="mobile" width="125" show-overflow-tooltip />
           <el-table-column label="邮箱" prop="email" min-width="160" show-overflow-tooltip />
@@ -949,13 +951,13 @@ onMounted(() => {
             </el-tag>
           </div>
           <el-descriptions :column="2" border size="small">
-            <el-descriptions-item label="参会人ID">{{ detail.id }}</el-descriptions-item>
+            <el-descriptions-item label="参会人">{{ detail.id }}</el-descriptions-item>
             <el-descriptions-item label="会议">{{ meetingLabel(detail.meetingId) }}</el-descriptions-item>
             <el-descriptions-item label="人员类型">{{ attendeeTypeLabel(detail.attendeeType) }}</el-descriptions-item>
             <el-descriptions-item label="参会角色">{{ attendeeRoleLabel(detail.attendeeRole) }}</el-descriptions-item>
-            <el-descriptions-item label="内部员工ID">{{ detail.employeeId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="外部访客ID">{{ detail.visitorId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="部门ID">{{ detail.deptId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="内部员工"><GadRefLabel kind="employee" :value="detail.employeeId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="外部访客"><GadRefLabel kind="visitor" :value="detail.visitorId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="部门"><GadRefLabel kind="department" :value="detail.deptId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="必须参会">
               {{ attendeeRequiredYes(detail.isRequired) ? '是' : '否' }}
             </el-descriptions-item>
@@ -1029,27 +1031,17 @@ onMounted(() => {
               </el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item v-if="form.attendeeType === 'INTERNAL'" label="内部员工ID" required>
-            <el-input
-              v-model="form.employeeId"
-              :disabled="formMode === 'edit'"
-              maxlength="19"
-              placeholder="HRM 员工ID（数字）"
-            />
+          <el-form-item v-if="form.attendeeType === 'INTERNAL'" label="内部员工" required>
+            <GadRefInput v-model="form.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择内部员工" :disabled="formMode === 'edit'" />
           </el-form-item>
-          <el-form-item v-else label="外部访客ID">
-            <el-input
-              v-model="form.visitorId"
-              :disabled="formMode === 'edit'"
-              maxlength="19"
-              placeholder="选填，GAD-05 访客ID（数字）"
-            />
+          <el-form-item v-else label="外部访客">
+            <GadRefInput v-model="form.visitorId" kind="visitor" :company-id="companyKey" clearable placeholder="请选择外部访客" :disabled="formMode === 'edit'" />
           </el-form-item>
           <el-form-item label="参会人姓名" prop="attendeeName">
             <el-input v-model="form.attendeeName" maxlength="128" placeholder="请输入参会人姓名" />
           </el-form-item>
-          <el-form-item label="部门ID">
-            <el-input v-model="form.deptId" maxlength="19" placeholder="选填，部门ID（数字）" />
+          <el-form-item label="部门">
+            <GadRefInput v-model="form.deptId" kind="department" :company-id="companyKey" clearable placeholder="请选择部门" />
           </el-form-item>
           <el-form-item label="联系方式" prop="mobile">
             <el-input v-model="form.mobile" maxlength="32" placeholder="选填，手机号/电话" />

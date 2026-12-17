@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -210,7 +212,7 @@ async function submit(): Promise<void> {
       />
 
       <div class="replace-dialog__toolbar">
-        <span>所属分摊单ID：{{ allocationId || '—' }}（共 {{ form.items.length }} 行）</span>
+        <span>所属分摊单ID：<GadRefLabel kind="location" :value="allocationId" :company-id="props.companyId" />（共 {{ form.items.length }} 行）</span>
         <el-button type="primary" plain size="small" @click="addItem">添加明细行</el-button>
       </div>
 
@@ -220,9 +222,9 @@ async function submit(): Promise<void> {
             {{ $index + 1 }}
           </template>
         </el-table-column>
-        <el-table-column label="承担部门ID" min-width="120">
+        <el-table-column label="承担部门" min-width="120">
           <template #default="{ row }">
-            <el-input v-model="row.targetDepartmentId" maxlength="19" placeholder="选填" />
+            <GadRefInput v-model="row.targetDepartmentId" kind="department" :company-id="props.companyId" clearable placeholder="请选择承担部门" />
           </template>
         </el-table-column>
         <el-table-column label="成本中心编码" min-width="130">

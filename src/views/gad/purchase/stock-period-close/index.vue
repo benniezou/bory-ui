@@ -1,4 +1,5 @@
 <script setup name="GadPurchaseStockPeriodClose" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -444,9 +445,9 @@ function snapshotText(value?: string | null): string {
             <el-descriptions-item label="库存金额">{{ snapshotText(detail.totalStockAmount) }}</el-descriptions-item>
             <el-descriptions-item label="业务截止时间">{{ formatDateTime(detail.transactionCutoff) }}</el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
-            <el-descriptions-item label="关闭人">{{ detail.closedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="关闭人"><GadRefLabel kind="person" :value="detail.closedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="关闭时间">{{ formatDateTime(detail.closedAt) }}</el-descriptions-item>
-            <el-descriptions-item label="重开人">{{ detail.reopenedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="重开人"><GadRefLabel kind="person" :value="detail.reopenedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="重开时间">{{ formatDateTime(detail.reopenedAt) }}</el-descriptions-item>
             <el-descriptions-item label="重开原因" :span="2">{{ detail.reopenReason || '—' }}</el-descriptions-item>
             <el-descriptions-item label="核对结果" :span="2">{{ detail.checkResult || '—' }}</el-descriptions-item>

@@ -1,4 +1,5 @@
 <script setup name="GadPurchaseStockWarning" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -571,7 +572,7 @@ onMounted(() => {
             <el-descriptions-item label="物品编码">{{ detail.itemCode || '—' }}</el-descriptions-item>
             <el-descriptions-item label="物品名称">{{ detail.itemName || '—' }}</el-descriptions-item>
             <el-descriptions-item label="物品 ID">{{ detail.itemId }}</el-descriptions-item>
-            <el-descriptions-item label="仓位">{{ detail.locationId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="仓位"><GadRefLabel kind="location" :value="detail.locationId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="预警类型">{{ stockWarningTypeLabel(detail.warningType) }}</el-descriptions-item>
             <el-descriptions-item label="预警级别">
               <el-tag :type="stockWarningLevelTagType(detail.warningLevel)" size="small">
@@ -582,9 +583,9 @@ onMounted(() => {
             <el-descriptions-item label="阈值数量">{{ detail.thresholdQty ?? '—' }}</el-descriptions-item>
             <el-descriptions-item label="建议补货数量">{{ detail.suggestedQty ?? '—' }}</el-descriptions-item>
             <el-descriptions-item label="触发时间">{{ formatDateTime(detail.triggeredAt) }}</el-descriptions-item>
-            <el-descriptions-item label="确认人">{{ detail.acknowledgedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.acknowledgedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="确认时间">{{ formatDateTime(detail.acknowledgedAt) }}</el-descriptions-item>
-            <el-descriptions-item label="处理人">{{ detail.handledBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="处理人"><GadRefLabel kind="person" :value="detail.handledBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="处理时间">{{ formatDateTime(detail.handledAt) }}</el-descriptions-item>
             <el-descriptions-item label="处理结果" :span="2">{{ detail.handlingResult || '—' }}</el-descriptions-item>
             <el-descriptions-item label="关联请购单">{{ detail.relatedRequestId || '—' }}</el-descriptions-item>

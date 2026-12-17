@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -144,11 +145,10 @@ watch(
             show-overflow-tooltip
           />
           <el-table-column
-            label="操作人 ID"
+            label="操作人"
             min-width="150"
             prop="operatorId"
-            show-overflow-tooltip
-          />
+            show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.operatorId" :company-id="props.companyId" /></template></el-table-column>
           <el-table-column label="操作时间" width="165">
             <template #default="{ row }">
               {{ formatDateTime(row.operatedAt) }}

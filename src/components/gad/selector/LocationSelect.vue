@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import GadRemoteSelect from './RemoteSelect.vue'
 import type { GadId } from '@/types/gad/selector'
 import type { GadRemoteSelectLoader } from '@/composables/gad/useRemoteSelect'
-import { gadLocationSelectorLoader } from '@/api/gad/common/selector'
+import { locationSelectorLoader } from '@/api/gad/common/selector'
 
 /**
  * 地点选择器（地点主档 site，复用 GET /site/selectable）。
@@ -40,7 +40,7 @@ function handleUpdate(value: GadId | GadId[] | null): void {
   emit('update:modelValue', value)
 }
 
-const resolvedLoader = computed(() => props.loader ?? gadLocationSelectorLoader)
+const resolvedLoader = computed(() => props.loader ?? locationSelectorLoader)
 const isDisabled = computed(() => props.disabled || !props.companyId)
 const resolvedPlaceholder = computed(() =>
   props.companyId ? props.placeholder : '请先选择公司'

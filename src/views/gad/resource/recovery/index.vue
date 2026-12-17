@@ -1,4 +1,6 @@
 <script setup name="GadResourceRecovery" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -570,7 +572,7 @@ onMounted(() => {
         <el-table-column label="资源ID" prop="resourceId" min-width="105" show-overflow-tooltip />
         <el-table-column label="分配关系ID" min-width="105">
           <template #default="{ row }">
-            {{ textOrDash(row.allocationId) }}
+            <GadRefLabel kind="location" :value="row.allocationId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="回收类型" width="110" align="center">
@@ -579,9 +581,9 @@ onMounted(() => {
           </template>
         </el-table-column>
         <el-table-column label="回收原因" prop="recoveryReason" min-width="180" show-overflow-tooltip />
-        <el-table-column label="存放地点ID" min-width="105">
+        <el-table-column label="存放地点" min-width="105">
           <template #default="{ row }">
-            {{ textOrDash(row.recoveryLocationId) }}
+            <GadRefLabel kind="location" :value="row.recoveryLocationId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="资源状况" min-width="140" show-overflow-tooltip>
@@ -598,7 +600,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="回收人" min-width="95">
           <template #default="{ row }">
-            {{ textOrDash(row.recoveredBy) }}
+            <GadRefLabel kind="person" :value="row.recoveredBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="回收时间" width="165">
@@ -608,7 +610,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="确认人" min-width="95">
           <template #default="{ row }">
-            {{ textOrDash(row.confirmedBy) }}
+            <GadRefLabel kind="person" :value="row.confirmedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="确认时间" width="165">
@@ -711,7 +713,7 @@ onMounted(() => {
           <el-input v-model="form.resourceId" maxlength="19" placeholder="资源档案数字ID" />
         </el-form-item>
         <el-form-item label="分配关系ID">
-          <el-input v-model="form.allocationId" maxlength="19" placeholder="选填，须归属于该资源" />
+          <GadRefInput v-model="form.allocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择分配关系ID" />
         </el-form-item>
         <el-form-item label="回收类型" required>
           <el-select v-model="form.recoveryType" placeholder="请选择回收类型" style="width: 100%">
@@ -733,8 +735,8 @@ onMounted(() => {
             placeholder="必填，不超过 1000 个字符"
           />
         </el-form-item>
-        <el-form-item label="存放地点ID">
-          <el-input v-model="form.recoveryLocationId" maxlength="19" placeholder="选填，数字ID" />
+        <el-form-item label="存放地点">
+          <GadRefInput v-model="form.recoveryLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择存放地点" />
         </el-form-item>
         <el-form-item label="资源状况">
           <el-input
@@ -767,18 +769,18 @@ onMounted(() => {
             </el-tag>
           </el-descriptions-item>
           <el-descriptions-item label="资源ID">{{ textOrDash(detail.resourceId) }}</el-descriptions-item>
-          <el-descriptions-item label="分配关系ID">{{ textOrDash(detail.allocationId) }}</el-descriptions-item>
+          <el-descriptions-item label="分配关系ID"><GadRefLabel kind="location" :value="detail.allocationId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="回收类型">{{ recoveryTypeLabel(detail.recoveryType) }}</el-descriptions-item>
-          <el-descriptions-item label="存放地点ID">{{ textOrDash(detail.recoveryLocationId) }}</el-descriptions-item>
+          <el-descriptions-item label="存放地点"><GadRefLabel kind="location" :value="detail.recoveryLocationId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="回收原因" :span="2">
             {{ textOrDash(detail.recoveryReason) }}
           </el-descriptions-item>
           <el-descriptions-item label="资源状况" :span="2">
             {{ textOrDash(detail.resourceCondition) }}
           </el-descriptions-item>
-          <el-descriptions-item label="回收人">{{ textOrDash(detail.recoveredBy) }}</el-descriptions-item>
+          <el-descriptions-item label="回收人"><GadRefLabel kind="person" :value="detail.recoveredBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="回收时间">{{ formatDateTime(detail.recoveredAt) }}</el-descriptions-item>
-          <el-descriptions-item label="确认人">{{ textOrDash(detail.confirmedBy) }}</el-descriptions-item>
+          <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
         </el-descriptions>

@@ -1,4 +1,5 @@
 <script setup name="GadReportCatalogDefinitionVersion" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -286,7 +287,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="发布人" width="100" align="center">
           <template #default="{ row }">
-            {{ row.publishedBy || '—' }}
+            <GadRefLabel kind="person" :value="row.publishedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="发布时间" width="165">

@@ -1,4 +1,5 @@
 <script setup name="GadCanteenMenu" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -596,7 +597,7 @@ onMounted(() => {
             </template>
           </el-table-column>
           <el-table-column label="发布人" width="100" align="center">
-            <template #default="{ row }">{{ row.publishedBy || '—' }}</template>
+            <template #default="{ row }"><GadRefLabel kind="person" :value="row.publishedBy" :company-id="companyKey" /></template>
           </el-table-column>
           <el-table-column label="发布时间" width="165">
             <template #default="{ row }">{{ formatDateTime(row.publishedAt) }}</template>
@@ -720,7 +721,7 @@ onMounted(() => {
           </el-descriptions-item>
           <el-descriptions-item label="生效开始日期">{{ detail.effectiveFrom || '—' }}</el-descriptions-item>
           <el-descriptions-item label="生效结束日期">{{ detail.effectiveTo || '长期' }}</el-descriptions-item>
-          <el-descriptions-item label="发布人">{{ detail.publishedBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="发布人"><GadRefLabel kind="person" :value="detail.publishedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="发布时间">{{ formatDateTime(detail.publishedAt) }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>

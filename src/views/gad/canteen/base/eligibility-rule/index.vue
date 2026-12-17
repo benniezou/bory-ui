@@ -1,4 +1,6 @@
 <script setup name="GadCanteenEligibilityRule" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -621,8 +623,8 @@ onMounted(() => {
           <el-table-column label="适用员工类型" prop="employeeType" width="115" show-overflow-tooltip>
             <template #default="{ row }">{{ row.employeeType || '不限' }}</template>
           </el-table-column>
-          <el-table-column label="适用部门ID" width="105" align="center">
-            <template #default="{ row }">{{ row.departmentId || '不限' }}</template>
+          <el-table-column label="适用部门" width="105" align="center">
+            <template #default="{ row }"><GadRefLabel kind="department" :value="row.departmentId" :company-id="companyKey" empty-text="不限" /></template>
           </el-table-column>
           <el-table-column label="适用餐厅" min-width="160" show-overflow-tooltip>
             <template #default="{ row }">{{ canteenLabel(row.canteenId) }}</template>
@@ -692,8 +694,8 @@ onMounted(() => {
           <el-form-item label="适用员工类型" prop="employeeType">
             <el-input v-model="form.employeeType" maxlength="32" placeholder="选填，如 REGULAR" style="width: 240px" />
           </el-form-item>
-          <el-form-item label="适用部门ID">
-            <el-input v-model="form.departmentId" maxlength="20" placeholder="选填，正整数" style="width: 240px" />
+          <el-form-item label="适用部门">
+            <GadRefInput v-model="form.departmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择适用部门" style="width: 240px" />
           </el-form-item>
           <el-form-item label="适用餐厅">
             <el-select v-model="form.canteenId" clearable filterable placeholder="选填，不限餐厅" style="width: 100%" @change="handleFormCanteenChange">
@@ -747,7 +749,7 @@ onMounted(() => {
           <el-descriptions-item label="规则编码">{{ detail.ruleCode }}</el-descriptions-item>
           <el-descriptions-item label="规则名称">{{ detail.ruleName }}</el-descriptions-item>
           <el-descriptions-item label="适用员工类型">{{ detail.employeeType || '不限' }}</el-descriptions-item>
-          <el-descriptions-item label="适用部门ID">{{ detail.departmentId || '不限' }}</el-descriptions-item>
+          <el-descriptions-item label="适用部门"><GadRefLabel kind="department" :value="detail.departmentId" :company-id="companyKey" empty-text="不限" /></el-descriptions-item>
           <el-descriptions-item label="适用餐厅">{{ canteenLabel(detail.canteenId) }}</el-descriptions-item>
           <el-descriptions-item label="适用餐次">{{ mealPeriodLabel(detail.mealPeriodId) }}</el-descriptions-item>
           <el-descriptions-item label="每日就餐次数上限">{{ detail.dailyLimit ?? '不限' }}</el-descriptions-item>

@@ -1,4 +1,5 @@
 <script setup lang="ts" name="AssetScrap">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 /**
  * 资产报废记录
  *
@@ -125,7 +126,7 @@ getList()
           <dict-tag :options="erp_asset_scrap_approval" :value="scope.row.approvalStatus" />
         </template>
       </el-table-column>
-      <el-table-column label="操作人" prop="createBy" width="110" />
+      <el-table-column label="操作人" prop="createBy" width="110"><template #default="{ row }"><GadRefLabel kind="person" :value="row.createBy" /></template></el-table-column>
       <el-table-column label="操作" align="center" width="90" fixed="right" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="View" @click="handleDetail(scope.row)" v-hasPermi="['asset:scrap:query']">
@@ -156,7 +157,7 @@ getList()
         <el-descriptions-item label="审批状态">
           <dict-tag :options="erp_asset_scrap_approval" :value="detail.approvalStatus" />
         </el-descriptions-item>
-        <el-descriptions-item label="操作人">{{ detail.createBy || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="操作人"><GadRefLabel kind="person" :value="detail.createBy" /></el-descriptions-item>
         <el-descriptions-item label="报废原因" :span="2">{{ detail.scrapReason || '-' }}</el-descriptions-item>
       </el-descriptions>
       <template #footer>

@@ -1,4 +1,5 @@
 <script setup name="PurchaseRequisition" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -1329,8 +1330,8 @@ watch(companyKey, (value: string, previous: string) => {
             <el-descriptions-item label="申请日期">{{ detail.requestDate || '—' }}</el-descriptions-item>
             <el-descriptions-item label="期望到货">{{ detail.requiredDate || '—' }}</el-descriptions-item>
             <el-descriptions-item label="预估总额">{{ money(detail.estimatedAmount) }} {{ detail.currencyCode || '' }}</el-descriptions-item>
-            <el-descriptions-item label="申请人">{{ detail.applicantId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="申请部门">{{ detail.applicantDeptId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="申请人"><GadRefLabel kind="person" :value="detail.applicantId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="申请部门"><GadRefLabel kind="department" :value="detail.applicantDeptId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="优先级">
               {{ REQUISITION_PRIORITY_OPTIONS.find((item: { value: RequisitionPriority; label: string }) => item.value === detail.priority)?.label ?? '—' }}
             </el-descriptions-item>
@@ -1347,17 +1348,17 @@ watch(companyKey, (value: string, previous: string) => {
               {{ [detail.receiverName, detail.receiverPhone, detail.deliveryAddressSnapshot].filter(Boolean).join(' / ') || '—' }}
             </el-descriptions-item>
             <el-descriptions-item label="提交人/时间" :span="1">
-              {{ detail.submittedBy || '—' }} / {{ formatDateTime(detail.submittedAt) }}
+              <GadRefLabel kind="person" :value="detail.submittedBy" :company-id="companyKey" /> / {{ formatDateTime(detail.submittedAt) }}
             </el-descriptions-item>
             <el-descriptions-item label="审核人/时间" :span="2">
-              {{ detail.reviewerId || '—' }} / {{ formatDateTime(detail.reviewedAt) }}
+              <GadRefLabel kind="person" :value="detail.reviewerId" :company-id="companyKey" /> / {{ formatDateTime(detail.reviewedAt) }}
               <span v-if="detail.reviewComment" class="pr__muted">（{{ detail.reviewComment }}）</span>
             </el-descriptions-item>
             <el-descriptions-item v-if="detail.cancelReason" label="取消原因" :span="3">
-              {{ detail.cancelReason }}（{{ detail.cancelledBy || '—' }} {{ formatDateTime(detail.cancelledAt) }}）
+              {{ detail.cancelReason }}（<GadRefLabel kind="person" :value="detail.cancelledBy" :company-id="companyKey" /> {{ formatDateTime(detail.cancelledAt) }}）
             </el-descriptions-item>
             <el-descriptions-item v-if="detail.closeReason" label="关闭原因" :span="3">
-              {{ detail.closeReason }}（{{ detail.closedBy || '—' }} {{ formatDateTime(detail.closedAt) }}）
+              {{ detail.closeReason }}（<GadRefLabel kind="person" :value="detail.closedBy" :company-id="companyKey" /> {{ formatDateTime(detail.closedAt) }}）
             </el-descriptions-item>
           </el-descriptions>
 

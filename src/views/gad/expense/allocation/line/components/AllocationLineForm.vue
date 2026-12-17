@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -308,13 +309,7 @@ async function submit(): Promise<void> {
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-form-item label="所属分摊单ID" prop="allocationId">
-          <el-input
-            v-model="form.allocationId"
-            :disabled="isEdit"
-            maxlength="19"
-            placeholder="分摊单数字ID（须为草稿状态）"
-            style="width: 260px"
-          />
+          <GadRefInput v-model="form.allocationId" kind="location" :company-id="props.companyId" clearable placeholder="请选择所属分摊单ID" style="width: 260px" :disabled="isEdit" />
           <p v-if="isEdit" class="line-form__hint">所属分摊单不允许修改。</p>
         </el-form-item>
 
@@ -335,13 +330,8 @@ async function submit(): Promise<void> {
           <p class="line-form__hint">分摊明细行号创建后不允许修改。</p>
         </el-form-item>
 
-        <el-form-item label="承担部门ID" prop="targetDepartmentId">
-          <el-input
-            v-model="form.targetDepartmentId"
-            maxlength="19"
-            placeholder="选填，数字ID"
-            style="width: 260px"
-          />
+        <el-form-item label="承担部门" prop="targetDepartmentId">
+          <GadRefInput v-model="form.targetDepartmentId" kind="department" :company-id="props.companyId" clearable placeholder="请选择承担部门" style="width: 260px" />
         </el-form-item>
 
         <el-form-item label="成本中心编码" prop="targetCostCenter">

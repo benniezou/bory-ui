@@ -1,4 +1,6 @@
 <script setup name="GadMeetingRoom" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -636,15 +638,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="地点ID">
-          <el-input
-            v-model="query.locationId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 140px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="地点">
+          <GadRefInput v-model="query.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 140px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -692,7 +687,7 @@ onMounted(() => {
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="地点ID" prop="locationId" width="100" show-overflow-tooltip />
+        <el-table-column label="地点" prop="locationId" width="100" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.locationId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="建筑" prop="buildingName" min-width="110" show-overflow-tooltip />
         <el-table-column label="楼层" prop="floorName" width="90" show-overflow-tooltip />
         <el-table-column label="容量" width="110" align="center">
@@ -811,7 +806,7 @@ onMounted(() => {
             <el-descriptions-item label="会议室ID">{{ detail.id }}</el-descriptions-item>
             <el-descriptions-item label="会议室编码">{{ detail.roomCode || '—' }}</el-descriptions-item>
             <el-descriptions-item label="会议室类型">{{ roomTypeLabel(detail.roomType) }}</el-descriptions-item>
-            <el-descriptions-item label="地点ID">{{ detail.locationId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="地点"><GadRefLabel kind="location" :value="detail.locationId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="建筑名称">{{ detail.buildingName || '—' }}</el-descriptions-item>
             <el-descriptions-item label="楼层名称">{{ detail.floorName || '—' }}</el-descriptions-item>
             <el-descriptions-item label="会议室面积">{{ detail.roomArea ?? '—' }}</el-descriptions-item>
@@ -819,11 +814,11 @@ onMounted(() => {
             <el-descriptions-item label="最大容纳人数">{{ detail.maxCapacity ?? '—' }}</el-descriptions-item>
             <el-descriptions-item label="默认布局类型">{{ roomLayoutTypeLabel(detail.layoutType) }}</el-descriptions-item>
             <el-descriptions-item label="版本号">v{{ detail.versionNo ?? 0 }}</el-descriptions-item>
-            <el-descriptions-item label="管理部门ID">{{ detail.managerDeptId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="管理责任人ID">{{ detail.managerEmployeeId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="创建人ID">{{ detail.createdBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="管理部门"><GadRefLabel kind="department" :value="detail.managerDeptId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="管理责任人"><GadRefLabel kind="employee" :value="detail.managerEmployeeId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
-            <el-descriptions-item label="更新人ID">{{ detail.updatedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="detail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
             <el-descriptions-item label="会议室说明" :span="2">
               {{ detail.description || '—' }}
@@ -869,8 +864,8 @@ onMounted(() => {
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="地点ID" prop="locationId">
-            <el-input v-model="form.locationId" maxlength="19" placeholder="数字地点ID" style="width: 240px" />
+          <el-form-item label="地点" prop="locationId">
+            <GadRefInput v-model="form.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 240px" />
           </el-form-item>
           <el-form-item label="建筑名称" prop="buildingName">
             <el-input v-model="form.buildingName" maxlength="128" placeholder="选填" />
@@ -912,11 +907,11 @@ onMounted(() => {
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="管理部门ID">
-            <el-input v-model="form.managerDeptId" maxlength="19" placeholder="选填，数字ID" style="width: 240px" />
+          <el-form-item label="管理部门">
+            <GadRefInput v-model="form.managerDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择管理部门" style="width: 240px" />
           </el-form-item>
-          <el-form-item label="管理责任人ID">
-            <el-input v-model="form.managerEmployeeId" maxlength="19" placeholder="选填，数字ID" style="width: 240px" />
+          <el-form-item label="管理责任人">
+            <GadRefInput v-model="form.managerEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择管理责任人" style="width: 240px" />
           </el-form-item>
           <el-form-item label="会议室说明" prop="description">
             <el-input
@@ -1021,7 +1016,7 @@ onMounted(() => {
           <template #default="{ row }">v{{ row.versionNo ?? 0 }}</template>
         </el-table-column>
         <el-table-column label="变更原因" prop="changeReason" min-width="160" show-overflow-tooltip />
-        <el-table-column label="操作人ID" prop="operatorId" width="110" show-overflow-tooltip />
+        <el-table-column label="操作人" prop="operatorId" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="操作时间" width="165">
           <template #default="{ row }">{{ formatDateTime(row.operatedAt) }}</template>
         </el-table-column>
@@ -1059,7 +1054,7 @@ onMounted(() => {
         <el-table-column label="变更后状态" prop="afterStatus" width="130" show-overflow-tooltip />
         <el-table-column label="原因" prop="reason" min-width="180" show-overflow-tooltip />
         <el-table-column label="来源类型" prop="sourceType" width="120" show-overflow-tooltip />
-        <el-table-column label="操作人ID" prop="operatorId" width="100" show-overflow-tooltip />
+        <el-table-column label="操作人" prop="operatorId" width="100" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="操作时间" width="165">
           <template #default="{ row }">{{ formatDateTime(row.operatedAt) }}</template>
         </el-table-column>

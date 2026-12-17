@@ -1,4 +1,5 @@
 <script setup name="GadExpenseFile" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -488,7 +489,7 @@ onMounted(() => {
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="创建人" prop="createdBy" width="110" show-overflow-tooltip />
+        <el-table-column label="创建人" prop="createdBy" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.createdBy" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="创建时间" width="165">
           <template #default="{ row }">
             {{ formatDateTime(row.createdAt) }}
@@ -657,7 +658,7 @@ onMounted(() => {
             </el-tag>
             （{{ detail.relationStatus || '—' }}）
           </el-descriptions-item>
-          <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
         </el-descriptions>
         <el-empty v-else-if="!detailLoading" description="暂无详情数据" />

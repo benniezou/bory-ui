@@ -1,4 +1,5 @@
 <script setup name="GadVehicleException" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -438,15 +439,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="站点ID">
-          <el-input
-            v-model="query.siteId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 110px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="站点">
+          <GadRefInput v-model="query.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" style="width: 110px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="车辆ID">
           <el-input
@@ -651,13 +645,8 @@ onMounted(() => {
         :title="`异常「${actionTarget?.exceptionNo || actionTarget?.id || ''}」：${actionAlert}`"
       />
       <el-form label-width="110px">
-        <el-form-item v-if="actionIsProcess" label="处理责任人ID">
-          <el-input
-            v-model="actionForm.responsibleId"
-            maxlength="19"
-            placeholder="选填，数字ID；留空缺省为当前操作人"
-            style="width: 300px"
-          />
+        <el-form-item v-if="actionIsProcess" label="处理责任人">
+          <GadRefInput v-model="actionForm.responsibleId" kind="user" :company-id="companyKey" clearable placeholder="请选择处理责任人" style="width: 300px" />
         </el-form-item>
         <el-form-item v-if="actionIsResolve" label="处理结果" required>
           <el-input

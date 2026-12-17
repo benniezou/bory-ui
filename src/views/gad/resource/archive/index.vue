@@ -1,4 +1,6 @@
 <script setup name="GadResourceArchive" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -1284,9 +1286,9 @@ onMounted(() => {
         <el-table-column label="单位" width="75" align="center">
           <template #default="{ row }">{{ row.unitCode || '—' }}</template>
         </el-table-column>
-        <el-table-column label="管理部门" prop="managerDeptId" min-width="105" show-overflow-tooltip />
+        <el-table-column label="管理部门" prop="managerDeptId" min-width="105" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="department" :value="row.managerDeptId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="当前地点" min-width="105" show-overflow-tooltip>
-          <template #default="{ row }">{{ row.currentLocationId || '—' }}</template>
+          <template #default="{ row }"><GadRefLabel kind="location" :value="row.currentLocationId" :company-id="companyKey" /></template>
         </el-table-column>
         <el-table-column label="状态" width="95" align="center">
           <template #default="{ row }">
@@ -1417,15 +1419,15 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="管理部门ID" required>
-              <el-input v-model="form.managerDeptId" clearable maxlength="19" placeholder="正整数ID" />
+            <el-form-item label="管理部门" required>
+              <GadRefInput v-model="form.managerDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择管理部门" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="12">
           <el-col :span="12">
-            <el-form-item label="管理人员ID">
-              <el-input v-model="form.managerEmployeeId" clearable maxlength="19" placeholder="选填，正整数ID" />
+            <el-form-item label="管理人员">
+              <GadRefInput v-model="form.managerEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择管理人员" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -1732,15 +1734,15 @@ onMounted(() => {
                   {{ archiveOwnershipStatusLabel(detail.ownershipStatus) }}
                 </el-tag>
               </el-descriptions-item>
-              <el-descriptions-item label="存放地点">{{ detail.currentLocationId || '—' }}</el-descriptions-item>
-              <el-descriptions-item label="使用地点">{{ detail.currentUseLocationId || '—' }}</el-descriptions-item>
-              <el-descriptions-item label="管理部门">{{ detail.managerDeptId || '—' }}</el-descriptions-item>
-              <el-descriptions-item label="管理人员">{{ detail.managerEmployeeId || '—' }}</el-descriptions-item>
+              <el-descriptions-item label="存放地点"><GadRefLabel kind="location" :value="detail.currentLocationId" :company-id="companyKey" /></el-descriptions-item>
+              <el-descriptions-item label="使用地点"><GadRefLabel kind="location" :value="detail.currentUseLocationId" :company-id="companyKey" /></el-descriptions-item>
+              <el-descriptions-item label="管理部门"><GadRefLabel kind="department" :value="detail.managerDeptId" :company-id="companyKey" /></el-descriptions-item>
+              <el-descriptions-item label="管理人员"><GadRefLabel kind="employee" :value="detail.managerEmployeeId" :company-id="companyKey" /></el-descriptions-item>
               <el-descriptions-item label="来源批次">{{ detail.sourceBatchId || '—' }}</el-descriptions-item>
               <el-descriptions-item label="版本号">v{{ detail.versionNo ?? 0 }}</el-descriptions-item>
-              <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+              <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
               <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
-              <el-descriptions-item label="更新人">{{ detail.updatedBy || '—' }}</el-descriptions-item>
+              <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="detail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
               <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
               <el-descriptions-item label="描述" :span="2">{{ detail.description || '—' }}</el-descriptions-item>
               <el-descriptions-item label="备注" :span="2">{{ detail.remark || '—' }}</el-descriptions-item>
@@ -1803,7 +1805,7 @@ onMounted(() => {
               <el-table-column label="变更原因" prop="changeReason" min-width="140" show-overflow-tooltip />
               <el-table-column label="变更前快照" prop="beforeSnapshot" min-width="170" show-overflow-tooltip />
               <el-table-column label="变更后快照" prop="afterSnapshot" min-width="170" show-overflow-tooltip />
-              <el-table-column label="提交人" prop="submitterId" width="95" show-overflow-tooltip />
+              <el-table-column label="提交人" prop="submitterId" width="95" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.submitterId" :company-id="companyKey" /></template></el-table-column>
               <el-table-column label="提交时间" width="160">
                 <template #default="{ row }">{{ formatDateTime(row.submittedAt) }}</template>
               </el-table-column>
@@ -1827,7 +1829,7 @@ onMounted(() => {
               <el-table-column label="来源类型" prop="sourceType" width="100" show-overflow-tooltip />
               <el-table-column label="来源ID" prop="sourceId" width="95" show-overflow-tooltip />
               <el-table-column label="规则版本" prop="ruleVersion" width="85" align="center" />
-              <el-table-column label="操作人" prop="operatorId" width="95" show-overflow-tooltip />
+              <el-table-column label="操作人" prop="operatorId" width="95" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" /></template></el-table-column>
               <el-table-column label="操作时间" width="160">
                 <template #default="{ row }">{{ formatDateTime(row.operatedAt) }}</template>
               </el-table-column>
@@ -1839,11 +1841,11 @@ onMounted(() => {
               <el-table-column label="地点角色" width="100" align="center">
                 <template #default="{ row }">{{ archiveLocationRoleLabel(row.locationRole) }}</template>
               </el-table-column>
-              <el-table-column label="变更前地点" prop="beforeLocationId" width="110" show-overflow-tooltip />
-              <el-table-column label="变更后地点" prop="afterLocationId" width="110" show-overflow-tooltip />
+              <el-table-column label="变更前地点" prop="beforeLocationId" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.beforeLocationId" :company-id="companyKey" /></template></el-table-column>
+              <el-table-column label="变更后地点" prop="afterLocationId" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.afterLocationId" :company-id="companyKey" /></template></el-table-column>
               <el-table-column label="变更原因" prop="changeReason" min-width="150" show-overflow-tooltip />
-              <el-table-column label="操作人" prop="operatorId" width="95" show-overflow-tooltip />
-              <el-table-column label="确认人" prop="confirmerId" width="95" show-overflow-tooltip />
+              <el-table-column label="操作人" prop="operatorId" width="95" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" /></template></el-table-column>
+              <el-table-column label="确认人" prop="confirmerId" width="95" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.confirmerId" :company-id="companyKey" /></template></el-table-column>
               <el-table-column label="确认时间" width="160">
                 <template #default="{ row }">{{ formatDateTime(row.confirmedAt) }}</template>
               </el-table-column>
@@ -1859,9 +1861,9 @@ onMounted(() => {
               <el-table-column label="归属类型" width="105" align="center">
                 <template #default="{ row }">{{ archiveOwnerTypeLabel(row.ownerType) }}</template>
               </el-table-column>
-              <el-table-column label="归属部门" prop="deptId" width="100" show-overflow-tooltip />
-              <el-table-column label="归属人员" prop="employeeId" width="100" show-overflow-tooltip />
-              <el-table-column label="归属地点" prop="locationId" width="100" show-overflow-tooltip />
+              <el-table-column label="归属部门" prop="deptId" width="100" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="department" :value="row.deptId" :company-id="companyKey" /></template></el-table-column>
+              <el-table-column label="归属人员" prop="employeeId" width="100" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="employee" :value="row.employeeId" :company-id="companyKey" /></template></el-table-column>
+              <el-table-column label="归属地点" prop="locationId" width="100" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.locationId" :company-id="companyKey" /></template></el-table-column>
               <el-table-column label="当前" width="70" align="center">
                 <template #default="{ row }">{{ row.isCurrent === 1 ? '是' : '否' }}</template>
               </el-table-column>
@@ -1873,7 +1875,7 @@ onMounted(() => {
               </el-table-column>
               <el-table-column label="变更原因" prop="changeReason" min-width="140" show-overflow-tooltip />
               <el-table-column label="来源类型" prop="sourceType" width="95" show-overflow-tooltip />
-              <el-table-column label="确认人" prop="confirmedBy" width="95" show-overflow-tooltip />
+              <el-table-column label="确认人" prop="confirmedBy" width="95" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.confirmedBy" :company-id="companyKey" /></template></el-table-column>
               <el-table-column label="确认时间" width="160">
                 <template #default="{ row }">{{ formatDateTime(row.confirmedAt) }}</template>
               </el-table-column>
@@ -1939,7 +1941,7 @@ onMounted(() => {
           </el-tag>
         </el-form-item>
         <el-form-item label="当前地点">
-          存放：{{ locationRow?.currentLocationId || '—' }} / 使用：{{ locationRow?.currentUseLocationId || '—' }}
+          存放：<GadRefLabel kind="location" :value="locationRow?.currentLocationId" :company-id="companyKey" /> / 使用：<GadRefLabel kind="location" :value="locationRow?.currentUseLocationId" :company-id="companyKey" />
         </el-form-item>
         <el-form-item label="地点角色" required>
           <el-select v-model="locationForm.locationRole" placeholder="请选择地点角色" style="width: 100%">
@@ -1951,11 +1953,11 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="变更后地点ID" required>
-          <el-input v-model="locationForm.afterLocationId" clearable maxlength="19" placeholder="正整数ID" />
+        <el-form-item label="变更后地点" required>
+          <GadRefInput v-model="locationForm.afterLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择变更后地点" />
         </el-form-item>
-        <el-form-item label="确认人ID">
-          <el-input v-model="locationForm.confirmerId" clearable maxlength="19" placeholder="选填，正整数ID" />
+        <el-form-item label="确认人">
+          <GadRefInput v-model="locationForm.confirmerId" kind="user" :company-id="companyKey" clearable placeholder="请选择确认人" />
         </el-form-item>
         <el-form-item label="生效时间">
           <el-date-picker
@@ -2013,14 +2015,14 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="归属部门ID">
-          <el-input v-model="ownershipForm.deptId" clearable maxlength="19" placeholder="正整数ID" />
+        <el-form-item label="归属部门">
+          <GadRefInput v-model="ownershipForm.deptId" kind="department" :company-id="companyKey" clearable placeholder="请选择归属部门" />
         </el-form-item>
-        <el-form-item label="归属人员ID">
-          <el-input v-model="ownershipForm.employeeId" clearable maxlength="19" placeholder="正整数ID" />
+        <el-form-item label="归属人员">
+          <GadRefInput v-model="ownershipForm.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择归属人员" />
         </el-form-item>
-        <el-form-item label="归属地点ID">
-          <el-input v-model="ownershipForm.locationId" clearable maxlength="19" placeholder="正整数ID" />
+        <el-form-item label="归属地点">
+          <GadRefInput v-model="ownershipForm.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择归属地点" />
         </el-form-item>
         <el-alert
           type="info"

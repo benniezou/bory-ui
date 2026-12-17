@@ -1,4 +1,5 @@
 <script setup name="PurchaseExecution" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
@@ -880,7 +881,7 @@ onMounted(() => {
             {{ detail.rejectReason }}
           </el-descriptions-item>
           <el-descriptions-item label="确认人/时间" :span="2">
-            {{ detail.confirmedBy || '—' }} {{ formatDateTime(detail.confirmedAt) }}
+            <GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /> {{ formatDateTime(detail.confirmedAt) }}
           </el-descriptions-item>
           <el-descriptions-item label="版本">{{ detail.version ?? '—' }}</el-descriptions-item>
           <el-descriptions-item label="创建/修改">

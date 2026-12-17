@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -166,7 +167,7 @@ const rules: FormRules = {
   ],
   departureLocationId: [{ validator: positiveIdValidator('出发地点ID', () => false), trigger: 'blur' }],
   departureAddress: [{ max: 500, message: '出发地址不能超过 500 个字符', trigger: 'blur' }],
-  destinationLocationId: [{ validator: positiveIdValidator('目的地ID', () => false), trigger: 'blur' }],
+  destinationLocationId: [{ validator: positiveIdValidator('目的地', () => false), trigger: 'blur' }],
   destinationAddress: [{ max: 500, message: '目的地地址不能超过 500 个字符', trigger: 'blur' }],
   plannedDepartureAt: [{ required: true, message: '请选择计划出发时间', trigger: 'change' }],
   plannedReturnAt: [{ validator: validatePlannedReturnAt, trigger: 'change' }],
@@ -333,17 +334,11 @@ async function submit(): Promise<void> {
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
-        <el-form-item label="站点ID" prop="siteId">
-          <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" style="width: 260px" />
+        <el-form-item label="站点" prop="siteId">
+          <GadRefInput v-model="form.siteId" kind="location" :company-id="props.companyId" clearable placeholder="请选择站点" style="width: 260px" />
         </el-form-item>
-        <el-form-item label="申请人ID" prop="applicantId">
-          <el-input
-            v-model="form.applicantId"
-            :disabled="isEdit"
-            maxlength="19"
-            placeholder="数字申请人ID"
-            style="width: 260px"
-          />
+        <el-form-item label="申请人" prop="applicantId">
+          <GadRefInput v-model="form.applicantId" kind="user" :company-id="props.companyId" clearable placeholder="请选择申请人" style="width: 260px" :disabled="isEdit" />
           <p v-if="isEdit" class="app-form__hint">申请人信息仅新建时写入，编辑时不可修改。</p>
         </el-form-item>
         <el-form-item label="申请人姓名" prop="applicantName">
@@ -354,8 +349,8 @@ async function submit(): Promise<void> {
             placeholder="请输入申请人姓名"
           />
         </el-form-item>
-        <el-form-item label="部门ID" prop="departmentId">
-          <el-input v-model="form.departmentId" maxlength="19" placeholder="选填，数字ID" style="width: 260px" />
+        <el-form-item label="部门" prop="departmentId">
+          <GadRefInput v-model="form.departmentId" kind="department" :company-id="props.companyId" clearable placeholder="请选择部门" style="width: 260px" />
         </el-form-item>
         <el-form-item label="部门名称" prop="departmentName">
           <el-input v-model="form.departmentName" maxlength="128" placeholder="选填" />
@@ -394,14 +389,14 @@ async function submit(): Promise<void> {
           />
           <p class="app-form__hint">不小于 1 的整数，默认 1。</p>
         </el-form-item>
-        <el-form-item label="出发地点ID" prop="departureLocationId">
-          <el-input v-model="form.departureLocationId" maxlength="19" placeholder="选填，数字ID" style="width: 260px" />
+        <el-form-item label="出发地点" prop="departureLocationId">
+          <GadRefInput v-model="form.departureLocationId" kind="location" :company-id="props.companyId" clearable placeholder="请选择出发地点" style="width: 260px" />
         </el-form-item>
         <el-form-item label="出发地址" prop="departureAddress">
           <el-input v-model="form.departureAddress" maxlength="500" placeholder="选填" />
         </el-form-item>
-        <el-form-item label="目的地ID" prop="destinationLocationId">
-          <el-input v-model="form.destinationLocationId" maxlength="19" placeholder="选填，数字ID" style="width: 260px" />
+        <el-form-item label="目的地" prop="destinationLocationId">
+          <GadRefInput v-model="form.destinationLocationId" kind="location" :company-id="props.companyId" clearable placeholder="请选择目的地" style="width: 260px" />
         </el-form-item>
         <el-form-item label="目的地地址" prop="destinationAddress">
           <el-input v-model="form.destinationAddress" maxlength="500" placeholder="选填" />

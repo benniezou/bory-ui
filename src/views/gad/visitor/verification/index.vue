@@ -1,4 +1,5 @@
 <script setup name="GadVisitorVerification" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -420,7 +421,7 @@ onMounted(() => {
           <el-descriptions-item label="访客单位">{{ verifyTarget.visitorOrgName || '—' }}</el-descriptions-item>
           <el-descriptions-item label="来访人数">{{ verifyTarget.visitorCount ?? '—' }}</el-descriptions-item>
           <el-descriptions-item label="接待人 / 部门">
-            {{ verifyTarget.hostEmployeeId || '—' }} / {{ verifyTarget.hostDeptId || '—' }}
+            <GadRefLabel kind="employee" :value="verifyTarget.hostEmployeeId" :company-id="companyKey" /> / <GadRefLabel kind="department" :value="verifyTarget.hostDeptId" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="预计到达">{{ formatDateTime(verifyTarget.expectedArrivalAt) }}</el-descriptions-item>
           <el-descriptions-item label="预计离开">{{ formatDateTime(verifyTarget.expectedLeaveAt) }}</el-descriptions-item>

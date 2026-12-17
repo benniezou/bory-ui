@@ -1,4 +1,6 @@
 <script setup name="GadResourceLoan" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -746,14 +748,7 @@ onMounted(() => {
     <el-card shadow="never" class="loan-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
         <el-form-item label="借用人">
-          <el-input
-            v-model="query.borrowerId"
-            clearable
-            maxlength="19"
-            placeholder="借用人数字ID"
-            style="width: 160px"
-            @keyup.enter="handleQuery"
-          />
+          <GadRefInput v-model="query.borrowerId" kind="user" :company-id="companyKey" clearable placeholder="请选择借用人" style="width: 160px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="状态">
           <el-select v-model="query.status" clearable placeholder="全部" style="width: 130px">
@@ -805,12 +800,12 @@ onMounted(() => {
         <el-table-column label="借用单号" prop="loanNo" min-width="165" show-overflow-tooltip />
         <el-table-column label="借用人" min-width="95">
           <template #default="{ row }">
-            {{ textOrDash(row.borrowerId) }}
+            <GadRefLabel kind="person" :value="row.borrowerId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="借用部门" min-width="95">
           <template #default="{ row }">
-            {{ textOrDash(row.borrowerDeptId) }}
+            <GadRefLabel kind="department" :value="row.borrowerDeptId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="借用用途" prop="loanPurpose" min-width="180" show-overflow-tooltip />
@@ -838,7 +833,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="确认人" min-width="95">
           <template #default="{ row }">
-            {{ textOrDash(row.confirmedBy) }}
+            <GadRefLabel kind="person" :value="row.confirmedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="确认时间" width="165">
@@ -960,8 +955,8 @@ onMounted(() => {
       <el-form :model="form" label-width="120px" v-loading="formLoading">
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="借用部门ID">
-              <el-input v-model="form.borrowerDeptId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="借用部门">
+              <GadRefInput v-model="form.borrowerDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择借用部门" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -1022,7 +1017,7 @@ onMounted(() => {
               </el-table-column>
               <el-table-column label="分配记录ID（选填）" min-width="150">
                 <template #default="{ row }">
-                  <el-input v-model="row.allocationId" maxlength="19" placeholder="需与资源匹配" />
+                  <GadRefInput v-model="row.allocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择分配记录ID（选填）" />
                 </template>
               </el-table-column>
               <el-table-column label="借用数量" min-width="130">
@@ -1078,7 +1073,7 @@ onMounted(() => {
               {{ loanStatusLabel(returnTarget?.status) }}
             </el-tag>
           </el-descriptions-item>
-          <el-descriptions-item label="借用人">{{ textOrDash(returnTarget?.borrowerId) }}</el-descriptions-item>
+          <el-descriptions-item label="借用人"><GadRefLabel kind="person" :value="returnTarget?.borrowerId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="预计归还时间">
             {{ formatDateTime(returnTarget?.expectedReturnAt) }}
           </el-descriptions-item>
@@ -1165,8 +1160,8 @@ onMounted(() => {
               {{ loanStatusLabel(detail.status) }}
             </el-tag>
           </el-descriptions-item>
-          <el-descriptions-item label="借用人">{{ textOrDash(detail.borrowerId) }}</el-descriptions-item>
-          <el-descriptions-item label="借用部门ID">{{ textOrDash(detail.borrowerDeptId) }}</el-descriptions-item>
+          <el-descriptions-item label="借用人"><GadRefLabel kind="person" :value="detail.borrowerId" :company-id="companyKey" /></el-descriptions-item>
+          <el-descriptions-item label="借用部门"><GadRefLabel kind="department" :value="detail.borrowerDeptId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="预计归还时间">{{ formatDateTime(detail.expectedReturnAt) }}</el-descriptions-item>
           <el-descriptions-item label="实际归还时间">{{ formatDateTime(detail.actualReturnAt) }}</el-descriptions-item>
           <el-descriptions-item label="借用用途" :span="2">
@@ -1176,9 +1171,9 @@ onMounted(() => {
             {{ textOrDash(detail.remark) }}
           </el-descriptions-item>
           <el-descriptions-item label="提交时间">{{ formatDateTime(detail.submittedAt) }}</el-descriptions-item>
-          <el-descriptions-item label="确认人">{{ textOrDash(detail.confirmedBy) }}</el-descriptions-item>
+          <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
-          <el-descriptions-item label="归还确认人">{{ textOrDash(detail.returnConfirmedBy) }}</el-descriptions-item>
+          <el-descriptions-item label="归还确认人"><GadRefLabel kind="person" :value="detail.returnConfirmedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="归还确认时间">{{ formatDateTime(detail.returnConfirmedAt) }}</el-descriptions-item>
           <el-descriptions-item label="规则版本">{{ textOrDash(detail.ruleVersion) }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
@@ -1199,7 +1194,7 @@ onMounted(() => {
             </el-table-column>
             <el-table-column label="分配记录ID" min-width="110" show-overflow-tooltip>
               <template #default="{ row }">
-                {{ textOrDash(row.allocationId) }}
+                <GadRefLabel kind="location" :value="row.allocationId" :company-id="companyKey" />
               </template>
             </el-table-column>
             <el-table-column label="借用数量" width="90" align="right">

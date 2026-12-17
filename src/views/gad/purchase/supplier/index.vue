@@ -1,4 +1,5 @@
 <script setup name="PurchaseSupplier" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -1043,7 +1044,7 @@ watch(companyKey, (value: string, previous: string) => {
           <el-descriptions-item label="交货周期">{{ detail.leadTimeDays ?? '—' }} 天</el-descriptions-item>
           <el-descriptions-item label="备注">{{ detail.remark || '—' }}</el-descriptions-item>
           <el-descriptions-item label="建档">
-            {{ detail.createdBy || '—' }} / {{ formatDateTime(detail.createdAt) }}
+            <GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /> / {{ formatDateTime(detail.createdAt) }}
           </el-descriptions-item>
           <el-descriptions-item v-if="detail.terminatedAt" label="终止信息">
             {{ formatDateTime(detail.terminatedAt) }}

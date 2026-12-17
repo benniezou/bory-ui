@@ -1,4 +1,6 @@
 <script setup name="GadResourceAllocationApplication" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -323,11 +325,11 @@ function validateForm(): string | null {
   const targetDeptId = form.targetDeptId.trim()
   const targetEmployeeId = form.targetEmployeeId.trim()
   const targetLocationId = form.targetLocationId.trim()
-  if (targetDeptId !== '' && !isPositiveId(targetDeptId)) return '目标部门ID必须为正整数'
+  if (targetDeptId !== '' && !isPositiveId(targetDeptId)) return '目标部门必须为正整数'
   if (targetEmployeeId !== '' && !isPositiveId(targetEmployeeId)) return '目标人员ID必须为正整数'
   if (targetLocationId !== '' && !isPositiveId(targetLocationId)) return '目标地点ID必须为正整数'
   if (form.targetType === 'PERSON' && targetEmployeeId === '') return '人员目标必须填写目标人员ID'
-  if (form.targetType === 'DEPARTMENT' && targetDeptId === '') return '部门目标必须填写目标部门ID'
+  if (form.targetType === 'DEPARTMENT' && targetDeptId === '') return '部门目标必须填写目标部门'
   if (form.targetType === 'PUBLIC_AREA' && targetLocationId === '') return '公共区域目标必须填写目标地点ID'
   const purpose = form.purpose.trim()
   if (purpose === '') return '请输入申请用途'
@@ -644,18 +646,18 @@ async function handleConfirmSubmit(): Promise<void> {
   let targetDeptIds: string[] | undefined = undefined
   if (row.targetType === 'MULTI_DEPARTMENT') {
     if (confirmDeptIds.value.length === 0) {
-      ElMessage.warning('多部门目标必须至少填写一个目标部门ID')
+      ElMessage.warning('多部门目标必须至少填写一个目标部门')
       return
     }
     const normalized: string[] = []
     for (let i = 0; i < confirmDeptIds.value.length; i += 1) {
       const deptId = confirmDeptIds.value[i].trim()
       if (deptId === '') {
-        ElMessage.warning(`第 ${i + 1} 个目标部门ID不能为空`)
+        ElMessage.warning(`第 ${i + 1} 个目标部门不能为空`)
         return
       }
       if (!isPositiveId(deptId)) {
-        ElMessage.warning(`第 ${i + 1} 个目标部门ID必须为正整数`)
+        ElMessage.warning(`第 ${i + 1} 个目标部门必须为正整数`)
         return
       }
       if (!normalized.includes(deptId)) normalized.push(deptId)
@@ -819,15 +821,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="申请人ID">
-          <el-input
-            v-model="query.applicantId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 130px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="申请人">
+          <GadRefInput v-model="query.applicantId" kind="user" :company-id="companyKey" clearable placeholder="请选择申请人" style="width: 130px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -870,7 +865,7 @@ onMounted(() => {
         <el-table-column label="申请类型" width="100" align="center">
           <template #default="{ row }">{{ allocationApplicationTypeLabel(row.applicationType) }}</template>
         </el-table-column>
-        <el-table-column label="申请人" prop="applicantId" min-width="100" show-overflow-tooltip />
+        <el-table-column label="申请人" prop="applicantId" min-width="100" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.applicantId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="目标类型" width="100" align="center">
           <template #default="{ row }">{{ allocationTargetTypeLabel(row.targetType) }}</template>
         </el-table-column>
@@ -999,8 +994,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="申请部门ID">
-              <el-input v-model="form.applicantDeptId" clearable maxlength="19" placeholder="选填，正整数ID" />
+            <el-form-item label="申请部门">
+              <GadRefInput v-model="form.applicantDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择申请部门" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -1015,14 +1010,14 @@ onMounted(() => {
             </el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item v-if="form.targetType === 'DEPARTMENT'" label="目标部门ID" required>
-          <el-input v-model="form.targetDeptId" clearable maxlength="19" placeholder="正整数ID" />
+        <el-form-item v-if="form.targetType === 'DEPARTMENT'" label="目标部门" required>
+          <GadRefInput v-model="form.targetDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择目标部门" />
         </el-form-item>
-        <el-form-item v-if="form.targetType === 'PERSON'" label="目标人员ID" required>
-          <el-input v-model="form.targetEmployeeId" clearable maxlength="19" placeholder="正整数ID" />
+        <el-form-item v-if="form.targetType === 'PERSON'" label="目标人员" required>
+          <GadRefInput v-model="form.targetEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择目标人员" />
         </el-form-item>
-        <el-form-item v-if="form.targetType === 'PUBLIC_AREA'" label="目标地点ID" required>
-          <el-input v-model="form.targetLocationId" clearable maxlength="19" placeholder="正整数ID" />
+        <el-form-item v-if="form.targetType === 'PUBLIC_AREA'" label="目标地点" required>
+          <GadRefInput v-model="form.targetLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择目标地点" />
         </el-form-item>
         <el-alert
           v-if="form.targetType === 'MULTI_DEPARTMENT'"
@@ -1131,12 +1126,12 @@ onMounted(() => {
           <el-descriptions :column="2" border>
             <el-descriptions-item label="申请单号">{{ detail.applicationNo || '—' }}</el-descriptions-item>
             <el-descriptions-item label="申请类型">{{ allocationApplicationTypeLabel(detail.applicationType) }}</el-descriptions-item>
-            <el-descriptions-item label="申请人">{{ detail.applicantId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="申请部门">{{ detail.applicantDeptId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="申请人"><GadRefLabel kind="person" :value="detail.applicantId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="申请部门"><GadRefLabel kind="department" :value="detail.applicantDeptId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="目标类型">{{ allocationTargetTypeLabel(detail.targetType) }}</el-descriptions-item>
-            <el-descriptions-item label="目标部门">{{ detail.targetDeptId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="目标人员">{{ detail.targetEmployeeId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="目标地点">{{ detail.targetLocationId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="目标部门"><GadRefLabel kind="department" :value="detail.targetDeptId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="目标人员"><GadRefLabel kind="employee" :value="detail.targetEmployeeId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="目标地点"><GadRefLabel kind="location" :value="detail.targetLocationId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="申请用途" :span="2">{{ detail.purpose || '—' }}</el-descriptions-item>
             <el-descriptions-item label="期望开始">{{ formatDateTime(detail.expectedStartAt) }}</el-descriptions-item>
             <el-descriptions-item label="期望结束">{{ formatDateTime(detail.expectedEndAt) }}</el-descriptions-item>
@@ -1146,15 +1141,15 @@ onMounted(() => {
               </el-tag>
             </el-descriptions-item>
             <el-descriptions-item label="提交时间">{{ formatDateTime(detail.submittedAt) }}</el-descriptions-item>
-            <el-descriptions-item label="审核人">{{ detail.reviewerId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="审核人"><GadRefLabel kind="person" :value="detail.reviewerId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="审核时间">{{ formatDateTime(detail.reviewedAt) }}</el-descriptions-item>
             <el-descriptions-item label="审核结果">{{ allocationReviewResultLabel(detail.reviewResult) }}</el-descriptions-item>
             <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
             <el-descriptions-item label="审核意见" :span="2">{{ detail.reviewComment || '—' }}</el-descriptions-item>
             <el-descriptions-item label="备注" :span="2">{{ detail.remark || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
-            <el-descriptions-item label="更新人">{{ detail.updatedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="detail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
           </el-descriptions>
 
@@ -1270,17 +1265,18 @@ onMounted(() => {
       <el-form label-width="110px">
         <el-form-item label="申请单号">{{ confirmRow?.applicationNo || confirmRow?.id || '—' }}</el-form-item>
         <el-form-item label="目标类型">{{ allocationTargetTypeLabel(confirmRow?.targetType) }}</el-form-item>
-        <el-form-item label="目标部门">{{ confirmRow?.targetDeptId || '—' }}</el-form-item>
-        <el-form-item label="目标人员">{{ confirmRow?.targetEmployeeId || '—' }}</el-form-item>
-        <el-form-item label="目标地点">{{ confirmRow?.targetLocationId || '—' }}</el-form-item>
+        <el-form-item label="目标部门"><GadRefLabel kind="department" :value="confirmRow?.targetDeptId" :company-id="companyKey" /></el-form-item>
+        <el-form-item label="目标人员"><GadRefLabel kind="employee" :value="confirmRow?.targetEmployeeId" :company-id="companyKey" /></el-form-item>
+        <el-form-item label="目标地点"><GadRefLabel kind="location" :value="confirmRow?.targetLocationId" :company-id="companyKey" /></el-form-item>
         <el-form-item v-if="confirmRow?.targetType === 'MULTI_DEPARTMENT'" label="目标部门清单" required>
           <div class="alloc-app-page__dept-list">
             <div v-for="(item, index) in confirmDeptIds" :key="index" class="alloc-app-page__dept-row">
-              <el-input
+              <GadRefInput
                 v-model="confirmDeptIds[index]"
+                kind="department"
+                :company-id="companyKey"
                 clearable
-                maxlength="19"
-                placeholder="目标部门ID（正整数）"
+                placeholder="请选择目标部门"
                 style="width: 260px"
               />
               <el-button link type="danger" size="small" @click="removeConfirmDept(index)">删除</el-button>

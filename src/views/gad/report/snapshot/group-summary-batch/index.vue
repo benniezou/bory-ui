@@ -1,4 +1,5 @@
 <script setup name="GadReportGroupSummaryBatch" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -518,7 +519,7 @@ onMounted(() => {
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="生成人ID" prop="generatedBy" width="100" align="center" />
+        <el-table-column label="生成人" prop="generatedBy" width="100" align="center"><template #default="{ row }"><GadRefLabel kind="person" :value="row.generatedBy" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="生成时间" width="165" align="center">
           <template #default="{ row }">{{ formatDateTime(row.generatedAt) }}</template>
         </el-table-column>
@@ -654,7 +655,7 @@ onMounted(() => {
             <el-descriptions-item label="汇率日期">
               {{ detail.exchangeRateDate || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="生成人ID">{{ detail.generatedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="生成人"><GadRefLabel kind="person" :value="detail.generatedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="生成时间">
               {{ formatDateTime(detail.generatedAt) }}
             </el-descriptions-item>

@@ -1,4 +1,5 @@
 <script setup name="GadMeetingReviewHistory" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -219,9 +220,9 @@ onMounted(() => {
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="审核人ID" prop="reviewerId" min-width="120" show-overflow-tooltip>
+        <el-table-column label="审核人" prop="reviewerId" min-width="120" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.reviewerId || '—' }}
+            <GadRefLabel kind="person" :value="row.reviewerId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="审核意见" prop="reviewComment" min-width="220" show-overflow-tooltip>
@@ -275,8 +276,8 @@ onMounted(() => {
               {{ reviewResultLabel(detailRow.reviewResult) }}
             </el-tag>
           </el-descriptions-item>
-          <el-descriptions-item label="审核人ID">
-            {{ detailRow.reviewerId || '—' }}
+          <el-descriptions-item label="审核人">
+            <GadRefLabel kind="person" :value="detailRow.reviewerId" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="审核时间">
             {{ formatDateTime(detailRow.reviewedAt) }}

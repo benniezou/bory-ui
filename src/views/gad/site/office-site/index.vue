@@ -1,4 +1,5 @@
 <script setup name="OfficeSite" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -467,7 +468,7 @@ onMounted(() => {
       <el-table-column prop="officeLocationName" label="场所名称" min-width="180" show-overflow-tooltip />
       <el-table-column label="关联地点" min-width="180" show-overflow-tooltip>
         <template #default="{ row }">
-          {{ row.locationName || `地点 ${row.locationId}` }}
+          <template v-if="row.locationName">{{ row.locationName }}</template><GadRefLabel v-else kind="location" :value="row.locationId" />
         </template>
       </el-table-column>
       <el-table-column label="场所用途" width="120">
@@ -477,7 +478,7 @@ onMounted(() => {
       </el-table-column>
       <el-table-column label="联系人" width="130">
         <template #default="{ row }">
-          {{ row.contactEmployeeId ? `员工 ${row.contactEmployeeId}` : '—' }}
+          <GadRefLabel kind="employee" :value="row.contactEmployeeId" />
         </template>
       </el-table-column>
       <el-table-column label="状态" width="90">

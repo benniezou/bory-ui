@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, ref, watch } from 'vue'
 
 import {
@@ -131,11 +132,11 @@ watch(
               <el-descriptions-item label="税率">
                 {{ detail.taxRate || '—' }}
               </el-descriptions-item>
-              <el-descriptions-item label="负责部门 ID">
-                {{ detail.responsibleDeptId || '—' }}
+              <el-descriptions-item label="负责部门">
+                <GadRefLabel kind="department" :value="detail.responsibleDeptId" />
               </el-descriptions-item>
-              <el-descriptions-item label="负责人 ID">
-                {{ detail.responsibleUserId || '—' }}
+              <el-descriptions-item label="负责人">
+                <GadRefLabel kind="person" :value="detail.responsibleUserId" />
               </el-descriptions-item>
               <el-descriptions-item label="允许续约">
                 {{ renewalText(detail.renewalFlag) }}
@@ -155,14 +156,14 @@ watch(
               <el-descriptions-item label="备注" :span="2">
                 {{ detail.remark || '—' }}
               </el-descriptions-item>
-              <el-descriptions-item label="创建人 ID">
-                {{ detail.createdBy || '—' }}
+              <el-descriptions-item label="创建人">
+                <GadRefLabel kind="person" :value="detail.createdBy" />
               </el-descriptions-item>
               <el-descriptions-item label="创建时间">
                 {{ formatDateTime(detail.createdAt) }}
               </el-descriptions-item>
-              <el-descriptions-item label="更新人 ID">
-                {{ detail.updatedBy || '—' }}
+              <el-descriptions-item label="更新人">
+                <GadRefLabel kind="person" :value="detail.updatedBy" />
               </el-descriptions-item>
               <el-descriptions-item label="更新时间">
                 {{ formatDateTime(detail.updatedAt) }}
@@ -210,7 +211,7 @@ watch(
                 prop="changeReason"
                 show-overflow-tooltip
               />
-              <el-table-column label="提交人" width="150" prop="submitterId" show-overflow-tooltip />
+              <el-table-column label="提交人" width="150" prop="submitterId" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.submitterId" /></template></el-table-column>
               <el-table-column label="提交时间" width="165">
                 <template #default="{ row }">
                   {{ formatDateTime(row.submittedAt) }}
@@ -228,7 +229,7 @@ watch(
                   <span v-else>—</span>
                 </template>
               </el-table-column>
-              <el-table-column label="审核人" width="150" prop="reviewerId" show-overflow-tooltip />
+              <el-table-column label="审核人" width="150" prop="reviewerId" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.reviewerId" /></template></el-table-column>
               <el-table-column label="审核时间" width="165">
                 <template #default="{ row }">
                   {{ formatDateTime(row.reviewedAt) }}

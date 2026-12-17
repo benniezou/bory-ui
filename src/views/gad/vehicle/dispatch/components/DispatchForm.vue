@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -132,14 +133,14 @@ const rules: FormRules = {
   siteId: [{ validator: positiveIdValidator('站点ID', true), trigger: 'blur' }],
   applicationId: [{ validator: positiveIdValidator('关联申请ID', false), trigger: 'blur' }],
   vehicleId: [{ validator: positiveIdValidator('车辆ID', true), trigger: 'blur' }],
-  driverId: [{ validator: positiveIdValidator('驾驶员ID', false), trigger: 'blur' }],
+  driverId: [{ validator: positiveIdValidator('驾驶员', false), trigger: 'blur' }],
   dispatchType: [{ required: true, message: '请选择派车类型', trigger: 'change' }],
   dispatchSource: [{ required: true, message: '请选择派车来源', trigger: 'change' }],
   dispatchDate: [{ required: true, message: '请选择派车日期', trigger: 'change' }],
   plannedDepartureAt: [{ validator: validatePlannedReturnAt, trigger: 'change' }],
   plannedReturnAt: [{ validator: validatePlannedReturnAt, trigger: 'change' }],
   startLocationId: [{ validator: positiveIdValidator('出发地点ID', false), trigger: 'blur' }],
-  destinationLocationId: [{ validator: positiveIdValidator('目的地ID', false), trigger: 'blur' }],
+  destinationLocationId: [{ validator: positiveIdValidator('目的地', false), trigger: 'blur' }],
   dispatchPurpose: [{ max: 1000, message: '派车事由不能超过 1000 个字符', trigger: 'blur' }],
   passengerSnapshot: [{ max: 4000, message: '随车人员快照不能超过 4000 个字符', trigger: 'blur' }],
   remark: [{ max: 1000, message: '备注不能超过 1000 个字符', trigger: 'blur' }]
@@ -289,8 +290,8 @@ async function submit(): Promise<void> {
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
-        <el-form-item label="站点ID" prop="siteId">
-          <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" style="width: 260px" />
+        <el-form-item label="站点" prop="siteId">
+          <GadRefInput v-model="form.siteId" kind="location" :company-id="props.companyId" clearable placeholder="请选择站点" style="width: 260px" />
         </el-form-item>
         <el-form-item label="关联申请ID" prop="applicationId">
           <el-input v-model="form.applicationId" maxlength="19" placeholder="选填，用车申请ID" style="width: 260px" />
@@ -298,8 +299,8 @@ async function submit(): Promise<void> {
         <el-form-item label="车辆ID" prop="vehicleId">
           <el-input v-model="form.vehicleId" maxlength="19" placeholder="数字车辆ID（未报废车辆）" style="width: 260px" />
         </el-form-item>
-        <el-form-item label="驾驶员ID" prop="driverId">
-          <el-input v-model="form.driverId" maxlength="19" placeholder="选填，正常状态驾驶员ID" style="width: 260px" />
+        <el-form-item label="驾驶员" prop="driverId">
+          <GadRefInput v-model="form.driverId" kind="driver" :company-id="props.companyId" clearable placeholder="请选择驾驶员" style="width: 260px" />
         </el-form-item>
         <el-form-item label="派车类型" prop="dispatchType">
           <el-select v-model="form.dispatchType" style="width: 240px">
@@ -348,11 +349,11 @@ async function submit(): Promise<void> {
             style="width: 260px"
           />
         </el-form-item>
-        <el-form-item label="出发地点ID" prop="startLocationId">
-          <el-input v-model="form.startLocationId" maxlength="19" placeholder="选填，数字ID" style="width: 260px" />
+        <el-form-item label="出发地点" prop="startLocationId">
+          <GadRefInput v-model="form.startLocationId" kind="location" :company-id="props.companyId" clearable placeholder="请选择出发地点" style="width: 260px" />
         </el-form-item>
-        <el-form-item label="目的地ID" prop="destinationLocationId">
-          <el-input v-model="form.destinationLocationId" maxlength="19" placeholder="选填，数字ID" style="width: 260px" />
+        <el-form-item label="目的地" prop="destinationLocationId">
+          <GadRefInput v-model="form.destinationLocationId" kind="location" :company-id="props.companyId" clearable placeholder="请选择目的地" style="width: 260px" />
         </el-form-item>
         <el-form-item label="派车事由" prop="dispatchPurpose">
           <el-input

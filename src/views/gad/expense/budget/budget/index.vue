@@ -1,4 +1,6 @@
 <script setup name="GadExpenseBudget" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -686,15 +688,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="预算部门ID">
-          <el-input
-            v-model="query.departmentId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 130px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="预算部门">
+          <GadRefInput v-model="query.departmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择预算部门" style="width: 130px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item>
           <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
@@ -727,7 +722,7 @@ onMounted(() => {
         <el-table-column label="预算名称" prop="budgetName" min-width="170" show-overflow-tooltip />
         <el-table-column label="预算期间ID" prop="budgetPeriodId" width="130" show-overflow-tooltip />
         <el-table-column label="费用分类ID" prop="expenseCategoryId" width="120" show-overflow-tooltip />
-        <el-table-column label="预算部门ID" prop="departmentId" width="120" show-overflow-tooltip />
+        <el-table-column label="预算部门" prop="departmentId" width="120" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="department" :value="row.departmentId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="成本中心" prop="costCenterCode" width="110" show-overflow-tooltip />
         <el-table-column label="币种" prop="currencyCode" width="75" align="center" />
         <el-table-column label="预算金额" prop="budgetAmount" width="120" align="right" />
@@ -836,8 +831,8 @@ onMounted(() => {
           <el-form-item label="费用分类ID" prop="expenseCategoryId">
             <el-input v-model="form.expenseCategoryId" maxlength="19" placeholder="选填，数字ID" />
           </el-form-item>
-          <el-form-item label="预算部门ID" prop="departmentId">
-            <el-input v-model="form.departmentId" maxlength="19" placeholder="选填，数字ID" />
+          <el-form-item label="预算部门" prop="departmentId">
+            <GadRefInput v-model="form.departmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择预算部门" />
           </el-form-item>
           <el-form-item label="成本中心编码" prop="costCenterCode">
             <el-input v-model="form.costCenterCode" maxlength="64" placeholder="选填" />
@@ -957,7 +952,7 @@ onMounted(() => {
           <el-descriptions-item label="预算名称">{{ detail.budgetName || '—' }}</el-descriptions-item>
           <el-descriptions-item label="预算期间ID">{{ detail.budgetPeriodId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="费用分类ID">{{ detail.expenseCategoryId || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="预算部门ID">{{ detail.departmentId || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="预算部门"><GadRefLabel kind="department" :value="detail.departmentId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="成本中心编码">{{ detail.costCenterCode || '—' }}</el-descriptions-item>
           <el-descriptions-item label="币种">{{ detail.currencyCode || '—' }}</el-descriptions-item>
           <el-descriptions-item label="预算状态">
@@ -976,9 +971,9 @@ onMounted(() => {
           <el-descriptions-item label="已消耗金额">{{ detail.consumedAmount ?? '—' }}</el-descriptions-item>
           <el-descriptions-item label="实际发生金额">{{ detail.actualAmount ?? '—' }}</el-descriptions-item>
           <el-descriptions-item label="可用金额">{{ detail.availableAmount ?? '—' }}</el-descriptions-item>
-          <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
-          <el-descriptions-item label="更新人">{{ detail.updatedBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="detail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
         </el-descriptions>
         <el-empty v-else-if="!detailLoading" description="暂无详情数据" />

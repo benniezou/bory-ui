@@ -1,4 +1,5 @@
 <script setup name="GadCanteenMealImportBatch" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -475,7 +476,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="上传人" width="110">
           <template #default="{ row }">
-            {{ row.uploadedBy || '—' }}
+            <GadRefLabel kind="person" :value="row.uploadedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="上传时间" width="165">
@@ -485,7 +486,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="确认人" width="110">
           <template #default="{ row }">
-            {{ row.confirmedBy || '—' }}
+            <GadRefLabel kind="person" :value="row.confirmedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="完成时间" width="165">
@@ -646,9 +647,9 @@ onMounted(() => {
           <el-descriptions-item label="总条数">{{ detail.totalCount ?? '—' }}</el-descriptions-item>
           <el-descriptions-item label="成功数">{{ detail.successCount ?? '—' }}</el-descriptions-item>
           <el-descriptions-item label="失败数">{{ detail.failureCount ?? '—' }}</el-descriptions-item>
-          <el-descriptions-item label="上传人">{{ detail.uploadedBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="上传人"><GadRefLabel kind="person" :value="detail.uploadedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="上传时间">{{ formatDateTime(detail.uploadedAt) }}</el-descriptions-item>
-          <el-descriptions-item label="确认人">{{ detail.confirmedBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
           <el-descriptions-item label="完成时间">{{ formatDateTime(detail.completedAt) }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>

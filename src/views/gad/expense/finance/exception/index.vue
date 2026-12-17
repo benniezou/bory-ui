@@ -1,4 +1,6 @@
 <script setup name="GadExpenseException" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -625,15 +627,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="责任人HRM员工ID">
-          <el-input
-            v-model="query.assignedEmployeeId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 130px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="责任人员工">
+          <GadRefInput v-model="query.assignedEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择责任人员工" style="width: 130px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item>
           <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
@@ -689,12 +684,12 @@ onMounted(() => {
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="责任人HRM员工ID" width="140" show-overflow-tooltip>
+        <el-table-column label="责任人员工" width="140" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.assignedEmployeeId || '—' }}
+            <GadRefLabel kind="employee" :value="row.assignedEmployeeId" :company-id="companyKey" />
           </template>
         </el-table-column>
-        <el-table-column label="解决人" prop="resolvedBy" width="110" show-overflow-tooltip />
+        <el-table-column label="解决人" prop="resolvedBy" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.resolvedBy" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="解决时间" width="165">
           <template #default="{ row }">
             {{ formatDateTime(row.resolvedAt) }}
@@ -824,8 +819,8 @@ onMounted(() => {
               placeholder="必填，最多 2000 字符"
             />
           </el-form-item>
-          <el-form-item label="处理责任人HRM员工ID" prop="assignedEmployeeId">
-            <el-input v-model="form.assignedEmployeeId" maxlength="19" placeholder="选填，数字ID" />
+          <el-form-item label="处理责任人员工" prop="assignedEmployeeId">
+            <GadRefInput v-model="form.assignedEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择处理责任人员工" />
           </el-form-item>
           <el-form-item label="原因" prop="reason">
             <el-input
@@ -884,12 +879,8 @@ onMounted(() => {
         />
         <el-form label-width="140px">
           <template v-if="actionType === 'handle'">
-            <el-form-item label="处理责任人HRM员工ID">
-              <el-input
-                v-model="actionForm.assignedEmployeeId"
-                maxlength="19"
-                placeholder="选填，留空则保持原责任人"
-              />
+            <el-form-item label="处理责任人员工">
+              <GadRefInput v-model="actionForm.assignedEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择处理责任人员工" />
             </el-form-item>
           </template>
           <template v-else-if="actionType === 'resolve'">
@@ -970,10 +961,10 @@ onMounted(() => {
             {{ exceptionBusinessTypeLabel(detail.businessType) }}（{{ detail.businessType || '—' }}）
           </el-descriptions-item>
           <el-descriptions-item label="关联业务ID">{{ detail.businessId || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="处理责任人HRM员工ID">
-            {{ detail.assignedEmployeeId || '—' }}
+          <el-descriptions-item label="处理责任人员工">
+            <GadRefLabel kind="employee" :value="detail.assignedEmployeeId" :company-id="companyKey" />
           </el-descriptions-item>
-          <el-descriptions-item label="解决人">{{ detail.resolvedBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="解决人"><GadRefLabel kind="person" :value="detail.resolvedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="解决时间">{{ formatDateTime(detail.resolvedAt) }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           <el-descriptions-item label="更新时间" :span="2">

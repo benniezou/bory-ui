@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed } from 'vue'
 
 import {
@@ -24,6 +25,8 @@ const visible = computed({
   get: () => props.modelValue,
   set: (value: boolean) => emit('update:modelValue', value)
 })
+
+const company = computed(() => (props.detail?.companyId ? String(props.detail.companyId) : ''))
 </script>
 
 <template>
@@ -39,18 +42,18 @@ const visible = computed({
         <el-descriptions-item label="派车类型">{{ dispatchTypeLabel(detail.dispatchType) }}</el-descriptions-item>
         <el-descriptions-item label="派车来源">{{ dispatchSourceLabel(detail.dispatchSource) }}</el-descriptions-item>
         <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="驾驶员ID">{{ detail.driverId || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="驾驶员"><GadRefLabel kind="driver" :value="detail.driverId" :company-id="company" /></el-descriptions-item>
         <el-descriptions-item label="关联申请ID">{{ detail.applicationId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="站点"><GadRefLabel kind="location" :value="detail.siteId" :company-id="props.companyId" /></el-descriptions-item>
         <el-descriptions-item label="派车日期">{{ detail.dispatchDate || '—' }}</el-descriptions-item>
         <el-descriptions-item label="计划出发时间">{{ formatDateTime(detail.plannedDepartureAt) }}</el-descriptions-item>
         <el-descriptions-item label="计划返回时间">{{ formatDateTime(detail.plannedReturnAt) }}</el-descriptions-item>
-        <el-descriptions-item label="出发地点ID">{{ detail.startLocationId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="目的地ID">{{ detail.destinationLocationId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="确认人">{{ detail.confirmedBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="出发地点"><GadRefLabel kind="location" :value="detail.startLocationId" :company-id="company" /></el-descriptions-item>
+        <el-descriptions-item label="目的地"><GadRefLabel kind="location" :value="detail.destinationLocationId" :company-id="company" /></el-descriptions-item>
+        <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="company" /></el-descriptions-item>
         <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
         <el-descriptions-item label="版本号">v{{ detail.version ?? 0 }}</el-descriptions-item>
-        <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="company" /></el-descriptions-item>
         <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
         <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
         <el-descriptions-item label="派车事由" :span="2">{{ detail.dispatchPurpose || '—' }}</el-descriptions-item>

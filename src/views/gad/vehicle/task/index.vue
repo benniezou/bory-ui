@@ -1,4 +1,6 @@
 <script setup name="GadVehicleTask" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -565,15 +567,8 @@ onMounted(() => {
 
     <el-card shadow="never" class="veh-task-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-        <el-form-item label="站点ID">
-          <el-input
-            v-model="query.siteId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 115px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="站点">
+          <GadRefInput v-model="query.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" style="width: 115px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="车辆ID">
           <el-input
@@ -585,15 +580,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="司机ID">
-          <el-input
-            v-model="query.driverId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 115px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="司机">
+          <GadRefInput v-model="query.driverId" kind="driver" :company-id="companyKey" clearable placeholder="请选择司机" style="width: 115px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="任务类型">
           <el-select v-model="query.taskType" clearable placeholder="全部" style="width: 140px">
@@ -654,14 +642,14 @@ onMounted(() => {
       >
         <el-table-column label="任务单号" prop="taskNo" width="160" show-overflow-tooltip />
         <el-table-column label="任务名称" prop="taskName" min-width="160" show-overflow-tooltip />
-        <el-table-column label="站点ID" prop="siteId" width="100" show-overflow-tooltip />
+        <el-table-column label="站点" prop="siteId" width="100" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.siteId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="任务类型" width="110" align="center">
           <template #default="{ row }">
             {{ taskTypeLabel(row.taskType) }}
           </template>
         </el-table-column>
         <el-table-column label="车辆ID" prop="vehicleId" width="100" show-overflow-tooltip />
-        <el-table-column label="司机ID" prop="driverId" width="100" show-overflow-tooltip />
+        <el-table-column label="司机" prop="driverId" width="100" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="driver" :value="row.driverId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="计划开始" width="165">
           <template #default="{ row }">
             {{ formatDateTime(row.plannedStartAt) }}
@@ -679,7 +667,7 @@ onMounted(() => {
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="确认人ID" prop="confirmedBy" width="110" show-overflow-tooltip />
+        <el-table-column label="确认人" prop="confirmedBy" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.confirmedBy" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="确认时间" width="165">
           <template #default="{ row }">
             {{ formatDateTime(row.confirmedAt) }}
@@ -781,8 +769,8 @@ onMounted(() => {
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="站点ID" prop="siteId">
-              <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" />
+            <el-form-item label="站点" prop="siteId">
+              <GadRefInput v-model="form.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -808,8 +796,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="司机ID" prop="driverId">
-              <el-input v-model="form.driverId" maxlength="19" placeholder="选填，有效司机ID" />
+            <el-form-item label="司机" prop="driverId">
+              <GadRefInput v-model="form.driverId" kind="driver" :company-id="companyKey" clearable placeholder="请选择司机" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -837,13 +825,13 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="起始地点ID" prop="startLocationId">
-              <el-input v-model="form.startLocationId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="起始地点" prop="startLocationId">
+              <GadRefInput v-model="form.startLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择起始地点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="目的地点ID" prop="endLocationId">
-              <el-input v-model="form.endLocationId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="目的地点" prop="endLocationId">
+              <GadRefInput v-model="form.endLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择目的地点" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
@@ -894,7 +882,7 @@ onMounted(() => {
           <el-descriptions :column="2" border size="small">
             <el-descriptions-item label="任务ID">{{ detail.id || '—' }}</el-descriptions-item>
             <el-descriptions-item label="任务单号">{{ detail.taskNo || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="站点"><GadRefLabel kind="location" :value="detail.siteId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="任务类型">
               {{ taskTypeLabel(detail.taskType) }}
             </el-descriptions-item>
@@ -907,9 +895,9 @@ onMounted(() => {
               {{ detail.taskName || '—' }}
             </el-descriptions-item>
             <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="司机ID">{{ detail.driverId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="请求人ID">
-              {{ detail.requestedBy || '—' }}
+            <el-descriptions-item label="司机"><GadRefLabel kind="driver" :value="detail.driverId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="请求人">
+              <GadRefLabel kind="person" :value="detail.requestedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="请求时间">
               {{ formatDateTime(detail.requestedAt) }}
@@ -920,14 +908,14 @@ onMounted(() => {
             <el-descriptions-item label="计划结束时间">
               {{ formatDateTime(detail.plannedEndAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="起始地点ID">
-              {{ detail.startLocationId || '—' }}
+            <el-descriptions-item label="起始地点">
+              <GadRefLabel kind="location" :value="detail.startLocationId" :company-id="companyKey" />
             </el-descriptions-item>
-            <el-descriptions-item label="目的地点ID">
-              {{ detail.endLocationId || '—' }}
+            <el-descriptions-item label="目的地点">
+              <GadRefLabel kind="location" :value="detail.endLocationId" :company-id="companyKey" />
             </el-descriptions-item>
-            <el-descriptions-item label="确认人ID">
-              {{ detail.confirmedBy || '—' }}
+            <el-descriptions-item label="确认人">
+              <GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="确认时间">
               {{ formatDateTime(detail.confirmedAt) }}
@@ -976,8 +964,8 @@ onMounted(() => {
         <el-form-item label="车辆ID" required>
           <el-input v-model="assignForm.vehicleId" maxlength="19" placeholder="数字车辆ID" />
         </el-form-item>
-        <el-form-item label="司机ID">
-          <el-input v-model="assignForm.driverId" maxlength="19" placeholder="选填，数字司机ID" />
+        <el-form-item label="司机">
+          <GadRefInput v-model="assignForm.driverId" kind="driver" :company-id="companyKey" clearable placeholder="请选择司机" />
         </el-form-item>
       </el-form>
       <template #footer>

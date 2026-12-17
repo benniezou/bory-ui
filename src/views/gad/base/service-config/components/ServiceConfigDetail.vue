@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed } from 'vue'
 
 import {
@@ -79,14 +80,14 @@ function openEdit(): void {
           <el-descriptions-item label="配置说明" :span="2">
             {{ detail.description || '—' }}
           </el-descriptions-item>
-          <el-descriptions-item label="创建人 ID">
-            {{ detail.createdBy || '—' }}
+          <el-descriptions-item label="创建人">
+            <GadRefLabel kind="person" :value="detail.createdBy" />
           </el-descriptions-item>
           <el-descriptions-item label="创建时间">
             {{ formatDateTime(detail.createdAt) }}
           </el-descriptions-item>
-          <el-descriptions-item label="更新人 ID">
-            {{ detail.updatedBy || '—' }}
+          <el-descriptions-item label="更新人">
+            <GadRefLabel kind="person" :value="detail.updatedBy" />
           </el-descriptions-item>
           <el-descriptions-item label="更新时间">
             {{ formatDateTime(detail.updatedAt) }}

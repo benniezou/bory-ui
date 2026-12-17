@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -190,8 +191,8 @@ function openEdit(): void {
                 {{ detail.purposeName || detail.purposeCode }}
               </el-descriptions-item>
               <el-descriptions-item label="关联地点" :span="2">
-                {{ detail.locationName || `地点 ${detail.locationId}` }}
-                <span class="detail__hint">（md_location 主键 {{ detail.locationId }}）</span>
+                <template v-if="detail.locationName">{{ detail.locationName }}</template>
+                <GadRefLabel v-else kind="location" :value="detail.locationId" :company-id="props.companyId" />
               </el-descriptions-item>
               <el-descriptions-item label="场所类型">
                 {{ detail.siteType || '—' }}
@@ -200,7 +201,7 @@ function openEdit(): void {
                 {{ detail.addressDetail || '—' }}
               </el-descriptions-item>
               <el-descriptions-item label="场所联系人">
-                {{ detail.contactEmployeeId ? `员工 ${detail.contactEmployeeId}` : '—' }}
+                <GadRefLabel kind="employee" :value="detail.contactEmployeeId" :company-id="props.companyId" />
               </el-descriptions-item>
               <el-descriptions-item label="联系电话">
                 {{ detail.contactPhone || '—' }}
@@ -264,7 +265,7 @@ function openEdit(): void {
                         {{ historyLabel(item.historyType) }}
                       </el-tag>
                       <span class="history__operator">
-                        {{ item.operatorName || `用户 ${item.operatorId}` }}
+                        <template v-if="item.operatorName">{{ item.operatorName }}</template><GadRefLabel v-else kind="person" :value="item.operatorId" />
                       </span>
                       <span v-if="item.changeSummary" class="history__summary">
                         {{ item.changeSummary }}

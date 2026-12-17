@@ -1,4 +1,6 @@
 <script setup name="GadCanteenEmployeeEligibility" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -237,7 +239,8 @@ const formLoading = ref(false)
 const formSubmitting = ref(false)
 const currentId = ref('')
 const originalStatus = ref('')
-const confirmedInfo = ref('')
+const confirmedById = ref('')
+const confirmedAtText = ref('')
 const formRef = ref<FormInstance>()
 let formRequestSeq = 0
 
@@ -315,7 +318,8 @@ function resetForm(): void {
     changeReason: ''
   })
   originalStatus.value = ''
-  confirmedInfo.value = ''
+  confirmedById.value = ''
+  confirmedAtText.value = ''
 }
 
 function handleFormCanteenChange(): void {
@@ -382,9 +386,8 @@ async function openEdit(row: EmployeeEligibilityVO): Promise<void> {
       changeReason: ''
     })
     originalStatus.value = detail.eligibilityStatus ?? ''
-    confirmedInfo.value = detail.confirmedBy
-      ? `确认人 ${detail.confirmedBy}，确认时间 ${formatDateTime(detail.confirmedAt)}`
-      : '尚未确认'
+    confirmedById.value = detail.confirmedBy ?? ''
+    confirmedAtText.value = detail.confirmedAt ?? ''
     await Promise.resolve()
     formRef.value?.clearValidate()
   } catch (error) {
@@ -695,8 +698,8 @@ onMounted(() => {
     <template>
       <el-card shadow="never" class="eligibility-page__filter">
         <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-          <el-form-item label="员工ID">
-            <el-input v-model="query.employeeId" clearable maxlength="20" placeholder="正整数" style="width: 120px" @keyup.enter="handleQuery" />
+          <el-form-item label="员工">
+            <GadRefInput v-model="query.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择员工" style="width: 120px" @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item label="适用餐厅">
             <el-select v-model="query.canteenId" clearable filterable placeholder="全部" style="width: 170px" @change="handleQueryCanteenChange">
@@ -737,10 +740,10 @@ onMounted(() => {
         </template>
 
         <el-table v-loading="loading || optionsLoading" :data="rows" border stripe row-key="id" empty-text="暂无员工就餐资格数据">
-          <el-table-column label="员工ID" prop="employeeId" width="90" align="center" />
+          <el-table-column label="员工" prop="employeeId" width="90" align="center"><template #default="{ row }"><GadRefLabel kind="employee" :value="row.employeeId" :company-id="companyKey" /></template></el-table-column>
           <el-table-column label="员工姓名" prop="employeeName" min-width="105" show-overflow-tooltip />
           <el-table-column label="部门" min-width="130" show-overflow-tooltip>
-            <template #default="{ row }">{{ row.departmentName || row.departmentId || '—' }}</template>
+            <template #default="{ row }"><template v-if="row.departmentName">{{ row.departmentName }}</template><GadRefLabel v-else kind="department" :value="row.departmentId" :company-id="companyKey" /></template>
           </el-table-column>
           <el-table-column label="资格规则" min-width="160" show-overflow-tooltip>
             <template #default="{ row }">{{ ruleLabel(row.eligibilityRuleId) }}</template>
@@ -820,14 +823,14 @@ onMounted(() => {
           title="新建就餐资格固定为待确认（PENDING）；仅待确认记录可修改；非手工来源必须填写来源业务标识；同时指定餐厅与餐次时餐次必须属于所选餐厅。"
         />
         <el-form ref="formRef" :model="form" :rules="rules" label-width="125px">
-          <el-form-item label="员工ID" prop="employeeId">
-            <el-input v-model="form.employeeId" maxlength="20" placeholder="正整数" style="width: 240px" />
+          <el-form-item label="员工" prop="employeeId">
+            <GadRefInput v-model="form.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择员工" style="width: 240px" />
           </el-form-item>
           <el-form-item label="员工姓名" prop="employeeName">
             <el-input v-model="form.employeeName" maxlength="128" placeholder="请输入员工姓名" />
           </el-form-item>
-          <el-form-item label="部门ID">
-            <el-input v-model="form.departmentId" maxlength="20" placeholder="选填，正整数" style="width: 240px" />
+          <el-form-item label="部门">
+            <GadRefInput v-model="form.departmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择部门" style="width: 240px" />
           </el-form-item>
           <el-form-item label="部门名称" prop="departmentName">
             <el-input v-model="form.departmentName" maxlength="128" placeholder="选填" />
@@ -870,7 +873,8 @@ onMounted(() => {
           </el-form-item>
           <el-form-item v-else label="当前状态">
             <el-tag :type="eligibilityStatusTagType(originalStatus)" size="small">{{ eligibilityStatusLabel(originalStatus) }}</el-tag>
-            <span class="eligibility-page__confirmed">{{ confirmedInfo }}</span>
+            <span v-if="confirmedById" class="eligibility-page__confirmed">确认人 <GadRefLabel kind="person" :value="confirmedById" :company-id="companyKey" />，确认时间 {{ formatDateTime(confirmedAtText) }}</span>
+            <span v-else class="eligibility-page__confirmed">尚未确认</span>
           </el-form-item>
           <el-form-item label="变更原因" prop="changeReason">
             <el-input v-model="form.changeReason" type="textarea" :rows="2" maxlength="1000" show-word-limit placeholder="选填" />
@@ -886,9 +890,9 @@ onMounted(() => {
     <el-drawer v-model="detailVisible" title="员工就餐资格详情" size="640px" append-to-body @closed="handleDetailClosed">
       <div v-loading="detailLoading">
         <el-descriptions v-if="detail !== null" :column="2" border size="small">
-          <el-descriptions-item label="员工ID">{{ detail.employeeId }}</el-descriptions-item>
+          <el-descriptions-item label="员工"><GadRefLabel kind="employee" :value="detail.employeeId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="员工姓名">{{ detail.employeeName || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="部门ID">{{ detail.departmentId || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="部门"><GadRefLabel kind="department" :value="detail.departmentId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="部门名称">{{ detail.departmentName || '—' }}</el-descriptions-item>
           <el-descriptions-item label="资格规则" :span="2">{{ ruleLabel(detail.eligibilityRuleId) }}</el-descriptions-item>
           <el-descriptions-item label="适用餐厅">{{ canteenLabel(detail.canteenId) }}</el-descriptions-item>
@@ -900,9 +904,9 @@ onMounted(() => {
           </el-descriptions-item>
           <el-descriptions-item label="来源类型">{{ eligibilitySourceTypeLabel(detail.sourceType) }}</el-descriptions-item>
           <el-descriptions-item label="来源业务标识" :span="2">{{ detail.sourceReference || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="确认人">{{ detail.confirmedBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
-          <el-descriptions-item label="录入人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="录入人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
         </el-descriptions>
@@ -920,7 +924,8 @@ onMounted(() => {
       />
       <el-form label-width="100px">
         <el-form-item label="员工">
-          <span>{{ confirmRow?.employeeName || '—' }}（ID：{{ confirmRow?.employeeId || '—' }}）</span>
+          <span v-if="confirmRow?.employeeName">{{ confirmRow.employeeName }}</span>
+          <GadRefLabel v-else kind="employee" :value="confirmRow?.employeeId" :company-id="companyKey" />
         </el-form-item>
         <el-form-item label="当前状态">
           <el-tag :type="eligibilityStatusTagType(confirmRow?.eligibilityStatus)" size="small">{{ eligibilityStatusLabel(confirmRow?.eligibilityStatus) }}</el-tag>
@@ -938,7 +943,8 @@ onMounted(() => {
     <el-dialog v-model="statusVisible" title="员工就餐资格状态变更" width="480px" append-to-body :close-on-click-modal="false" @closed="handleStatusClosed">
       <el-form label-width="100px">
         <el-form-item label="员工">
-          <span>{{ statusRow?.employeeName || '—' }}（ID：{{ statusRow?.employeeId || '—' }}）</span>
+          <span v-if="statusRow?.employeeName">{{ statusRow.employeeName }}</span>
+          <GadRefLabel v-else kind="employee" :value="statusRow?.employeeId" :company-id="companyKey" />
         </el-form-item>
         <el-form-item label="当前状态">
           <el-tag :type="eligibilityStatusTagType(statusRow?.eligibilityStatus)" size="small">{{ eligibilityStatusLabel(statusRow?.eligibilityStatus) }}</el-tag>

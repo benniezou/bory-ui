@@ -1,4 +1,6 @@
 <script setup name="GadResourceInspection" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -540,7 +542,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="检查人" min-width="95">
           <template #default="{ row }">
-            {{ textOrDash(row.inspectorId) }}
+            <GadRefLabel kind="person" :value="row.inspectorId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="检查结果" width="105" align="center">
@@ -663,8 +665,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="检查人ID">
-              <el-input v-model="form.inspectorId" maxlength="19" placeholder="选填，留空默认当前操作人" />
+            <el-form-item label="检查人">
+              <GadRefInput v-model="form.inspectorId" kind="user" :company-id="companyKey" clearable placeholder="请选择检查人" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -772,7 +774,7 @@ onMounted(() => {
           </el-descriptions-item>
           <el-descriptions-item label="计划检查时间">{{ formatDateTime(detail.plannedAt) }}</el-descriptions-item>
           <el-descriptions-item label="实际检查时间">{{ formatDateTime(detail.inspectedAt) }}</el-descriptions-item>
-          <el-descriptions-item label="检查人">{{ textOrDash(detail.inspectorId) }}</el-descriptions-item>
+          <el-descriptions-item label="检查人"><GadRefLabel kind="person" :value="detail.inspectorId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="下次检查时间">{{ formatDateTime(detail.nextInspectionAt) }}</el-descriptions-item>
           <el-descriptions-item label="规则版本">{{ textOrDash(detail.ruleVersion) }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>

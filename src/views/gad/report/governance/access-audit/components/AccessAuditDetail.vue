@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed } from 'vue'
 
 import {
@@ -42,7 +43,7 @@ function prettyJson(value?: string | null): string {
         <el-descriptions-item label="访问时间">
           {{ formatDateTime(detail.accessedAt) }}
         </el-descriptions-item>
-        <el-descriptions-item label="用户ID">{{ detail.userId || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="用户"><GadRefLabel kind="user" :value="detail.userId" /></el-descriptions-item>
         <el-descriptions-item label="报表ID">{{ detail.reportId || '—' }}</el-descriptions-item>
         <el-descriptions-item label="报表运行ID">
           {{ detail.reportRunId || '—' }}

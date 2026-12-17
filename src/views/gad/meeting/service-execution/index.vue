@@ -1,4 +1,6 @@
 <script setup name="GadMeetingServiceExecution" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormItemRule, type FormRules } from 'element-plus'
 
@@ -505,15 +507,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="执行人ID">
-          <el-input
-            v-model="query.executorId"
-            clearable
-            maxlength="19"
-            placeholder="执行人ID"
-            style="width: 130px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="执行人">
+          <GadRefInput v-model="query.executorId" kind="user" :company-id="companyKey" clearable placeholder="请选择执行人" style="width: 130px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="验收状态">
           <el-select v-model="query.acceptanceStatus" clearable placeholder="全部" style="width: 150px">
@@ -571,9 +566,9 @@ onMounted(() => {
             {{ row.requestId || '—' }}
           </template>
         </el-table-column>
-        <el-table-column label="执行人ID" prop="executorId" min-width="100" show-overflow-tooltip>
+        <el-table-column label="执行人" prop="executorId" min-width="100" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.executorId || '—' }}
+            <GadRefLabel kind="person" :value="row.executorId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="开始时间" width="165">
@@ -598,9 +593,9 @@ onMounted(() => {
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="验收人ID" prop="acceptedBy" min-width="100" show-overflow-tooltip>
+        <el-table-column label="验收人" prop="acceptedBy" min-width="100" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.acceptedBy || '—' }}
+            <GadRefLabel kind="person" :value="row.acceptedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="验收时间" width="165">
@@ -690,8 +685,8 @@ onMounted(() => {
             <el-descriptions-item label="服务申请ID">
               {{ detail.requestId || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="执行人ID">
-              {{ detail.executorId || '—' }}
+            <el-descriptions-item label="执行人">
+              <GadRefLabel kind="person" :value="detail.executorId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="开始时间">
               {{ formatDateTime(detail.startedAt) }}
@@ -704,8 +699,8 @@ onMounted(() => {
                 {{ serviceExecutionAcceptanceStatusLabel(detail.acceptanceStatus) }}
               </el-tag>
             </el-descriptions-item>
-            <el-descriptions-item label="验收人ID">
-              {{ detail.acceptedBy || '—' }}
+            <el-descriptions-item label="验收人">
+              <GadRefLabel kind="person" :value="detail.acceptedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="验收时间">
               {{ formatDateTime(detail.acceptedAt) }}
@@ -753,13 +748,8 @@ onMounted(() => {
         <el-form-item label="服务申请ID" prop="requestId">
           <el-input v-model="createForm.requestId" maxlength="19" placeholder="必填，会议服务申请ID" />
         </el-form-item>
-        <el-form-item label="执行人ID" prop="executorId">
-          <el-input
-            v-model="createForm.executorId"
-            maxlength="19"
-            clearable
-            placeholder="可选，留空默认当前操作人"
-          />
+        <el-form-item label="执行人" prop="executorId">
+          <GadRefInput v-model="createForm.executorId" kind="user" :company-id="companyKey" clearable placeholder="请选择执行人" />
         </el-form-item>
         <el-form-item label="开始时间" prop="startedAt">
           <el-date-picker

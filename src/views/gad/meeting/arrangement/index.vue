@@ -1,4 +1,5 @@
 <script setup name="GadMeetingArrangement" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance } from 'element-plus'
 
@@ -716,12 +717,12 @@ onMounted(() => {
         <el-table-column label="来源预约ID" width="105" show-overflow-tooltip>
           <template #default="{ row }">{{ row.bookingId || '—' }}</template>
         </el-table-column>
-        <el-table-column label="安排人ID" prop="arrangedBy" width="95" show-overflow-tooltip />
+        <el-table-column label="安排人" prop="arrangedBy" width="95" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.arrangedBy" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="安排时间" width="160">
           <template #default="{ row }">{{ formatDateTime(row.arrangedAt) }}</template>
         </el-table-column>
-        <el-table-column label="确认人ID" width="95" show-overflow-tooltip>
-          <template #default="{ row }">{{ row.confirmedBy || '—' }}</template>
+        <el-table-column label="确认人" width="95" show-overflow-tooltip>
+          <template #default="{ row }"><GadRefLabel kind="person" :value="row.confirmedBy" :company-id="companyKey" /></template>
         </el-table-column>
         <el-table-column label="确认时间" width="160">
           <template #default="{ row }">{{ formatDateTime(row.confirmedAt) }}</template>
@@ -806,9 +807,9 @@ onMounted(() => {
             <el-descriptions-item label="确认状态">{{ arrangementConfirmStatusLabel(detail.confirmStatus) }}</el-descriptions-item>
             <el-descriptions-item label="来源申请ID">{{ detail.applicationId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="来源预约ID">{{ detail.bookingId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="安排人ID">{{ detail.arrangedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="安排人"><GadRefLabel kind="person" :value="detail.arrangedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="安排时间">{{ formatDateTime(detail.arrangedAt) }}</el-descriptions-item>
-            <el-descriptions-item label="确认人ID">{{ detail.confirmedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
             <el-descriptions-item label="备注">{{ detail.remark || '—' }}</el-descriptions-item>

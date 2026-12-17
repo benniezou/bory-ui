@@ -1,4 +1,6 @@
 <script setup name="GadCanteenArea" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -533,8 +535,8 @@ onMounted(() => {
           <el-table-column label="区域类型" width="100" align="center">
             <template #default="{ row }">{{ areaTypeLabel(row.areaType) }}</template>
           </el-table-column>
-          <el-table-column label="地点ID" width="120" show-overflow-tooltip>
-            <template #default="{ row }">{{ row.locationId || '—' }}</template>
+          <el-table-column label="地点" width="120" show-overflow-tooltip>
+            <template #default="{ row }"><GadRefLabel kind="location" :value="row.locationId" :company-id="companyKey" /></template>
           </el-table-column>
           <el-table-column label="座位容量" width="95" align="right">
             <template #default="{ row }">{{ row.seatingCapacity ?? '—' }}</template>
@@ -596,8 +598,8 @@ onMounted(() => {
               <el-option v-for="item in AREA_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </el-form-item>
-          <el-form-item label="地点ID">
-            <el-input v-model="form.locationId" maxlength="19" placeholder="选填，数字ID" />
+          <el-form-item label="地点">
+            <GadRefInput v-model="form.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" />
           </el-form-item>
           <el-form-item label="座位容量">
             <el-input-number v-model="form.seatingCapacity" :min="0" :precision="0" controls-position="right" style="width: 200px" />
@@ -633,7 +635,7 @@ onMounted(() => {
           <el-descriptions-item label="区域编码">{{ detail.areaCode }}</el-descriptions-item>
           <el-descriptions-item label="区域名称">{{ detail.areaName }}</el-descriptions-item>
           <el-descriptions-item label="区域类型">{{ areaTypeLabel(detail.areaType) }}</el-descriptions-item>
-          <el-descriptions-item label="地点ID">{{ detail.locationId || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="地点"><GadRefLabel kind="location" :value="detail.locationId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="座位容量">{{ detail.seatingCapacity ?? '—' }}</el-descriptions-item>
           <el-descriptions-item label="状态">
             <el-tag :type="areaStatusTagType(detail.status)" size="small">{{ areaStatusLabel(detail.status) }}</el-tag>

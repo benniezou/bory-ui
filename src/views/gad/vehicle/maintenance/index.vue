@@ -1,4 +1,6 @@
 <script setup name="GadVehicleMaintenance" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -955,15 +957,8 @@ onMounted(() => {
 
     <el-card shadow="never" class="veh-maint-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-        <el-form-item label="站点ID">
-          <el-input
-            v-model="query.siteId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 110px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="站点">
+          <GadRefInput v-model="query.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" style="width: 110px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="车辆ID">
           <el-input
@@ -1065,7 +1060,7 @@ onMounted(() => {
         <el-table-column label="维修单号" prop="maintenanceNo" width="165" show-overflow-tooltip />
         <el-table-column label="维修主题" prop="maintenanceTitle" min-width="170" show-overflow-tooltip />
         <el-table-column label="车辆ID" prop="vehicleId" width="95" show-overflow-tooltip />
-        <el-table-column label="站点ID" prop="siteId" width="95" show-overflow-tooltip />
+        <el-table-column label="站点" prop="siteId" width="95" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.siteId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="维修类型" width="90" align="center">
           <template #default="{ row }">
             {{ maintenanceTypeLabel(row.maintenanceType) }}
@@ -1224,8 +1219,8 @@ onMounted(() => {
       <el-form ref="formRef" :model="form" :rules="rules" label-width="130px">
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="站点ID" prop="siteId">
-              <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" />
+            <el-form-item label="站点" prop="siteId">
+              <GadRefInput v-model="form.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -1426,7 +1421,7 @@ onMounted(() => {
           <el-descriptions :column="2" border size="small">
             <el-descriptions-item label="维修单ID">{{ detail.id || '—' }}</el-descriptions-item>
             <el-descriptions-item label="维修单号">{{ detail.maintenanceNo || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="站点"><GadRefLabel kind="location" :value="detail.siteId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="维修状态">
               <el-tag :type="maintenanceStatusTagType(detail.maintenanceStatus)" size="small">
@@ -1476,11 +1471,11 @@ onMounted(() => {
               {{ detail.maintenanceAmount ?? '—' }}
             </el-descriptions-item>
             <el-descriptions-item label="币种">{{ detail.currencyCode || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="验收人ID">{{ detail.acceptedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="验收人"><GadRefLabel kind="person" :value="detail.acceptedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="验收时间">
               {{ formatDateTime(detail.acceptedAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="制单人ID">{{ detail.createdBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="制单人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="创建时间">
               {{ formatDateTime(detail.createdAt) }}
             </el-descriptions-item>

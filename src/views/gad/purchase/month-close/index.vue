@@ -1,4 +1,6 @@
 <script setup name="PurchaseMonthClose" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -888,7 +890,7 @@ onMounted(() => {
             <template #default="{ row }">{{ amountText(row.diffAmount) }}</template>
           </el-table-column>
           <el-table-column label="复核人" width="120">
-            <template #default="{ row }">{{ row.reviewedByName || row.reviewedBy || '—' }}</template>
+            <template #default="{ row }"><template v-if="row.reviewedByName">{{ row.reviewedByName }}</template><GadRefLabel v-else kind="person" :value="row.reviewedBy" :company-id="companyKey" /></template>
           </el-table-column>
           <el-table-column label="审批态" width="100" align="center">
             <template #default="{ row }">
@@ -1020,7 +1022,7 @@ onMounted(() => {
             </template>
           </el-table-column>
           <el-table-column label="责任人" width="110">
-            <template #default="{ row }">{{ row.handlerName || row.handlerId || '—' }}</template>
+            <template #default="{ row }"><template v-if="row.handlerName">{{ row.handlerName }}</template><GadRefLabel v-else kind="person" :value="row.handlerId" :company-id="companyKey" /></template>
           </el-table-column>
           <el-table-column label="状态" width="100" align="center">
             <template #default="{ row }">
@@ -1164,8 +1166,8 @@ onMounted(() => {
         </el-row>
         <el-row :gutter="12">
           <el-col :span="12">
-            <el-form-item label="责任人 ID">
-              <el-input v-model="diffForm.handlerId" placeholder="选填" />
+            <el-form-item label="责任人">
+              <GadRefInput v-model="diffForm.handlerId" kind="user" :company-id="companyKey" clearable placeholder="请选择责任人" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -1271,11 +1273,11 @@ onMounted(() => {
             <el-descriptions-item label="对手侧金额">{{ amountText(diffDetail.rightAmount) }}</el-descriptions-item>
             <el-descriptions-item label="差额">{{ amountText(diffDetail.diffAmount) }}</el-descriptions-item>
             <el-descriptions-item label="币种">{{ amountText(diffDetail.currencyCode) }}</el-descriptions-item>
-            <el-descriptions-item label="责任人">{{ diffDetail.handlerName || diffDetail.handlerId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="责任人"><template v-if="diffDetail.handlerName">{{ diffDetail.handlerName }}</template><GadRefLabel v-else kind="person" :value="diffDetail.handlerId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="关联异常">{{ diffDetail.exceptionNo || '—' }}</el-descriptions-item>
             <el-descriptions-item label="维度" :span="2">{{ dimensionText(diffDetail.dimension) }}</el-descriptions-item>
             <el-descriptions-item label="处理结论" :span="2">{{ diffDetail.closeReason || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="关闭人">{{ diffDetail.closedByName || diffDetail.closedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="关闭人"><template v-if="diffDetail.closedByName">{{ diffDetail.closedByName }}</template><GadRefLabel v-else kind="person" :value="diffDetail.closedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="关闭时间">{{ formatDateTime(diffDetail.closedAt) }}</el-descriptions-item>
           </el-descriptions>
         </template>

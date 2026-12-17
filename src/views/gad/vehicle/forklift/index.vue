@@ -1,4 +1,6 @@
 <script setup name="GadVehicleForklift" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -559,15 +561,8 @@ onMounted(() => {
 
     <el-card shadow="never" class="veh-forklift-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-        <el-form-item label="站点ID">
-          <el-input
-            v-model="query.siteId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 120px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="站点">
+          <GadRefInput v-model="query.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" style="width: 120px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="车辆ID">
           <el-input
@@ -579,15 +574,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="操作司机ID">
-          <el-input
-            v-model="query.operatorDriverId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 120px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="操作司机">
+          <GadRefInput v-model="query.operatorDriverId" kind="driver" :company-id="companyKey" clearable placeholder="请选择操作司机" style="width: 120px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="运行状态">
           <el-select v-model="query.operationStatus" clearable placeholder="全部" style="width: 130px">
@@ -668,8 +656,8 @@ onMounted(() => {
       >
         <el-table-column label="运行单号" prop="operationNo" width="160" show-overflow-tooltip />
         <el-table-column label="车辆ID" prop="vehicleId" width="110" show-overflow-tooltip />
-        <el-table-column label="站点ID" prop="siteId" width="110" show-overflow-tooltip />
-        <el-table-column label="操作司机ID" prop="operatorDriverId" width="120" show-overflow-tooltip />
+        <el-table-column label="站点" prop="siteId" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.siteId" :company-id="companyKey" /></template></el-table-column>
+        <el-table-column label="操作司机" prop="operatorDriverId" width="120" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="driver" :value="row.operatorDriverId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="作业日期" width="110">
           <template #default="{ row }">
             {{ row.operationDate || '—' }}
@@ -786,8 +774,8 @@ onMounted(() => {
       <el-form ref="formRef" :model="form" :rules="rules" label-width="130px">
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="站点ID" prop="siteId">
-              <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" />
+            <el-form-item label="站点" prop="siteId">
+              <GadRefInput v-model="form.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -796,8 +784,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="操作司机ID" prop="operatorDriverId">
-              <el-input v-model="form.operatorDriverId" maxlength="19" placeholder="数字驾驶员ID" />
+            <el-form-item label="操作司机" prop="operatorDriverId">
+              <GadRefInput v-model="form.operatorDriverId" kind="driver" :company-id="companyKey" clearable placeholder="请选择操作司机" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -843,8 +831,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="作业地点ID" prop="workLocationId">
-              <el-input v-model="form.workLocationId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="作业地点" prop="workLocationId">
+              <GadRefInput v-model="form.workLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择作业地点" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
@@ -883,10 +871,10 @@ onMounted(() => {
             <el-descriptions-item label="运行单号">
               {{ detail.operationNo || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="站点"><GadRefLabel kind="location" :value="detail.siteId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="操作司机ID">
-              {{ detail.operatorDriverId || '—' }}
+            <el-descriptions-item label="操作司机">
+              <GadRefLabel kind="driver" :value="detail.operatorDriverId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="任务ID">{{ detail.taskId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="作业日期">
@@ -907,8 +895,8 @@ onMounted(() => {
             <el-descriptions-item label="本次运行小时">
               {{ detail.operatingHoursUsed ?? '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="作业地点ID">
-              {{ detail.workLocationId || '—' }}
+            <el-descriptions-item label="作业地点">
+              <GadRefLabel kind="location" :value="detail.workLocationId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="运行状态">
               <el-tag :type="forkliftStatusTagType(detail.operationStatus)" size="small">
@@ -920,8 +908,8 @@ onMounted(() => {
                 {{ abnormalFlagLabel(detail.abnormalFlag) }}
               </el-tag>
             </el-descriptions-item>
-            <el-descriptions-item label="记录人ID">
-              {{ detail.recordedBy || '—' }}
+            <el-descriptions-item label="记录人">
+              <GadRefLabel kind="person" :value="detail.recordedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="创建时间">
               {{ formatDateTime(detail.createdAt) }}
@@ -1027,8 +1015,8 @@ onMounted(() => {
               style="width: 100%"
             />
           </el-form-item>
-          <el-form-item label="作业地点ID">
-            <el-input v-model="actionForm.workLocationId" maxlength="19" placeholder="选填，数字ID" />
+          <el-form-item label="作业地点">
+            <GadRefInput v-model="actionForm.workLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择作业地点" />
           </el-form-item>
           <el-form-item label="作业内容">
             <el-input

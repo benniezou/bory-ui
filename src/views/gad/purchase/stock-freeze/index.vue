@@ -1,4 +1,6 @@
 <script setup name="GadPurchaseStockFreeze" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -387,7 +389,7 @@ onMounted(() => {
         <el-input v-model="query.itemId" clearable placeholder="物品 ID" style="width: 110px" />
       </el-form-item>
       <el-form-item label="仓位">
-        <el-input v-model="query.locationId" clearable placeholder="仓位 ID" style="width: 110px" />
+        <GadRefInput v-model="query.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择仓位" style="width: 110px" />
       </el-form-item>
       <el-form-item label="冻结时间">
         <el-date-picker
@@ -421,7 +423,7 @@ onMounted(() => {
       <el-table-column label="物品" min-width="170" show-overflow-tooltip>
         <template #default="{ row }">{{ row.itemCode }} {{ row.itemName }}</template>
       </el-table-column>
-      <el-table-column prop="locationId" label="仓位" width="90" />
+      <el-table-column prop="locationId" label="仓位" width="90"><template #default="{ row }"><GadRefLabel kind="location" :value="row.locationId" :company-id="companyKey" /></template></el-table-column>
       <el-table-column label="批次" width="110">
         <template #default="{ row }">{{ row.lotNo || '—' }}</template>
       </el-table-column>
@@ -503,7 +505,7 @@ onMounted(() => {
         <el-row :gutter="16">
           <el-col :span="12">
             <el-form-item label="仓位 ID" required>
-              <el-input v-model="createForm.locationId" maxlength="20" placeholder="仓位 ID（数字）" />
+              <GadRefInput v-model="createForm.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择仓位 ID" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -565,18 +567,18 @@ onMounted(() => {
             <el-descriptions-item label="物品编码">{{ detail.itemCode || '—' }}</el-descriptions-item>
             <el-descriptions-item label="物品名称">{{ detail.itemName || '—' }}</el-descriptions-item>
             <el-descriptions-item label="物品 ID">{{ detail.itemId }}</el-descriptions-item>
-            <el-descriptions-item label="仓位">{{ detail.locationId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="仓位"><GadRefLabel kind="location" :value="detail.locationId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="批次">{{ detail.lotNo || '—' }}</el-descriptions-item>
             <el-descriptions-item label="冻结数量">{{ detail.freezeQty || '—' }}</el-descriptions-item>
             <el-descriptions-item label="来源类型">{{ stockFreezeSourceTypeLabel(detail.sourceType) }}</el-descriptions-item>
             <el-descriptions-item label="来源单据 ID">{{ detail.sourceBusinessId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="冻结原因" :span="2">{{ detail.freezeReason || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="冻结人">{{ detail.frozenBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="冻结人"><GadRefLabel kind="person" :value="detail.frozenBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="冻结时间">{{ formatDateTime(detail.frozenAt) }}</el-descriptions-item>
-            <el-descriptions-item label="解冻人">{{ detail.releasedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="解冻人"><GadRefLabel kind="person" :value="detail.releasedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="解冻时间">{{ formatDateTime(detail.releasedAt) }}</el-descriptions-item>
             <el-descriptions-item label="解冻/取消原因" :span="2">{{ detail.releaseReason || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="审核人">{{ detail.reviewerId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="审核人"><GadRefLabel kind="person" :value="detail.reviewerId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="审核时间">{{ formatDateTime(detail.reviewedAt) }}</el-descriptions-item>
             <el-descriptions-item label="创建时间" :span="2">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           </el-descriptions>

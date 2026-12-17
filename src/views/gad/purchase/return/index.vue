@@ -1,4 +1,6 @@
 <script setup name="PurchaseReturn" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -528,8 +530,8 @@ watch(
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="退用人ID">
-              <el-input v-model="editForm.returnerId" placeholder="选填，默认当前用户" />
+            <el-form-item label="退用人">
+              <GadRefInput v-model="editForm.returnerId" kind="user" :company-id="companyKey" clearable placeholder="请选择退用人" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -610,7 +612,7 @@ watch(
           <el-descriptions-item label="检查结论">{{ detail.reviewResult || '-' }}</el-descriptions-item>
           <el-descriptions-item label="检查意见">{{ detail.reviewComment || '-' }}</el-descriptions-item>
           <el-descriptions-item label="退库原因" :span="2">{{ detail.returnReason }}</el-descriptions-item>
-          <el-descriptions-item label="确认人">{{ detail.confirmedBy || '-' }}</el-descriptions-item>
+          <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
         </el-descriptions>
         <el-table :data="detail.lines || []" border size="small" style="margin-top: 16px">

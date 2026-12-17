@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed } from 'vue'
 
 import {
@@ -25,6 +26,8 @@ const visible = computed({
   set: (value: boolean) => emit('update:modelValue', value)
 })
 
+const company = computed(() => (props.detail?.companyId ? String(props.detail.companyId) : ''))
+
 function amountText(value?: string | null): string {
   return value === null || value === undefined || value.trim() === '' ? '—' : value
 }
@@ -41,7 +44,7 @@ function amountText(value?: string | null): string {
           </el-tag>
         </el-descriptions-item>
         <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="站点"><GadRefLabel kind="location" :value="detail.siteId" :company-id="company" /></el-descriptions-item>
         <el-descriptions-item label="能源类型">{{ energyTypeLabel(detail.energyType) }}</el-descriptions-item>
         <el-descriptions-item label="来源类型">{{ energySourceTypeLabel(detail.sourceType) }}</el-descriptions-item>
         <el-descriptions-item label="加油/充电时间">{{ formatDateTime(detail.supplyAt) }}</el-descriptions-item>
@@ -58,7 +61,7 @@ function amountText(value?: string | null): string {
         <el-descriptions-item label="补给时累计运行小时">{{ amountText(detail.operatingHours) }}</el-descriptions-item>
         <el-descriptions-item label="能源卡号">{{ detail.energyCardNo || '—' }}</el-descriptions-item>
         <el-descriptions-item label="外部交易流水号">{{ detail.externalTransactionNo || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="记录人">{{ detail.recordedBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="记录人"><GadRefLabel kind="person" :value="detail.recordedBy" /></el-descriptions-item>
         <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
         <el-descriptions-item label="备注" :span="2">{{ detail.remark || '—' }}</el-descriptions-item>
       </el-descriptions>

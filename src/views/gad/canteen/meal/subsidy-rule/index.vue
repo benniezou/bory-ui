@@ -1,4 +1,6 @@
 <script setup name="GadCanteenSubsidyRule" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -749,8 +751,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="部门ID">
-              <el-input v-model="form.departmentId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="部门">
+              <GadRefInput v-model="form.departmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择部门" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -856,11 +858,11 @@ onMounted(() => {
           <el-descriptions-item label="封顶金额">{{ detail.maxSubsidyAmount ?? '—' }}</el-descriptions-item>
           <el-descriptions-item label="币种">{{ detail.currencyCode }}</el-descriptions-item>
           <el-descriptions-item label="员工类型">{{ detail.employeeType || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="部门ID">{{ detail.departmentId || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="部门"><GadRefLabel kind="department" :value="detail.departmentId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="餐次ID">{{ detail.mealPeriodId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="生效日期">{{ detail.effectiveFrom || '—' }}</el-descriptions-item>
           <el-descriptions-item label="失效日期">{{ detail.effectiveTo || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
         </el-descriptions>

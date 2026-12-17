@@ -1,4 +1,6 @@
 <script setup name="GadReportQueryProfile" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -594,8 +596,8 @@ onMounted(() => {
 
     <el-card shadow="never" class="query-profile-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-        <el-form-item label="用户ID">
-          <el-input v-model="query.userId" placeholder="数字ID" clearable style="width: 110px" />
+        <el-form-item label="用户">
+          <GadRefInput v-model="query.userId" kind="user" :company-id="companyKey" clearable placeholder="请选择用户" style="width: 110px" />
         </el-form-item>
         <el-form-item label="报表ID">
           <el-input v-model="query.reportId" placeholder="数字ID" clearable style="width: 110px" />
@@ -646,7 +648,7 @@ onMounted(() => {
         <el-table-column label="方案编码" prop="profileCode" min-width="150" show-overflow-tooltip />
         <el-table-column label="方案名称" prop="profileName" min-width="170" show-overflow-tooltip />
         <el-table-column label="报表ID" prop="reportId" width="100" align="center" />
-        <el-table-column label="所属用户ID" prop="userId" width="110" align="center" />
+        <el-table-column label="所属用户" prop="userId" width="110" align="center"><template #default="{ row }"><GadRefLabel kind="user" :value="row.userId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="默认标记" width="100" align="center">
           <template #default="{ row }">
             <el-tag v-if="row.isDefault === 1" type="warning" size="small">
@@ -840,7 +842,7 @@ onMounted(() => {
             <el-descriptions-item label="方案编码">{{ detail.profileCode || '—' }}</el-descriptions-item>
             <el-descriptions-item label="方案名称">{{ detail.profileName || '—' }}</el-descriptions-item>
             <el-descriptions-item label="报表ID">{{ detail.reportId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="所属用户ID">{{ detail.userId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="所属用户"><GadRefLabel kind="user" :value="detail.userId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="默认标记">
               {{ queryProfileDefaultLabel(detail.isDefault) }}
             </el-descriptions-item>

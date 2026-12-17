@@ -1,4 +1,6 @@
 <script setup name="GadVehicleInspection" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -483,15 +485,8 @@ onMounted(() => {
 
     <el-card shadow="never" class="veh-inspection-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-        <el-form-item label="站点ID">
-          <el-input
-            v-model="query.siteId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 120px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="站点">
+          <GadRefInput v-model="query.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" style="width: 120px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="车辆ID">
           <el-input
@@ -577,7 +572,7 @@ onMounted(() => {
       >
         <el-table-column label="检验记录ID" prop="id" width="130" show-overflow-tooltip />
         <el-table-column label="车辆ID" prop="vehicleId" width="110" show-overflow-tooltip />
-        <el-table-column label="站点ID" prop="siteId" width="110" show-overflow-tooltip />
+        <el-table-column label="站点" prop="siteId" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.siteId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="检验类型" width="110" align="center">
           <template #default="{ row }">
             {{ inspectionTypeLabel(row.inspectionType) }}
@@ -676,8 +671,8 @@ onMounted(() => {
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="站点ID" prop="siteId">
-              <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" />
+            <el-form-item label="站点" prop="siteId">
+              <GadRefInput v-model="form.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -806,7 +801,7 @@ onMounted(() => {
         <template v-if="detail">
           <el-descriptions :column="2" border size="small">
             <el-descriptions-item label="记录ID">{{ detail.id || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="站点"><GadRefLabel kind="location" :value="detail.siteId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="检验类型">
               {{ inspectionTypeLabel(detail.inspectionType) }}
@@ -836,8 +831,8 @@ onMounted(() => {
             <el-descriptions-item label="附件关联ID">
               {{ detail.fileRelationId || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="操作人ID">
-              {{ detail.operatorId || '—' }}
+            <el-descriptions-item label="操作人">
+              <GadRefLabel kind="person" :value="detail.operatorId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="创建时间">
               {{ formatDateTime(detail.createdAt) }}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed } from 'vue'
 
 import {
@@ -26,6 +27,8 @@ const visible = computed({
   get: () => props.modelValue,
   set: (value: boolean) => emit('update:modelValue', value)
 })
+
+const company = computed(() => (props.detail?.companyId ? String(props.detail.companyId) : ''))
 </script>
 
 <template>
@@ -45,15 +48,15 @@ const visible = computed({
           </el-tag>
         </el-descriptions-item>
         <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="站点"><GadRefLabel kind="location" :value="detail.siteId" :company-id="company" /></el-descriptions-item>
         <el-descriptions-item label="行程ID">{{ detail.tripId || '—' }}</el-descriptions-item>
         <el-descriptions-item label="关联检查记录ID">{{ detail.checkRecordId || '—' }}</el-descriptions-item>
         <el-descriptions-item label="异常发生时间">{{ formatDateTime(detail.exceptionAt) }}</el-descriptions-item>
         <el-descriptions-item label="是否要求停用车辆">{{ stopVehicleLabel(detail.stopVehicle) }}</el-descriptions-item>
         <el-descriptions-item label="关联维修保养单ID">{{ detail.maintenanceId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="处理责任人ID">{{ detail.responsibleId || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="处理责任人"><GadRefLabel kind="person" :value="detail.responsibleId" /></el-descriptions-item>
         <el-descriptions-item label="解决时间">{{ formatDateTime(detail.resolvedAt) }}</el-descriptions-item>
-        <el-descriptions-item label="上报人">{{ detail.reportedBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="上报人"><GadRefLabel kind="person" :value="detail.reportedBy" /></el-descriptions-item>
         <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
         <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
         <el-descriptions-item label="异常描述" :span="2">

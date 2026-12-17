@@ -1,4 +1,6 @@
 <script setup name="GadAffairServiceRequest" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 import { ArrowDown } from '@element-plus/icons-vue'
@@ -1200,15 +1202,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="申请人ID">
-          <el-input
-            v-model="query.applicantId"
-            clearable
-            maxlength="19"
-            placeholder="员工ID"
-            style="width: 120px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="申请人">
+          <GadRefInput v-model="query.applicantId" kind="user" :company-id="companyKey" clearable placeholder="请选择申请人" style="width: 120px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -1273,7 +1268,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="申请人" min-width="100" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.applicantName || row.applicantId || '—' }}
+            <template v-if="row.applicantName">{{ row.applicantName }}</template><GadRefLabel v-else kind="person" :value="row.applicantId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="优先级" width="80" align="center">
@@ -1458,13 +1453,8 @@ onMounted(() => {
               </el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item label="申请部门ID" prop="departmentId">
-            <el-input
-              v-model="form.departmentId"
-              maxlength="19"
-              placeholder="选填，数字部门ID"
-              style="width: 260px"
-            />
+          <el-form-item label="申请部门" prop="departmentId">
+            <GadRefInput v-model="form.departmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择申请部门" style="width: 260px" />
           </el-form-item>
           <el-form-item label="申请部门名称" prop="departmentName">
             <el-input v-model="form.departmentName" maxlength="128" placeholder="选填" style="width: 300px" />
@@ -1490,13 +1480,8 @@ onMounted(() => {
               style="width: 240px"
             />
           </el-form-item>
-          <el-form-item label="地点ID" prop="locationId">
-            <el-input
-              v-model="form.locationId"
-              maxlength="19"
-              placeholder="选填，数字地点ID"
-              style="width: 260px"
-            />
+          <el-form-item label="地点" prop="locationId">
+            <GadRefInput v-model="form.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 260px" />
           </el-form-item>
           <el-form-item label="地点描述" prop="locationSnapshot">
             <el-input v-model="form.locationSnapshot" maxlength="500" placeholder="选填" />
@@ -1632,14 +1617,14 @@ onMounted(() => {
             <el-descriptions-item label="申请人">
               {{ detail.applicantName || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="申请人ID">
-              {{ detail.applicantId || '—' }}
+            <el-descriptions-item label="申请人">
+              <GadRefLabel kind="person" :value="detail.applicantId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="申请部门">
               {{ detail.departmentName || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="申请部门ID">
-              {{ detail.departmentId || '—' }}
+            <el-descriptions-item label="申请部门">
+              <GadRefLabel kind="department" :value="detail.departmentId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="联系电话">
               {{ detail.contactMobile || '—' }}
@@ -1658,14 +1643,14 @@ onMounted(() => {
             <el-descriptions-item label="地点描述">
               {{ detail.locationSnapshot || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="地点ID">
-              {{ detail.locationId || '—' }}
+            <el-descriptions-item label="地点">
+              <GadRefLabel kind="location" :value="detail.locationId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="审核结果">
               {{ serviceReviewResultLabel(detail.reviewResult) }}
             </el-descriptions-item>
-            <el-descriptions-item label="审核人ID">
-              {{ detail.reviewedBy || '—' }}
+            <el-descriptions-item label="审核人">
+              <GadRefLabel kind="person" :value="detail.reviewedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="审核时间">
               {{ formatDateTime(detail.reviewedAt) }}
@@ -1676,8 +1661,8 @@ onMounted(() => {
             <el-descriptions-item label="完成时间">
               {{ formatDateTime(detail.completedAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="确认人ID">
-              {{ detail.confirmedBy || '—' }}
+            <el-descriptions-item label="确认人">
+              <GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="版本号">
               {{ detail.version ?? '—' }}
@@ -1756,12 +1741,12 @@ onMounted(() => {
               </el-table-column>
               <el-table-column label="处理人" min-width="100" show-overflow-tooltip>
                 <template #default="{ row }">
-                  {{ row.handlerName || row.handlerId || '—' }}
+                  <template v-if="row.handlerName">{{ row.handlerName }}</template><GadRefLabel v-else kind="person" :value="row.handlerId" :company-id="companyKey" />
                 </template>
               </el-table-column>
-              <el-table-column label="下一处理人ID" width="110" align="center">
+              <el-table-column label="下一处理人" width="110" align="center">
                 <template #default="{ row }">
-                  {{ row.nextHandlerId || '—' }}
+                  <GadRefLabel kind="person" :value="row.nextHandlerId" :company-id="companyKey" />
                 </template>
               </el-table-column>
               <el-table-column label="处理结果" prop="handlingResult" min-width="140" show-overflow-tooltip>
@@ -1786,7 +1771,7 @@ onMounted(() => {
             <h4 class="sr-detail__title">服务评价</h4>
             <el-descriptions v-if="detailEvaluation" :column="2" border size="small">
               <el-descriptions-item label="评价人">
-                {{ detailEvaluation.evaluatorName || detailEvaluation.evaluatorId || '—' }}
+                <template v-if="detailEvaluation.evaluatorName">{{ detailEvaluation.evaluatorName }}</template><GadRefLabel v-else kind="person" :value="detailEvaluation.evaluatorId" :company-id="companyKey" />
               </el-descriptions-item>
               <el-descriptions-item label="评价时间">
                 {{ formatDateTime(detailEvaluation.evaluatedAt || detailEvaluation.createdAt) }}
@@ -1859,13 +1844,8 @@ onMounted(() => {
           </el-form-item>
         </template>
         <template v-else-if="actionMode === 'assign' || actionMode === 'transfer'">
-          <el-form-item label="下一处理人ID" required>
-            <el-input
-              v-model="actionForm.nextHandlerId"
-              maxlength="19"
-              placeholder="数字员工ID"
-              style="width: 240px"
-            />
+          <el-form-item label="下一处理人" required>
+            <GadRefInput v-model="actionForm.nextHandlerId" kind="user" :company-id="companyKey" clearable placeholder="请选择下一处理人" style="width: 240px" />
           </el-form-item>
           <el-form-item label="处理备注">
             <el-input

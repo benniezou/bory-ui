@@ -1,4 +1,6 @@
 <script setup name="GadVehicleDriver" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -338,15 +340,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="站点ID">
-          <el-input
-            v-model="query.siteId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 130px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="站点">
+          <GadRefInput v-model="query.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" style="width: 130px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="人员类型">
           <el-select v-model="query.driverType" clearable placeholder="全部" style="width: 140px">
@@ -406,7 +401,7 @@ onMounted(() => {
         empty-text="暂无驾驶员档案"
       >
         <el-table-column label="员工姓名" prop="employeeName" min-width="110" show-overflow-tooltip />
-        <el-table-column label="员工ID" prop="employeeId" width="100" align="center" />
+        <el-table-column label="员工" prop="employeeId" width="100" align="center"><template #default="{ row }"><GadRefLabel kind="employee" :value="row.employeeId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="工号" prop="employeeNo" width="110" show-overflow-tooltip>
           <template #default="{ row }">
             {{ row.employeeNo || '—' }}

@@ -1,4 +1,5 @@
 <script setup name="GadExpenseFinanceBatch" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -1291,7 +1292,7 @@ onMounted(() => {
           <el-descriptions-item label="外部批次ID">{{ detail.externalBatchId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="发送时间">{{ formatDateTime(detail.sentAt) }}</el-descriptions-item>
           <el-descriptions-item label="完成时间">{{ formatDateTime(detail.completedAt) }}</el-descriptions-item>
-          <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
           <el-descriptions-item label="错误信息" :span="2">

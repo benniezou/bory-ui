@@ -1,4 +1,6 @@
 <script setup name="GadVisitorReview" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -300,13 +302,7 @@ onMounted(() => {
           </el-select>
         </el-form-item>
         <el-form-item label="被访人">
-          <el-input
-            v-model="query.hostEmployeeId"
-            clearable
-            placeholder="被访人 ID"
-            style="width: 140px"
-            @keyup.enter="handleQuery"
-          />
+          <GadRefInput v-model="query.hostEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择被访人" style="width: 140px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="到访日期">
           <el-date-picker
@@ -496,25 +492,25 @@ onMounted(() => {
             <el-descriptions-item label="访客手机">{{ detail.visitorMobile || '—' }}</el-descriptions-item>
             <el-descriptions-item label="访客单位">{{ detail.visitorOrgName || '—' }}</el-descriptions-item>
             <el-descriptions-item label="来访人数">{{ detail.visitorCount ?? '—' }}</el-descriptions-item>
-            <el-descriptions-item label="被访人">{{ detail.hostEmployeeId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="被访部门">{{ detail.hostDeptId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="接待部门">{{ detail.receptionDeptId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="访客档案ID">{{ detail.visitorId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="被访人"><GadRefLabel kind="employee" :value="detail.hostEmployeeId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="被访部门"><GadRefLabel kind="department" :value="detail.hostDeptId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="接待部门"><GadRefLabel kind="department" :value="detail.receptionDeptId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="访客档案"><GadRefLabel kind="visitor" :value="detail.visitorId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="预计到达">
               {{ formatDateTime(detail.expectedArrivalAt) }}
             </el-descriptions-item>
             <el-descriptions-item label="预计离开">
               {{ formatDateTime(detail.expectedLeaveAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="来访地点">{{ detail.visitLocationId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="来访地点"><GadRefLabel kind="location" :value="detail.visitLocationId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="入厂门岗">
-              {{ detail.entryGateLocationId || '—' }}
+              <GadRefLabel kind="location" :value="detail.entryGateLocationId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="关联会议">{{ detail.meetingId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="提交时间">
               {{ formatDateTime(detail.submittedAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="确认人">{{ detail.confirmedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="确认时间">
               {{ formatDateTime(detail.confirmedAt) }}
             </el-descriptions-item>
@@ -534,11 +530,11 @@ onMounted(() => {
             <el-descriptions-item label="取消原因" :span="2">
               {{ detail.cancelReason || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="创建时间">
               {{ formatDateTime(detail.createdAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="更新人">{{ detail.updatedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="detail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="更新时间">
               {{ formatDateTime(detail.updatedAt) }}
             </el-descriptions-item>
@@ -592,13 +588,13 @@ onMounted(() => {
               <template #default="scope">{{ formatDateTime(scope.row.requiredAt) }}</template>
             </el-table-column>
             <el-table-column label="地点" width="100">
-              <template #default="scope">{{ scope.row.locationId || '—' }}</template>
+              <template #default="scope"><GadRefLabel kind="location" :value="scope.row.locationId" :company-id="companyKey" /></template>
             </el-table-column>
             <el-table-column label="状态" width="90">
               <template #default="scope">{{ scope.row.status || '—' }}</template>
             </el-table-column>
             <el-table-column label="执行人" width="100">
-              <template #default="scope">{{ scope.row.assignedTo || '—' }}</template>
+              <template #default="scope"><GadRefLabel kind="person" :value="scope.row.assignedTo" :company-id="companyKey" /></template>
             </el-table-column>
             <el-table-column label="结果说明" min-width="120" show-overflow-tooltip>
               <template #default="scope">{{ scope.row.resultNote || '—' }}</template>
@@ -621,7 +617,7 @@ onMounted(() => {
               <template #default="scope">{{ scope.row.reviewComment || '—' }}</template>
             </el-table-column>
             <el-table-column label="审核人" width="110">
-              <template #default="scope">{{ scope.row.reviewerId || '—' }}</template>
+              <template #default="scope"><GadRefLabel kind="person" :value="scope.row.reviewerId" :company-id="companyKey" /></template>
             </el-table-column>
             <el-table-column label="审核时间" width="150">
               <template #default="scope">{{ formatDateTime(scope.row.reviewedAt) }}</template>

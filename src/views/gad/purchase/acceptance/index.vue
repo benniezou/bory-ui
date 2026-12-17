@@ -1,4 +1,6 @@
 <script setup name="PurchaseAcceptance" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -1523,8 +1525,8 @@ watch(companyKey, (value: string) => {
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column prop="operatorId" label="提交人" width="120" />
-          <el-table-column prop="confirmedBy" label="确认人" width="120" />
+          <el-table-column prop="operatorId" label="提交人" width="120"><template #default="{ row }"><GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" /></template></el-table-column>
+          <el-table-column prop="confirmedBy" label="确认人" width="120"><template #default="{ row }"><GadRefLabel kind="person" :value="row.confirmedBy" :company-id="companyKey" /></template></el-table-column>
           <el-table-column label="操作" min-width="260" fixed="right">
             <template #default="{ row }">
               <el-button
@@ -1611,13 +1613,13 @@ watch(companyKey, (value: string) => {
             </el-form-item>
           </el-col>
           <el-col :span="6">
-            <el-form-item label="收货部门ID">
-              <el-input v-model="arrivalForm.receiverDeptId" placeholder="选填" />
+            <el-form-item label="收货部门">
+              <GadRefInput v-model="arrivalForm.receiverDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择收货部门" />
             </el-form-item>
           </el-col>
           <el-col :span="6">
-            <el-form-item label="送货点位ID">
-              <el-input v-model="arrivalForm.deliveryLocationId" placeholder="选填" />
+            <el-form-item label="送货点位">
+              <GadRefInput v-model="arrivalForm.deliveryLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择送货点位" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -1720,8 +1722,8 @@ watch(companyKey, (value: string) => {
         </el-row>
         <el-row :gutter="16">
           <el-col :span="8">
-            <el-form-item label="收货部门ID">
-              <el-input v-model="acceptanceForm.receiverDeptId" placeholder="选填" />
+            <el-form-item label="收货部门">
+              <GadRefInput v-model="acceptanceForm.receiverDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择收货部门" />
             </el-form-item>
           </el-col>
           <el-col :span="16">
@@ -1839,7 +1841,7 @@ watch(companyKey, (value: string) => {
           <el-descriptions-item label="收货地址" :span="2">{{ arrivalDetail.deliveryAddress || '—' }}</el-descriptions-item>
           <el-descriptions-item label="请购单ID">{{ arrivalDetail.requestId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="执行单ID">{{ arrivalDetail.executionId || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="登记人">{{ arrivalDetail.createdBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="登记人"><GadRefLabel kind="person" :value="arrivalDetail.createdBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="登记时间">{{ formatDateTime(arrivalDetail.createdAt) }}</el-descriptions-item>
           <el-descriptions-item label="备注" :span="2">{{ arrivalDetail.remark || '—' }}</el-descriptions-item>
           <el-descriptions-item label="附件引用" :span="2">{{ arrivalDetail.attachmentRefs || '—' }}</el-descriptions-item>
@@ -1897,9 +1899,9 @@ watch(companyKey, (value: string) => {
           <el-descriptions-item label="合格合计">{{ acceptanceDetail.acceptedQty ?? '—' }}</el-descriptions-item>
           <el-descriptions-item label="不合格合计">{{ acceptanceDetail.rejectedQty ?? '—' }}</el-descriptions-item>
           <el-descriptions-item label="复核结论">{{ acceptanceDetail.reviewResult || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="验收人">{{ acceptanceDetail.inspectorId || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="验收人"><GadRefLabel kind="person" :value="acceptanceDetail.inspectorId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="验收时间">{{ formatDateTime(acceptanceDetail.inspectedAt) }}</el-descriptions-item>
-          <el-descriptions-item label="复核人">{{ acceptanceDetail.reviewerConfirmId || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="复核人"><GadRefLabel kind="person" :value="acceptanceDetail.reviewerConfirmId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="复核时间">{{ formatDateTime(acceptanceDetail.reviewerConfirmAt) }}</el-descriptions-item>
           <el-descriptions-item label="验收意见" :span="2">{{ acceptanceDetail.reviewComment || '—' }}</el-descriptions-item>
           <el-descriptions-item label="备注" :span="2">{{ acceptanceDetail.remark || '—' }}</el-descriptions-item>
@@ -1950,9 +1952,9 @@ watch(companyKey, (value: string) => {
           </el-descriptions-item>
           <el-descriptions-item label="入库日期">{{ formatDateTime(inboundDetail.inboundDate) }}</el-descriptions-item>
           <el-descriptions-item label="入库数量">{{ inboundDetail.totalQty ?? '—' }}</el-descriptions-item>
-          <el-descriptions-item label="提交人">{{ inboundDetail.operatorId || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="提交人"><GadRefLabel kind="person" :value="inboundDetail.operatorId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="提交时间">{{ formatDateTime(inboundDetail.createdAt) }}</el-descriptions-item>
-          <el-descriptions-item label="确认人">{{ inboundDetail.confirmedBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="inboundDetail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="确认时间">{{ formatDateTime(inboundDetail.confirmedAt) }}</el-descriptions-item>
           <el-descriptions-item label="备注" :span="2">{{ inboundDetail.remark || '—' }}</el-descriptions-item>
         </el-descriptions>

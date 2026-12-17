@@ -1,4 +1,5 @@
 <script setup lang="ts" name="AssetChange">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 /**
  * 资产变更记录
  *
@@ -164,7 +165,7 @@ getList()
         <el-descriptions-item label="变更后地点">{{ detail.afterSiteName || '-' }}</el-descriptions-item>
         <el-descriptions-item label="变更原因" :span="2">{{ detail.changeReason || '-' }}</el-descriptions-item>
         <el-descriptions-item label="登记时间">{{ detail.gmtCreate || '-' }}</el-descriptions-item>
-        <el-descriptions-item label="操作人">{{ detail.createBy || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="操作人"><GadRefLabel kind="person" :value="detail.createBy" /></el-descriptions-item>
       </el-descriptions>
       <template #footer>
         <el-button @click="detailVisible = false">关闭</el-button>

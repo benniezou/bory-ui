@@ -1,4 +1,6 @@
 <script setup name="GadVisitorCheckin" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -655,14 +657,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="接待人ID">
-          <el-input
-            v-model="query.hostEmployeeId"
-            clearable
-            placeholder="hostEmployeeId"
-            style="width: 150px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="接待人">
+          <GadRefInput v-model="query.hostEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择接待人" style="width: 150px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="入访日期">
           <el-date-picker
@@ -700,8 +696,8 @@ onMounted(() => {
         <el-table-column prop="visitorName" label="访客姓名" width="100" show-overflow-tooltip />
         <el-table-column prop="organizationName" label="访客单位" min-width="140" show-overflow-tooltip />
         <el-table-column prop="visitorMobile" label="手机号" width="120" show-overflow-tooltip />
-        <el-table-column prop="hostEmployeeId" label="接待人ID" width="110" show-overflow-tooltip />
-        <el-table-column prop="hostDeptId" label="接待部门ID" width="110" show-overflow-tooltip />
+        <el-table-column prop="hostEmployeeId" label="接待人" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="employee" :value="row.hostEmployeeId" :company-id="companyKey" /></template></el-table-column>
+        <el-table-column prop="hostDeptId" label="接待部门" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="department" :value="row.hostDeptId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="入访时间" width="160">
           <template #default="scope">{{ formatDateTime(scope.row.checkinAt) }}</template>
         </el-table-column>
@@ -842,36 +838,28 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="访客档案ID" prop="visitorId">
-              <el-input
-                v-model="createForm.visitorId"
-                clearable
-                placeholder="访客档案 visitorId（可由来访单带出）"
-              />
+            <el-form-item label="访客档案" prop="visitorId">
+              <GadRefInput v-model="createForm.visitorId" kind="visitor" :company-id="companyKey" clearable placeholder="请选择访客档案" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="接待人ID" prop="hostEmployeeId">
-              <el-input
-                v-model="createForm.hostEmployeeId"
-                clearable
-                placeholder="接待人 hostEmployeeId"
-              />
+            <el-form-item label="接待人" prop="hostEmployeeId">
+              <GadRefInput v-model="createForm.hostEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择接待人" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="接待部门ID">
-              <el-input v-model="createForm.hostDeptId" clearable placeholder="接待部门 hostDeptId（选填）" />
+            <el-form-item label="接待部门">
+              <GadRefInput v-model="createForm.hostDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择接待部门" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="来访地点ID">
-              <el-input v-model="createForm.visitLocationId" clearable placeholder="来访地点 visitLocationId（选填）" />
+            <el-form-item label="来访地点">
+              <GadRefInput v-model="createForm.visitLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择来访地点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="入口门岗ID">
-              <el-input v-model="createForm.entryGateLocationId" clearable placeholder="入口门岗 entryGateLocationId（选填）" />
+            <el-form-item label="入口门岗">
+              <GadRefInput v-model="createForm.entryGateLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择入口门岗" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -911,9 +899,9 @@ onMounted(() => {
         </el-form-item>
         <el-form-item label="随行人员">
           <el-table :data="companions" border size="small" style="width: 100%">
-            <el-table-column label="访客ID（可空）" width="140">
+            <el-table-column label="访客（可空）" width="140">
               <template #default="scope">
-                <el-input v-model="scope.row.visitorId" placeholder="visitorId" />
+                <GadRefInput v-model="scope.row.visitorId" kind="visitor" :company-id="companyKey" clearable placeholder="请选择访客（可空）" />
               </template>
             </el-table-column>
             <el-table-column label="姓名（必填）" min-width="120">
@@ -963,23 +951,23 @@ onMounted(() => {
       <el-form ref="editFormRef" :model="editForm" :rules="editRules" label-width="110px">
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="接待人ID" prop="hostEmployeeId">
-              <el-input v-model="editForm.hostEmployeeId" clearable placeholder="接待人 hostEmployeeId" />
+            <el-form-item label="接待人" prop="hostEmployeeId">
+              <GadRefInput v-model="editForm.hostEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择接待人" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="接待部门ID">
-              <el-input v-model="editForm.hostDeptId" clearable placeholder="接待部门 hostDeptId（选填）" />
+            <el-form-item label="接待部门">
+              <GadRefInput v-model="editForm.hostDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择接待部门" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="来访地点ID">
-              <el-input v-model="editForm.visitLocationId" clearable placeholder="来访地点 visitLocationId（选填）" />
+            <el-form-item label="来访地点">
+              <GadRefInput v-model="editForm.visitLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择来访地点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="入口门岗ID">
-              <el-input v-model="editForm.entryGateLocationId" clearable placeholder="入口门岗 entryGateLocationId（选填）" />
+            <el-form-item label="入口门岗">
+              <GadRefInput v-model="editForm.entryGateLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择入口门岗" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -1022,9 +1010,9 @@ onMounted(() => {
             <el-descriptions-item label="手机号">{{ detail.visitorMobile || '—' }}</el-descriptions-item>
             <el-descriptions-item label="访客单位">{{ detail.organizationName || '—' }}</el-descriptions-item>
             <el-descriptions-item label="证件类型">{{ checkinIdentityTypeLabel(detail.identityType) }}</el-descriptions-item>
-            <el-descriptions-item label="访客档案ID">{{ detail.visitorId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="访客档案"><GadRefLabel kind="visitor" :value="detail.visitorId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="来访单ID">{{ detail.appointmentId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="预约人员ID">{{ detail.appointmentGuestId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="预约人员">{{ detail.appointmentGuestId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="入访方式">{{ checkinMethodLabel(detail.checkinMethod) }}</el-descriptions-item>
             <el-descriptions-item label="入访时间">{{ formatDateTime(detail.checkinAt) }}</el-descriptions-item>
             <el-descriptions-item label="预计离开">{{ formatDateTime(detail.expectedLeaveAt) }}</el-descriptions-item>
@@ -1032,19 +1020,19 @@ onMounted(() => {
               <el-tag v-if="detail.identityVerified" type="success" size="small">是</el-tag>
               <el-tag v-else type="info" size="small">否</el-tag>
             </el-descriptions-item>
-            <el-descriptions-item label="核验人">{{ detail.verifiedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="核验人"><GadRefLabel kind="person" :value="detail.verifiedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="核验时间">{{ formatDateTime(detail.verifiedAt) }}</el-descriptions-item>
-            <el-descriptions-item label="接待人ID">{{ detail.hostEmployeeId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="接待部门ID">{{ detail.hostDeptId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="来访地点ID">{{ detail.visitLocationId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="入口门岗ID">{{ detail.entryGateLocationId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="接待人"><GadRefLabel kind="employee" :value="detail.hostEmployeeId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="接待部门"><GadRefLabel kind="department" :value="detail.hostDeptId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="来访地点"><GadRefLabel kind="location" :value="detail.visitLocationId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="入口门岗"><GadRefLabel kind="location" :value="detail.entryGateLocationId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="实际到访人数">{{ detail.actualGuestCount ?? '—' }}</el-descriptions-item>
-            <el-descriptions-item label="接待员ID">{{ detail.receptionistId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="接待员"><GadRefLabel kind="person" :value="detail.receptionistId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="来访事由" :span="2">{{ detail.visitReason || '—' }}</el-descriptions-item>
             <el-descriptions-item label="备注" :span="2">{{ detail.remark || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="登记人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="登记人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="登记时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
-            <el-descriptions-item label="更新人">{{ detail.updatedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="detail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
           </el-descriptions>
 

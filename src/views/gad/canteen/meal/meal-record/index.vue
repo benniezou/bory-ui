@@ -1,4 +1,6 @@
 <script setup name="GadCanteenMealRecord" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -686,15 +688,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="员工ID">
-          <el-input
-            v-model="query.employeeId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 120px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="员工">
+          <GadRefInput v-model="query.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择员工" style="width: 120px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="就餐人类型">
           <el-select v-model="query.dinerType" clearable placeholder="全部" style="width: 120px">
@@ -942,8 +937,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="员工ID">
-              <el-input v-model="createForm.employeeId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="员工">
+              <GadRefInput v-model="createForm.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择员工" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -952,8 +947,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="部门ID" prop="departmentId">
-              <el-input v-model="createForm.departmentId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="部门" prop="departmentId">
+              <GadRefInput v-model="createForm.departmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择部门" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -1086,12 +1081,8 @@ onMounted(() => {
         <el-form-item label="员工姓名" prop="employeeName">
           <el-input v-model="editForm.employeeName" maxlength="128" placeholder="员工姓名" />
         </el-form-item>
-        <el-form-item label="部门ID" prop="departmentId">
-          <el-input
-            v-model="editForm.departmentId"
-            maxlength="19"
-            placeholder="数字ID，留空表示不修改"
-          />
+        <el-form-item label="部门" prop="departmentId">
+          <GadRefInput v-model="editForm.departmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择部门" />
         </el-form-item>
         <el-form-item label="备注" prop="remark">
           <el-input
@@ -1168,9 +1159,9 @@ onMounted(() => {
           <el-descriptions-item label="餐次ID">{{ detail.mealPeriodId }}</el-descriptions-item>
           <el-descriptions-item label="供餐计划ID">{{ detail.servicePlanId || '—' }}</el-descriptions-item>
           <el-descriptions-item label="就餐时间">{{ formatDateTime(detail.mealAt) }}</el-descriptions-item>
-          <el-descriptions-item label="员工ID">{{ detail.employeeId || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="员工"><GadRefLabel kind="employee" :value="detail.employeeId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="员工姓名">{{ detail.employeeName || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="部门ID">{{ detail.departmentId || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="部门"><GadRefLabel kind="department" :value="detail.departmentId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="就餐人类型">{{ dinerTypeLabel(detail.dinerType) }}</el-descriptions-item>
           <el-descriptions-item label="就餐方式">{{ mealMethodLabel(detail.mealMethod) }}</el-descriptions-item>
           <el-descriptions-item label="支付方式">{{ paymentMethodLabel(detail.paymentMethod) }}</el-descriptions-item>
@@ -1181,7 +1172,7 @@ onMounted(() => {
           <el-descriptions-item label="币种">{{ detail.currencyCode || '—' }}</el-descriptions-item>
           <el-descriptions-item label="记录来源">{{ recordSourceLabel(detail.recordSource) }}</el-descriptions-item>
           <el-descriptions-item label="外部流水号">{{ detail.externalRecordNo || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="记录人">{{ detail.recordedBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="记录人"><GadRefLabel kind="person" :value="detail.recordedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="记录时间">{{ formatDateTime(detail.recordedAt) }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           <el-descriptions-item label="备注" :span="2">{{ detail.remark || '—' }}</el-descriptions-item>

@@ -1,4 +1,6 @@
 <script setup name="GadReportRun" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -551,8 +553,8 @@ onMounted(() => {
         <el-form-item label="报表ID">
           <el-input v-model="query.reportId" placeholder="数字ID" clearable style="width: 120px" />
         </el-form-item>
-        <el-form-item label="执行人ID">
-          <el-input v-model="query.executedBy" placeholder="数字ID" clearable style="width: 120px" />
+        <el-form-item label="执行人">
+          <GadRefInput v-model="query.executedBy" kind="user" :company-id="companyKey" clearable placeholder="请选择执行人" style="width: 120px" />
         </el-form-item>
         <el-form-item label="执行方式">
           <el-select v-model="query.executionType" placeholder="全部" clearable style="width: 140px">
@@ -619,7 +621,7 @@ onMounted(() => {
         <el-table-column label="耗时" width="110" align="right">
           <template #default="{ row }">{{ formatDuration(row.executionDurationMs) }}</template>
         </el-table-column>
-        <el-table-column label="执行人ID" prop="executedBy" width="100" align="center" />
+        <el-table-column label="执行人" prop="executedBy" width="100" align="center"><template #default="{ row }"><GadRefLabel kind="person" :value="row.executedBy" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="创建时间" width="165" align="center">
           <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
         </el-table-column>
@@ -815,7 +817,7 @@ onMounted(() => {
             <el-descriptions-item label="执行耗时">
               {{ formatDuration(detail.executionDurationMs) }}
             </el-descriptions-item>
-            <el-descriptions-item label="执行人ID">{{ detail.executedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="执行人"><GadRefLabel kind="person" :value="detail.executedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="开始时间">{{ formatDateTime(detail.startedAt) }}</el-descriptions-item>
             <el-descriptions-item label="完成时间">{{ formatDateTime(detail.completedAt) }}</el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>

@@ -1,4 +1,6 @@
 <script setup name="GadVehicleQualification" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -520,15 +522,8 @@ onMounted(() => {
 
     <el-card shadow="never" class="veh-qual-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-        <el-form-item label="驾驶员ID">
-          <el-input
-            v-model="query.driverId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 130px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="驾驶员">
+          <GadRefInput v-model="query.driverId" kind="driver" :company-id="companyKey" clearable placeholder="请选择驾驶员" style="width: 130px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="资格类型">
           <el-select v-model="query.qualificationType" clearable placeholder="全部" style="width: 150px">
@@ -588,7 +583,7 @@ onMounted(() => {
         empty-text="暂无驾驶员资格证照"
       >
         <el-table-column label="证照ID" prop="id" width="120" show-overflow-tooltip />
-        <el-table-column label="驾驶员ID" prop="driverId" width="110" show-overflow-tooltip />
+        <el-table-column label="驾驶员" prop="driverId" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="driver" :value="row.driverId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="资格类型" width="110" align="center">
           <template #default="{ row }">
             {{ qualificationTypeLabel(row.qualificationType) }}
@@ -616,7 +611,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="核验人" width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.verifiedBy || '—' }}
+            <GadRefLabel kind="person" :value="row.verifiedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="核验时间" width="165">
@@ -701,13 +696,8 @@ onMounted(() => {
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="驾驶员ID" prop="driverId">
-              <el-input
-                v-model="form.driverId"
-                :disabled="formMode === 'edit'"
-                maxlength="19"
-                placeholder="数字驾驶员ID"
-              />
+            <el-form-item label="驾驶员" prop="driverId">
+              <GadRefInput v-model="form.driverId" kind="driver" :company-id="companyKey" clearable placeholder="请选择驾驶员" :disabled="formMode === 'edit'" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -801,7 +791,7 @@ onMounted(() => {
         <template v-if="detail">
           <el-descriptions :column="2" border size="small">
             <el-descriptions-item label="证照ID">{{ detail.id || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="驾驶员ID">{{ detail.driverId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="驾驶员"><GadRefLabel kind="driver" :value="detail.driverId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="资格类型">
               {{ qualificationTypeLabel(detail.qualificationType) }}
             </el-descriptions-item>
@@ -829,7 +819,7 @@ onMounted(() => {
               {{ detail.fileRelationId || '—' }}
             </el-descriptions-item>
             <el-descriptions-item label="核验人">
-              {{ detail.verifiedBy || '—' }}
+              <GadRefLabel kind="person" :value="detail.verifiedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="核验时间">
               {{ formatDateTime(detail.verifiedAt) }}

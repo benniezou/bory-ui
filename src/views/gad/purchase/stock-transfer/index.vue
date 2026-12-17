@@ -1,4 +1,6 @@
 <script setup name="GadPurchaseStockTransfer" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -667,7 +669,7 @@ onMounted(() => {
         <el-input v-model="query.targetLocationId" clearable placeholder="仓位 ID" style="width: 110px" />
       </el-form-item>
       <el-form-item label="申请人">
-        <el-input v-model="query.applicantId" clearable placeholder="用户 ID" style="width: 110px" />
+        <GadRefInput v-model="query.applicantId" kind="user" :company-id="companyKey" clearable placeholder="请选择申请人" style="width: 110px" />
       </el-form-item>
       <el-form-item label="申请时间">
         <el-date-picker
@@ -789,8 +791,8 @@ onMounted(() => {
         </el-row>
         <el-row :gutter="16">
           <el-col :span="8">
-            <el-form-item label="申请人 ID">
-              <el-input v-model="editForm.applicantId" maxlength="20" placeholder="选填，默认当前用户" />
+            <el-form-item label="申请人">
+              <GadRefInput v-model="editForm.applicantId" kind="user" :company-id="companyKey" clearable placeholder="请选择申请人" />
             </el-form-item>
           </el-col>
           <el-col :span="16">
@@ -915,15 +917,15 @@ onMounted(() => {
               </el-tag>
             </el-descriptions-item>
             <el-descriptions-item label="调拨日期">{{ formatDateTime(detail.transferDate) }}</el-descriptions-item>
-            <el-descriptions-item label="申请人">{{ detail.applicantId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="申请人"><GadRefLabel kind="person" :value="detail.applicantId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="调出仓位">{{ detail.sourceLocationId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="调入仓位">{{ detail.targetLocationId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="调拨原因" :span="2">{{ detail.transferReason || '—' }}</el-descriptions-item>
             <el-descriptions-item label="审核结论">{{ reviewResultLabel(detail.reviewResult) }}</el-descriptions-item>
             <el-descriptions-item label="审核意见">{{ detail.reviewComment || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="发运人">{{ detail.shippedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="发运人"><GadRefLabel kind="person" :value="detail.shippedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="发运时间">{{ formatDateTime(detail.shippedAt) }}</el-descriptions-item>
-            <el-descriptions-item label="签收人">{{ detail.receivedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="签收人"><GadRefLabel kind="person" :value="detail.receivedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="签收时间">{{ formatDateTime(detail.receivedAt) }}</el-descriptions-item>
             <el-descriptions-item label="备注" :span="2">{{ detail.remark || '—' }}</el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>

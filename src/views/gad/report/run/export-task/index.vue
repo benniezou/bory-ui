@@ -1,4 +1,6 @@
 <script setup name="GadReportExportTask" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -577,8 +579,8 @@ onMounted(() => {
         <el-form-item label="运行ID">
           <el-input v-model="query.reportRunId" placeholder="数字ID" clearable style="width: 110px" />
         </el-form-item>
-        <el-form-item label="申请人ID">
-          <el-input v-model="query.requestedBy" placeholder="数字ID" clearable style="width: 110px" />
+        <el-form-item label="申请人">
+          <GadRefInput v-model="query.requestedBy" kind="user" :company-id="companyKey" clearable placeholder="请选择申请人" style="width: 110px" />
         </el-form-item>
         <el-form-item label="导出格式">
           <el-select v-model="query.exportFormat" placeholder="全部" clearable style="width: 140px">
@@ -640,7 +642,7 @@ onMounted(() => {
           </template>
         </el-table-column>
         <el-table-column label="文件名称" prop="fileName" min-width="180" show-overflow-tooltip />
-        <el-table-column label="申请人ID" prop="requestedBy" width="100" align="center" />
+        <el-table-column label="申请人" prop="requestedBy" width="100" align="center"><template #default="{ row }"><GadRefLabel kind="person" :value="row.requestedBy" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="申请时间" width="165" align="center">
           <template #default="{ row }">{{ formatDateTime(row.requestedAt) }}</template>
         </el-table-column>
@@ -811,7 +813,7 @@ onMounted(() => {
             <el-descriptions-item label="文件名称">{{ detail.fileName || '—' }}</el-descriptions-item>
             <el-descriptions-item label="文件大小">{{ formatFileSize(detail.fileSize) }}</el-descriptions-item>
             <el-descriptions-item label="下载有效期">{{ formatDateTime(detail.expiresAt) }}</el-descriptions-item>
-            <el-descriptions-item label="申请人ID">{{ detail.requestedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="申请人"><GadRefLabel kind="person" :value="detail.requestedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="申请时间">{{ formatDateTime(detail.requestedAt) }}</el-descriptions-item>
             <el-descriptions-item label="完成时间">{{ formatDateTime(detail.completedAt) }}</el-descriptions-item>
             <el-descriptions-item label="失败原因">{{ detail.errorMessage || '—' }}</el-descriptions-item>

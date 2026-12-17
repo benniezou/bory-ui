@@ -1,4 +1,6 @@
 <script setup name="GadMeetingInfo" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -726,15 +728,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="组织人ID">
-          <el-input
-            v-model="query.organizerId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 110px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="组织人">
+          <GadRefInput v-model="query.organizerId" kind="user" :company-id="companyKey" clearable placeholder="请选择组织人" style="width: 110px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="申请ID">
           <el-input
@@ -849,7 +844,7 @@ onMounted(() => {
         <el-table-column label="计划结束" width="160">
           <template #default="{ row }">{{ formatDateTime(row.plannedEndAt) }}</template>
         </el-table-column>
-        <el-table-column label="组织人ID" prop="organizerId" width="95" show-overflow-tooltip />
+        <el-table-column label="组织人" prop="organizerId" width="95" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.organizerId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="参会人数" width="85" align="center">
           <template #default="{ row }">{{ row.attendeeCount ?? '—' }}</template>
         </el-table-column>
@@ -955,10 +950,10 @@ onMounted(() => {
             <el-descriptions-item label="来源申请ID">{{ detail.applicationId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="来源预约ID">{{ detail.bookingId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="来源安排ID">{{ detail.arrangementId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="组织人ID">{{ detail.organizerId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="组织人部门ID">{{ detail.organizerDeptId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="主持人员工ID">{{ detail.hostEmployeeId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="记录人员工ID">{{ detail.secretaryEmployeeId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="组织人"><GadRefLabel kind="person" :value="detail.organizerId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="组织人部门"><GadRefLabel kind="department" :value="detail.organizerDeptId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="主持人员工"><GadRefLabel kind="employee" :value="detail.hostEmployeeId" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="记录人员工"><GadRefLabel kind="employee" :value="detail.secretaryEmployeeId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="数据版本">{{ detail.dataVersion ?? '—' }}</el-descriptions-item>
             <el-descriptions-item label="计划开始">{{ formatDateTime(detail.plannedStartAt) }}</el-descriptions-item>
             <el-descriptions-item label="计划结束">{{ formatDateTime(detail.plannedEndAt) }}</el-descriptions-item>
@@ -971,7 +966,7 @@ onMounted(() => {
             <el-descriptions-item label="入会密码">{{ detail.meetingPassword || '—' }}</el-descriptions-item>
             <el-descriptions-item label="参会人数">{{ detail.attendeeCount ?? '—' }}</el-descriptions-item>
             <el-descriptions-item label="实际参会人数">{{ detail.actualAttendeeCount ?? '—' }}</el-descriptions-item>
-            <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
             <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
             <el-descriptions-item label="延期原因" :span="2">{{ detail.postponeReason || '—' }}</el-descriptions-item>
@@ -1031,17 +1026,17 @@ onMounted(() => {
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="组织人ID" required>
-            <el-input v-model="form.organizerId" maxlength="19" placeholder="组织人ID（数字）" />
+          <el-form-item label="组织人" required>
+            <GadRefInput v-model="form.organizerId" kind="user" :company-id="companyKey" clearable placeholder="请选择组织人" />
           </el-form-item>
-          <el-form-item label="组织人部门ID">
-            <el-input v-model="form.organizerDeptId" maxlength="19" placeholder="选填，数字ID" />
+          <el-form-item label="组织人部门">
+            <GadRefInput v-model="form.organizerDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择组织人部门" />
           </el-form-item>
-          <el-form-item label="主持人员工ID">
-            <el-input v-model="form.hostEmployeeId" maxlength="19" placeholder="选填，数字ID" />
+          <el-form-item label="主持人员工">
+            <GadRefInput v-model="form.hostEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择主持人员工" />
           </el-form-item>
-          <el-form-item label="记录人员工ID">
-            <el-input v-model="form.secretaryEmployeeId" maxlength="19" placeholder="选填，数字ID" />
+          <el-form-item label="记录人员工">
+            <GadRefInput v-model="form.secretaryEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择记录人员工" />
           </el-form-item>
           <el-form-item label="计划开始" required>
             <el-date-picker

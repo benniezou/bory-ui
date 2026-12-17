@@ -1,4 +1,6 @@
 <script setup name="GadResourceQueryProfile" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -428,15 +430,8 @@ onMounted(() => {
 
     <el-card shadow="never" class="qp-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-        <el-form-item label="所属员工ID">
-          <el-input
-            v-model="query.employeeId"
-            clearable
-            maxlength="19"
-            placeholder="精确匹配员工ID"
-            style="width: 160px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="所属员工">
+          <GadRefInput v-model="query.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择所属员工" style="width: 160px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="是否默认">
           <el-select v-model="query.isDefault" clearable placeholder="全部" style="width: 120px">
@@ -485,7 +480,7 @@ onMounted(() => {
         <el-table-column label="方案名称" prop="profileName" min-width="160" show-overflow-tooltip />
         <el-table-column label="所属员工" width="110">
           <template #default="{ row }">
-            {{ textOrDash(row.employeeId) }}
+            <GadRefLabel kind="employee" :value="row.employeeId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="是否默认" width="100" align="center">
@@ -587,12 +582,8 @@ onMounted(() => {
       @closed="handleFormClosed"
     >
       <el-form :model="form" label-width="120px" v-loading="formLoading">
-        <el-form-item label="所属员工ID">
-          <el-input
-            v-model="form.employeeId"
-            maxlength="19"
-            :placeholder="formMode === 'create' ? '选填，留空默认当前操作人' : '选填，留空保持原所属员工'"
-          />
+        <el-form-item label="所属员工">
+          <GadRefInput v-model="form.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择所属员工" />
         </el-form-item>
         <el-form-item label="方案编码" required>
           <el-input v-model="form.profileCode" maxlength="64" show-word-limit placeholder="必填，同员工下唯一" />
@@ -651,7 +642,7 @@ onMounted(() => {
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="方案编码">{{ textOrDash(detail.profileCode) }}</el-descriptions-item>
           <el-descriptions-item label="方案名称">{{ textOrDash(detail.profileName) }}</el-descriptions-item>
-          <el-descriptions-item label="所属员工ID">{{ textOrDash(detail.employeeId) }}</el-descriptions-item>
+          <el-descriptions-item label="所属员工"><GadRefLabel kind="employee" :value="detail.employeeId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="是否默认">
             <el-tag :type="queryProfileDefaultTagType(detail.isDefault)" size="small">
               {{ queryProfileDefaultLabel(detail.isDefault) }}

@@ -1,4 +1,6 @@
 <script setup name="GadVisitorPass" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -886,14 +888,8 @@ onMounted(() => {
                 @keyup.enter="handlePassQuery"
               />
             </el-form-item>
-            <el-form-item label="访客ID">
-              <el-input
-                v-model="passQuery.visitorId"
-                clearable
-                placeholder="visitorId"
-                style="width: 140px"
-                @keyup.enter="handlePassQuery"
-              />
+            <el-form-item label="访客">
+              <GadRefInput v-model="passQuery.visitorId" kind="visitor" :company-id="companyKey" clearable placeholder="请选择访客" style="width: 140px" @keyup.enter="handlePassQuery" />
             </el-form-item>
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handlePassQuery">查询</el-button>
@@ -922,7 +918,7 @@ onMounted(() => {
               <template #default="scope">{{ passTypeLabel(scope.row.passType) }}</template>
             </el-table-column>
             <el-table-column prop="checkinId" label="入访单ID" width="110" show-overflow-tooltip />
-            <el-table-column prop="visitorId" label="访客ID" width="110" show-overflow-tooltip />
+            <el-table-column prop="visitorId" label="访客" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="visitor" :value="row.visitorId" :company-id="companyKey" /></template></el-table-column>
             <el-table-column label="生效时间" width="160">
               <template #default="scope">{{ formatDateTime(scope.row.validFrom) }}</template>
             </el-table-column>
@@ -1034,14 +1030,8 @@ onMounted(() => {
                 @keyup.enter="handleEventQuery"
               />
             </el-form-item>
-            <el-form-item label="地点ID">
-              <el-input
-                v-model="eventQuery.locationId"
-                clearable
-                placeholder="locationId"
-                style="width: 130px"
-                @keyup.enter="handleEventQuery"
-              />
+            <el-form-item label="地点">
+              <GadRefInput v-model="eventQuery.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 130px" @keyup.enter="handleEventQuery" />
             </el-form-item>
             <el-form-item label="方向">
               <el-select v-model="eventQuery.direction" clearable placeholder="全部" style="width: 100px">
@@ -1098,7 +1088,7 @@ onMounted(() => {
             <el-table-column prop="eventNo" label="事件号" min-width="150" show-overflow-tooltip />
             <el-table-column prop="passCardNo" label="通行卡号" width="130" show-overflow-tooltip />
             <el-table-column prop="checkinId" label="入访单ID" width="110" show-overflow-tooltip />
-            <el-table-column prop="locationId" label="地点ID" width="110" show-overflow-tooltip />
+            <el-table-column prop="locationId" label="地点" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.locationId" :company-id="companyKey" /></template></el-table-column>
             <el-table-column prop="gateName" label="门岗名称" min-width="120" show-overflow-tooltip />
             <el-table-column label="方向" width="70" align="center">
               <template #default="scope">{{ accessDirectionLabel(scope.row.direction) }}</template>
@@ -1213,9 +1203,9 @@ onMounted(() => {
         </el-row>
         <el-form-item label="通行地点">
           <el-table :data="issueLocations" border size="small" style="width: 100%">
-            <el-table-column label="地点ID（必填）" min-width="150">
+            <el-table-column label="地点（必填）" min-width="150">
               <template #default="scope">
-                <el-input v-model="scope.row.locationId" placeholder="locationId" />
+                <GadRefInput v-model="scope.row.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点（必填）" />
               </template>
             </el-table-column>
             <el-table-column label="授权" width="110">
@@ -1390,28 +1380,28 @@ onMounted(() => {
             <el-descriptions-item label="类型">{{ passTypeLabel(detail.passType) }}</el-descriptions-item>
             <el-descriptions-item label="通行卡号">{{ detail.passCardNo || '—' }}</el-descriptions-item>
             <el-descriptions-item label="入访单ID">{{ detail.checkinId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="访客ID">{{ detail.visitorId || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="访客"><GadRefLabel kind="visitor" :value="detail.visitorId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="生效时间">{{ formatDateTime(detail.validFrom) }}</el-descriptions-item>
             <el-descriptions-item label="失效时间">{{ formatDateTime(detail.validTo) }}</el-descriptions-item>
             <el-descriptions-item label="发放时间">{{ formatDateTime(detail.issueAt) }}</el-descriptions-item>
-            <el-descriptions-item label="发放人">{{ detail.issuedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="发放人"><GadRefLabel kind="person" :value="detail.issuedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="通行范围">{{ detail.accessScope || '—' }}</el-descriptions-item>
             <el-descriptions-item label="时间规则">{{ detail.accessTimeRule || '—' }}</el-descriptions-item>
             <el-descriptions-item label="归还时间">{{ formatDateTime(detail.returnedAt) }}</el-descriptions-item>
-            <el-descriptions-item label="归还操作人">{{ detail.returnedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="归还操作人"><GadRefLabel kind="person" :value="detail.returnedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="撤销时间">{{ formatDateTime(detail.revokedAt) }}</el-descriptions-item>
-            <el-descriptions-item label="撤销操作人">{{ detail.revokedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="撤销操作人"><GadRefLabel kind="person" :value="detail.revokedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="撤销原因" :span="2">{{ detail.revokeReason || '—' }}</el-descriptions-item>
             <el-descriptions-item label="备注" :span="2">{{ detail.remark || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
-            <el-descriptions-item label="更新人">{{ detail.updatedBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="detail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
           </el-descriptions>
 
           <div class="vp__section-title">通行地点</div>
           <el-table :data="detail.locations || []" border size="small">
-            <el-table-column prop="locationId" label="地点ID" min-width="120" show-overflow-tooltip />
+            <el-table-column prop="locationId" label="地点" min-width="120" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.locationId" :company-id="companyKey" /></template></el-table-column>
             <el-table-column label="授权" width="90" align="center">
               <template #default="scope">
                 <el-tag
@@ -1488,8 +1478,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="通行地点ID" prop="locationId">
-              <el-input v-model="reportForm.locationId" clearable placeholder="locationId（必填）" />
+            <el-form-item label="通行地点" prop="locationId">
+              <GadRefInput v-model="reportForm.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择通行地点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">

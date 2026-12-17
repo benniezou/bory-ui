@@ -1,4 +1,6 @@
 <script setup name="GadExpenseBill" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -493,15 +495,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="部门ID">
-          <el-input
-            v-model="query.departmentId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 140px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="部门">
+          <GadRefInput v-model="query.departmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择部门" style="width: 140px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="费用日期">
           <el-date-picker
@@ -792,10 +787,12 @@ onMounted(() => {
             {{ detail.sourceEventId || '—' }}
           </el-descriptions-item>
           <el-descriptions-item label="部门">
-            {{ detail.departmentName || '—' }}（ID：{{ detail.departmentId || '—' }}）
+            <template v-if="detail.departmentName">{{ detail.departmentName }}</template>
+            <GadRefLabel v-else kind="department" :value="detail.departmentId" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="责任人">
-            {{ detail.responsibleName || '—' }}（ID：{{ detail.responsibleEmployeeId || '—' }}）
+            <template v-if="detail.responsibleName">{{ detail.responsibleName }}</template>
+            <GadRefLabel v-else kind="employee" :value="detail.responsibleEmployeeId" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="供应商">
             {{ detail.supplierName || '—' }}（ID：{{ detail.supplierId || '—' }}）
@@ -856,25 +853,25 @@ onMounted(() => {
             {{ detail.reviewComment || '—' }}
           </el-descriptions-item>
           <el-descriptions-item label="审核人">
-            {{ detail.reviewedBy || '—' }}
+            <GadRefLabel kind="person" :value="detail.reviewedBy" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="审核时间">
             {{ formatDateTime(detail.reviewedAt) }}
           </el-descriptions-item>
           <el-descriptions-item label="确认人">
-            {{ detail.confirmedBy || '—' }}
+            <GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="确认时间">
             {{ formatDateTime(detail.confirmedAt) }}
           </el-descriptions-item>
           <el-descriptions-item label="创建人">
-            {{ detail.createdBy || '—' }}
+            <GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="创建时间">
             {{ formatDateTime(detail.createdAt) }}
           </el-descriptions-item>
           <el-descriptions-item label="更新人">
-            {{ detail.updatedBy || '—' }}
+            <GadRefLabel kind="person" :value="detail.updatedBy" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="更新时间">
             {{ formatDateTime(detail.updatedAt) }}
@@ -882,8 +879,8 @@ onMounted(() => {
           <el-descriptions-item label="版本号">
             {{ detail.version ?? 0 }}
           </el-descriptions-item>
-          <el-descriptions-item label="站点ID">
-            {{ detail.siteId || '—' }}
+          <el-descriptions-item label="站点">
+            <GadRefLabel kind="location" :value="detail.siteId" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="费用说明" :span="2">
             {{ detail.expenseDescription || '—' }}

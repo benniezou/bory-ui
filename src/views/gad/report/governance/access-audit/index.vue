@@ -1,4 +1,6 @@
 <script setup name="GadReportGovernanceAccessAudit" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -260,15 +262,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="用户ID">
-          <el-input
-            v-model="query.userId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 110px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="用户">
+          <GadRefInput v-model="query.userId" kind="user" :company-id="companyKey" clearable placeholder="请选择用户" style="width: 110px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="报表ID">
           <el-input
@@ -354,9 +349,9 @@ onMounted(() => {
             {{ formatDateTime(row.accessedAt) }}
           </template>
         </el-table-column>
-        <el-table-column label="用户ID" width="100" align="center">
+        <el-table-column label="用户" width="100" align="center">
           <template #default="{ row }">
-            {{ row.userId || '—' }}
+            <GadRefLabel kind="user" :value="row.userId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="报表ID" width="100" align="center">

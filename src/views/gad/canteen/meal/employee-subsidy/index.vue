@@ -1,4 +1,6 @@
 <script setup name="GadCanteenEmployeeSubsidy" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -540,15 +542,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="员工ID">
-          <el-input
-            v-model="query.employeeId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 140px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="员工">
+          <GadRefInput v-model="query.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择员工" style="width: 140px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="补贴标准ID">
           <el-input
@@ -598,7 +593,7 @@ onMounted(() => {
       </template>
 
       <el-table v-loading="loading" :data="rows" border stripe row-key="id" empty-text="暂无补贴资格">
-        <el-table-column label="员工ID" prop="employeeId" width="110" show-overflow-tooltip />
+        <el-table-column label="员工" prop="employeeId" width="110" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="employee" :value="row.employeeId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="员工姓名" prop="employeeName" min-width="120" show-overflow-tooltip />
         <el-table-column label="补贴标准ID" prop="subsidyRuleId" width="120" show-overflow-tooltip />
         <el-table-column label="开始日期" prop="validFrom" width="120" />
@@ -621,7 +616,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="确认人" width="110">
           <template #default="{ row }">
-            {{ row.confirmedBy || '—' }}
+            <GadRefLabel kind="person" :value="row.confirmedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="确认时间" width="165">
@@ -699,13 +694,8 @@ onMounted(() => {
       <el-form ref="formRef" v-loading="formLoading" :model="form" :rules="rules" label-width="110px">
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="员工ID" prop="employeeId">
-              <el-input
-                v-model="form.employeeId"
-                maxlength="19"
-                :disabled="formMode === 'edit'"
-                placeholder="数字ID"
-              />
+            <el-form-item label="员工" prop="employeeId">
+              <GadRefInput v-model="form.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择员工" :disabled="formMode === 'edit'" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -758,12 +748,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col v-if="formMode === 'create'" :span="12">
-            <el-form-item label="确认人ID" prop="confirmedBy">
-              <el-input
-                v-model="form.confirmedBy"
-                maxlength="19"
-                placeholder="非手工来源必填，数字ID"
-              />
+            <el-form-item label="确认人" prop="confirmedBy">
+              <GadRefInput v-model="form.confirmedBy" kind="user" :company-id="companyKey" clearable placeholder="请选择确认人" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
@@ -789,7 +775,8 @@ onMounted(() => {
     <el-dialog v-model="confirmVisible" title="确认补贴资格" width="460px" destroy-on-close>
       <el-form label-width="90px">
         <el-form-item label="员工">
-          {{ confirmRow?.employeeName || '—' }}（ID：{{ confirmRow?.employeeId || '—' }}）
+          <span v-if="confirmRow?.employeeName">{{ confirmRow.employeeName }}</span>
+          <GadRefLabel v-else kind="employee" :value="confirmRow?.employeeId" :company-id="companyKey" />
         </el-form-item>
         <el-form-item label="确认原因">
           <el-input
@@ -851,7 +838,7 @@ onMounted(() => {
       <div v-loading="detailLoading">
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="资格ID">{{ detail.id }}</el-descriptions-item>
-          <el-descriptions-item label="员工ID">{{ detail.employeeId }}</el-descriptions-item>
+          <el-descriptions-item label="员工"><GadRefLabel kind="employee" :value="detail.employeeId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="员工姓名">{{ detail.employeeName }}</el-descriptions-item>
           <el-descriptions-item label="补贴标准ID">{{ detail.subsidyRuleId }}</el-descriptions-item>
           <el-descriptions-item label="状态">
@@ -862,7 +849,7 @@ onMounted(() => {
           <el-descriptions-item label="开始日期">{{ detail.validFrom || '—' }}</el-descriptions-item>
           <el-descriptions-item label="结束日期">{{ detail.validTo || '—' }}</el-descriptions-item>
           <el-descriptions-item label="来源类型">{{ employeeSubsidySourceLabel(detail.sourceType) }}</el-descriptions-item>
-          <el-descriptions-item label="确认人">{{ detail.confirmedBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>

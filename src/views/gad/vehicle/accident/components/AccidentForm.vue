@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -301,14 +302,14 @@ async function submit(): Promise<void> {
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="130px">
-        <el-form-item label="站点ID" prop="siteId">
-          <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" style="width: 260px" />
+        <el-form-item label="站点" prop="siteId">
+          <GadRefInput v-model="form.siteId" kind="location" :company-id="props.companyId" clearable placeholder="请选择站点" style="width: 260px" />
         </el-form-item>
         <el-form-item label="车辆ID" prop="vehicleId">
           <el-input v-model="form.vehicleId" maxlength="19" placeholder="数字车辆ID（未报废车辆）" style="width: 260px" />
         </el-form-item>
-        <el-form-item label="驾驶员档案ID" prop="driverId">
-          <el-input v-model="form.driverId" maxlength="19" placeholder="选填，驾驶员档案ID" style="width: 260px" />
+        <el-form-item label="驾驶员档案" prop="driverId">
+          <GadRefInput v-model="form.driverId" kind="driver" :company-id="props.companyId" clearable placeholder="请选择驾驶员档案" style="width: 260px" />
         </el-form-item>
         <el-form-item label="行程ID" prop="tripId">
           <el-input v-model="form.tripId" maxlength="19" placeholder="选填，数字ID" style="width: 260px" />

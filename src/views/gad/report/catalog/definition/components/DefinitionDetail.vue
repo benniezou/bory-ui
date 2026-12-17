@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed } from 'vue'
 
 import {
@@ -54,11 +55,11 @@ function prettyJson(value?: string | null): string {
             {{ definitionStatusLabel(detail.reportStatus) }}
           </el-tag>
         </el-descriptions-item>
-        <el-descriptions-item label="发布人">{{ detail.publishedBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="发布人"><GadRefLabel kind="person" :value="detail.publishedBy" /></el-descriptions-item>
         <el-descriptions-item label="发布时间">{{ formatDateTime(detail.publishedAt) }}</el-descriptions-item>
-        <el-descriptions-item label="创建人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" /></el-descriptions-item>
         <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
-        <el-descriptions-item label="更新人">{{ detail.updatedBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="detail.updatedBy" /></el-descriptions-item>
         <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
         <el-descriptions-item label="报表说明" :span="2">
           {{ detail.reportDescription || '—' }}

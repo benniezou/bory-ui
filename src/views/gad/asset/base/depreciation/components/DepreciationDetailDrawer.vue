@@ -1,4 +1,5 @@
 <script setup lang="ts" name="AssetDepreciationDetailDrawer">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 /**
  * 折旧批次明细抽屉
  *
@@ -63,7 +64,7 @@ defineExpose({ open })
         </el-descriptions-item>
         <el-descriptions-item label="计提资产数">{{ (detail.batch || current).assetCount ?? 0 }}</el-descriptions-item>
         <el-descriptions-item label="计提总额">{{ money((detail.batch || current).totalDepreciationAmount) }}</el-descriptions-item>
-        <el-descriptions-item label="操作人">{{ (detail.batch || current).createBy || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="操作人"><GadRefLabel kind="person" :value="(detail.batch || current).createBy" /></el-descriptions-item>
       </el-descriptions>
 
       <div class="section-title">计提明细</div>

@@ -1,4 +1,6 @@
 <script setup name="GadMeetingMinutes" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormItemRule, type FormRules } from 'element-plus'
 
@@ -652,15 +654,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="记录人ID">
-          <el-input
-            v-model="query.recorderId"
-            clearable
-            maxlength="19"
-            placeholder="记录人ID"
-            style="width: 180px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="记录人">
+          <GadRefInput v-model="query.recorderId" kind="user" :company-id="companyKey" clearable placeholder="请选择记录人" style="width: 180px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -725,9 +720,9 @@ onMounted(() => {
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="记录人ID" prop="recorderId" min-width="110" show-overflow-tooltip>
+        <el-table-column label="记录人" prop="recorderId" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.recorderId || '—' }}
+            <GadRefLabel kind="person" :value="row.recorderId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="记录时间" width="165">
@@ -735,9 +730,9 @@ onMounted(() => {
             {{ formatDateTime(row.recordedAt) }}
           </template>
         </el-table-column>
-        <el-table-column label="确认人ID" prop="confirmedBy" min-width="110" show-overflow-tooltip>
+        <el-table-column label="确认人" prop="confirmedBy" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.confirmedBy || '—' }}
+            <GadRefLabel kind="person" :value="row.confirmedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="确认时间" width="165">
@@ -854,14 +849,14 @@ onMounted(() => {
             <el-descriptions-item label="版本号">
               {{ detail.versionNo ?? '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="记录人ID">
-              {{ detail.recorderId || '—' }}
+            <el-descriptions-item label="记录人">
+              <GadRefLabel kind="person" :value="detail.recorderId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="记录时间">
               {{ formatDateTime(detail.recordedAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="确认人ID">
-              {{ detail.confirmedBy || '—' }}
+            <el-descriptions-item label="确认人">
+              <GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="确认时间">
               {{ formatDateTime(detail.confirmedAt) }}
@@ -933,7 +928,7 @@ onMounted(() => {
               <div class="meeting-minutes-versions__card-header">
                 <el-tag type="primary" size="small">v{{ item.versionNo ?? '—' }}</el-tag>
                 <span class="meeting-minutes-versions__meta">
-                  操作人ID：{{ item.operatorId || '—' }} · 操作时间：{{ formatDateTime(item.operatedAt) }}
+                  操作人：<GadRefLabel kind="person" :value="item.operatorId" :company-id="companyKey" /> · 操作时间：{{ formatDateTime(item.operatedAt) }}
                 </span>
               </div>
             </template>
@@ -995,13 +990,8 @@ onMounted(() => {
             placeholder="可选，请输入纪要正文"
           />
         </el-form-item>
-        <el-form-item label="记录人ID" prop="recorderId">
-          <el-input
-            v-model="form.recorderId"
-            maxlength="19"
-            clearable
-            :placeholder="isEdit ? '留空保留原记录人' : '留空默认当前操作人'"
-          />
+        <el-form-item label="记录人" prop="recorderId">
+          <GadRefInput v-model="form.recorderId" kind="user" :company-id="companyKey" clearable placeholder="请选择记录人" />
         </el-form-item>
         <el-form-item label="记录时间" prop="recordedAt">
           <el-date-picker

@@ -41,6 +41,7 @@ interface EmployeeRow {
   employeeNo?: string
   employeeName?: string
   status?: string
+  employeeStatus?: string
   orgId?: string | number | null
 }
 
@@ -91,13 +92,14 @@ function mapSiteOption(item: SiteRow): SelectOption {
 function mapEmployeeOption(item: EmployeeRow): SelectOption {
   const id = String(item.id)
   const name = item.employeeName ?? id
+  const status = item.status ?? item.employeeStatus
   return {
     id,
     label: item.employeeNo ? `${item.employeeNo} - ${name}` : name,
     code: item.employeeNo,
-    status: item.status,
+    status,
     parentId: item.orgId === null || item.orgId === undefined ? null : String(item.orgId),
-    disabled: item.status !== undefined && item.status !== 'ACTIVE',
+    disabled: status !== undefined && status !== 'ACTIVE',
     extra: { employeeNo: item.employeeNo, employeeName: item.employeeName, orgId: item.orgId }
   }
 }
@@ -306,6 +308,275 @@ export const employeeSelectorLoader: RemoteSelectLoader = {
 export const departmentSelectorLoader: RemoteSelectLoader = {
   search: (query, signal) => searchOrgOptions(query, signal),
   loadSelected: (id, companyId, signal) => loadOrgSelected(id, companyId, signal)
+}
+
+
+interface UserRow {
+  userId?: string | number
+  id?: string | number
+  userName?: string
+  nickName?: string
+  cnName?: string
+  status?: string
+}
+
+interface DriverRow {
+  id?: string | number
+  employeeNo?: string | null
+  employeeName?: string
+  driverStatus?: string
+}
+
+interface VisitorProfileRow {
+  id?: string | number
+  visitorCode?: string
+  visitorName?: string
+  visitorStatus?: string
+}
+
+interface RoleRow {
+  roleId?: string | number
+  id?: string | number
+  roleName?: string
+  roleKey?: string
+  status?: string
+}
+
+function mapUserOption(item: UserRow): SelectOption {
+  const id = String(item.userId ?? item.id ?? '')
+  const name = item.cnName || item.nickName || item.userName || id
+  return {
+    id,
+    label: name,
+    status: item.status,
+    disabled: item.status !== undefined && item.status !== '0',
+    extra: { userName: item.userName, cnName: item.cnName, nickName: item.nickName }
+  }
+}
+
+function mapDriverOption(item: DriverRow): SelectOption {
+  const id = String(item.id ?? '')
+  const name = item.employeeName || id
+  const label = item.employeeNo ? `${item.employeeNo} - ${name}` : name
+  return {
+    id,
+    label,
+    status: item.driverStatus,
+    disabled: item.driverStatus !== undefined && item.driverStatus !== 'ACTIVE',
+    extra: { employeeNo: item.employeeNo, employeeName: item.employeeName }
+  }
+}
+
+function mapRoleOption(item: RoleRow): SelectOption {
+  const id = String(item.roleId ?? item.id ?? '')
+  const name = item.roleName || item.roleKey || id
+  return {
+    id,
+    label: name,
+    code: item.roleKey,
+    status: item.status,
+    disabled: item.status !== undefined && item.status !== '0',
+    extra: { roleName: item.roleName, roleKey: item.roleKey }
+  }
+}
+
+function mapVisitorProfileOption(item: VisitorProfileRow): SelectOption {
+  const id = String(item.id ?? '')
+  const name = item.visitorName || id
+  const label = item.visitorCode ? `${item.visitorCode} - ${name}` : name
+  return {
+    id,
+    label,
+    status: item.visitorStatus,
+    disabled: item.visitorStatus !== undefined && item.visitorStatus !== 'ACTIVE',
+    extra: { visitorCode: item.visitorCode, visitorName: item.visitorName }
+  }
+}
+
+async function searchUserOptions(
+  query: SelectQuery,
+  signal?: AbortSignal
+): Promise<SelectOption[]> {
+  const keyword = query.keyword?.trim()
+  const response = await request({
+    url: '/system/user/list',
+    method: 'get',
+    params: {
+      pageNum: query.pageNum ?? 1,
+      pageSize: query.pageSize ?? 20,
+      userName: keyword === '' ? undefined : keyword,
+      status: query.includeDisabled === true ? undefined : '0'
+    },
+    signal
+  })
+  return normalizeRows<UserRow>(unwrapResponse<unknown>(response))
+    .filter((row) => row.userId !== undefined || row.id !== undefined)
+    .map(mapUserOption)
+}
+
+async function loadUserSelected(
+  id: Id,
+  _companyId?: Id,
+  signal?: AbortSignal
+): Promise<SelectOption | null> {
+  try {
+    const response = await request({
+      url: `/system/user/${encodeURIComponent(String(id))}`,
+      method: 'get',
+      signal
+    })
+    const data = unwrapResponse<UserRow | null>(response)
+    if (!data || (data.userId === undefined && data.id === undefined)) return null
+    return mapUserOption(data)
+  } catch {
+    return null
+  }
+}
+
+async function searchRoleOptions(
+  query: SelectQuery,
+  signal?: AbortSignal
+): Promise<SelectOption[]> {
+  const keyword = query.keyword?.trim()
+  const response = await request({
+    url: '/system/role/list',
+    method: 'get',
+    params: {
+      pageNum: query.pageNum ?? 1,
+      pageSize: query.pageSize ?? 20,
+      roleName: keyword === '' ? undefined : keyword,
+      status: query.includeDisabled === true ? undefined : '0'
+    },
+    signal
+  })
+  return normalizeRows<RoleRow>(unwrapResponse<unknown>(response))
+    .filter((row) => row.roleId !== undefined || row.id !== undefined)
+    .map(mapRoleOption)
+}
+
+async function loadRoleSelected(
+  id: Id,
+  _companyId?: Id,
+  signal?: AbortSignal
+): Promise<SelectOption | null> {
+  try {
+    const response = await request({
+      url: `/system/role/${encodeURIComponent(String(id))}`,
+      method: 'get',
+      signal
+    })
+    const data = unwrapResponse<RoleRow | null>(response)
+    if (!data || (data.roleId === undefined && data.id === undefined)) return null
+    return mapRoleOption(data)
+  } catch {
+    return null
+  }
+}
+
+async function searchDriverOptions(
+  query: SelectQuery,
+  signal?: AbortSignal
+): Promise<SelectOption[]> {
+  if (!query.companyId) return []
+  const keyword = query.keyword?.trim()
+  const response = await request({
+    url: '/gad/vehicle/driver/list',
+    method: 'get',
+    params: {
+      companyId: query.companyId,
+      keyword: keyword === '' ? undefined : keyword,
+      pageNum: query.pageNum ?? 1,
+      pageSize: query.pageSize ?? 20
+    },
+    signal
+  })
+  return normalizeRows<DriverRow>(unwrapResponse<unknown>(response))
+    .filter((row) => row.id !== undefined)
+    .map(mapDriverOption)
+}
+
+async function loadDriverSelected(
+  id: Id,
+  companyId?: Id,
+  signal?: AbortSignal
+): Promise<SelectOption | null> {
+  if (!companyId) return null
+  try {
+    const response = await request({
+      url: `/gad/vehicle/driver/${encodeURIComponent(String(id))}`,
+      method: 'get',
+      params: { companyId },
+      signal
+    })
+    const data = unwrapResponse<DriverRow | null>(response)
+    if (!data || data.id === undefined) return null
+    return mapDriverOption(data)
+  } catch {
+    return null
+  }
+}
+
+async function searchVisitorProfileOptions(
+  query: SelectQuery,
+  signal?: AbortSignal
+): Promise<SelectOption[]> {
+  if (!query.companyId) return []
+  const keyword = query.keyword?.trim()
+  const response = await request({
+    url: '/gad/visitor/profile/list',
+    method: 'get',
+    params: {
+      companyId: query.companyId,
+      keyword: keyword === '' ? undefined : keyword,
+      pageNum: query.pageNum ?? 1,
+      pageSize: query.pageSize ?? 20
+    },
+    signal
+  })
+  return normalizeRows<VisitorProfileRow>(unwrapResponse<unknown>(response))
+    .filter((row) => row.id !== undefined)
+    .map(mapVisitorProfileOption)
+}
+
+async function loadVisitorProfileSelected(
+  id: Id,
+  companyId?: Id,
+  signal?: AbortSignal
+): Promise<SelectOption | null> {
+  if (!companyId) return null
+  try {
+    const response = await request({
+      url: `/gad/visitor/profile/${encodeURIComponent(String(id))}`,
+      method: 'get',
+      params: { companyId },
+      signal
+    })
+    const data = unwrapResponse<VisitorProfileRow | null>(response)
+    if (!data || data.id === undefined) return null
+    return mapVisitorProfileOption(data)
+  } catch {
+    return null
+  }
+}
+
+export const userSelectorLoader: RemoteSelectLoader = {
+  search: (query, signal) => searchUserOptions(query, signal),
+  loadSelected: (id, companyId, signal) => loadUserSelected(id, companyId, signal)
+}
+
+export const roleSelectorLoader: RemoteSelectLoader = {
+  search: (query, signal) => searchRoleOptions(query, signal),
+  loadSelected: (id, companyId, signal) => loadRoleSelected(id, companyId, signal)
+}
+
+export const driverSelectorLoader: RemoteSelectLoader = {
+  search: (query, signal) => searchDriverOptions(query, signal),
+  loadSelected: (id, companyId, signal) => loadDriverSelected(id, companyId, signal)
+}
+
+export const visitorProfileSelectorLoader: RemoteSelectLoader = {
+  search: (query, signal) => searchVisitorProfileOptions(query, signal),
+  loadSelected: (id, companyId, signal) => loadVisitorProfileSelected(id, companyId, signal)
 }
 
 /**

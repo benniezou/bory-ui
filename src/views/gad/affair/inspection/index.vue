@@ -1,4 +1,6 @@
 <script setup name="GadAffairInspection" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -1758,9 +1760,9 @@ onMounted(() => {
                 {{ row.effectiveTo || '—' }}
               </template>
             </el-table-column>
-            <el-table-column label="责任人ID" width="95" align="center">
+            <el-table-column label="责任人" width="95" align="center">
               <template #default="{ row }">
-                {{ row.responsibleEmployeeId || '—' }}
+                <GadRefLabel kind="employee" :value="row.responsibleEmployeeId" :company-id="companyKey" />
               </template>
             </el-table-column>
             <el-table-column label="更新时间" width="165">
@@ -1884,25 +1886,11 @@ onMounted(() => {
                 />
               </el-select>
             </el-form-item>
-            <el-form-item label="地点ID">
-              <el-input
-                v-model="recordQuery.locationId"
-                clearable
-                maxlength="19"
-                placeholder="数字ID"
-                style="width: 110px"
-                @keyup.enter="handleRecordQuery"
-              />
+            <el-form-item label="地点">
+              <GadRefInput v-model="recordQuery.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 110px" @keyup.enter="handleRecordQuery" />
             </el-form-item>
-            <el-form-item label="巡检人ID">
-              <el-input
-                v-model="recordQuery.inspectorId"
-                clearable
-                maxlength="19"
-                placeholder="员工ID"
-                style="width: 110px"
-                @keyup.enter="handleRecordQuery"
-              />
+            <el-form-item label="巡检人">
+              <GadRefInput v-model="recordQuery.inspectorId" kind="user" :company-id="companyKey" clearable placeholder="请选择巡检人" style="width: 110px" @keyup.enter="handleRecordQuery" />
             </el-form-item>
             <el-form-item label="关键字">
               <el-input
@@ -1969,7 +1957,7 @@ onMounted(() => {
             </el-table-column>
             <el-table-column label="巡检人" min-width="95" show-overflow-tooltip>
               <template #default="{ row }">
-                {{ row.inspectorName || row.inspectorId || '—' }}
+                <template v-if="row.inspectorName">{{ row.inspectorName }}</template><GadRefLabel v-else kind="person" :value="row.inspectorId" :company-id="companyKey" />
               </template>
             </el-table-column>
             <el-table-column label="巡检时间" width="165">
@@ -2075,15 +2063,8 @@ onMounted(() => {
                 />
               </el-select>
             </el-form-item>
-            <el-form-item label="责任人ID">
-              <el-input
-                v-model="rectQuery.responsibleEmployeeId"
-                clearable
-                maxlength="19"
-                placeholder="员工ID"
-                style="width: 115px"
-                @keyup.enter="handleRectQuery"
-              />
+            <el-form-item label="责任人">
+              <GadRefInput v-model="rectQuery.responsibleEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择责任人" style="width: 115px" @keyup.enter="handleRectQuery" />
             </el-form-item>
             <el-form-item label="检查结果ID">
               <el-input
@@ -2134,9 +2115,9 @@ onMounted(() => {
                 {{ row.rectificationDescription || '—' }}
               </template>
             </el-table-column>
-            <el-table-column label="责任人ID" width="95" align="center">
+            <el-table-column label="责任人" width="95" align="center">
               <template #default="{ row }">
-                {{ row.responsibleEmployeeId || '—' }}
+                <GadRefLabel kind="employee" :value="row.responsibleEmployeeId" :company-id="companyKey" />
               </template>
             </el-table-column>
             <el-table-column label="要求完成时间" width="165">
@@ -2273,29 +2254,14 @@ onMounted(() => {
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="巡检地点ID" prop="locationId">
-            <el-input
-              v-model="planForm.locationId"
-              maxlength="19"
-              placeholder="选填，数字地点ID"
-              style="width: 240px"
-            />
+          <el-form-item label="巡检地点" prop="locationId">
+            <GadRefInput v-model="planForm.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择巡检地点" style="width: 240px" />
           </el-form-item>
-          <el-form-item label="责任部门ID" prop="responsibleDepartmentId">
-            <el-input
-              v-model="planForm.responsibleDepartmentId"
-              maxlength="19"
-              placeholder="选填，数字部门ID"
-              style="width: 240px"
-            />
+          <el-form-item label="责任部门" prop="responsibleDepartmentId">
+            <GadRefInput v-model="planForm.responsibleDepartmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择责任部门" style="width: 240px" />
           </el-form-item>
-          <el-form-item label="责任人ID" prop="responsibleEmployeeId">
-            <el-input
-              v-model="planForm.responsibleEmployeeId"
-              maxlength="19"
-              placeholder="选填，数字员工ID"
-              style="width: 240px"
-            />
+          <el-form-item label="责任人" prop="responsibleEmployeeId">
+            <GadRefInput v-model="planForm.responsibleEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择责任人" style="width: 240px" />
           </el-form-item>
           <el-form-item label="生效开始日期">
             <el-date-picker
@@ -2359,14 +2325,14 @@ onMounted(() => {
                 {{ inspectionPlanStatusLabel(planDetail.planStatus) }}
               </el-tag>
             </el-descriptions-item>
-            <el-descriptions-item label="巡检地点ID">
-              {{ planDetail.locationId || '—' }}
+            <el-descriptions-item label="巡检地点">
+              <GadRefLabel kind="location" :value="planDetail.locationId" :company-id="companyKey" />
             </el-descriptions-item>
-            <el-descriptions-item label="责任部门ID">
-              {{ planDetail.responsibleDepartmentId || '—' }}
+            <el-descriptions-item label="责任部门">
+              <GadRefLabel kind="department" :value="planDetail.responsibleDepartmentId" :company-id="companyKey" />
             </el-descriptions-item>
-            <el-descriptions-item label="责任人ID">
-              {{ planDetail.responsibleEmployeeId || '—' }}
+            <el-descriptions-item label="责任人">
+              <GadRefLabel kind="employee" :value="planDetail.responsibleEmployeeId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="生效开始日期">
               {{ planDetail.effectiveFrom || '—' }}
@@ -2642,13 +2608,8 @@ onMounted(() => {
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="巡检地点ID" prop="locationId">
-            <el-input
-              v-model="recordForm.locationId"
-              maxlength="19"
-              placeholder="选填，数字地点ID"
-              style="width: 240px"
-            />
+          <el-form-item label="巡检地点" prop="locationId">
+            <GadRefInput v-model="recordForm.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择巡检地点" style="width: 240px" />
           </el-form-item>
           <el-form-item label="地点描述" prop="locationSnapshot">
             <el-input v-model="recordForm.locationSnapshot" maxlength="500" placeholder="选填" />
@@ -2799,14 +2760,14 @@ onMounted(() => {
             <el-descriptions-item label="巡检类型">
               {{ inspectionTypeLabel(recordDetail.inspectionType) }}
             </el-descriptions-item>
-            <el-descriptions-item label="巡检地点ID">
-              {{ recordDetail.locationId || '—' }}
+            <el-descriptions-item label="巡检地点">
+              <GadRefLabel kind="location" :value="recordDetail.locationId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="地点描述">
               {{ recordDetail.locationSnapshot || '—' }}
             </el-descriptions-item>
             <el-descriptions-item label="巡检人">
-              {{ recordDetail.inspectorName || recordDetail.inspectorId || '—' }}
+              <template v-if="recordDetail.inspectorName">{{ recordDetail.inspectorName }}</template><GadRefLabel v-else kind="person" :value="recordDetail.inspectorId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="巡检时间">
               {{ formatDateTime(recordDetail.inspectionAt) }}
@@ -2819,8 +2780,8 @@ onMounted(() => {
             <el-descriptions-item label="问题数">
               {{ recordDetail.problemCount ?? 0 }}
             </el-descriptions-item>
-            <el-descriptions-item label="复核人ID">
-              {{ recordDetail.confirmedBy || '—' }}
+            <el-descriptions-item label="复核人">
+              <GadRefLabel kind="person" :value="recordDetail.confirmedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="复核时间">
               {{ formatDateTime(recordDetail.confirmedAt) }}
@@ -2923,11 +2884,11 @@ onMounted(() => {
           <el-descriptions-item label="检查结果ID">
             {{ rectDetail.inspectionResultId || '—' }}
           </el-descriptions-item>
-          <el-descriptions-item label="责任部门ID">
-            {{ rectDetail.responsibleDepartmentId || '—' }}
+          <el-descriptions-item label="责任部门">
+            <GadRefLabel kind="department" :value="rectDetail.responsibleDepartmentId" :company-id="companyKey" />
           </el-descriptions-item>
-          <el-descriptions-item label="责任人ID">
-            {{ rectDetail.responsibleEmployeeId || '—' }}
+          <el-descriptions-item label="责任人">
+            <GadRefLabel kind="employee" :value="rectDetail.responsibleEmployeeId" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="要求完成时间">
             {{ formatDateTime(rectDetail.expectedCompleteAt) }}
@@ -2941,14 +2902,14 @@ onMounted(() => {
             </el-tag>
             <span v-else>—</span>
           </el-descriptions-item>
-          <el-descriptions-item label="复查人ID">
-            {{ rectDetail.recheckedBy || '—' }}
+          <el-descriptions-item label="复查人">
+            <GadRefLabel kind="person" :value="rectDetail.recheckedBy" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="复查时间">
             {{ formatDateTime(rectDetail.recheckedAt) }}
           </el-descriptions-item>
-          <el-descriptions-item label="创建人ID">
-            {{ rectDetail.createdBy || '—' }}
+          <el-descriptions-item label="创建人">
+            <GadRefLabel kind="person" :value="rectDetail.createdBy" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="创建时间">
             {{ formatDateTime(rectDetail.createdAt) }}
@@ -2982,21 +2943,11 @@ onMounted(() => {
       </p>
       <el-form label-width="110px" @submit.prevent>
         <template v-if="rectActionMode === 'process'">
-          <el-form-item label="责任部门ID">
-            <el-input
-              v-model="rectActionForm.responsibleDepartmentId"
-              maxlength="19"
-              placeholder="选填，数字部门ID"
-              style="width: 240px"
-            />
+          <el-form-item label="责任部门">
+            <GadRefInput v-model="rectActionForm.responsibleDepartmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择责任部门" style="width: 240px" />
           </el-form-item>
-          <el-form-item label="责任人ID">
-            <el-input
-              v-model="rectActionForm.responsibleEmployeeId"
-              maxlength="19"
-              placeholder="选填，数字员工ID"
-              style="width: 240px"
-            />
+          <el-form-item label="责任人">
+            <GadRefInput v-model="rectActionForm.responsibleEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择责任人" style="width: 240px" />
           </el-form-item>
           <el-form-item label="要求完成时间">
             <el-date-picker

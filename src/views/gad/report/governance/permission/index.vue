@@ -1,5 +1,8 @@
 <script setup name="GadReportGovernancePermission" lang="ts">
-import { onMounted, reactive, ref, watch } from 'vue'
+import type { GadRefKind } from '@/api/gad/common/ref-label'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
 import {
@@ -38,6 +41,12 @@ import PermissionDetail from './components/PermissionDetail.vue'
  */
 const props = defineProps<{ companyId?: string | number }>()
 const { companyId: companyKey } = useGadCompany(() => props.companyId)
+
+function principalRefKind(type: string): GadRefKind {
+  if (type === 'USER') return 'user'
+  if (type === 'DEPARTMENT') return 'department'
+  return 'role'
+}
 
 const PERM = {
   list: 'gad:report:permission:list',
@@ -78,6 +87,10 @@ const query = reactive<{
   permissionType: '',
   permissionStatus: ''
 })
+
+const queryPrincipalKind = computed<GadRefKind | ''>(() =>
+  query.principalType === '' ? '' : principalRefKind(query.principalType)
+)
 
 let listRequestSeq = 0
 
@@ -321,8 +334,18 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="对象ID">
+        <el-form-item label="对象">
+          <GadRefInput
+            v-if="queryPrincipalKind"
+            v-model="query.principalId"
+            :kind="queryPrincipalKind"
+            :company-id="companyKey"
+            clearable
+            placeholder="请选择授权对象"
+            style="width: 160px"
+          />
           <el-input
+            v-else
             v-model="query.principalId"
             clearable
             maxlength="19"
@@ -384,7 +407,11 @@ onMounted(() => {
             {{ principalTypeLabel(row.principalType) }}
           </template>
         </el-table-column>
-        <el-table-column label="对象ID" prop="principalId" width="110" align="center" />
+        <el-table-column label="对象" min-width="140" show-overflow-tooltip>
+          <template #default="{ row }">
+            <GadRefLabel :kind="principalRefKind(row.principalType)" :value="row.principalId" />
+          </template>
+        </el-table-column>
         <el-table-column label="权限类型" width="100" align="center">
           <template #default="{ row }">
             {{ permissionTypeLabel(row.permissionType) }}
@@ -414,7 +441,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="授权人" width="110" align="center">
           <template #default="{ row }">
-            {{ row.grantedBy || '—' }}
+            <GadRefLabel kind="person" :value="row.grantedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="创建时间" width="165">

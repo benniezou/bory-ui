@@ -207,17 +207,17 @@
         <el-row :gutter="16">
           <el-col :span="12">
             <el-form-item label="所属工厂">
-              <el-input v-model="form.factoryOrgId" placeholder="工厂 hr_org.id（B1 裁决前可空）" />
+              <GadRefInput v-model="form.factoryOrgId" kind="department" :company-id="props.companyId" clearable placeholder="请选择所属工厂" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="归属部门">
-              <el-input v-model="form.deptId" placeholder="部门 hr_org.id" />
+              <GadRefInput v-model="form.deptId" kind="department" :company-id="props.companyId" clearable placeholder="请选择归属部门" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="主驾">
-              <el-input v-model="form.primaryDriverId" placeholder="驾驶员 gad_vehicle_driver.id" />
+              <GadRefInput v-model="form.primaryDriverId" kind="driver" :company-id="props.companyId" clearable placeholder="请选择主驾" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -257,6 +257,7 @@
 </template>
 
 <script setup name="VehicleCar" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 import {

@@ -1,4 +1,5 @@
 <script setup name="GadReportSubscription" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -542,7 +543,7 @@ onMounted(() => {
       <el-table v-loading="loading" :data="rows" border empty-text="暂无报表订阅">
         <el-table-column label="订阅编号" prop="subscriptionNo" min-width="180" show-overflow-tooltip />
         <el-table-column label="报表ID" prop="reportId" width="100" align="center" />
-        <el-table-column label="订阅用户ID" prop="subscriberUserId" width="110" align="center" />
+        <el-table-column label="订阅用户" prop="subscriberUserId" width="110" align="center"><template #default="{ row }"><GadRefLabel kind="user" :value="row.subscriberUserId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="订阅名称" prop="subscriptionName" min-width="160" show-overflow-tooltip />
         <el-table-column label="订阅频率" width="100" align="center">
           <template #default="{ row }">{{ subscriptionScheduleTypeLabel(row.scheduleType) }}</template>
@@ -718,8 +719,8 @@ onMounted(() => {
               </el-tag>
             </el-descriptions-item>
             <el-descriptions-item label="报表ID">{{ detail.reportId || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="订阅用户ID">
-              {{ detail.subscriberUserId || '—' }}
+            <el-descriptions-item label="订阅用户">
+              <GadRefLabel kind="user" :value="detail.subscriberUserId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="订阅名称">
               {{ detail.subscriptionName || '—' }}

@@ -1,4 +1,6 @@
 <script setup name="GadAffairMail" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -764,15 +766,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="收件人ID">
-          <el-input
-            v-model="query.recipientEmployeeId"
-            clearable
-            maxlength="19"
-            placeholder="员工ID"
-            style="width: 130px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="收件人">
+          <GadRefInput v-model="query.recipientEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择收件人" style="width: 130px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -1010,32 +1005,17 @@ onMounted(() => {
           <el-form-item label="收件人姓名" prop="recipientName">
             <el-input v-model="form.recipientName" maxlength="128" placeholder="请输入收件人姓名" />
           </el-form-item>
-          <el-form-item label="收件人ID" prop="recipientEmployeeId">
-            <el-input
-              v-model="form.recipientEmployeeId"
-              maxlength="19"
-              placeholder="选填，数字员工ID"
-              style="width: 260px"
-            />
+          <el-form-item label="收件人" prop="recipientEmployeeId">
+            <GadRefInput v-model="form.recipientEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择收件人" style="width: 260px" />
           </el-form-item>
-          <el-form-item label="收件部门ID" prop="recipientDepartmentId">
-            <el-input
-              v-model="form.recipientDepartmentId"
-              maxlength="19"
-              placeholder="选填，数字部门ID"
-              style="width: 260px"
-            />
+          <el-form-item label="收件部门" prop="recipientDepartmentId">
+            <GadRefInput v-model="form.recipientDepartmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择收件部门" style="width: 260px" />
           </el-form-item>
           <el-form-item label="收件人手机号" prop="recipientMobile">
             <el-input v-model="form.recipientMobile" maxlength="64" placeholder="选填" style="width: 260px" />
           </el-form-item>
-          <el-form-item label="收件地点ID" prop="receivedLocationId">
-            <el-input
-              v-model="form.receivedLocationId"
-              maxlength="19"
-              placeholder="选填，数字地点ID"
-              style="width: 260px"
-            />
+          <el-form-item label="收件地点" prop="receivedLocationId">
+            <GadRefInput v-model="form.receivedLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择收件地点" style="width: 260px" />
           </el-form-item>
           <el-form-item label="收件时间">
             <el-date-picker
@@ -1147,17 +1127,17 @@ onMounted(() => {
             <el-descriptions-item label="收件人">
               {{ detail.recipientName || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="收件人ID">
-              {{ detail.recipientEmployeeId || '—' }}
+            <el-descriptions-item label="收件人">
+              <GadRefLabel kind="employee" :value="detail.recipientEmployeeId" :company-id="companyKey" />
             </el-descriptions-item>
-            <el-descriptions-item label="收件部门ID">
-              {{ detail.recipientDepartmentId || '—' }}
+            <el-descriptions-item label="收件部门">
+              <GadRefLabel kind="department" :value="detail.recipientDepartmentId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="收件人手机号">
               {{ detail.recipientMobile || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="收件地点ID">
-              {{ detail.receivedLocationId || '—' }}
+            <el-descriptions-item label="收件地点">
+              <GadRefLabel kind="location" :value="detail.receivedLocationId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="收件时间">
               {{ formatDateTime(detail.receivedAt) }}
@@ -1172,7 +1152,7 @@ onMounted(() => {
               {{ formatDateTime(detail.pickedUpAt) }}
             </el-descriptions-item>
             <el-descriptions-item label="登记人">
-              {{ detail.registeredBy || '—' }}
+              <GadRefLabel kind="person" :value="detail.registeredBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="登记时间">
               {{ formatDateTime(detail.createdAt) }}
@@ -1198,12 +1178,12 @@ onMounted(() => {
               </el-table-column>
               <el-table-column label="交出人" min-width="110" show-overflow-tooltip>
                 <template #default="{ row }">
-                  {{ row.fromPersonName || row.fromPersonId || '—' }}
+                  <template v-if="row.fromPersonName">{{ row.fromPersonName }}</template><GadRefLabel v-else kind="person" :value="row.fromPersonId" :company-id="companyKey" />
                 </template>
               </el-table-column>
               <el-table-column label="接收人" min-width="110" show-overflow-tooltip>
                 <template #default="{ row }">
-                  {{ row.toPersonName || row.toPersonId || '—' }}
+                  <template v-if="row.toPersonName">{{ row.toPersonName }}</template><GadRefLabel v-else kind="person" :value="row.toPersonId" :company-id="companyKey" />
                 </template>
               </el-table-column>
               <el-table-column label="交接时间" width="160">
@@ -1211,9 +1191,9 @@ onMounted(() => {
                   {{ formatDateTime(row.handoverAt) }}
                 </template>
               </el-table-column>
-              <el-table-column label="交接地点ID" width="100" align="center">
+              <el-table-column label="交接地点" width="100" align="center">
                 <template #default="{ row }">
-                  {{ row.handoverLocationId || '—' }}
+                  <GadRefLabel kind="location" :value="row.handoverLocationId" :company-id="companyKey" />
                 </template>
               </el-table-column>
               <el-table-column label="备注" prop="handoverRemark" min-width="150" show-overflow-tooltip>
@@ -1283,24 +1263,14 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="交出人ID" prop="fromPersonId">
-          <el-input
-            v-model="handoverForm.fromPersonId"
-            maxlength="19"
-            placeholder="选填，数字员工ID"
-            style="width: 240px"
-          />
+        <el-form-item label="交出人" prop="fromPersonId">
+          <GadRefInput v-model="handoverForm.fromPersonId" kind="user" :company-id="companyKey" clearable placeholder="请选择交出人" style="width: 240px" />
         </el-form-item>
         <el-form-item label="交出人姓名">
           <el-input v-model="handoverForm.fromPersonName" maxlength="128" placeholder="选填，默认当前操作人" style="width: 240px" />
         </el-form-item>
-        <el-form-item label="接收人ID" prop="toPersonId">
-          <el-input
-            v-model="handoverForm.toPersonId"
-            maxlength="19"
-            placeholder="选填，数字员工ID"
-            style="width: 240px"
-          />
+        <el-form-item label="接收人" prop="toPersonId">
+          <GadRefInput v-model="handoverForm.toPersonId" kind="user" :company-id="companyKey" clearable placeholder="请选择接收人" style="width: 240px" />
         </el-form-item>
         <el-form-item label="接收人姓名" prop="toPersonName">
           <el-input v-model="handoverForm.toPersonName" maxlength="128" placeholder="请输入接收人姓名" style="width: 240px" />
@@ -1314,13 +1284,8 @@ onMounted(() => {
             style="width: 220px"
           />
         </el-form-item>
-        <el-form-item label="交接地点ID" prop="handoverLocationId">
-          <el-input
-            v-model="handoverForm.handoverLocationId"
-            maxlength="19"
-            placeholder="选填，数字地点ID"
-            style="width: 240px"
-          />
+        <el-form-item label="交接地点" prop="handoverLocationId">
+          <GadRefInput v-model="handoverForm.handoverLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择交接地点" style="width: 240px" />
         </el-form-item>
         <el-form-item label="签收附件ID" prop="signatureFileRelationId">
           <el-input

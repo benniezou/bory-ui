@@ -1,4 +1,6 @@
 <script setup name="PurchaseSupplyException" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -910,7 +912,7 @@ watch(companyKey, (value: string, previous: string) => {
                 <el-tag size="small" type="info">{{ item.actionCode || '—' }}</el-tag>
                 <span class="se__muted">
                   {{ item.fromStatus || '—' }} → {{ item.toStatus || '—' }}
-                  ｜{{ item.operatorName || item.operatorId || '—' }}
+                  ｜<template v-if="item.operatorName">{{ item.operatorName }}</template><GadRefLabel v-else kind="person" :value="item.operatorId" :company-id="companyKey" />
                 </span>
               </div>
               <div v-if="item.actionNote" class="se__action-note">{{ item.actionNote }}</div>
@@ -1110,8 +1112,8 @@ watch(companyKey, (value: string, previous: string) => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="组织 ID">
-              <el-input v-model="form.orgId" placeholder="可空" />
+            <el-form-item label="组织">
+              <GadRefInput v-model="form.orgId" kind="department" :company-id="companyKey" clearable placeholder="请选择组织" />
             </el-form-item>
           </el-col>
         </el-row>

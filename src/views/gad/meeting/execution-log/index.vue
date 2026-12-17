@@ -1,4 +1,6 @@
 <script setup name="GadMeetingExecutionLog" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormItemRule, type FormRules } from 'element-plus'
 
@@ -544,15 +546,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="操作人ID">
-          <el-input
-            v-model="query.operatorId"
-            clearable
-            maxlength="19"
-            placeholder="操作人ID"
-            style="width: 180px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="操作人">
+          <GadRefInput v-model="query.operatorId" kind="user" :company-id="companyKey" clearable placeholder="请选择操作人" style="width: 180px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item>
           <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
@@ -616,9 +611,9 @@ onMounted(() => {
             {{ formatDateTime(row.actionAt) }}
           </template>
         </el-table-column>
-        <el-table-column label="操作人ID" prop="operatorId" min-width="110" show-overflow-tooltip>
+        <el-table-column label="操作人" prop="operatorId" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.operatorId || '—' }}
+            <GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="原因/说明" prop="reason" min-width="200" show-overflow-tooltip>
@@ -709,8 +704,8 @@ onMounted(() => {
             <el-descriptions-item label="操作时间">
               {{ formatDateTime(detail.actionAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="操作人ID">
-              {{ detail.operatorId || '—' }}
+            <el-descriptions-item label="操作人">
+              <GadRefLabel kind="person" :value="detail.operatorId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="操作前状态">
               {{ meetingStatusCodeLabel(detail.beforeStatus) }}

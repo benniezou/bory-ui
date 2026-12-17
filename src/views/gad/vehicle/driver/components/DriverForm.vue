@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -256,15 +257,15 @@ async function submit(): Promise<void> {
         :closable="false"
         show-icon
         class="driver-form__alert"
-        title="员工ID不可重复；新建默认状态为正常、资格状态默认待认定；已停用档案不允许再修改。"
+        title="员工不可重复；新建默认状态为正常、资格状态默认待认定；已停用档案不允许再修改。"
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
-        <el-form-item label="站点ID" prop="siteId">
-          <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" style="width: 260px" />
+        <el-form-item label="站点" prop="siteId">
+          <GadRefInput v-model="form.siteId" kind="location" :company-id="props.companyId" clearable placeholder="请选择站点" style="width: 260px" />
         </el-form-item>
-        <el-form-item label="员工ID" prop="employeeId">
-          <el-input v-model="form.employeeId" maxlength="19" placeholder="数字员工ID" style="width: 260px" />
+        <el-form-item label="员工" prop="employeeId">
+          <GadRefInput v-model="form.employeeId" kind="employee" :company-id="props.companyId" clearable placeholder="请选择员工" style="width: 260px" />
         </el-form-item>
         <el-form-item label="员工姓名" prop="employeeName">
           <el-input v-model="form.employeeName" maxlength="128" placeholder="请输入员工姓名" />
@@ -272,8 +273,8 @@ async function submit(): Promise<void> {
         <el-form-item label="工号" prop="employeeNo">
           <el-input v-model="form.employeeNo" maxlength="64" placeholder="选填" style="width: 260px" />
         </el-form-item>
-        <el-form-item label="部门ID" prop="departmentId">
-          <el-input v-model="form.departmentId" maxlength="19" placeholder="选填，数字ID" style="width: 260px" />
+        <el-form-item label="部门" prop="departmentId">
+          <GadRefInput v-model="form.departmentId" kind="department" :company-id="props.companyId" clearable placeholder="请选择部门" style="width: 260px" />
         </el-form-item>
         <el-form-item label="人员类型" prop="driverType">
           <el-select v-model="form.driverType" style="width: 240px">

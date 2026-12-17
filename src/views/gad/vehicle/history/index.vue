@@ -1,4 +1,6 @@
 <script setup name="GadVehicleHistory" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -256,15 +258,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="操作人ID">
-          <el-input
-            v-model="query.operatorId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 130px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="操作人">
+          <GadRefInput v-model="query.operatorId" kind="user" :company-id="companyKey" clearable placeholder="请选择操作人" style="width: 130px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="开始时间">
           <el-date-picker
@@ -327,7 +322,7 @@ onMounted(() => {
             {{ row.changeReason || '—' }}
           </template>
         </el-table-column>
-        <el-table-column label="操作人ID" prop="operatorId" width="130" show-overflow-tooltip />
+        <el-table-column label="操作人" prop="operatorId" width="130" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="发生时间" width="165">
           <template #default="{ row }">
             {{ formatDateTime(row.operatedAt) }}
@@ -381,8 +376,8 @@ onMounted(() => {
                 {{ changeTypeLabel(detail.changeType) }}
               </el-tag>
             </el-descriptions-item>
-            <el-descriptions-item label="操作人ID">
-              {{ detail.operatorId || '—' }}
+            <el-descriptions-item label="操作人">
+              <GadRefLabel kind="person" :value="detail.operatorId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="发生时间" :span="2">
               {{ formatDateTime(detail.operatedAt) }}

@@ -1,4 +1,6 @@
 <script setup name="GadAffairServiceItem" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -881,21 +883,11 @@ onMounted(() => {
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="承办部门ID" prop="handlingDepartmentId">
-            <el-input
-              v-model="form.handlingDepartmentId"
-              maxlength="19"
-              placeholder="选填，数字部门ID"
-              style="width: 280px"
-            />
+          <el-form-item label="承办部门" prop="handlingDepartmentId">
+            <GadRefInput v-model="form.handlingDepartmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择承办部门" style="width: 280px" />
           </el-form-item>
-          <el-form-item label="默认处理人ID" prop="defaultHandlerId">
-            <el-input
-              v-model="form.defaultHandlerId"
-              maxlength="19"
-              placeholder="选填，数字员工ID"
-              style="width: 280px"
-            />
+          <el-form-item label="默认处理人" prop="defaultHandlerId">
+            <GadRefInput v-model="form.defaultHandlerId" kind="user" :company-id="companyKey" clearable placeholder="请选择默认处理人" style="width: 280px" />
           </el-form-item>
           <el-form-item label="预计办理工时">
             <el-input-number
@@ -1004,11 +996,11 @@ onMounted(() => {
             <el-descriptions-item label="需审核">
               {{ yesNoLabel(detail.requireReview) }}
             </el-descriptions-item>
-            <el-descriptions-item label="承办部门ID">
-              {{ detail.handlingDepartmentId || '—' }}
+            <el-descriptions-item label="承办部门">
+              <GadRefLabel kind="department" :value="detail.handlingDepartmentId" :company-id="companyKey" />
             </el-descriptions-item>
-            <el-descriptions-item label="默认处理人ID">
-              {{ detail.defaultHandlerId || '—' }}
+            <el-descriptions-item label="默认处理人">
+              <GadRefLabel kind="person" :value="detail.defaultHandlerId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="排序号">
               {{ detail.sortOrder ?? '—' }}

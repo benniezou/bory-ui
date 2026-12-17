@@ -1,4 +1,6 @@
 <script setup name="GadVisitorCheckout" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -1032,8 +1034,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="离厂门岗ID">
-              <el-input v-model="checkoutForm.checkoutGateLocationId" maxlength="64" placeholder="选填" />
+            <el-form-item label="离厂门岗">
+              <GadRefInput v-model="checkoutForm.checkoutGateLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择离厂门岗" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -1130,13 +1132,13 @@ onMounted(() => {
             </el-descriptions-item>
             <el-descriptions-item label="入访登记ID">{{ checkoutDetail.checkinId || '—' }}</el-descriptions-item>
             <el-descriptions-item label="入访登记号">{{ textOrDash(checkoutDetail.checkinNo) }}</el-descriptions-item>
-            <el-descriptions-item label="访客ID">{{ textOrDash(checkoutDetail.visitorId) }}</el-descriptions-item>
+            <el-descriptions-item label="访客"><GadRefLabel kind="visitor" :value="checkoutDetail.visitorId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="访客姓名">{{ textOrDash(checkoutDetail.visitorName) }}</el-descriptions-item>
             <el-descriptions-item label="来访单位" :span="2">{{ textOrDash(checkoutDetail.organizationName) }}</el-descriptions-item>
             <el-descriptions-item label="离厂时间">{{ formatDateTime(checkoutDetail.checkoutAt) }}</el-descriptions-item>
-            <el-descriptions-item label="离厂门岗ID">{{ textOrDash(checkoutDetail.checkoutGateLocationId) }}</el-descriptions-item>
+            <el-descriptions-item label="离厂门岗"><GadRefLabel kind="location" :value="checkoutDetail.checkoutGateLocationId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="离厂方式">{{ checkoutMethodLabel(checkoutDetail.checkoutMethod) }}</el-descriptions-item>
-            <el-descriptions-item label="离厂操作人">{{ textOrDash(checkoutDetail.checkoutOperatorId) }}</el-descriptions-item>
+            <el-descriptions-item label="离厂操作人"><GadRefLabel kind="person" :value="checkoutDetail.checkoutOperatorId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="通行证已归还">{{ booleanText(checkoutDetail.passReturned) }}</el-descriptions-item>
             <el-descriptions-item label="物品已核">{{ booleanText(checkoutDetail.belongingsChecked) }}</el-descriptions-item>
             <el-descriptions-item label="车辆已核">{{ booleanText(checkoutDetail.vehicleChecked) }}</el-descriptions-item>
@@ -1144,7 +1146,7 @@ onMounted(() => {
             <el-descriptions-item label="异常说明" :span="2">{{ textOrDash(checkoutDetail.exceptionNote) }}</el-descriptions-item>
             <el-descriptions-item label="备注" :span="2">{{ textOrDash(checkoutDetail.remark) }}</el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(checkoutDetail.createdAt) }}</el-descriptions-item>
-            <el-descriptions-item label="更新人">{{ textOrDash(checkoutDetail.updatedBy) }}</el-descriptions-item>
+            <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="checkoutDetail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="更新时间">{{ formatDateTime(checkoutDetail.updatedAt) }}</el-descriptions-item>
             <el-descriptions-item label="版本">{{ checkoutDetail.version ?? '—' }}</el-descriptions-item>
           </el-descriptions>
@@ -1193,8 +1195,8 @@ onMounted(() => {
             style="width: 100%"
           />
         </el-form-item>
-        <el-form-item label="离厂门岗ID">
-          <el-input v-model="verifyForm.checkoutGateLocationId" maxlength="64" placeholder="选填" />
+        <el-form-item label="离厂门岗">
+          <GadRefInput v-model="verifyForm.checkoutGateLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择离厂门岗" />
         </el-form-item>
         <el-form-item label="核实说明" prop="remark">
           <el-input

@@ -1,4 +1,6 @@
 <script setup name="GadResourceBooking" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -567,15 +569,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="申请人ID">
-          <el-input
-            v-model="query.applicantId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 140px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="申请人">
+          <GadRefInput v-model="query.applicantId" kind="user" :company-id="companyKey" clearable placeholder="请选择申请人" style="width: 140px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -616,9 +611,9 @@ onMounted(() => {
       >
         <el-table-column label="预约单号" prop="bookingNo" min-width="150" show-overflow-tooltip />
         <el-table-column label="资源ID" prop="resourceId" min-width="100" show-overflow-tooltip />
-        <el-table-column label="申请人" prop="applicantId" min-width="100" show-overflow-tooltip />
+        <el-table-column label="申请人" prop="applicantId" min-width="100" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="person" :value="row.applicantId" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="申请部门" min-width="100" show-overflow-tooltip>
-          <template #default="{ row }">{{ row.applicantDeptId || '—' }}</template>
+          <template #default="{ row }"><GadRefLabel kind="department" :value="row.applicantDeptId" :company-id="companyKey" /></template>
         </el-table-column>
         <el-table-column label="预约用途" prop="bookingPurpose" min-width="160" show-overflow-tooltip />
         <el-table-column label="开始时间" width="165">
@@ -759,8 +754,8 @@ onMounted(() => {
         <el-form-item label="资源ID" required>
           <el-input v-model="form.resourceId" clearable maxlength="19" placeholder="正整数ID（仅共享类资源）" />
         </el-form-item>
-        <el-form-item label="申请部门ID">
-          <el-input v-model="form.applicantDeptId" clearable maxlength="19" placeholder="选填，正整数ID" />
+        <el-form-item label="申请部门">
+          <GadRefInput v-model="form.applicantDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择申请部门" />
         </el-form-item>
         <el-form-item label="预约用途" required>
           <el-input
@@ -818,8 +813,8 @@ onMounted(() => {
         <el-descriptions v-if="detail" :column="2" border>
           <el-descriptions-item label="预约单号">{{ detail.bookingNo || '—' }}</el-descriptions-item>
           <el-descriptions-item label="资源ID">{{ detail.resourceId || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="申请人">{{ detail.applicantId || '—' }}</el-descriptions-item>
-          <el-descriptions-item label="申请部门">{{ detail.applicantDeptId || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="申请人"><GadRefLabel kind="person" :value="detail.applicantId" :company-id="companyKey" /></el-descriptions-item>
+          <el-descriptions-item label="申请部门"><GadRefLabel kind="department" :value="detail.applicantDeptId" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="预约用途" :span="2">{{ detail.bookingPurpose || '—' }}</el-descriptions-item>
           <el-descriptions-item label="开始时间">{{ formatDateTime(detail.startAt) }}</el-descriptions-item>
           <el-descriptions-item label="结束时间">{{ formatDateTime(detail.endAt) }}</el-descriptions-item>
@@ -832,7 +827,7 @@ onMounted(() => {
           </el-descriptions-item>
           <el-descriptions-item label="规则版本">{{ detail.ruleVersion ?? '—' }}</el-descriptions-item>
           <el-descriptions-item label="提交时间">{{ formatDateTime(detail.submittedAt) }}</el-descriptions-item>
-          <el-descriptions-item label="确认人">{{ detail.confirmedBy || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
           <el-descriptions-item label="签到时间">{{ formatDateTime(detail.checkedInAt) }}</el-descriptions-item>
           <el-descriptions-item label="签退时间">{{ formatDateTime(detail.checkedOutAt) }}</el-descriptions-item>

@@ -1,4 +1,6 @@
 <script setup name="GadVisitorBelongings" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -1101,8 +1103,8 @@ onMounted(() => {
             <el-table-column label="驾驶员手机" width="120">
               <template #default="scope">{{ textOrDash((scope.row as VehicleVO).driverMobile) }}</template>
             </el-table-column>
-            <el-table-column label="停车位置ID" width="140" show-overflow-tooltip>
-              <template #default="scope">{{ textOrDash((scope.row as VehicleVO).parkingLocationId) }}</template>
+            <el-table-column label="停车位置" width="140" show-overflow-tooltip>
+              <template #default="scope"><GadRefLabel kind="location" :value="scope.row.parkingLocationId" /></template>
             </el-table-column>
             <el-table-column label="车位号" width="90">
               <template #default="scope">{{ textOrDash((scope.row as VehicleVO).parkingSpace) }}</template>
@@ -1332,16 +1334,16 @@ onMounted(() => {
             <el-descriptions-item label="数量">{{ qtyText(belongDetail.quantity) }}</el-descriptions-item>
             <el-descriptions-item label="单位">{{ textOrDash(belongDetail.unitCode) }}</el-descriptions-item>
             <el-descriptions-item label="批准结果">{{ belongingApprovalLabel(belongDetail.approvalResult) }}</el-descriptions-item>
-            <el-descriptions-item label="批准人">{{ textOrDash(belongDetail.approvedBy) }}</el-descriptions-item>
+            <el-descriptions-item label="批准人"><GadRefLabel kind="person" :value="belongDetail.approvedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="批准时间">{{ formatDateTime(belongDetail.approvedAt) }}</el-descriptions-item>
             <el-descriptions-item label="带出校验">{{ booleanText(belongDetail.exitChecked) }}</el-descriptions-item>
-            <el-descriptions-item label="校验人">{{ textOrDash(belongDetail.exitCheckedBy) }}</el-descriptions-item>
+            <el-descriptions-item label="校验人"><GadRefLabel kind="person" :value="belongDetail.exitCheckedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="校验时间">{{ formatDateTime(belongDetail.exitCheckedAt) }}</el-descriptions-item>
             <el-descriptions-item label="版本">{{ belongDetail.version ?? '—' }}</el-descriptions-item>
             <el-descriptions-item label="备注" :span="2">{{ textOrDash(belongDetail.remark) }}</el-descriptions-item>
-            <el-descriptions-item label="登记人">{{ textOrDash(belongDetail.createdBy) }}</el-descriptions-item>
+            <el-descriptions-item label="登记人"><GadRefLabel kind="person" :value="belongDetail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="登记时间">{{ formatDateTime(belongDetail.createdAt) }}</el-descriptions-item>
-            <el-descriptions-item label="更新人">{{ textOrDash(belongDetail.updatedBy) }}</el-descriptions-item>
+            <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="belongDetail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="更新时间">{{ formatDateTime(belongDetail.updatedAt) }}</el-descriptions-item>
           </el-descriptions>
 
@@ -1357,7 +1359,7 @@ onMounted(() => {
               <template #default="scope">{{ qtyText((scope.row as BelongingEventVO).quantity) }}</template>
             </el-table-column>
             <el-table-column label="校验人" width="110">
-              <template #default="scope">{{ textOrDash((scope.row as BelongingEventVO).checkedBy) }}</template>
+              <template #default="scope"><GadRefLabel kind="person" :value="scope.row.checkedBy" :company-id="companyKey" /></template>
             </el-table-column>
             <el-table-column label="校验结果" width="100" align="center">
               <template #default="scope">
@@ -1453,8 +1455,8 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="停车位置ID">
-              <el-input v-model="vehicleForm.parkingLocationId" maxlength="64" placeholder="选填" />
+            <el-form-item label="停车位置">
+              <GadRefInput v-model="vehicleForm.parkingLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择停车位置" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -1479,8 +1481,8 @@ onMounted(() => {
         <el-form-item v-if="parkingTarget" label="车辆">
           <span>{{ parkingTarget.vehiclePlate }}</span>
         </el-form-item>
-        <el-form-item label="停车位置ID" prop="parkingLocationId">
-          <el-input v-model="parkingForm.parkingLocationId" maxlength="64" placeholder="请输入停车位置 ID" />
+        <el-form-item label="停车位置" prop="parkingLocationId">
+          <GadRefInput v-model="parkingForm.parkingLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择停车位置" />
         </el-form-item>
         <el-form-item label="车位号">
           <el-input v-model="parkingForm.parkingSpace" maxlength="64" placeholder="选填" />
@@ -1511,22 +1513,22 @@ onMounted(() => {
             <el-descriptions-item label="需要停车">{{ booleanText(vehicleDetail.parkingRequired) }}</el-descriptions-item>
             <el-descriptions-item label="驾驶员">{{ textOrDash(vehicleDetail.driverName) }}</el-descriptions-item>
             <el-descriptions-item label="驾驶员手机">{{ textOrDash(vehicleDetail.driverMobile) }}</el-descriptions-item>
-            <el-descriptions-item label="停车位置ID">{{ textOrDash(vehicleDetail.parkingLocationId) }}</el-descriptions-item>
+            <el-descriptions-item label="停车位置"><GadRefLabel kind="location" :value="vehicleDetail.parkingLocationId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="车位号">{{ textOrDash(vehicleDetail.parkingSpace) }}</el-descriptions-item>
             <el-descriptions-item label="入场时间">{{ formatDateTime(vehicleDetail.entryAt) }}</el-descriptions-item>
             <el-descriptions-item label="离场时间">{{ formatDateTime(vehicleDetail.exitAt) }}</el-descriptions-item>
             <el-descriptions-item label="版本">{{ vehicleDetail.version ?? '—' }}</el-descriptions-item>
             <el-descriptions-item label="备注">{{ textOrDash(vehicleDetail.remark) }}</el-descriptions-item>
-            <el-descriptions-item label="登记人">{{ textOrDash(vehicleDetail.createdBy) }}</el-descriptions-item>
+            <el-descriptions-item label="登记人"><GadRefLabel kind="person" :value="vehicleDetail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="登记时间">{{ formatDateTime(vehicleDetail.createdAt) }}</el-descriptions-item>
-            <el-descriptions-item label="更新人">{{ textOrDash(vehicleDetail.updatedBy) }}</el-descriptions-item>
+            <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="vehicleDetail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="更新时间">{{ formatDateTime(vehicleDetail.updatedAt) }}</el-descriptions-item>
           </el-descriptions>
 
           <div class="vb__section-title">停车记录</div>
           <el-table :data="vehicleDetail.parkingRecords || []" border size="small">
-            <el-table-column label="停车位置ID" width="150" show-overflow-tooltip>
-              <template #default="scope">{{ textOrDash((scope.row as VehicleParkingRecordVO).parkingLocationId) }}</template>
+            <el-table-column label="停车位置" width="150" show-overflow-tooltip>
+              <template #default="scope"><GadRefLabel kind="location" :value="scope.row.parkingLocationId" /></template>
             </el-table-column>
             <el-table-column label="车位号" width="100">
               <template #default="scope">{{ textOrDash((scope.row as VehicleParkingRecordVO).parkingSpace) }}</template>

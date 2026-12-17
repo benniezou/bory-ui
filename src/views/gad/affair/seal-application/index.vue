@@ -1,4 +1,6 @@
 <script setup name="GadAffairSealApplication" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -760,15 +762,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="申请人ID">
-          <el-input
-            v-model="query.applicantId"
-            clearable
-            maxlength="19"
-            placeholder="员工ID"
-            style="width: 130px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="申请人">
+          <GadRefInput v-model="query.applicantId" kind="user" :company-id="companyKey" clearable placeholder="请选择申请人" style="width: 130px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -836,7 +831,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="申请人" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.applicantName || row.applicantId || '—' }}
+            <template v-if="row.applicantName">{{ row.applicantName }}</template><GadRefLabel v-else kind="person" :value="row.applicantId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="状态" width="90" align="center">
@@ -977,13 +972,8 @@ onMounted(() => {
               style="width: 320px"
             />
           </el-form-item>
-          <el-form-item label="申请部门ID" prop="departmentId">
-            <el-input
-              v-model="form.departmentId"
-              maxlength="19"
-              placeholder="选填，数字部门ID"
-              style="width: 260px"
-            />
+          <el-form-item label="申请部门" prop="departmentId">
+            <GadRefInput v-model="form.departmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择申请部门" style="width: 260px" />
           </el-form-item>
           <el-form-item label="文件标题" prop="documentTitle">
             <el-input v-model="form.documentTitle" maxlength="255" placeholder="请输入用印文件标题" />
@@ -1092,11 +1082,11 @@ onMounted(() => {
             <el-descriptions-item label="申请人">
               {{ detail.applicantName || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="申请人ID">
-              {{ detail.applicantId || '—' }}
+            <el-descriptions-item label="申请人">
+              <GadRefLabel kind="person" :value="detail.applicantId" :company-id="companyKey" />
             </el-descriptions-item>
-            <el-descriptions-item label="申请部门ID">
-              {{ detail.departmentId || '—' }}
+            <el-descriptions-item label="申请部门">
+              <GadRefLabel kind="department" :value="detail.departmentId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="预计用印时间">
               {{ formatDateTime(detail.expectedUseAt) }}
@@ -1107,8 +1097,8 @@ onMounted(() => {
             <el-descriptions-item label="审核结果">
               {{ detail.reviewResult || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="审核人ID">
-              {{ detail.reviewedBy || '—' }}
+            <el-descriptions-item label="审核人">
+              <GadRefLabel kind="person" :value="detail.reviewedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="审核时间">
               {{ formatDateTime(detail.reviewedAt) }}
@@ -1294,21 +1284,11 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="见证人ID">
-          <el-input
-            v-model="useForm.witnessedBy"
-            maxlength="19"
-            placeholder="选填，数字员工ID"
-            style="width: 220px"
-          />
+        <el-form-item label="见证人">
+          <GadRefInput v-model="useForm.witnessedBy" kind="user" :company-id="companyKey" clearable placeholder="请选择见证人" style="width: 220px" />
         </el-form-item>
-        <el-form-item label="用印地点ID">
-          <el-input
-            v-model="useForm.usageLocationId"
-            maxlength="19"
-            placeholder="选填，数字地点ID"
-            style="width: 220px"
-          />
+        <el-form-item label="用印地点">
+          <GadRefInput v-model="useForm.usageLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择用印地点" style="width: 220px" />
         </el-form-item>
         <el-form-item label="文件附件ID">
           <el-input

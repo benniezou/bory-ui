@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -211,8 +212,8 @@ async function submit(): Promise<void> {
       />
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
-        <el-form-item label="站点ID" prop="siteId">
-          <el-input v-model="form.siteId" maxlength="19" placeholder="数字站点ID" style="width: 260px" />
+        <el-form-item label="站点" prop="siteId">
+          <GadRefInput v-model="form.siteId" kind="location" :company-id="props.companyId" clearable placeholder="请选择站点" style="width: 260px" />
         </el-form-item>
         <el-form-item label="车辆ID" prop="vehicleId">
           <el-input v-model="form.vehicleId" maxlength="19" placeholder="数字车辆ID" style="width: 260px" />
@@ -236,8 +237,8 @@ async function submit(): Promise<void> {
             style="width: 260px"
           />
         </el-form-item>
-        <el-form-item label="检查人ID" prop="checkerId">
-          <el-input v-model="form.checkerId" maxlength="19" placeholder="数字检查人ID" style="width: 260px" />
+        <el-form-item label="检查人" prop="checkerId">
+          <GadRefInput v-model="form.checkerId" kind="user" :company-id="props.companyId" clearable placeholder="请选择检查人" style="width: 260px" />
         </el-form-item>
         <el-form-item label="检查人姓名" prop="checkerName">
           <el-input v-model="form.checkerName" maxlength="128" placeholder="请输入检查人姓名" />

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -277,13 +278,8 @@ async function submit(): Promise<void> {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="用户ID" prop="userId">
-          <el-input
-            v-model="form.userId"
-            maxlength="19"
-            placeholder="选填，留空默认当前操作人"
-            style="width: 260px"
-          />
+        <el-form-item label="用户" prop="userId">
+          <GadRefInput v-model="form.userId" kind="user" :company-id="props.companyId" clearable placeholder="请选择用户" style="width: 260px" />
         </el-form-item>
         <el-form-item label="报表ID" prop="reportId">
           <el-input

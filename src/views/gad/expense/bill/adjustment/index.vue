@@ -1,4 +1,5 @@
 <script setup name="GadExpenseAdjustment" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
@@ -404,7 +405,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="复核人" width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.reviewedBy || '—' }}
+            <GadRefLabel kind="person" :value="row.reviewedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="复核时间" width="165">
@@ -532,13 +533,13 @@ onMounted(() => {
             {{ detail.adjustmentDate || '—' }}
           </el-descriptions-item>
           <el-descriptions-item label="复核人">
-            {{ detail.reviewedBy || '—' }}
+            <GadRefLabel kind="person" :value="detail.reviewedBy" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="复核时间">
             {{ formatDateTime(detail.reviewedAt) }}
           </el-descriptions-item>
           <el-descriptions-item label="创建人">
-            {{ detail.createdBy || '—' }}
+            <GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" />
           </el-descriptions-item>
           <el-descriptions-item label="创建时间">
             {{ formatDateTime(detail.createdAt) }}

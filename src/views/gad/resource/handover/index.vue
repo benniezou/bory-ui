@@ -1,4 +1,6 @@
 <script setup name="GadResourceHandover" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -647,22 +649,22 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="交出人员工" min-width="110">
           <template #default="{ row }">
-            {{ textOrDash(row.fromEmployeeId) }}
+            <GadRefLabel kind="employee" :value="row.fromEmployeeId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="接收人员工" min-width="110">
           <template #default="{ row }">
-            {{ textOrDash(row.toEmployeeId) }}
+            <GadRefLabel kind="employee" :value="row.toEmployeeId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="交出部门" min-width="100">
           <template #default="{ row }">
-            {{ textOrDash(row.fromDeptId) }}
+            <GadRefLabel kind="department" :value="row.fromDeptId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="接收部门" min-width="100">
           <template #default="{ row }">
-            {{ textOrDash(row.toDeptId) }}
+            <GadRefLabel kind="department" :value="row.toDeptId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="交接原因" prop="reason" min-width="180" show-overflow-tooltip />
@@ -675,7 +677,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="提交人" min-width="100">
           <template #default="{ row }">
-            {{ textOrDash(row.submittedBy) }}
+            <GadRefLabel kind="person" :value="row.submittedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="提交时间" width="165">
@@ -685,7 +687,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="确认人" min-width="100">
           <template #default="{ row }">
-            {{ textOrDash(row.confirmedBy) }}
+            <GadRefLabel kind="person" :value="row.confirmedBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="确认时间" width="165">
@@ -810,23 +812,23 @@ onMounted(() => {
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="交出人员工ID">
-              <el-input v-model="form.fromEmployeeId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="交出人员工">
+              <GadRefInput v-model="form.fromEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择交出人员工" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="接收人员工ID">
-              <el-input v-model="form.toEmployeeId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="接收人员工">
+              <GadRefInput v-model="form.toEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择接收人员工" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="交出部门ID">
-              <el-input v-model="form.fromDeptId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="交出部门">
+              <GadRefInput v-model="form.fromDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择交出部门" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="接收部门ID">
-              <el-input v-model="form.toDeptId" maxlength="19" placeholder="选填，数字ID" />
+            <el-form-item label="接收部门">
+              <GadRefInput v-model="form.toDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择接收部门" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
@@ -874,7 +876,7 @@ onMounted(() => {
               </el-table-column>
               <el-table-column label="分配记录ID（选填）" min-width="160">
                 <template #default="{ row }">
-                  <el-input v-model="row.allocationId" maxlength="19" placeholder="需与资源匹配" />
+                  <GadRefInput v-model="row.allocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择分配记录ID（选填）" />
                 </template>
               </el-table-column>
               <el-table-column label="交接数量" min-width="140">
@@ -926,11 +928,11 @@ onMounted(() => {
           </el-descriptions-item>
           <el-descriptions-item label="交接类型">{{ handoverTypeLabel(detail.handoverType) }}</el-descriptions-item>
           <el-descriptions-item label="交接时间">{{ formatDateTime(detail.handoverDate) }}</el-descriptions-item>
-          <el-descriptions-item label="交出人员工ID">{{ textOrDash(detail.fromEmployeeId) }}</el-descriptions-item>
-          <el-descriptions-item label="接收人员工ID">{{ textOrDash(detail.toEmployeeId) }}</el-descriptions-item>
-          <el-descriptions-item label="交出部门ID">{{ textOrDash(detail.fromDeptId) }}</el-descriptions-item>
-          <el-descriptions-item label="接收部门ID">{{ textOrDash(detail.toDeptId) }}</el-descriptions-item>
-          <el-descriptions-item label="提交人">{{ textOrDash(detail.submittedBy) }}</el-descriptions-item>
+          <el-descriptions-item label="交出人员工"><GadRefLabel kind="employee" :value="detail.fromEmployeeId" :company-id="companyKey" /></el-descriptions-item>
+          <el-descriptions-item label="接收人员工"><GadRefLabel kind="employee" :value="detail.toEmployeeId" :company-id="companyKey" /></el-descriptions-item>
+          <el-descriptions-item label="交出部门"><GadRefLabel kind="department" :value="detail.fromDeptId" :company-id="companyKey" /></el-descriptions-item>
+          <el-descriptions-item label="接收部门"><GadRefLabel kind="department" :value="detail.toDeptId" :company-id="companyKey" /></el-descriptions-item>
+          <el-descriptions-item label="提交人"><GadRefLabel kind="person" :value="detail.submittedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="交接原因" :span="2">
             {{ textOrDash(detail.reason) }}
           </el-descriptions-item>
@@ -938,7 +940,7 @@ onMounted(() => {
             {{ textOrDash(detail.remark) }}
           </el-descriptions-item>
           <el-descriptions-item label="提交时间">{{ formatDateTime(detail.submittedAt) }}</el-descriptions-item>
-          <el-descriptions-item label="确认人">{{ textOrDash(detail.confirmedBy) }}</el-descriptions-item>
+          <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
           <el-descriptions-item label="确认时间">{{ formatDateTime(detail.confirmedAt) }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
         </el-descriptions>
@@ -958,7 +960,7 @@ onMounted(() => {
             </el-table-column>
             <el-table-column label="分配记录ID" min-width="120" show-overflow-tooltip>
               <template #default="{ row }">
-                {{ textOrDash(row.allocationId) }}
+                <GadRefLabel kind="location" :value="row.allocationId" :company-id="companyKey" />
               </template>
             </el-table-column>
             <el-table-column label="交接数量" width="95" align="right">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { ref, watch } from 'vue'
 
 import { listVendorHistory } from '@/api/gad/vendor/vendor'
@@ -108,7 +109,7 @@ watch(
                 {{ item.actionLabel || item.actionType }}
               </el-tag>
               <span class="history-card__meta">
-                {{ item.operatorName || `用户 ${item.operatorId}` }}
+                <template v-if="item.operatorName">{{ item.operatorName }}</template><GadRefLabel v-else kind="person" :value="item.operatorId" />
               </span>
             </div>
             <p v-if="item.beforeStatus || item.afterStatus" class="history-card__line">

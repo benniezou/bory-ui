@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import {
   coverLabel,
   fileRelationStatusLabel,
@@ -85,14 +86,14 @@ const emit = defineEmits<{
           <el-descriptions-item label="关联状态">
             {{ fileRelationStatusLabel(detail.relationStatus) }}
           </el-descriptions-item>
-          <el-descriptions-item label="上传人 ID">
-            {{ detail.createdBy || '—' }}
+          <el-descriptions-item label="上传人">
+            <GadRefLabel kind="person" :value="detail.createdBy" />
           </el-descriptions-item>
           <el-descriptions-item label="关联时间">
             {{ formatDateTime(detail.createdAt) }}
           </el-descriptions-item>
-          <el-descriptions-item label="修改人 ID">
-            {{ detail.updatedBy || '—' }}
+          <el-descriptions-item label="修改人">
+            <GadRefLabel kind="person" :value="detail.updatedBy" />
           </el-descriptions-item>
           <el-descriptions-item label="修改时间">
             {{ formatDateTime(detail.updatedAt) }}

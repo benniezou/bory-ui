@@ -1,4 +1,6 @@
 <script setup name="GadVisitorException" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -958,8 +960,8 @@ onMounted(() => {
 
           <el-table v-loading="exceptionLoading" :data="exceptionRows" row-key="id" border>
             <el-table-column prop="exceptionNo" label="异常编号" width="150" show-overflow-tooltip />
-            <el-table-column label="访客ID" width="140" show-overflow-tooltip>
-              <template #default="scope">{{ textOrDash((scope.row as VisitorExceptionVO).visitorId) }}</template>
+            <el-table-column label="访客" width="140" show-overflow-tooltip>
+              <template #default="scope"><GadRefLabel kind="visitor" :value="scope.row.visitorId" :company-id="companyKey" /></template>
             </el-table-column>
             <el-table-column label="预约ID" width="140" show-overflow-tooltip>
               <template #default="scope">{{ textOrDash((scope.row as VisitorExceptionVO).appointmentId) }}</template>
@@ -1129,10 +1131,10 @@ onMounted(() => {
               </template>
             </el-table-column>
             <el-table-column label="提出人" width="100">
-              <template #default="scope">{{ textOrDash((scope.row as VisitorRestrictionVO).proposedBy) }}</template>
+              <template #default="scope"><GadRefLabel kind="person" :value="scope.row.proposedBy" :company-id="companyKey" /></template>
             </el-table-column>
             <el-table-column label="确认人" width="100">
-              <template #default="scope">{{ textOrDash((scope.row as VisitorRestrictionVO).confirmedBy) }}</template>
+              <template #default="scope"><GadRefLabel kind="person" :value="scope.row.confirmedBy" :company-id="companyKey" /></template>
             </el-table-column>
             <el-table-column label="操作" width="320" fixed="right">
               <template #default="scope">
@@ -1199,8 +1201,8 @@ onMounted(() => {
       <el-form ref="exFormRef" :model="exForm" :rules="exRules" label-width="100px">
         <el-row :gutter="16">
           <el-col :span="8">
-            <el-form-item label="访客ID">
-              <el-input v-model="exForm.visitorId" clearable placeholder="选填" />
+            <el-form-item label="访客">
+              <GadRefInput v-model="exForm.visitorId" kind="visitor" :company-id="companyKey" clearable placeholder="请选择访客" />
             </el-form-item>
           </el-col>
           <el-col :span="8">
@@ -1243,7 +1245,7 @@ onMounted(() => {
           </el-col>
           <el-col :span="12">
             <el-form-item label="处理人">
-              <el-input v-model="exForm.assignedTo" maxlength="64" placeholder="选填" />
+              <GadRefInput v-model="exForm.assignedTo" kind="user" :company-id="companyKey" clearable placeholder="请选择处理人" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -1274,7 +1276,7 @@ onMounted(() => {
           <span>{{ processTarget.exceptionNo }}</span>
         </el-form-item>
         <el-form-item label="处理人">
-          <el-input v-model="processForm.assignedTo" maxlength="64" placeholder="留空表示由当前操作人处理" />
+          <GadRefInput v-model="processForm.assignedTo" kind="user" :company-id="companyKey" clearable placeholder="请选择处理人" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -1340,7 +1342,7 @@ onMounted(() => {
                 {{ exceptionStatusLabel(exDetail.status) }}
               </el-tag>
             </el-descriptions-item>
-            <el-descriptions-item label="访客ID">{{ textOrDash(exDetail.visitorId) }}</el-descriptions-item>
+            <el-descriptions-item label="访客"><GadRefLabel kind="visitor" :value="exDetail.visitorId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="预约ID">{{ textOrDash(exDetail.appointmentId) }}</el-descriptions-item>
             <el-descriptions-item label="入访登记ID">{{ textOrDash(exDetail.checkinId) }}</el-descriptions-item>
             <el-descriptions-item label="异常类型">{{ textOrDash(exDetail.exceptionType) }}</el-descriptions-item>
@@ -1350,18 +1352,18 @@ onMounted(() => {
               </el-tag>
             </el-descriptions-item>
             <el-descriptions-item label="发生时间">{{ formatDateTime(exDetail.occurredAt) }}</el-descriptions-item>
-            <el-descriptions-item label="上报人">{{ textOrDash(exDetail.reportedBy) }}</el-descriptions-item>
-            <el-descriptions-item label="处理人">{{ textOrDash(exDetail.assignedTo) }}</el-descriptions-item>
+            <el-descriptions-item label="上报人"><GadRefLabel kind="person" :value="exDetail.reportedBy" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="处理人"><GadRefLabel kind="person" :value="exDetail.assignedTo" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="异常描述" :span="2">{{ textOrDash(exDetail.description) }}</el-descriptions-item>
             <el-descriptions-item label="解决说明" :span="2">{{ textOrDash(exDetail.resolution) }}</el-descriptions-item>
-            <el-descriptions-item label="解决人">{{ textOrDash(exDetail.resolvedBy) }}</el-descriptions-item>
+            <el-descriptions-item label="解决人"><GadRefLabel kind="person" :value="exDetail.resolvedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="解决时间">{{ formatDateTime(exDetail.resolvedAt) }}</el-descriptions-item>
-            <el-descriptions-item label="验证人">{{ textOrDash(exDetail.verifiedBy) }}</el-descriptions-item>
+            <el-descriptions-item label="验证人"><GadRefLabel kind="person" :value="exDetail.verifiedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="验证时间">{{ formatDateTime(exDetail.verifiedAt) }}</el-descriptions-item>
             <el-descriptions-item label="备注" :span="2">{{ textOrDash(exDetail.remark) }}</el-descriptions-item>
-            <el-descriptions-item label="登记人">{{ textOrDash(exDetail.createdBy) }}</el-descriptions-item>
+            <el-descriptions-item label="登记人"><GadRefLabel kind="person" :value="exDetail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="登记时间">{{ formatDateTime(exDetail.createdAt) }}</el-descriptions-item>
-            <el-descriptions-item label="更新人">{{ textOrDash(exDetail.updatedBy) }}</el-descriptions-item>
+            <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="exDetail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="更新时间">{{ formatDateTime(exDetail.updatedAt) }}</el-descriptions-item>
             <el-descriptions-item label="版本">{{ exDetail.version ?? '—' }}</el-descriptions-item>
           </el-descriptions>
@@ -1379,8 +1381,8 @@ onMounted(() => {
         title="需由提出人以外的审批人复核确认"
       />
       <el-form ref="rsFormRef" :model="rsForm" :rules="rsRules" label-width="110px">
-        <el-form-item label="访客档案ID" prop="visitorId">
-          <el-input v-model="rsForm.visitorId" clearable placeholder="请输入访客档案 ID" />
+        <el-form-item label="访客档案" prop="visitorId">
+          <GadRefInput v-model="rsForm.visitorId" kind="visitor" :company-id="companyKey" clearable placeholder="请选择访客档案" />
         </el-form-item>
         <el-row :gutter="16">
           <el-col :span="12">
@@ -1466,7 +1468,8 @@ onMounted(() => {
     <el-dialog v-model="rsConfirmVisible" title="复核确认" width="500px">
       <el-form label-width="90px">
         <el-form-item v-if="rsConfirmTarget" label="访客">
-          <span>{{ rsConfirmTarget.visitorName || rsConfirmTarget.visitorId }}</span>
+          <span v-if="rsConfirmTarget.visitorName">{{ rsConfirmTarget.visitorName }}</span>
+            <GadRefLabel v-else kind="visitor" :value="rsConfirmTarget.visitorId" :company-id="companyKey" />
         </el-form-item>
         <el-form-item v-if="rsConfirmTarget" label="限制类型">
           <span>{{ restrictionTypeLabel(rsConfirmTarget.restrictionType) }}</span>
@@ -1492,7 +1495,8 @@ onMounted(() => {
     <el-dialog v-model="rsExtendVisible" title="限制延期" width="520px">
       <el-form ref="rsExtendFormRef" :model="rsExtendForm" :rules="rsExtendRules" label-width="110px">
         <el-form-item v-if="rsExtendTarget" label="访客">
-          <span>{{ rsExtendTarget.visitorName || rsExtendTarget.visitorId }}</span>
+          <span v-if="rsExtendTarget.visitorName">{{ rsExtendTarget.visitorName }}</span>
+            <GadRefLabel v-else kind="visitor" :value="rsExtendTarget.visitorId" :company-id="companyKey" />
         </el-form-item>
         <el-form-item label="新的失效时间" prop="newEffectiveTo">
           <el-date-picker
@@ -1525,7 +1529,7 @@ onMounted(() => {
       <div v-loading="rsDetailLoading">
         <template v-if="rsDetail">
           <el-descriptions :column="2" border>
-            <el-descriptions-item label="访客ID">{{ textOrDash(rsDetail.visitorId) }}</el-descriptions-item>
+            <el-descriptions-item label="访客"><GadRefLabel kind="visitor" :value="rsDetail.visitorId" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="访客姓名">{{ textOrDash(rsDetail.visitorName) }}</el-descriptions-item>
             <el-descriptions-item label="限制类型">
               <el-tag :type="restrictionTypeTagType(rsDetail.restrictionType)" size="small">
@@ -1545,16 +1549,16 @@ onMounted(() => {
             <el-descriptions-item label="版本">{{ rsDetail.version ?? '—' }}</el-descriptions-item>
             <el-descriptions-item label="生效时间">{{ formatDateTime(rsDetail.effectiveFrom) }}</el-descriptions-item>
             <el-descriptions-item label="失效时间">{{ formatDateTime(rsDetail.effectiveTo) }}</el-descriptions-item>
-            <el-descriptions-item label="提出人">{{ textOrDash(rsDetail.proposedBy) }}</el-descriptions-item>
-            <el-descriptions-item label="确认人">{{ textOrDash(rsDetail.confirmedBy) }}</el-descriptions-item>
+            <el-descriptions-item label="提出人"><GadRefLabel kind="person" :value="rsDetail.proposedBy" :company-id="companyKey" /></el-descriptions-item>
+            <el-descriptions-item label="确认人"><GadRefLabel kind="person" :value="rsDetail.confirmedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="确认时间">{{ formatDateTime(rsDetail.confirmedAt) }}</el-descriptions-item>
-            <el-descriptions-item label="撤销人">{{ textOrDash(rsDetail.revokedBy) }}</el-descriptions-item>
+            <el-descriptions-item label="撤销人"><GadRefLabel kind="person" :value="rsDetail.revokedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="撤销时间">{{ formatDateTime(rsDetail.revokedAt) }}</el-descriptions-item>
             <el-descriptions-item label="撤销原因" :span="2">{{ textOrDash(rsDetail.revokeReason) }}</el-descriptions-item>
             <el-descriptions-item label="备注" :span="2">{{ textOrDash(rsDetail.remark) }}</el-descriptions-item>
-            <el-descriptions-item label="创建人">{{ textOrDash(rsDetail.createdBy) }}</el-descriptions-item>
+            <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="rsDetail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(rsDetail.createdAt) }}</el-descriptions-item>
-            <el-descriptions-item label="更新人">{{ textOrDash(rsDetail.updatedBy) }}</el-descriptions-item>
+            <el-descriptions-item label="更新人"><GadRefLabel kind="person" :value="rsDetail.updatedBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="更新时间">{{ formatDateTime(rsDetail.updatedAt) }}</el-descriptions-item>
           </el-descriptions>
 
@@ -1567,7 +1571,7 @@ onMounted(() => {
               <template #default="scope">{{ reviewResultLabel((scope.row as VisitorRestrictionReviewVO).reviewResult) }}</template>
             </el-table-column>
             <el-table-column label="复核人" width="110">
-              <template #default="scope">{{ textOrDash((scope.row as VisitorRestrictionReviewVO).reviewerId) }}</template>
+              <template #default="scope"><GadRefLabel kind="person" :value="scope.row.reviewerId" :company-id="companyKey" /></template>
             </el-table-column>
             <el-table-column label="复核说明" min-width="180" show-overflow-tooltip>
               <template #default="scope">{{ textOrDash((scope.row as VisitorRestrictionReviewVO).reviewReason) }}</template>

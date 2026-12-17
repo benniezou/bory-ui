@@ -1,4 +1,6 @@
 <script setup name="GadMeetingResolution" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormItemRule, type FormRules } from 'element-plus'
 
@@ -807,24 +809,10 @@ onMounted(() => {
           </el-select>
         </el-form-item>
         <el-form-item label="责任员工">
-          <el-input
-            v-model="query.responsibleEmployeeId"
-            clearable
-            maxlength="19"
-            placeholder="责任员工ID"
-            style="width: 160px"
-            @keyup.enter="handleQuery"
-          />
+          <GadRefInput v-model="query.responsibleEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择责任员工" style="width: 160px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="责任部门">
-          <el-input
-            v-model="query.responsibleDeptId"
-            clearable
-            maxlength="19"
-            placeholder="责任部门ID"
-            style="width: 160px"
-            @keyup.enter="handleQuery"
-          />
+          <GadRefInput v-model="query.responsibleDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择责任部门" style="width: 160px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -901,14 +889,14 @@ onMounted(() => {
             {{ formatResolutionProgress(row.progressPercent) }}
           </template>
         </el-table-column>
-        <el-table-column label="责任员工ID" prop="responsibleEmployeeId" min-width="110" show-overflow-tooltip>
+        <el-table-column label="责任员工" prop="responsibleEmployeeId" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.responsibleEmployeeId || '—' }}
+            <GadRefLabel kind="employee" :value="row.responsibleEmployeeId" :company-id="companyKey" />
           </template>
         </el-table-column>
-        <el-table-column label="责任部门ID" prop="responsibleDeptId" min-width="110" show-overflow-tooltip>
+        <el-table-column label="责任部门" prop="responsibleDeptId" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.responsibleDeptId || '—' }}
+            <GadRefLabel kind="department" :value="row.responsibleDeptId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="计划开始" width="110">
@@ -1042,11 +1030,11 @@ onMounted(() => {
             <el-descriptions-item label="当前进度">
               {{ formatResolutionProgress(detail.progressPercent) }}
             </el-descriptions-item>
-            <el-descriptions-item label="责任员工ID">
-              {{ detail.responsibleEmployeeId || '—' }}
+            <el-descriptions-item label="责任员工">
+              <GadRefLabel kind="employee" :value="detail.responsibleEmployeeId" :company-id="companyKey" />
             </el-descriptions-item>
-            <el-descriptions-item label="责任部门ID">
-              {{ detail.responsibleDeptId || '—' }}
+            <el-descriptions-item label="责任部门">
+              <GadRefLabel kind="department" :value="detail.responsibleDeptId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="计划开始日期">
               {{ detail.plannedStartDate || '—' }}
@@ -1054,8 +1042,8 @@ onMounted(() => {
             <el-descriptions-item label="要求完成日期">
               {{ detail.dueDate || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="建立人ID">
-              {{ detail.createdBy || '—' }}
+            <el-descriptions-item label="建立人">
+              <GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="创建时间">
               {{ formatDateTime(detail.createdAt) }}
@@ -1063,8 +1051,8 @@ onMounted(() => {
             <el-descriptions-item label="完成时间">
               {{ formatDateTime(detail.completedAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="确认人ID">
-              {{ detail.confirmedBy || '—' }}
+            <el-descriptions-item label="确认人">
+              <GadRefLabel kind="person" :value="detail.confirmedBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="确认时间">
               {{ formatDateTime(detail.confirmedAt) }}
@@ -1127,7 +1115,7 @@ onMounted(() => {
                   进度 {{ formatResolutionProgress(item.progressPercent) }}
                 </el-tag>
                 <span class="meeting-resolution-tracking__meta">
-                  操作人ID：{{ item.operatorId || '—' }} · 操作时间：{{ formatDateTime(item.operatedAt) }}
+                  操作人：<GadRefLabel kind="person" :value="item.operatorId" :company-id="companyKey" /> · 操作时间：{{ formatDateTime(item.operatedAt) }}
                 </span>
               </div>
             </template>
@@ -1205,21 +1193,11 @@ onMounted(() => {
             placeholder="请输入决议内容"
           />
         </el-form-item>
-        <el-form-item label="责任员工ID" prop="responsibleEmployeeId">
-          <el-input
-            v-model="form.responsibleEmployeeId"
-            maxlength="19"
-            clearable
-            placeholder="可选，HRM 员工ID"
-          />
+        <el-form-item label="责任员工" prop="responsibleEmployeeId">
+          <GadRefInput v-model="form.responsibleEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择责任员工" />
         </el-form-item>
-        <el-form-item label="责任部门ID" prop="responsibleDeptId">
-          <el-input
-            v-model="form.responsibleDeptId"
-            maxlength="19"
-            clearable
-            placeholder="可选，部门ID"
-          />
+        <el-form-item label="责任部门" prop="responsibleDeptId">
+          <GadRefInput v-model="form.responsibleDeptId" kind="department" :company-id="companyKey" clearable placeholder="请选择责任部门" />
         </el-form-item>
         <el-form-item label="计划开始日期" prop="plannedStartDate">
           <el-date-picker

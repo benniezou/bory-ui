@@ -1,4 +1,6 @@
 <script setup name="GadVehicleDispatch" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -482,15 +484,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="站点ID">
-          <el-input
-            v-model="query.siteId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 110px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="站点">
+          <GadRefInput v-model="query.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" style="width: 110px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="申请ID">
           <el-input
@@ -512,15 +507,8 @@ onMounted(() => {
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-        <el-form-item label="驾驶员ID">
-          <el-input
-            v-model="query.driverId"
-            clearable
-            maxlength="19"
-            placeholder="数字ID"
-            style="width: 110px"
-            @keyup.enter="handleQuery"
-          />
+        <el-form-item label="驾驶员">
+          <GadRefInput v-model="query.driverId" kind="driver" :company-id="companyKey" clearable placeholder="请选择驾驶员" style="width: 110px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="派车类型">
           <el-select v-model="query.dispatchType" clearable placeholder="全部" style="width: 120px">
@@ -595,9 +583,9 @@ onMounted(() => {
           </template>
         </el-table-column>
         <el-table-column label="车辆ID" prop="vehicleId" width="95" align="center" />
-        <el-table-column label="驾驶员ID" width="95" align="center">
+        <el-table-column label="驾驶员" width="95" align="center">
           <template #default="{ row }">
-            {{ row.driverId || '—' }}
+            <GadRefLabel kind="driver" :value="row.driverId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="派车日期" width="110" align="center">

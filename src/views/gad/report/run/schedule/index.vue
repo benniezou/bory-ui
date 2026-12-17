@@ -1,4 +1,5 @@
 <script setup name="GadReportSchedule" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
@@ -627,7 +628,7 @@ onMounted(() => {
         <el-table-column label="上次运行时间" width="165" align="center">
           <template #default="{ row }">{{ formatDateTime(row.lastRunAt) }}</template>
         </el-table-column>
-        <el-table-column label="创建人ID" prop="createdBy" width="100" align="center" />
+        <el-table-column label="创建人" prop="createdBy" width="100" align="center"><template #default="{ row }"><GadRefLabel kind="person" :value="row.createdBy" :company-id="companyKey" /></template></el-table-column>
         <el-table-column label="创建时间" width="165" align="center">
           <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
         </el-table-column>
@@ -800,7 +801,7 @@ onMounted(() => {
             <el-descriptions-item label="上次运行时间">
               {{ formatDateTime(detail.lastRunAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="创建人ID">{{ detail.createdBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="创建人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="创建时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
             <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
           </el-descriptions>

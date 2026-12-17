@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, ref, watch } from 'vue'
 
 import AttachmentList from '@/components/gad/common/upload/AttachmentList.vue'
@@ -8,7 +9,6 @@ import OfficeLocationHistory from './OfficeLocationHistory.vue'
 import OfficeLocationStatusHistory from './OfficeLocationStatusHistory.vue'
 import {
   formatOfficeLocationDateTime,
-  officeLocationResponsibleText,
   officeLocationStatusLabel,
   officeLocationStatusTagType
 } from '../office-location-view'
@@ -116,7 +116,8 @@ watch(
                 {{ detail.purposeName || detail.purposeCode }}
               </el-descriptions-item>
               <el-descriptions-item label="关联地点" :span="2">
-                {{ detail.locationName || `地点 ${detail.locationId}` }}
+                <template v-if="detail.locationName">{{ detail.locationName }}</template>
+<GadRefLabel v-else kind="location" :value="detail.locationId" />
               </el-descriptions-item>
               <el-descriptions-item label="场所类型">
                 {{ detail.siteType || '—' }}
@@ -125,7 +126,8 @@ watch(
                 {{ detail.addressDescription || '—' }}
               </el-descriptions-item>
               <el-descriptions-item label="责任人">
-                {{ officeLocationResponsibleText(detail) }}
+                <template v-if="detail.responsibleEmployeeName">{{ detail.responsibleEmployeeName }}</template>
+<GadRefLabel v-else kind="employee" :value="detail.responsibleEmployeeId" />
               </el-descriptions-item>
               <el-descriptions-item label="联系电话">
                 {{ detail.contactPhone || '—' }}

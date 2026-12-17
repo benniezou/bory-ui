@@ -1,4 +1,5 @@
 <script setup name="PurchaseReport" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 /**
  * GAD-02.1.9 行政零星采购·统计报表（菜单 4713，component `gad/purchase/report/index`）。
  *
@@ -734,7 +735,7 @@ onMounted(() => {
         <template #default="{ row }">{{ formatDateTime(row.exportTime) }}</template>
       </el-table-column>
       <el-table-column label="导出人" width="120">
-        <template #default="{ row }">{{ dash(row.exporterName ?? row.exporterId) }}</template>
+        <template #default="{ row }"><template v-if="row.exporterName">{{ row.exporterName }}</template><GadRefLabel v-else kind="person" :value="row.exporterId" :company-id="companyKey" /></template>
       </el-table-column>
       <el-table-column label="报表" min-width="180" show-overflow-tooltip>
         <template #default="{ row }">

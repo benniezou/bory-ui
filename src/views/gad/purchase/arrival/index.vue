@@ -1,4 +1,5 @@
 <script setup name="PurchaseArrival" lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 
@@ -825,7 +826,7 @@ onMounted(() => {
             <el-descriptions-item label="已验合格量">{{ qtyText(detail.acceptedQtyTotal) }}</el-descriptions-item>
             <el-descriptions-item label="收货地址" :span="2">{{ detail.deliveryAddress || '—' }}</el-descriptions-item>
             <el-descriptions-item label="备注" :span="2">{{ detail.remark || '—' }}</el-descriptions-item>
-            <el-descriptions-item label="登记人">{{ detail.createdBy || '—' }}</el-descriptions-item>
+            <el-descriptions-item label="登记人"><GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" /></el-descriptions-item>
             <el-descriptions-item label="登记时间">{{ formatDateTime(detail.createdAt) }}</el-descriptions-item>
           </el-descriptions>
           <div class="ar__actions">

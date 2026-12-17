@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed } from 'vue'
 
 import {
@@ -26,6 +27,8 @@ const visible = computed({
   get: () => props.modelValue,
   set: (value: boolean) => emit('update:modelValue', value)
 })
+
+const company = computed(() => (props.detail?.companyId ? String(props.detail.companyId) : ''))
 </script>
 
 <template>
@@ -45,8 +48,8 @@ const visible = computed({
           </el-tag>
         </el-descriptions-item>
         <el-descriptions-item label="车辆ID">{{ detail.vehicleId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="站点ID">{{ detail.siteId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="驾驶员档案ID">{{ detail.driverId || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="站点"><GadRefLabel kind="location" :value="detail.siteId" :company-id="company" /></el-descriptions-item>
+        <el-descriptions-item label="驾驶员档案"><GadRefLabel kind="driver" :value="detail.driverId" :company-id="company" /></el-descriptions-item>
         <el-descriptions-item label="行程ID">{{ detail.tripId || '—' }}</el-descriptions-item>
         <el-descriptions-item label="事故发生时间">{{ formatDateTime(detail.accidentAt) }}</el-descriptions-item>
         <el-descriptions-item label="事故地点">{{ detail.accidentLocation || '—' }}</el-descriptions-item>
@@ -55,9 +58,9 @@ const visible = computed({
         </el-descriptions-item>
         <el-descriptions-item label="责任类型">{{ accidentResponsibilityLabel(detail.responsibilityType) }}</el-descriptions-item>
         <el-descriptions-item label="事故资料附件ID">{{ detail.fileRelationId || '—' }}</el-descriptions-item>
-        <el-descriptions-item label="上报人">{{ detail.reportedBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="上报人"><GadRefLabel kind="person" :value="detail.reportedBy" /></el-descriptions-item>
         <el-descriptions-item label="上报时间">{{ formatDateTime(detail.reportedAt) }}</el-descriptions-item>
-        <el-descriptions-item label="处理人">{{ detail.handledBy || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="处理人"><GadRefLabel kind="person" :value="detail.handledBy" /></el-descriptions-item>
         <el-descriptions-item label="结案时间">{{ formatDateTime(detail.closedAt) }}</el-descriptions-item>
         <el-descriptions-item label="更新时间">{{ formatDateTime(detail.updatedAt) }}</el-descriptions-item>
         <el-descriptions-item label="事故经过及说明" :span="2">

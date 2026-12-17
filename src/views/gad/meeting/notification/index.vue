@@ -1,4 +1,6 @@
 <script setup name="GadMeetingNotification" lang="ts">
+import GadRefInput from '@/components/gad/common/GadRefInput.vue'
+import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, type FormInstance, type FormItemRule, type FormRules } from 'element-plus'
 
@@ -614,9 +616,9 @@ onMounted(() => {
             {{ notificationRecipientTypeLabel(row.recipientType) }}
           </template>
         </el-table-column>
-        <el-table-column label="接收人ID" prop="recipientId" min-width="110" show-overflow-tooltip>
+        <el-table-column label="接收人" prop="recipientId" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.recipientId || '—' }}
+            <GadRefLabel kind="person" :value="row.recipientId" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="会议ID" prop="meetingId" min-width="100" show-overflow-tooltip>
@@ -624,7 +626,7 @@ onMounted(() => {
             {{ row.meetingId || '—' }}
           </template>
         </el-table-column>
-        <el-table-column label="参会人员ID" prop="attendeeId" min-width="110" show-overflow-tooltip>
+        <el-table-column label="参会人员" prop="attendeeId" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">
             {{ row.attendeeId || '—' }}
           </template>
@@ -661,9 +663,9 @@ onMounted(() => {
             {{ row.contentSnapshot || '—' }}
           </template>
         </el-table-column>
-        <el-table-column label="创建人ID" prop="createdBy" min-width="110" show-overflow-tooltip>
+        <el-table-column label="创建人" prop="createdBy" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">
-            {{ row.createdBy || '—' }}
+            <GadRefLabel kind="person" :value="row.createdBy" :company-id="companyKey" />
           </template>
         </el-table-column>
         <el-table-column label="创建时间" width="165">
@@ -749,7 +751,7 @@ onMounted(() => {
             <el-descriptions-item label="会议ID">
               {{ detail.meetingId || '—' }}
             </el-descriptions-item>
-            <el-descriptions-item label="参会人员ID">
+            <el-descriptions-item label="参会人员">
               {{ detail.attendeeId || '—' }}
             </el-descriptions-item>
             <el-descriptions-item label="接收人姓名">
@@ -758,8 +760,8 @@ onMounted(() => {
             <el-descriptions-item label="接收人类型">
               {{ notificationRecipientTypeLabel(detail.recipientType) }}
             </el-descriptions-item>
-            <el-descriptions-item label="接收人ID">
-              {{ detail.recipientId || '—' }}
+            <el-descriptions-item label="接收人">
+              <GadRefLabel kind="person" :value="detail.recipientId" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="通知类型">
               {{ notificationTypeLabel(detail.notificationType) }}
@@ -770,8 +772,8 @@ onMounted(() => {
             <el-descriptions-item label="发送时间">
               {{ formatDateTime(detail.sentAt) }}
             </el-descriptions-item>
-            <el-descriptions-item label="创建人ID">
-              {{ detail.createdBy || '—' }}
+            <el-descriptions-item label="创建人">
+              <GadRefLabel kind="person" :value="detail.createdBy" :company-id="companyKey" />
             </el-descriptions-item>
             <el-descriptions-item label="创建时间">
               {{ formatDateTime(detail.createdAt) }}
@@ -813,7 +815,7 @@ onMounted(() => {
         <el-form-item label="会议ID" prop="meetingId">
           <el-input v-model="form.meetingId" maxlength="19" placeholder="请输入正式会议ID" />
         </el-form-item>
-        <el-form-item label="参会人员ID" prop="attendeeId">
+        <el-form-item label="参会人员" prop="attendeeId">
           <el-input
             v-model="form.attendeeId"
             maxlength="19"
@@ -831,8 +833,8 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="接收人ID" prop="recipientId">
-          <el-input v-model="form.recipientId" maxlength="19" clearable placeholder="可选，接收人业务ID" />
+        <el-form-item label="接收人" prop="recipientId">
+          <GadRefInput v-model="form.recipientId" kind="user" :company-id="companyKey" clearable placeholder="请选择接收人" />
         </el-form-item>
         <el-form-item label="接收人姓名" prop="recipientName">
           <el-input
