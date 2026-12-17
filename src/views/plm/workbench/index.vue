@@ -55,11 +55,11 @@ function countList(list?: { code?: string; count?: number }[]) {
 }
 
 function openTask(task: ProjectTask) {
-  router.push({ path: '/pm/task', query: { projectId: task.projectId } })
+  router.push({ path: '/project/task', query: { projectId: task.projectId } })
 }
 
 function openProjectTasks(projectId?: string) {
-  router.push({ path: '/pm/task', query: { projectId } })
+  router.push({ path: '/project/task', query: { projectId } })
 }
 
 loadStats()

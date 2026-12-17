@@ -1023,21 +1023,21 @@ function loadBudget() {
 }
 
 function goBudgetPage() {
-  router.push({ path: '/pm/budget', query: { projectId: detailProject.value.id } })
+  router.push({ path: '/project/budget', query: { projectId: detailProject.value.id } })
 }
 
 /* ==================== 快捷入口 ==================== */
 
 const quickLinks = [
-  { label: '任务中心', path: '/pm/task' },
-  { label: '问题', path: '/pm/issue' },
-  { label: '成本', path: '/pm/cost' },
-  { label: '文件中心', path: '/pm/file' },
-  { label: '交付物', path: '/pm/deliverable' },
-  { label: '需求', path: '/pm/requirement' },
-  { label: '试制', path: '/pm/prototype' },
-  { label: '研发', path: '/pm/rd' },
-  { label: '结项', path: '/pm/closure' },
+  { label: '任务中心', path: '/project/task' },
+  { label: '问题', path: '/project/issue' },
+  { label: '成本', path: '/project/cost' },
+  { label: '文件中心', path: '/project/file' },
+  { label: '交付物', path: '/project/deliverable' },
+  { label: '需求', path: '/project/requirement' },
+  { label: '试制', path: '/project/prototype' },
+  { label: '研发', path: '/project/rd' },
+  { label: '结项', path: '/project/closure' },
 ]
 
 function openQuick(path: string) {

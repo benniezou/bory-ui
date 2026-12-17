@@ -98,8 +98,8 @@ const quickEntries = [
   { title: '采购申请', path: '/purchase/requisition', icon: DocumentAdd, permi: 'purchase:requisition:list' },
   { title: '采购订单', path: '/purchase/order', icon: ShoppingCart, permi: 'purchase:order:list' },
   { title: '生产工单', path: '/production/order', icon: Tickets, permi: 'production:order:list' },
-  { title: '物料档案', path: '/material/info', icon: Box, permi: 'material:info:list' },
-  { title: '数据连接', path: '/dispatch/source', icon: Connection, permi: 'dispatch:source:list' }
+  { title: '物料档案', path: '/project/info', icon: Box, permi: 'material:info:list' },
+  { title: '数据连接', path: '/system/dispatch/source', icon: Connection, permi: 'dispatch:source:list' }
 ].filter((entry) => checkPermi([entry.permi]))
 
 function loadInventory(): void {

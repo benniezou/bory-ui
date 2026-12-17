@@ -429,7 +429,7 @@ function handleReview(): void {
 }
 
 function handleBack(): void {
-  router.push('/fms/voucher')
+  router.push('/fms/gl/voucher')
 }
 
 loadReferences()
