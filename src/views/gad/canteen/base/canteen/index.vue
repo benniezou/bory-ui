@@ -498,85 +498,83 @@ onMounted(() => {
 <template>
   <div class="canteen-page app-container">
 
-    <template>
-      <el-card shadow="never" class="canteen-page__filter">
-        <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-          <el-form-item label="状态">
-            <el-select v-model="query.status" clearable placeholder="全部" style="width: 140px">
-              <el-option v-for="item in CANTEEN_STATUS_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="服务方式">
-            <el-select v-model="query.serviceMode" clearable placeholder="全部" style="width: 150px">
-              <el-option v-for="item in CANTEEN_SERVICE_MODE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="关键字">
-            <el-input v-model="query.keyword" clearable maxlength="128" placeholder="编码/名称/地址" style="width: 200px" @keyup.enter="handleQuery" />
-          </el-form-item>
-          <el-form-item>
-            <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
-            <el-button @click="resetQuery">重置</el-button>
-          </el-form-item>
-        </el-form>
-      </el-card>
+    <el-card shadow="never" class="canteen-page__filter">
+      <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
+        <el-form-item label="状态">
+          <el-select v-model="query.status" clearable placeholder="全部" style="width: 140px">
+            <el-option v-for="item in CANTEEN_STATUS_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="服务方式">
+          <el-select v-model="query.serviceMode" clearable placeholder="全部" style="width: 150px">
+            <el-option v-for="item in CANTEEN_SERVICE_MODE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="关键字">
+          <el-input v-model="query.keyword" clearable maxlength="128" placeholder="编码/名称/地址" style="width: 200px" @keyup.enter="handleQuery" />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
+          <el-button @click="resetQuery">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </el-card>
 
-      <el-card shadow="never">
-        <template #header>
-          <div class="canteen-page__toolbar">
-            <span class="canteen-page__title">员工餐厅档案</span>
-            <el-button v-if="hasPermission(PERM.add)" type="primary" @click="openCreate">新增餐厅</el-button>
-          </div>
-        </template>
+    <el-card shadow="never">
+      <template #header>
+        <div class="canteen-page__toolbar">
+          <span class="canteen-page__title">员工餐厅档案</span>
+          <el-button v-if="hasPermission(PERM.add)" type="primary" @click="openCreate">新增餐厅</el-button>
+        </div>
+      </template>
 
-        <el-table v-loading="loading" :data="rows" border stripe row-key="id" empty-text="暂无餐厅数据">
-          <el-table-column label="餐厅编码" prop="canteenCode" min-width="140" show-overflow-tooltip />
-          <el-table-column label="餐厅名称" prop="canteenName" min-width="150" show-overflow-tooltip />
-          <el-table-column label="位置" prop="locationId" width="140" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.locationId" :company-id="companyKey" /></template></el-table-column>
-          <el-table-column label="地址快照" prop="addressSnapshot" min-width="180" show-overflow-tooltip>
-            <template #default="{ row }">{{ row.addressSnapshot || '—' }}</template>
-          </el-table-column>
-          <el-table-column label="联系人" prop="contactPerson" width="110" show-overflow-tooltip>
-            <template #default="{ row }">{{ row.contactPerson || '—' }}</template>
-          </el-table-column>
-          <el-table-column label="联系电话" prop="contactMobile" width="130" show-overflow-tooltip>
-            <template #default="{ row }">{{ row.contactMobile || '—' }}</template>
-          </el-table-column>
-          <el-table-column label="最大容量" width="95" align="right">
-            <template #default="{ row }">{{ row.capacity ?? '—' }}</template>
-          </el-table-column>
-          <el-table-column label="服务方式" width="120" align="center">
-            <template #default="{ row }">{{ canteenServiceModeLabel(row.serviceMode) }}</template>
-          </el-table-column>
-          <el-table-column label="状态" width="95" align="center">
-            <template #default="{ row }">
-              <el-tag :type="canteenStatusTagType(row.status)" size="small">{{ canteenStatusLabel(row.status) }}</el-tag>
-            </template>
-          </el-table-column>
-          <el-table-column label="创建时间" width="165">
-            <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
-          </el-table-column>
-          <el-table-column label="操作" width="230" fixed="right">
-            <template #default="{ row }">
-              <el-button v-if="hasPermission(PERM.query)" link type="primary" size="small" @click="openDetail(row)">详情</el-button>
-              <el-button v-if="hasPermission(PERM.edit)" link type="primary" size="small" @click="openEdit(row)">编辑</el-button>
-              <el-button v-if="hasPermission(PERM.status)" link type="primary" size="small" @click="openStatus(row)">状态变更</el-button>
-            </template>
-          </el-table-column>
-        </el-table>
+      <el-table v-loading="loading" :data="rows" border stripe row-key="id" empty-text="暂无餐厅数据">
+        <el-table-column label="餐厅编码" prop="canteenCode" min-width="140" show-overflow-tooltip />
+        <el-table-column label="餐厅名称" prop="canteenName" min-width="150" show-overflow-tooltip />
+        <el-table-column label="位置" prop="locationId" width="140" show-overflow-tooltip><template #default="{ row }"><GadRefLabel kind="location" :value="row.locationId" :company-id="companyKey" /></template></el-table-column>
+        <el-table-column label="地址快照" prop="addressSnapshot" min-width="180" show-overflow-tooltip>
+          <template #default="{ row }">{{ row.addressSnapshot || '—' }}</template>
+        </el-table-column>
+        <el-table-column label="联系人" prop="contactPerson" width="110" show-overflow-tooltip>
+          <template #default="{ row }">{{ row.contactPerson || '—' }}</template>
+        </el-table-column>
+        <el-table-column label="联系电话" prop="contactMobile" width="130" show-overflow-tooltip>
+          <template #default="{ row }">{{ row.contactMobile || '—' }}</template>
+        </el-table-column>
+        <el-table-column label="最大容量" width="95" align="right">
+          <template #default="{ row }">{{ row.capacity ?? '—' }}</template>
+        </el-table-column>
+        <el-table-column label="服务方式" width="120" align="center">
+          <template #default="{ row }">{{ canteenServiceModeLabel(row.serviceMode) }}</template>
+        </el-table-column>
+        <el-table-column label="状态" width="95" align="center">
+          <template #default="{ row }">
+            <el-tag :type="canteenStatusTagType(row.status)" size="small">{{ canteenStatusLabel(row.status) }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="创建时间" width="165">
+          <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
+        </el-table-column>
+        <el-table-column label="操作" width="230" fixed="right">
+          <template #default="{ row }">
+            <el-button v-if="hasPermission(PERM.query)" link type="primary" size="small" @click="openDetail(row)">详情</el-button>
+            <el-button v-if="hasPermission(PERM.edit)" link type="primary" size="small" @click="openEdit(row)">编辑</el-button>
+            <el-button v-if="hasPermission(PERM.status)" link type="primary" size="small" @click="openStatus(row)">状态变更</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
 
-        <el-pagination
-          class="canteen-page__pagination"
-          :current-page="query.pageNum"
-          :page-size="query.pageSize"
-          :total="total"
-          :page-sizes="[10, 20, 50, 100]"
-          layout="total, sizes, prev, pager, next, jumper"
-          @size-change="handleSizeChange"
-          @current-change="handlePageChange"
-        />
-      </el-card>
-    </template>
+      <el-pagination
+        class="canteen-page__pagination"
+        :current-page="query.pageNum"
+        :page-size="query.pageSize"
+        :total="total"
+        :page-sizes="[10, 20, 50, 100]"
+        layout="total, sizes, prev, pager, next, jumper"
+        @size-change="handleSizeChange"
+        @current-change="handlePageChange"
+      />
+    </el-card>
 
     <el-drawer v-model="formVisible" :title="formTitle" size="640px" append-to-body :close-on-click-modal="false" @closed="handleFormClosed">
       <div v-loading="formLoading">

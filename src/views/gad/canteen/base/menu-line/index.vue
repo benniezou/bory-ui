@@ -679,147 +679,145 @@ onMounted(() => {
 <template>
   <div class="menu-line-page app-container">
 
-    <template>
-      <el-card shadow="never" class="menu-line-page__filter">
-        <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-          <el-form-item label="所属菜单" required>
-            <el-select v-model="selectedMenuId" filterable placeholder="请选择菜单" style="width: 230px" @change="handleMenuChange">
-              <el-option v-for="item in menuSelectOptions" :key="item.id" :label="`${item.menuName}（${item.menuCode}）`" :value="item.id" />
-            </el-select>
-          </el-form-item>
-          <el-form-item v-if="selectedMenu" label="菜单状态">
-            <el-tag :type="menuStatusTagType(selectedMenu.status)" size="small">{{ menuStatusLabel(selectedMenu.status) }}</el-tag>
-            <el-tag v-if="selectedMenu.effectiveFrom" type="info" size="small" class="menu-line-page__range">
-              生效期 {{ selectedMenu.effectiveFrom }} ~ {{ selectedMenu.effectiveTo || '长期' }}
-            </el-tag>
-          </el-form-item>
-        </el-form>
-        <el-form v-if="selectedMenuId !== ''" :inline="true" :model="query" @submit.prevent="handleQuery">
-          <el-form-item label="餐次">
-            <el-select v-model="query.mealPeriodId" clearable filterable placeholder="全部" style="width: 170px">
-              <el-option v-for="item in scopedMealPeriodOptions" :key="item.id" :label="`${item.mealName}（${item.mealCode}）`" :value="item.id" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="菜品">
-            <el-select v-model="query.dishId" clearable filterable placeholder="全部" style="width: 190px">
-              <el-option v-for="item in dishOptions" :key="item.id" :label="`${item.dishName}（${item.dishCode}）`" :value="item.id" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="供餐日期">
-            <el-date-picker v-model="query.serviceDate" type="date" value-format="YYYY-MM-DD" placeholder="全部" style="width: 150px" />
-          </el-form-item>
-          <el-form-item label="明细状态">
-            <el-select v-model="query.lineStatus" clearable placeholder="全部" style="width: 120px">
-              <el-option v-for="item in MENU_LINE_STATUS_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
-            </el-select>
-          </el-form-item>
-          <el-form-item>
-            <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
-            <el-button @click="resetQuery">重置</el-button>
-          </el-form-item>
-        </el-form>
-        <el-alert
-          v-if="selectedMenuId === ''"
-          type="warning"
-          :closable="false"
-          show-icon
-          :title="optionsLoading ? '正在加载菜单…' : '请先选择菜单后再查询菜单明细：暂无可选菜单，请先前往「餐厅菜单」创建。'"
-        />
-      </el-card>
+    <el-card shadow="never" class="menu-line-page__filter">
+      <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
+        <el-form-item label="所属菜单" required>
+          <el-select v-model="selectedMenuId" filterable placeholder="请选择菜单" style="width: 230px" @change="handleMenuChange">
+            <el-option v-for="item in menuSelectOptions" :key="item.id" :label="`${item.menuName}（${item.menuCode}）`" :value="item.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item v-if="selectedMenu" label="菜单状态">
+          <el-tag :type="menuStatusTagType(selectedMenu.status)" size="small">{{ menuStatusLabel(selectedMenu.status) }}</el-tag>
+          <el-tag v-if="selectedMenu.effectiveFrom" type="info" size="small" class="menu-line-page__range">
+            生效期 {{ selectedMenu.effectiveFrom }} ~ {{ selectedMenu.effectiveTo || '长期' }}
+          </el-tag>
+        </el-form-item>
+      </el-form>
+      <el-form v-if="selectedMenuId !== ''" :inline="true" :model="query" @submit.prevent="handleQuery">
+        <el-form-item label="餐次">
+          <el-select v-model="query.mealPeriodId" clearable filterable placeholder="全部" style="width: 170px">
+            <el-option v-for="item in scopedMealPeriodOptions" :key="item.id" :label="`${item.mealName}（${item.mealCode}）`" :value="item.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="菜品">
+          <el-select v-model="query.dishId" clearable filterable placeholder="全部" style="width: 190px">
+            <el-option v-for="item in dishOptions" :key="item.id" :label="`${item.dishName}（${item.dishCode}）`" :value="item.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="供餐日期">
+          <el-date-picker v-model="query.serviceDate" type="date" value-format="YYYY-MM-DD" placeholder="全部" style="width: 150px" />
+        </el-form-item>
+        <el-form-item label="明细状态">
+          <el-select v-model="query.lineStatus" clearable placeholder="全部" style="width: 120px">
+            <el-option v-for="item in MENU_LINE_STATUS_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
+          <el-button @click="resetQuery">重置</el-button>
+        </el-form-item>
+      </el-form>
+      <el-alert
+        v-if="selectedMenuId === ''"
+        type="warning"
+        :closable="false"
+        show-icon
+        :title="optionsLoading ? '正在加载菜单…' : '请先选择菜单后再查询菜单明细：暂无可选菜单，请先前往「餐厅菜单」创建。'"
+      />
+    </el-card>
 
-      <el-card shadow="never">
-        <template #header>
-          <div class="menu-line-page__toolbar">
-            <span class="menu-line-page__title">菜单明细</span>
+    <el-card shadow="never">
+      <template #header>
+        <div class="menu-line-page__toolbar">
+          <span class="menu-line-page__title">菜单明细</span>
+          <el-button
+            v-if="hasPermission(PERM.add)"
+            type="primary"
+            :disabled="selectedMenuId === '' || !menuCanMaintainLines"
+            @click="openCreate"
+          >新增明细</el-button>
+        </div>
+      </template>
+
+      <el-alert
+        v-if="selectedMenu && selectedMenu.status !== 'DRAFT'"
+        type="info"
+        :closable="false"
+        show-icon
+        class="menu-line-page__form-alert"
+        title="当前所选菜单不是草稿状态：仅可查看明细，不能新增或修改；菜单失效或取消后也不能再变更明细状态。"
+      />
+
+      <el-table
+        v-loading="loading || optionsLoading"
+        :data="rows"
+        border
+        stripe
+        row-key="id"
+        :empty-text="selectedMenuId === '' ? '请先选择菜单' : '暂无菜单明细数据'"
+      >
+        <el-table-column label="餐次" min-width="130" show-overflow-tooltip>
+          <template #default="{ row }">{{ mealPeriodLabel(row.mealPeriodId) }}</template>
+        </el-table-column>
+        <el-table-column label="菜品" min-width="160" show-overflow-tooltip>
+          <template #default="{ row }">{{ dishLabel(row.dishId) }}</template>
+        </el-table-column>
+        <el-table-column label="供餐日期" prop="serviceDate" width="115" align="center" />
+        <el-table-column label="计划数量" width="100" align="right">
+          <template #default="{ row }">{{ row.plannedQuantity ?? '—' }}</template>
+        </el-table-column>
+        <el-table-column label="可供应数量" width="105" align="right">
+          <template #default="{ row }">{{ row.availableQuantity ?? '—' }}</template>
+        </el-table-column>
+        <el-table-column label="已售数量" width="100" align="right">
+          <template #default="{ row }">{{ row.soldQuantity ?? '—' }}</template>
+        </el-table-column>
+        <el-table-column label="销售价格" width="115" align="right">
+          <template #default="{ row }">{{ row.salePrice ?? '—' }} {{ row.currencyCode || '' }}</template>
+        </el-table-column>
+        <el-table-column label="状态" width="85" align="center">
+          <template #default="{ row }">
+            <el-tag :type="menuLineStatusTagType(row.lineStatus)" size="small">{{ menuLineStatusLabel(row.lineStatus) }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="排序号" width="80" align="right">
+          <template #default="{ row }">{{ row.sortOrder ?? '—' }}</template>
+        </el-table-column>
+        <el-table-column label="备注" prop="remark" min-width="140" show-overflow-tooltip />
+        <el-table-column label="操作" width="230" fixed="right">
+          <template #default="{ row }">
+            <el-button v-if="hasPermission(PERM.query)" link type="primary" size="small" @click="openDetail(row)">详情</el-button>
             <el-button
-              v-if="hasPermission(PERM.add)"
+              v-if="hasPermission(PERM.edit)"
+              link
               type="primary"
-              :disabled="selectedMenuId === '' || !menuCanMaintainLines"
-              @click="openCreate"
-            >新增明细</el-button>
-          </div>
-        </template>
+              size="small"
+              :disabled="!menuCanMaintainLines"
+              @click="openEdit(row)"
+            >编辑</el-button>
+            <el-button
+              v-if="hasPermission(PERM.status)"
+              link
+              type="primary"
+              size="small"
+              :disabled="!menuCanChangeLineStatus || (NEXT_STATUS_MAP[row.lineStatus] ?? []).length === 0"
+              @click="openStatus(row)"
+            >状态变更</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
 
-        <el-alert
-          v-if="selectedMenu && selectedMenu.status !== 'DRAFT'"
-          type="info"
-          :closable="false"
-          show-icon
-          class="menu-line-page__form-alert"
-          title="当前所选菜单不是草稿状态：仅可查看明细，不能新增或修改；菜单失效或取消后也不能再变更明细状态。"
-        />
-
-        <el-table
-          v-loading="loading || optionsLoading"
-          :data="rows"
-          border
-          stripe
-          row-key="id"
-          :empty-text="selectedMenuId === '' ? '请先选择菜单' : '暂无菜单明细数据'"
-        >
-          <el-table-column label="餐次" min-width="130" show-overflow-tooltip>
-            <template #default="{ row }">{{ mealPeriodLabel(row.mealPeriodId) }}</template>
-          </el-table-column>
-          <el-table-column label="菜品" min-width="160" show-overflow-tooltip>
-            <template #default="{ row }">{{ dishLabel(row.dishId) }}</template>
-          </el-table-column>
-          <el-table-column label="供餐日期" prop="serviceDate" width="115" align="center" />
-          <el-table-column label="计划数量" width="100" align="right">
-            <template #default="{ row }">{{ row.plannedQuantity ?? '—' }}</template>
-          </el-table-column>
-          <el-table-column label="可供应数量" width="105" align="right">
-            <template #default="{ row }">{{ row.availableQuantity ?? '—' }}</template>
-          </el-table-column>
-          <el-table-column label="已售数量" width="100" align="right">
-            <template #default="{ row }">{{ row.soldQuantity ?? '—' }}</template>
-          </el-table-column>
-          <el-table-column label="销售价格" width="115" align="right">
-            <template #default="{ row }">{{ row.salePrice ?? '—' }} {{ row.currencyCode || '' }}</template>
-          </el-table-column>
-          <el-table-column label="状态" width="85" align="center">
-            <template #default="{ row }">
-              <el-tag :type="menuLineStatusTagType(row.lineStatus)" size="small">{{ menuLineStatusLabel(row.lineStatus) }}</el-tag>
-            </template>
-          </el-table-column>
-          <el-table-column label="排序号" width="80" align="right">
-            <template #default="{ row }">{{ row.sortOrder ?? '—' }}</template>
-          </el-table-column>
-          <el-table-column label="备注" prop="remark" min-width="140" show-overflow-tooltip />
-          <el-table-column label="操作" width="230" fixed="right">
-            <template #default="{ row }">
-              <el-button v-if="hasPermission(PERM.query)" link type="primary" size="small" @click="openDetail(row)">详情</el-button>
-              <el-button
-                v-if="hasPermission(PERM.edit)"
-                link
-                type="primary"
-                size="small"
-                :disabled="!menuCanMaintainLines"
-                @click="openEdit(row)"
-              >编辑</el-button>
-              <el-button
-                v-if="hasPermission(PERM.status)"
-                link
-                type="primary"
-                size="small"
-                :disabled="!menuCanChangeLineStatus || (NEXT_STATUS_MAP[row.lineStatus] ?? []).length === 0"
-                @click="openStatus(row)"
-              >状态变更</el-button>
-            </template>
-          </el-table-column>
-        </el-table>
-
-        <el-pagination
-          class="menu-line-page__pagination"
-          :current-page="query.pageNum"
-          :page-size="query.pageSize"
-          :total="total"
-          :page-sizes="[10, 20, 50, 100]"
-          layout="total, sizes, prev, pager, next, jumper"
-          @size-change="handleSizeChange"
-          @current-change="handlePageChange"
-        />
-      </el-card>
-    </template>
+      <el-pagination
+        class="menu-line-page__pagination"
+        :current-page="query.pageNum"
+        :page-size="query.pageSize"
+        :total="total"
+        :page-sizes="[10, 20, 50, 100]"
+        layout="total, sizes, prev, pager, next, jumper"
+        @size-change="handleSizeChange"
+        @current-change="handlePageChange"
+      />
+    </el-card>
 
     <el-drawer v-model="formVisible" :title="formTitle" size="660px" append-to-body :close-on-click-modal="false" @closed="handleFormClosed">
       <div v-loading="formLoading">

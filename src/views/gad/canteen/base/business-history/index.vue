@@ -218,95 +218,93 @@ onMounted(() => {
 <template>
   <div class="history-page app-container">
 
-    <template>
-      <el-card shadow="never" class="history-page__filter">
-        <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-          <el-form-item label="业务类型">
-            <el-select v-model="query.businessType" clearable placeholder="全部" style="width: 130px">
-              <el-option v-for="item in HISTORY_BUSINESS_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="业务ID">
-            <el-input v-model="query.businessId" clearable maxlength="20" placeholder="正整数" style="width: 120px" @keyup.enter="handleQuery" />
-          </el-form-item>
-          <el-form-item label="变更类型">
-            <el-select v-model="query.changeType" clearable placeholder="全部" style="width: 125px">
-              <el-option v-for="item in HISTORY_CHANGE_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="操作人">
-            <GadRefInput v-model="query.operatorId" kind="user" :company-id="companyKey" clearable placeholder="请选择操作人" style="width: 120px" @keyup.enter="handleQuery" />
-          </el-form-item>
-          <el-form-item label="操作时间">
-            <el-date-picker
-              v-model="query.dateRange"
-              type="datetimerange"
-              value-format="YYYY-MM-DD HH:mm:ss"
-              range-separator="至"
-              start-placeholder="开始时间"
-              end-placeholder="结束时间"
-              unlink-panels
-              style="width: 360px"
-            />
-          </el-form-item>
-          <el-form-item>
-            <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
-            <el-button @click="resetQuery">重置</el-button>
-          </el-form-item>
-        </el-form>
-      </el-card>
+    <el-card shadow="never" class="history-page__filter">
+      <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
+        <el-form-item label="业务类型">
+          <el-select v-model="query.businessType" clearable placeholder="全部" style="width: 130px">
+            <el-option v-for="item in HISTORY_BUSINESS_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="业务ID">
+          <el-input v-model="query.businessId" clearable maxlength="20" placeholder="正整数" style="width: 120px" @keyup.enter="handleQuery" />
+        </el-form-item>
+        <el-form-item label="变更类型">
+          <el-select v-model="query.changeType" clearable placeholder="全部" style="width: 125px">
+            <el-option v-for="item in HISTORY_CHANGE_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="操作人">
+          <GadRefInput v-model="query.operatorId" kind="user" :company-id="companyKey" clearable placeholder="请选择操作人" style="width: 120px" @keyup.enter="handleQuery" />
+        </el-form-item>
+        <el-form-item label="操作时间">
+          <el-date-picker
+            v-model="query.dateRange"
+            type="datetimerange"
+            value-format="YYYY-MM-DD HH:mm:ss"
+            range-separator="至"
+            start-placeholder="开始时间"
+            end-placeholder="结束时间"
+            unlink-panels
+            style="width: 360px"
+          />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
+          <el-button @click="resetQuery">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </el-card>
 
-      <el-card shadow="never">
-        <template #header>
-          <div class="history-page__toolbar">
-            <span class="history-page__title">业务历史</span>
-            <span class="history-page__hint">业务历史仅追加、不可修改或删除，此处仅提供只读查询。</span>
-          </div>
-        </template>
+    <el-card shadow="never">
+      <template #header>
+        <div class="history-page__toolbar">
+          <span class="history-page__title">业务历史</span>
+          <span class="history-page__hint">业务历史仅追加、不可修改或删除，此处仅提供只读查询。</span>
+        </div>
+      </template>
 
-        <el-table v-loading="loading" :data="rows" border stripe row-key="id" empty-text="暂无业务历史数据">
-          <el-table-column label="业务类型" width="110" align="center">
-            <template #default="{ row }">{{ historyBusinessTypeLabel(row.businessType) }}</template>
-          </el-table-column>
-          <el-table-column label="业务ID" prop="businessId" width="100" align="center">
-            <template #default="{ row }">{{ row.businessId || '—' }}</template>
-          </el-table-column>
-          <el-table-column label="变更类型" width="100" align="center">
-            <template #default="{ row }">
-              <el-tag :type="historyChangeTypeTagType(row.changeType)" size="small">{{ historyChangeTypeLabel(row.changeType) }}</el-tag>
-            </template>
-          </el-table-column>
-          <el-table-column label="变更原因" min-width="200" show-overflow-tooltip>
-            <template #default="{ row }">{{ row.changeReason || '—' }}</template>
-          </el-table-column>
-          <el-table-column label="操作人" width="100" align="center">
-            <template #default="{ row }"><GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" /></template>
-          </el-table-column>
-          <el-table-column label="操作时间" width="165">
-            <template #default="{ row }">{{ formatDateTime(row.operatedAt) }}</template>
-          </el-table-column>
-          <el-table-column label="记录时间" width="165">
-            <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
-          </el-table-column>
-          <el-table-column label="操作" width="90" fixed="right" align="center">
-            <template #default="{ row }">
-              <el-button v-if="hasPermission(PERM.query)" link type="primary" size="small" @click="openDetail(row)">详情</el-button>
-            </template>
-          </el-table-column>
-        </el-table>
+      <el-table v-loading="loading" :data="rows" border stripe row-key="id" empty-text="暂无业务历史数据">
+        <el-table-column label="业务类型" width="110" align="center">
+          <template #default="{ row }">{{ historyBusinessTypeLabel(row.businessType) }}</template>
+        </el-table-column>
+        <el-table-column label="业务ID" prop="businessId" width="100" align="center">
+          <template #default="{ row }">{{ row.businessId || '—' }}</template>
+        </el-table-column>
+        <el-table-column label="变更类型" width="100" align="center">
+          <template #default="{ row }">
+            <el-tag :type="historyChangeTypeTagType(row.changeType)" size="small">{{ historyChangeTypeLabel(row.changeType) }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="变更原因" min-width="200" show-overflow-tooltip>
+          <template #default="{ row }">{{ row.changeReason || '—' }}</template>
+        </el-table-column>
+        <el-table-column label="操作人" width="100" align="center">
+          <template #default="{ row }"><GadRefLabel kind="person" :value="row.operatorId" :company-id="companyKey" /></template>
+        </el-table-column>
+        <el-table-column label="操作时间" width="165">
+          <template #default="{ row }">{{ formatDateTime(row.operatedAt) }}</template>
+        </el-table-column>
+        <el-table-column label="记录时间" width="165">
+          <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
+        </el-table-column>
+        <el-table-column label="操作" width="90" fixed="right" align="center">
+          <template #default="{ row }">
+            <el-button v-if="hasPermission(PERM.query)" link type="primary" size="small" @click="openDetail(row)">详情</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
 
-        <el-pagination
-          class="history-page__pagination"
-          :current-page="query.pageNum"
-          :page-size="query.pageSize"
-          :total="total"
-          :page-sizes="[10, 20, 50, 100]"
-          layout="total, sizes, prev, pager, next, jumper"
-          @size-change="handleSizeChange"
-          @current-change="handlePageChange"
-        />
-      </el-card>
-    </template>
+      <el-pagination
+        class="history-page__pagination"
+        :current-page="query.pageNum"
+        :page-size="query.pageSize"
+        :total="total"
+        :page-sizes="[10, 20, 50, 100]"
+        layout="total, sizes, prev, pager, next, jumper"
+        @size-change="handleSizeChange"
+        @current-change="handlePageChange"
+      />
+    </el-card>
 
     <el-drawer v-model="detailVisible" title="业务历史详情" size="680px" append-to-body @closed="handleDetailClosed">
       <div v-loading="detailLoading">

@@ -541,177 +541,175 @@ onMounted(() => {
 <template>
   <div class="gad-vehicle-expense">
 
-    <template>
-      <el-card shadow="never" class="gad-vehicle-expense__filter">
-        <el-form :inline="true" :model="query" @submit.prevent>
-          <el-form-item label="关键字">
-            <el-input
-              v-model="query.keyword"
-              placeholder="费用编号/说明"
-              clearable
-              style="width: 200px"
-              @keyup.enter="handleQuery"
-            />
-          </el-form-item>
-          <el-form-item label="站点">
-            <GadRefInput v-model="query.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" style="width: 130px" />
-          </el-form-item>
-          <el-form-item label="车辆ID">
-            <el-input v-model="query.vehicleId" placeholder="数字ID" clearable style="width: 130px" />
-          </el-form-item>
-          <el-form-item label="费用类型">
-            <el-select v-model="query.expenseType" placeholder="全部" clearable style="width: 150px">
-              <el-option
-                v-for="item in EXPENSE_TYPE_OPTIONS"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value"
-              />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="费用状态">
-            <el-select v-model="query.status" placeholder="全部" clearable style="width: 130px">
-              <el-option
-                v-for="item in EXPENSE_STATUS_OPTIONS"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value"
-              />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="归集状态">
-            <el-select v-model="query.gad10CollectStatus" placeholder="全部" clearable style="width: 130px">
-              <el-option
-                v-for="item in EXPENSE_COLLECT_STATUS_OPTIONS"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value"
-              />
-            </el-select>
-          </el-form-item>
-          <el-form-item>
-            <el-button type="primary" @click="handleQuery">查 询</el-button>
-            <el-button @click="resetQuery">重 置</el-button>
-          </el-form-item>
-        </el-form>
-      </el-card>
-
-      <el-card shadow="never" class="gad-vehicle-expense__table">
-        <div class="gad-vehicle-expense__toolbar">
-          <el-button
-            v-if="hasPermission(PERM.add)"
-            type="primary"
-            @click="openCreate"
-          >
-            新增费用
-          </el-button>
-          <el-button
-            v-if="hasPermission(PERM.sync)"
-            @click="openSyncLogs()"
-          >
-            归集交接记录
-          </el-button>
-        </div>
-
-        <el-table v-loading="loading" :data="rows" border stripe>
-          <el-table-column prop="expenseNo" label="费用编号" min-width="180" show-overflow-tooltip />
-          <el-table-column label="费用类型" width="120">
-            <template #default="{ row }">
-              {{ expenseTypeLabel(row.expenseType) }}
-            </template>
-          </el-table-column>
-          <el-table-column prop="vehicleId" label="车辆ID" width="100" />
-          <el-table-column prop="expenseDate" label="费用日期" width="120" />
-          <el-table-column prop="expenseDescription" label="费用说明" min-width="200" show-overflow-tooltip />
-          <el-table-column label="金额" width="140">
-            <template #default="{ row }">
-              {{ row.amount ?? '—' }} {{ row.currencyCode || '' }}
-            </template>
-          </el-table-column>
-          <el-table-column label="费用状态" width="100">
-            <template #default="{ row }">
-              <el-tag :type="expenseStatusTagType(row.status)" size="small">
-                {{ expenseStatusLabel(row.status) }}
-              </el-tag>
-            </template>
-          </el-table-column>
-          <el-table-column label="归集状态" width="110">
-            <template #default="{ row }">
-              <el-tag :type="expenseCollectStatusTagType(row.gad10CollectStatus)" size="small">
-                {{ expenseCollectStatusLabel(row.gad10CollectStatus) }}
-              </el-tag>
-            </template>
-          </el-table-column>
-          <el-table-column label="更新时间" width="170">
-            <template #default="{ row }">
-              {{ formatDateTime(row.updatedAt) }}
-            </template>
-          </el-table-column>
-          <el-table-column label="操作" width="320" fixed="right">
-            <template #default="{ row }">
-              <el-button
-                v-if="hasPermission(PERM.query)"
-                type="primary"
-                link
-                size="small"
-                @click="openDetail(row)"
-              >
-                查看
-              </el-button>
-              <el-button
-                v-if="hasPermission(PERM.edit) && row.status === 'DRAFT'"
-                type="primary"
-                link
-                size="small"
-                @click="openEdit(row)"
-              >
-                编辑
-              </el-button>
-              <el-button
-                v-if="hasPermission(PERM.confirm) && row.status === 'DRAFT'"
-                type="success"
-                link
-                size="small"
-                :loading="confirmLoadingId === row.id"
-                @click="handleConfirm(row)"
-              >
-                确认
-              </el-button>
-              <el-button
-                v-if="hasPermission(PERM.cancel) && isExpenseCancellable(row)"
-                type="danger"
-                link
-                size="small"
-                @click="openCancel(row)"
-              >
-                取消
-              </el-button>
-              <el-button
-                v-if="hasPermission(PERM.sync)"
-                type="primary"
-                link
-                size="small"
-                @click="openSyncLogs(row.id)"
-              >
-                归集记录
-              </el-button>
-            </template>
-          </el-table-column>
-        </el-table>
-
-        <div class="gad-vehicle-expense__pagination">
-          <el-pagination
-            :current-page="query.pageNum"
-            :page-size="query.pageSize"
-            :page-sizes="[10, 20, 50, 100]"
-            :total="total"
-            layout="total, sizes, prev, pager, next, jumper"
-            @size-change="handleSizeChange"
-            @current-change="handlePageChange"
+    <el-card shadow="never" class="gad-vehicle-expense__filter">
+      <el-form :inline="true" :model="query" @submit.prevent>
+        <el-form-item label="关键字">
+          <el-input
+            v-model="query.keyword"
+            placeholder="费用编号/说明"
+            clearable
+            style="width: 200px"
+            @keyup.enter="handleQuery"
           />
-        </div>
-      </el-card>
-    </template>
+        </el-form-item>
+        <el-form-item label="站点">
+          <GadRefInput v-model="query.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" style="width: 130px" />
+        </el-form-item>
+        <el-form-item label="车辆ID">
+          <el-input v-model="query.vehicleId" placeholder="数字ID" clearable style="width: 130px" />
+        </el-form-item>
+        <el-form-item label="费用类型">
+          <el-select v-model="query.expenseType" placeholder="全部" clearable style="width: 150px">
+            <el-option
+              v-for="item in EXPENSE_TYPE_OPTIONS"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="费用状态">
+          <el-select v-model="query.status" placeholder="全部" clearable style="width: 130px">
+            <el-option
+              v-for="item in EXPENSE_STATUS_OPTIONS"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="归集状态">
+          <el-select v-model="query.gad10CollectStatus" placeholder="全部" clearable style="width: 130px">
+            <el-option
+              v-for="item in EXPENSE_COLLECT_STATUS_OPTIONS"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="handleQuery">查 询</el-button>
+          <el-button @click="resetQuery">重 置</el-button>
+        </el-form-item>
+      </el-form>
+    </el-card>
+
+    <el-card shadow="never" class="gad-vehicle-expense__table">
+      <div class="gad-vehicle-expense__toolbar">
+        <el-button
+          v-if="hasPermission(PERM.add)"
+          type="primary"
+          @click="openCreate"
+        >
+          新增费用
+        </el-button>
+        <el-button
+          v-if="hasPermission(PERM.sync)"
+          @click="openSyncLogs()"
+        >
+          归集交接记录
+        </el-button>
+      </div>
+
+      <el-table v-loading="loading" :data="rows" border stripe>
+        <el-table-column prop="expenseNo" label="费用编号" min-width="180" show-overflow-tooltip />
+        <el-table-column label="费用类型" width="120">
+          <template #default="{ row }">
+            {{ expenseTypeLabel(row.expenseType) }}
+          </template>
+        </el-table-column>
+        <el-table-column prop="vehicleId" label="车辆ID" width="100" />
+        <el-table-column prop="expenseDate" label="费用日期" width="120" />
+        <el-table-column prop="expenseDescription" label="费用说明" min-width="200" show-overflow-tooltip />
+        <el-table-column label="金额" width="140">
+          <template #default="{ row }">
+            {{ row.amount ?? '—' }} {{ row.currencyCode || '' }}
+          </template>
+        </el-table-column>
+        <el-table-column label="费用状态" width="100">
+          <template #default="{ row }">
+            <el-tag :type="expenseStatusTagType(row.status)" size="small">
+              {{ expenseStatusLabel(row.status) }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="归集状态" width="110">
+          <template #default="{ row }">
+            <el-tag :type="expenseCollectStatusTagType(row.gad10CollectStatus)" size="small">
+              {{ expenseCollectStatusLabel(row.gad10CollectStatus) }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="更新时间" width="170">
+          <template #default="{ row }">
+            {{ formatDateTime(row.updatedAt) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" width="320" fixed="right">
+          <template #default="{ row }">
+            <el-button
+              v-if="hasPermission(PERM.query)"
+              type="primary"
+              link
+              size="small"
+              @click="openDetail(row)"
+            >
+              查看
+            </el-button>
+            <el-button
+              v-if="hasPermission(PERM.edit) && row.status === 'DRAFT'"
+              type="primary"
+              link
+              size="small"
+              @click="openEdit(row)"
+            >
+              编辑
+            </el-button>
+            <el-button
+              v-if="hasPermission(PERM.confirm) && row.status === 'DRAFT'"
+              type="success"
+              link
+              size="small"
+              :loading="confirmLoadingId === row.id"
+              @click="handleConfirm(row)"
+            >
+              确认
+            </el-button>
+            <el-button
+              v-if="hasPermission(PERM.cancel) && isExpenseCancellable(row)"
+              type="danger"
+              link
+              size="small"
+              @click="openCancel(row)"
+            >
+              取消
+            </el-button>
+            <el-button
+              v-if="hasPermission(PERM.sync)"
+              type="primary"
+              link
+              size="small"
+              @click="openSyncLogs(row.id)"
+            >
+              归集记录
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+
+      <div class="gad-vehicle-expense__pagination">
+        <el-pagination
+          :current-page="query.pageNum"
+          :page-size="query.pageSize"
+          :page-sizes="[10, 20, 50, 100]"
+          :total="total"
+          layout="total, sizes, prev, pager, next, jumper"
+          @size-change="handleSizeChange"
+          @current-change="handlePageChange"
+        />
+      </div>
+    </el-card>
 
     <ExpenseForm
       v-model="formVisible"

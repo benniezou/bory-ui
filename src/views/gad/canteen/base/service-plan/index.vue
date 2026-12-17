@@ -728,136 +728,134 @@ onMounted(() => {
 <template>
   <div class="service-plan-page app-container">
 
-    <template>
-      <el-card shadow="never" class="service-plan-page__filter">
-        <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-          <el-form-item label="所属餐厅">
-            <el-select v-model="query.canteenId" clearable filterable placeholder="全部" style="width: 180px" @change="handleQueryCanteenChange">
-              <el-option v-for="item in canteenOptions" :key="item.id" :label="`${item.canteenName}（${item.canteenCode}）`" :value="item.id" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="餐次">
-            <el-select v-model="query.mealPeriodId" clearable filterable placeholder="全部" style="width: 150px">
-              <el-option v-for="item in queryMealPeriodOptions" :key="item.id" :label="`${item.mealName}（${item.mealCode}）`" :value="item.id" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="状态">
-            <el-select v-model="query.serviceStatus" clearable placeholder="全部" style="width: 115px">
-              <el-option v-for="item in SERVICE_PLAN_STATUS_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="供餐日期起">
-            <el-date-picker v-model="query.serviceDateFrom" type="date" value-format="YYYY-MM-DD" placeholder="开始日期" style="width: 145px" />
-          </el-form-item>
-          <el-form-item label="止">
-            <el-date-picker v-model="query.serviceDateTo" type="date" value-format="YYYY-MM-DD" placeholder="结束日期" style="width: 145px" />
-          </el-form-item>
-          <el-form-item label="关键字">
-            <el-input v-model="query.keyword" clearable maxlength="128" placeholder="计划编号/名称" style="width: 170px" @keyup.enter="handleQuery" />
-          </el-form-item>
-          <el-form-item>
-            <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
-            <el-button @click="resetQuery">重置</el-button>
-          </el-form-item>
-        </el-form>
-      </el-card>
+    <el-card shadow="never" class="service-plan-page__filter">
+      <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
+        <el-form-item label="所属餐厅">
+          <el-select v-model="query.canteenId" clearable filterable placeholder="全部" style="width: 180px" @change="handleQueryCanteenChange">
+            <el-option v-for="item in canteenOptions" :key="item.id" :label="`${item.canteenName}（${item.canteenCode}）`" :value="item.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="餐次">
+          <el-select v-model="query.mealPeriodId" clearable filterable placeholder="全部" style="width: 150px">
+            <el-option v-for="item in queryMealPeriodOptions" :key="item.id" :label="`${item.mealName}（${item.mealCode}）`" :value="item.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="状态">
+          <el-select v-model="query.serviceStatus" clearable placeholder="全部" style="width: 115px">
+            <el-option v-for="item in SERVICE_PLAN_STATUS_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="供餐日期起">
+          <el-date-picker v-model="query.serviceDateFrom" type="date" value-format="YYYY-MM-DD" placeholder="开始日期" style="width: 145px" />
+        </el-form-item>
+        <el-form-item label="止">
+          <el-date-picker v-model="query.serviceDateTo" type="date" value-format="YYYY-MM-DD" placeholder="结束日期" style="width: 145px" />
+        </el-form-item>
+        <el-form-item label="关键字">
+          <el-input v-model="query.keyword" clearable maxlength="128" placeholder="计划编号/名称" style="width: 170px" @keyup.enter="handleQuery" />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
+          <el-button @click="resetQuery">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </el-card>
 
-      <el-card shadow="never">
-        <template #header>
-          <div class="service-plan-page__toolbar">
-            <span class="service-plan-page__title">供餐计划</span>
-            <el-button v-if="hasPermission(PERM.add)" type="primary" @click="openCreate">新增供餐计划</el-button>
-          </div>
-        </template>
+    <el-card shadow="never">
+      <template #header>
+        <div class="service-plan-page__toolbar">
+          <span class="service-plan-page__title">供餐计划</span>
+          <el-button v-if="hasPermission(PERM.add)" type="primary" @click="openCreate">新增供餐计划</el-button>
+        </div>
+      </template>
 
-        <el-table v-loading="loading || optionsLoading" :data="rows" border stripe row-key="id" empty-text="暂无供餐计划数据">
-          <el-table-column label="计划编号" prop="planNo" min-width="150" show-overflow-tooltip />
-          <el-table-column label="计划名称" prop="planName" min-width="150" show-overflow-tooltip />
-          <el-table-column label="所属餐厅" min-width="160" show-overflow-tooltip>
-            <template #default="{ row }">{{ canteenLabel(row.canteenId) }}</template>
-          </el-table-column>
-          <el-table-column label="供餐日期" prop="serviceDate" width="110" align="center" />
-          <el-table-column label="餐次" min-width="120" show-overflow-tooltip>
-            <template #default="{ row }">{{ mealPeriodLabel(row.mealPeriodId) }}</template>
-          </el-table-column>
-          <el-table-column label="关联菜单" min-width="150" show-overflow-tooltip>
-            <template #default="{ row }">{{ menuLabel(row.menuId) }}</template>
-          </el-table-column>
-          <el-table-column label="预计人数" width="90" align="right">
-            <template #default="{ row }">{{ row.expectedPeople ?? '—' }}</template>
-          </el-table-column>
-          <el-table-column label="计划份数" width="95" align="right">
-            <template #default="{ row }">{{ row.plannedPortions ?? '—' }}</template>
-          </el-table-column>
-          <el-table-column label="实际份数" width="95" align="right">
-            <template #default="{ row }">{{ row.actualPortions ?? '—' }}</template>
-          </el-table-column>
-          <el-table-column label="状态" width="85" align="center">
-            <template #default="{ row }">
-              <el-tag :type="servicePlanStatusTagType(row.serviceStatus)" size="small">{{ servicePlanStatusLabel(row.serviceStatus) }}</el-tag>
-            </template>
-          </el-table-column>
-          <el-table-column label="确认时间" width="165">
-            <template #default="{ row }">{{ formatDateTime(row.confirmedAt) }}</template>
-          </el-table-column>
-          <el-table-column label="完成时间" width="165">
-            <template #default="{ row }">{{ formatDateTime(row.completedAt) }}</template>
-          </el-table-column>
-          <el-table-column label="操作" width="330" fixed="right">
-            <template #default="{ row }">
-              <el-button v-if="hasPermission(PERM.query)" link type="primary" size="small" @click="openDetail(row)">详情</el-button>
-              <el-button
-                v-if="hasPermission(PERM.edit)"
-                link
-                type="primary"
-                size="small"
-                :disabled="row.serviceStatus !== 'PLANNED'"
-                @click="openEdit(row)"
-              >编辑</el-button>
-              <el-button
-                v-if="hasPermission(PERM.ready) && row.serviceStatus === 'PLANNED'"
-                link
-                type="success"
-                size="small"
-                @click="openAction(row, 'ready')"
-              >确认就绪</el-button>
-              <el-button
-                v-if="hasPermission(PERM.serve) && row.serviceStatus === 'READY'"
-                link
-                type="success"
-                size="small"
-                @click="openAction(row, 'serve')"
-              >开始供餐</el-button>
-              <el-button
-                v-if="hasPermission(PERM.complete) && row.serviceStatus === 'SERVING'"
-                link
-                type="success"
-                size="small"
-                @click="openAction(row, 'complete')"
-              >完成供餐</el-button>
-              <el-button
-                v-if="hasPermission(PERM.cancel) && canCancelPlan(row)"
-                link
-                type="danger"
-                size="small"
-                @click="openAction(row, 'cancel')"
-              >取消</el-button>
-            </template>
-          </el-table-column>
-        </el-table>
+      <el-table v-loading="loading || optionsLoading" :data="rows" border stripe row-key="id" empty-text="暂无供餐计划数据">
+        <el-table-column label="计划编号" prop="planNo" min-width="150" show-overflow-tooltip />
+        <el-table-column label="计划名称" prop="planName" min-width="150" show-overflow-tooltip />
+        <el-table-column label="所属餐厅" min-width="160" show-overflow-tooltip>
+          <template #default="{ row }">{{ canteenLabel(row.canteenId) }}</template>
+        </el-table-column>
+        <el-table-column label="供餐日期" prop="serviceDate" width="110" align="center" />
+        <el-table-column label="餐次" min-width="120" show-overflow-tooltip>
+          <template #default="{ row }">{{ mealPeriodLabel(row.mealPeriodId) }}</template>
+        </el-table-column>
+        <el-table-column label="关联菜单" min-width="150" show-overflow-tooltip>
+          <template #default="{ row }">{{ menuLabel(row.menuId) }}</template>
+        </el-table-column>
+        <el-table-column label="预计人数" width="90" align="right">
+          <template #default="{ row }">{{ row.expectedPeople ?? '—' }}</template>
+        </el-table-column>
+        <el-table-column label="计划份数" width="95" align="right">
+          <template #default="{ row }">{{ row.plannedPortions ?? '—' }}</template>
+        </el-table-column>
+        <el-table-column label="实际份数" width="95" align="right">
+          <template #default="{ row }">{{ row.actualPortions ?? '—' }}</template>
+        </el-table-column>
+        <el-table-column label="状态" width="85" align="center">
+          <template #default="{ row }">
+            <el-tag :type="servicePlanStatusTagType(row.serviceStatus)" size="small">{{ servicePlanStatusLabel(row.serviceStatus) }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="确认时间" width="165">
+          <template #default="{ row }">{{ formatDateTime(row.confirmedAt) }}</template>
+        </el-table-column>
+        <el-table-column label="完成时间" width="165">
+          <template #default="{ row }">{{ formatDateTime(row.completedAt) }}</template>
+        </el-table-column>
+        <el-table-column label="操作" width="330" fixed="right">
+          <template #default="{ row }">
+            <el-button v-if="hasPermission(PERM.query)" link type="primary" size="small" @click="openDetail(row)">详情</el-button>
+            <el-button
+              v-if="hasPermission(PERM.edit)"
+              link
+              type="primary"
+              size="small"
+              :disabled="row.serviceStatus !== 'PLANNED'"
+              @click="openEdit(row)"
+            >编辑</el-button>
+            <el-button
+              v-if="hasPermission(PERM.ready) && row.serviceStatus === 'PLANNED'"
+              link
+              type="success"
+              size="small"
+              @click="openAction(row, 'ready')"
+            >确认就绪</el-button>
+            <el-button
+              v-if="hasPermission(PERM.serve) && row.serviceStatus === 'READY'"
+              link
+              type="success"
+              size="small"
+              @click="openAction(row, 'serve')"
+            >开始供餐</el-button>
+            <el-button
+              v-if="hasPermission(PERM.complete) && row.serviceStatus === 'SERVING'"
+              link
+              type="success"
+              size="small"
+              @click="openAction(row, 'complete')"
+            >完成供餐</el-button>
+            <el-button
+              v-if="hasPermission(PERM.cancel) && canCancelPlan(row)"
+              link
+              type="danger"
+              size="small"
+              @click="openAction(row, 'cancel')"
+            >取消</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
 
-        <el-pagination
-          class="service-plan-page__pagination"
-          :current-page="query.pageNum"
-          :page-size="query.pageSize"
-          :total="total"
-          :page-sizes="[10, 20, 50, 100]"
-          layout="total, sizes, prev, pager, next, jumper"
-          @size-change="handleSizeChange"
-          @current-change="handlePageChange"
-        />
-      </el-card>
-    </template>
+      <el-pagination
+        class="service-plan-page__pagination"
+        :current-page="query.pageNum"
+        :page-size="query.pageSize"
+        :total="total"
+        :page-sizes="[10, 20, 50, 100]"
+        layout="total, sizes, prev, pager, next, jumper"
+        @size-change="handleSizeChange"
+        @current-change="handlePageChange"
+      />
+    </el-card>
 
     <el-drawer v-model="formVisible" :title="formTitle" size="660px" append-to-body :close-on-click-modal="false" @closed="handleFormClosed">
       <div v-loading="formLoading">

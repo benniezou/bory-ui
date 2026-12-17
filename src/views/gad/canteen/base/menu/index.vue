@@ -543,116 +543,114 @@ onMounted(() => {
 <template>
   <div class="menu-page app-container">
 
-    <template>
-      <el-card shadow="never" class="menu-page__filter">
-        <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-          <el-form-item label="所属餐厅">
-            <el-select v-model="query.canteenId" clearable filterable placeholder="全部" style="width: 190px">
-              <el-option v-for="item in canteenOptions" :key="item.id" :label="`${item.canteenName}（${item.canteenCode}）`" :value="item.id" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="菜单类型">
-            <el-select v-model="query.menuType" clearable placeholder="全部" style="width: 130px">
-              <el-option v-for="item in MENU_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="状态">
-            <el-select v-model="query.status" clearable placeholder="全部" style="width: 120px">
-              <el-option v-for="item in MENU_STATUS_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="关键字">
-            <el-input v-model="query.keyword" clearable maxlength="128" placeholder="编码/名称" style="width: 180px" @keyup.enter="handleQuery" />
-          </el-form-item>
-          <el-form-item>
-            <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
-            <el-button @click="resetQuery">重置</el-button>
-          </el-form-item>
-        </el-form>
-      </el-card>
+    <el-card shadow="never" class="menu-page__filter">
+      <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
+        <el-form-item label="所属餐厅">
+          <el-select v-model="query.canteenId" clearable filterable placeholder="全部" style="width: 190px">
+            <el-option v-for="item in canteenOptions" :key="item.id" :label="`${item.canteenName}（${item.canteenCode}）`" :value="item.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="菜单类型">
+          <el-select v-model="query.menuType" clearable placeholder="全部" style="width: 130px">
+            <el-option v-for="item in MENU_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="状态">
+          <el-select v-model="query.status" clearable placeholder="全部" style="width: 120px">
+            <el-option v-for="item in MENU_STATUS_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="关键字">
+          <el-input v-model="query.keyword" clearable maxlength="128" placeholder="编码/名称" style="width: 180px" @keyup.enter="handleQuery" />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
+          <el-button @click="resetQuery">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </el-card>
 
-      <el-card shadow="never">
-        <template #header>
-          <div class="menu-page__toolbar">
-            <span class="menu-page__title">餐厅菜单</span>
-            <el-button v-if="hasPermission(PERM.add)" type="primary" @click="openCreate">新增菜单</el-button>
-          </div>
-        </template>
+    <el-card shadow="never">
+      <template #header>
+        <div class="menu-page__toolbar">
+          <span class="menu-page__title">餐厅菜单</span>
+          <el-button v-if="hasPermission(PERM.add)" type="primary" @click="openCreate">新增菜单</el-button>
+        </div>
+      </template>
 
-        <el-table v-loading="loading" :data="rows" border stripe row-key="id" empty-text="暂无菜单数据">
-          <el-table-column label="所属餐厅" min-width="170" show-overflow-tooltip>
-            <template #default="{ row }">{{ canteenLabel(row.canteenId) }}</template>
-          </el-table-column>
-          <el-table-column label="菜单编码" prop="menuCode" min-width="120" show-overflow-tooltip />
-          <el-table-column label="菜单名称" prop="menuName" min-width="140" show-overflow-tooltip />
-          <el-table-column label="菜单类型" width="95" align="center">
-            <template #default="{ row }">{{ menuTypeLabel(row.menuType) }}</template>
-          </el-table-column>
-          <el-table-column label="生效期" width="185" align="center">
-            <template #default="{ row }">{{ row.effectiveFrom || '—' }} ~ {{ row.effectiveTo || '长期' }}</template>
-          </el-table-column>
-          <el-table-column label="状态" width="85" align="center">
-            <template #default="{ row }">
-              <el-tag :type="menuStatusTagType(row.status)" size="small">{{ menuStatusLabel(row.status) }}</el-tag>
-            </template>
-          </el-table-column>
-          <el-table-column label="发布人" width="100" align="center">
-            <template #default="{ row }"><GadRefLabel kind="person" :value="row.publishedBy" :company-id="companyKey" /></template>
-          </el-table-column>
-          <el-table-column label="发布时间" width="165">
-            <template #default="{ row }">{{ formatDateTime(row.publishedAt) }}</template>
-          </el-table-column>
-          <el-table-column label="创建时间" width="165">
-            <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
-          </el-table-column>
-          <el-table-column label="操作" width="290" fixed="right">
-            <template #default="{ row }">
-              <el-button v-if="hasPermission(PERM.query)" link type="primary" size="small" @click="openDetail(row)">详情</el-button>
-              <el-button
-                v-if="hasPermission(PERM.edit)"
-                link
-                type="primary"
-                size="small"
-                :disabled="row.status !== 'DRAFT'"
-                @click="openEdit(row)"
-              >编辑</el-button>
-              <el-button
-                v-if="hasPermission(PERM.publish) && row.status === 'DRAFT'"
-                link
-                type="success"
-                size="small"
-                @click="openAction(row, 'publish')"
-              >发布</el-button>
-              <el-button
-                v-if="hasPermission(PERM.expire) && row.status === 'PUBLISHED'"
-                link
-                type="warning"
-                size="small"
-                @click="openAction(row, 'expire')"
-              >失效</el-button>
-              <el-button
-                v-if="hasPermission(PERM.cancel) && canChangeMenuStatus(row)"
-                link
-                type="danger"
-                size="small"
-                @click="openAction(row, 'cancel')"
-              >取消</el-button>
-            </template>
-          </el-table-column>
-        </el-table>
+      <el-table v-loading="loading" :data="rows" border stripe row-key="id" empty-text="暂无菜单数据">
+        <el-table-column label="所属餐厅" min-width="170" show-overflow-tooltip>
+          <template #default="{ row }">{{ canteenLabel(row.canteenId) }}</template>
+        </el-table-column>
+        <el-table-column label="菜单编码" prop="menuCode" min-width="120" show-overflow-tooltip />
+        <el-table-column label="菜单名称" prop="menuName" min-width="140" show-overflow-tooltip />
+        <el-table-column label="菜单类型" width="95" align="center">
+          <template #default="{ row }">{{ menuTypeLabel(row.menuType) }}</template>
+        </el-table-column>
+        <el-table-column label="生效期" width="185" align="center">
+          <template #default="{ row }">{{ row.effectiveFrom || '—' }} ~ {{ row.effectiveTo || '长期' }}</template>
+        </el-table-column>
+        <el-table-column label="状态" width="85" align="center">
+          <template #default="{ row }">
+            <el-tag :type="menuStatusTagType(row.status)" size="small">{{ menuStatusLabel(row.status) }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="发布人" width="100" align="center">
+          <template #default="{ row }"><GadRefLabel kind="person" :value="row.publishedBy" :company-id="companyKey" /></template>
+        </el-table-column>
+        <el-table-column label="发布时间" width="165">
+          <template #default="{ row }">{{ formatDateTime(row.publishedAt) }}</template>
+        </el-table-column>
+        <el-table-column label="创建时间" width="165">
+          <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
+        </el-table-column>
+        <el-table-column label="操作" width="290" fixed="right">
+          <template #default="{ row }">
+            <el-button v-if="hasPermission(PERM.query)" link type="primary" size="small" @click="openDetail(row)">详情</el-button>
+            <el-button
+              v-if="hasPermission(PERM.edit)"
+              link
+              type="primary"
+              size="small"
+              :disabled="row.status !== 'DRAFT'"
+              @click="openEdit(row)"
+            >编辑</el-button>
+            <el-button
+              v-if="hasPermission(PERM.publish) && row.status === 'DRAFT'"
+              link
+              type="success"
+              size="small"
+              @click="openAction(row, 'publish')"
+            >发布</el-button>
+            <el-button
+              v-if="hasPermission(PERM.expire) && row.status === 'PUBLISHED'"
+              link
+              type="warning"
+              size="small"
+              @click="openAction(row, 'expire')"
+            >失效</el-button>
+            <el-button
+              v-if="hasPermission(PERM.cancel) && canChangeMenuStatus(row)"
+              link
+              type="danger"
+              size="small"
+              @click="openAction(row, 'cancel')"
+            >取消</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
 
-        <el-pagination
-          class="menu-page__pagination"
-          :current-page="query.pageNum"
-          :page-size="query.pageSize"
-          :total="total"
-          :page-sizes="[10, 20, 50, 100]"
-          layout="total, sizes, prev, pager, next, jumper"
-          @size-change="handleSizeChange"
-          @current-change="handlePageChange"
-        />
-      </el-card>
-    </template>
+      <el-pagination
+        class="menu-page__pagination"
+        :current-page="query.pageNum"
+        :page-size="query.pageSize"
+        :total="total"
+        :page-sizes="[10, 20, 50, 100]"
+        layout="total, sizes, prev, pager, next, jumper"
+        @size-change="handleSizeChange"
+        @current-change="handlePageChange"
+      />
+    </el-card>
 
     <el-drawer v-model="formVisible" :title="formTitle" size="640px" append-to-body :close-on-click-modal="false" @closed="handleFormClosed">
       <div v-loading="formLoading">

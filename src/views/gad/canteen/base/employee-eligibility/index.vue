@@ -695,123 +695,121 @@ onMounted(() => {
 <template>
   <div class="eligibility-page app-container">
 
-    <template>
-      <el-card shadow="never" class="eligibility-page__filter">
-        <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
-          <el-form-item label="员工">
-            <GadRefInput v-model="query.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择员工" style="width: 120px" @keyup.enter="handleQuery" />
-          </el-form-item>
-          <el-form-item label="适用餐厅">
-            <el-select v-model="query.canteenId" clearable filterable placeholder="全部" style="width: 170px" @change="handleQueryCanteenChange">
-              <el-option v-for="item in canteenOptions" :key="item.id" :label="`${item.canteenName}（${item.canteenCode}）`" :value="item.id" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="餐次">
-            <el-select v-model="query.mealPeriodId" clearable filterable placeholder="全部" style="width: 140px">
-              <el-option v-for="item in queryMealPeriodOptions" :key="item.id" :label="`${item.mealName}（${item.mealCode}）`" :value="item.id" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="资格状态">
-            <el-select v-model="query.eligibilityStatus" clearable placeholder="全部" style="width: 115px">
-              <el-option v-for="item in ELIGIBILITY_STATUS_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="来源类型">
-            <el-select v-model="query.sourceType" clearable placeholder="全部" style="width: 115px">
-              <el-option v-for="item in ELIGIBILITY_SOURCE_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="关键字">
-            <el-input v-model="query.keyword" clearable maxlength="128" placeholder="姓名/来源标识" style="width: 160px" @keyup.enter="handleQuery" />
-          </el-form-item>
-          <el-form-item>
-            <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
-            <el-button @click="resetQuery">重置</el-button>
-          </el-form-item>
-        </el-form>
-      </el-card>
+    <el-card shadow="never" class="eligibility-page__filter">
+      <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
+        <el-form-item label="员工">
+          <GadRefInput v-model="query.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择员工" style="width: 120px" @keyup.enter="handleQuery" />
+        </el-form-item>
+        <el-form-item label="适用餐厅">
+          <el-select v-model="query.canteenId" clearable filterable placeholder="全部" style="width: 170px" @change="handleQueryCanteenChange">
+            <el-option v-for="item in canteenOptions" :key="item.id" :label="`${item.canteenName}（${item.canteenCode}）`" :value="item.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="餐次">
+          <el-select v-model="query.mealPeriodId" clearable filterable placeholder="全部" style="width: 140px">
+            <el-option v-for="item in queryMealPeriodOptions" :key="item.id" :label="`${item.mealName}（${item.mealCode}）`" :value="item.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="资格状态">
+          <el-select v-model="query.eligibilityStatus" clearable placeholder="全部" style="width: 115px">
+            <el-option v-for="item in ELIGIBILITY_STATUS_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="来源类型">
+          <el-select v-model="query.sourceType" clearable placeholder="全部" style="width: 115px">
+            <el-option v-for="item in ELIGIBILITY_SOURCE_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="关键字">
+          <el-input v-model="query.keyword" clearable maxlength="128" placeholder="姓名/来源标识" style="width: 160px" @keyup.enter="handleQuery" />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" :loading="loading" @click="handleQuery">查询</el-button>
+          <el-button @click="resetQuery">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </el-card>
 
-      <el-card shadow="never">
-        <template #header>
-          <div class="eligibility-page__toolbar">
-            <span class="eligibility-page__title">员工就餐资格</span>
-            <el-button v-if="hasPermission(PERM.add)" type="primary" @click="openCreate">新增资格</el-button>
-          </div>
-        </template>
+    <el-card shadow="never">
+      <template #header>
+        <div class="eligibility-page__toolbar">
+          <span class="eligibility-page__title">员工就餐资格</span>
+          <el-button v-if="hasPermission(PERM.add)" type="primary" @click="openCreate">新增资格</el-button>
+        </div>
+      </template>
 
-        <el-table v-loading="loading || optionsLoading" :data="rows" border stripe row-key="id" empty-text="暂无员工就餐资格数据">
-          <el-table-column label="员工" prop="employeeId" width="90" align="center"><template #default="{ row }"><GadRefLabel kind="employee" :value="row.employeeId" :company-id="companyKey" /></template></el-table-column>
-          <el-table-column label="员工姓名" prop="employeeName" min-width="105" show-overflow-tooltip />
-          <el-table-column label="部门" min-width="130" show-overflow-tooltip>
-            <template #default="{ row }"><template v-if="row.departmentName">{{ row.departmentName }}</template><GadRefLabel v-else kind="department" :value="row.departmentId" :company-id="companyKey" /></template>
-          </el-table-column>
-          <el-table-column label="资格规则" min-width="160" show-overflow-tooltip>
-            <template #default="{ row }">{{ ruleLabel(row.eligibilityRuleId) }}</template>
-          </el-table-column>
-          <el-table-column label="适用餐厅" min-width="150" show-overflow-tooltip>
-            <template #default="{ row }">{{ canteenLabel(row.canteenId) }}</template>
-          </el-table-column>
-          <el-table-column label="适用餐次" min-width="120" show-overflow-tooltip>
-            <template #default="{ row }">{{ mealPeriodLabel(row.mealPeriodId) }}</template>
-          </el-table-column>
-          <el-table-column label="有效期" width="185" align="center">
-            <template #default="{ row }">{{ row.validFrom || '—' }} ~ {{ row.validTo || '长期' }}</template>
-          </el-table-column>
-          <el-table-column label="资格状态" width="90" align="center">
-            <template #default="{ row }">
-              <el-tag :type="eligibilityStatusTagType(row.eligibilityStatus)" size="small">{{ eligibilityStatusLabel(row.eligibilityStatus) }}</el-tag>
-            </template>
-          </el-table-column>
-          <el-table-column label="来源" min-width="140" show-overflow-tooltip>
-            <template #default="{ row }">
-              {{ eligibilitySourceTypeLabel(row.sourceType) }}{{ row.sourceReference ? `：${row.sourceReference}` : '' }}
-            </template>
-          </el-table-column>
-          <el-table-column label="创建时间" width="165">
-            <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
-          </el-table-column>
-          <el-table-column label="操作" width="290" fixed="right">
-            <template #default="{ row }">
-              <el-button v-if="hasPermission(PERM.query)" link type="primary" size="small" @click="openDetail(row)">详情</el-button>
-              <el-button
-                v-if="hasPermission(PERM.edit)"
-                link
-                type="primary"
-                size="small"
-                :disabled="row.eligibilityStatus !== 'PENDING'"
-                @click="openEdit(row)"
-              >编辑</el-button>
-              <el-button
-                v-if="hasPermission(PERM.confirm) && row.eligibilityStatus === 'PENDING'"
-                link
-                type="success"
-                size="small"
-                @click="openConfirm(row)"
-              >确认</el-button>
-              <el-button
-                v-if="hasPermission(PERM.status)"
-                link
-                type="primary"
-                size="small"
-                :disabled="(NEXT_STATUS_MAP[row.eligibilityStatus] ?? []).length === 0"
-                @click="openStatus(row)"
-              >状态变更</el-button>
-            </template>
-          </el-table-column>
-        </el-table>
+      <el-table v-loading="loading || optionsLoading" :data="rows" border stripe row-key="id" empty-text="暂无员工就餐资格数据">
+        <el-table-column label="员工" prop="employeeId" width="90" align="center"><template #default="{ row }"><GadRefLabel kind="employee" :value="row.employeeId" :company-id="companyKey" /></template></el-table-column>
+        <el-table-column label="员工姓名" prop="employeeName" min-width="105" show-overflow-tooltip />
+        <el-table-column label="部门" min-width="130" show-overflow-tooltip>
+          <template #default="{ row }"><template v-if="row.departmentName">{{ row.departmentName }}</template><GadRefLabel v-else kind="department" :value="row.departmentId" :company-id="companyKey" /></template>
+        </el-table-column>
+        <el-table-column label="资格规则" min-width="160" show-overflow-tooltip>
+          <template #default="{ row }">{{ ruleLabel(row.eligibilityRuleId) }}</template>
+        </el-table-column>
+        <el-table-column label="适用餐厅" min-width="150" show-overflow-tooltip>
+          <template #default="{ row }">{{ canteenLabel(row.canteenId) }}</template>
+        </el-table-column>
+        <el-table-column label="适用餐次" min-width="120" show-overflow-tooltip>
+          <template #default="{ row }">{{ mealPeriodLabel(row.mealPeriodId) }}</template>
+        </el-table-column>
+        <el-table-column label="有效期" width="185" align="center">
+          <template #default="{ row }">{{ row.validFrom || '—' }} ~ {{ row.validTo || '长期' }}</template>
+        </el-table-column>
+        <el-table-column label="资格状态" width="90" align="center">
+          <template #default="{ row }">
+            <el-tag :type="eligibilityStatusTagType(row.eligibilityStatus)" size="small">{{ eligibilityStatusLabel(row.eligibilityStatus) }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="来源" min-width="140" show-overflow-tooltip>
+          <template #default="{ row }">
+            {{ eligibilitySourceTypeLabel(row.sourceType) }}{{ row.sourceReference ? `：${row.sourceReference}` : '' }}
+          </template>
+        </el-table-column>
+        <el-table-column label="创建时间" width="165">
+          <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
+        </el-table-column>
+        <el-table-column label="操作" width="290" fixed="right">
+          <template #default="{ row }">
+            <el-button v-if="hasPermission(PERM.query)" link type="primary" size="small" @click="openDetail(row)">详情</el-button>
+            <el-button
+              v-if="hasPermission(PERM.edit)"
+              link
+              type="primary"
+              size="small"
+              :disabled="row.eligibilityStatus !== 'PENDING'"
+              @click="openEdit(row)"
+            >编辑</el-button>
+            <el-button
+              v-if="hasPermission(PERM.confirm) && row.eligibilityStatus === 'PENDING'"
+              link
+              type="success"
+              size="small"
+              @click="openConfirm(row)"
+            >确认</el-button>
+            <el-button
+              v-if="hasPermission(PERM.status)"
+              link
+              type="primary"
+              size="small"
+              :disabled="(NEXT_STATUS_MAP[row.eligibilityStatus] ?? []).length === 0"
+              @click="openStatus(row)"
+            >状态变更</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
 
-        <el-pagination
-          class="eligibility-page__pagination"
-          :current-page="query.pageNum"
-          :page-size="query.pageSize"
-          :total="total"
-          :page-sizes="[10, 20, 50, 100]"
-          layout="total, sizes, prev, pager, next, jumper"
-          @size-change="handleSizeChange"
-          @current-change="handlePageChange"
-        />
-      </el-card>
-    </template>
+      <el-pagination
+        class="eligibility-page__pagination"
+        :current-page="query.pageNum"
+        :page-size="query.pageSize"
+        :total="total"
+        :page-sizes="[10, 20, 50, 100]"
+        layout="total, sizes, prev, pager, next, jumper"
+        @size-change="handleSizeChange"
+        @current-change="handlePageChange"
+      />
+    </el-card>
 
     <el-drawer v-model="formVisible" :title="formTitle" size="660px" append-to-body :close-on-click-modal="false" @closed="handleFormClosed">
       <div v-loading="formLoading">
