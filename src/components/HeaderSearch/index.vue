@@ -80,6 +80,7 @@
 import Fuse from 'fuse.js'
 import { getNormalPath } from '@/utils/ruoyi'
 import { isHttp } from '@/utils/validate'
+import { safeParseQuery } from '@/utils/routeQuery'
 import useSettingsStore from '@/store/modules/settings'
 import usePermissionStore from '@/store/modules/permission'
 
@@ -131,7 +132,7 @@ function change(val: SearchItem): void {
     window.open(p.substr(pindex, p.length), "_blank")
   } else {
     if (query) {
-      router.push({ path: p, query: JSON.parse(query) })
+      router.push({ path: p, query: safeParseQuery(query) as any })
     } else {
       router.push(p)
     }

@@ -35,6 +35,7 @@
 <script setup lang="ts">
 import { constantRoutes } from "@/router"
 import { isHttp } from '@/utils/validate'
+import { safeParseQuery } from '@/utils/routeQuery'
 import useAppStore from '@/store/modules/app'
 import useSettingsStore from '@/store/modules/settings'
 import usePermissionStore from '@/store/modules/permission'
@@ -129,8 +130,8 @@ function handleSelect(key: string, keyPath: string[]): void {
     // 没有子路由路径内部打开
     const routeMenu = childrenMenus.value.find((item: any) => item.path === key)
     if (routeMenu && routeMenu.query) {
-      const query = JSON.parse(routeMenu.query)
-      router.push({ path: key, query: query })
+      const query = safeParseQuery(routeMenu.query)
+      router.push({ path: key, query: query as any })
     } else {
       router.push({ path: key })
     }

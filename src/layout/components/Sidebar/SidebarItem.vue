@@ -31,6 +31,7 @@
 import { isExternal } from '@/utils/validate'
 import AppLink from './Link.vue'
 import { getNormalPath } from '@/utils/ruoyi'
+import { safeParseQuery } from '@/utils/routeQuery'
 
 const props = defineProps({
   // route object
@@ -84,8 +85,8 @@ function resolvePath(routePath: string, routeQuery?: string): string | { path: s
     return props.basePath
   }
   if (routeQuery) {
-    const query = JSON.parse(routeQuery)
-    return { path: getNormalPath(props.basePath + '/' + routePath), query: query }
+    const query = safeParseQuery(routeQuery)
+    return { path: getNormalPath(props.basePath + '/' + routePath), query: query as Record<string, any> }
   }
   return getNormalPath(props.basePath + '/' + routePath)
 }
