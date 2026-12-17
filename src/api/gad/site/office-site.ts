@@ -43,6 +43,7 @@ export async function listOfficeSites(params: {
   keyword?: string
   purposeCode?: string
   status?: string
+  locationId?: string
 }): Promise<OfficeSitePageResult<OfficeSiteItem>> {
   const response = await request({
     url: `${BASE_URL}/list`,

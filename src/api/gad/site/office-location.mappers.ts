@@ -239,6 +239,7 @@ export function mapOfficeLocationQueryToBackend(query: OfficeLocationQuery): {
   keyword?: string
   purposeCode?: string
   status?: string
+  locationId?: string
 } {
   const keyword =
     query.keyword?.trim() ||
@@ -252,7 +253,8 @@ export function mapOfficeLocationQueryToBackend(query: OfficeLocationQuery): {
     pageSize: query.pageSize,
     keyword,
     purposeCode: query.purposeCode || undefined,
-    status: query.status || undefined
+    status: query.status || undefined,
+    locationId: query.locationId || undefined
   }
 }
 

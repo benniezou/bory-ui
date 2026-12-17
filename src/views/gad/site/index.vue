@@ -77,7 +77,7 @@
         </el-card>
       </el-col>
 
-      <!-- 右侧：地点详情、用途配置与变更历史 -->
+      <!-- 右侧：地点详情、用途配置、办公场所档案与变更历史 -->
       <el-col :span="15">
         <el-card v-if="selectedNode" shadow="never">
           <template #header>
@@ -146,6 +146,14 @@
               <site-usage-panel :site-id="selectedNode.id || ''" @updated="reloadSelected" />
             </el-tab-pane>
 
+            <el-tab-pane label="办公场所档案" name="office" lazy>
+              <office-location-panel
+                :location-id="selectedNode.id || ''"
+                :location-name="selectedNode.siteName"
+                :location-code="selectedNode.siteCode"
+              />
+            </el-tab-pane>
+
             <el-tab-pane label="变更历史（不可篡改）" name="logs">
               <site-change-log-panel :site-id="selectedNode.id || ''" />
             </el-tab-pane>
@@ -178,7 +186,7 @@
  * 公司地点档案页
  *
  * - 左树右详情：树按编码/名称关键字、用途、状态过滤，命中节点由后端补齐全部祖先
- * - 右侧三 Tab：基础档案 / 多用途配置（唯一主用途）/ 不可篡改变更日志
+ * - 右侧四 Tab：基础档案 / 多用途配置（唯一主用途）/ 办公场所档案（与选中地点联动）/ 不可篡改变更日志
  * - 移动节点重算整棵子树物化路径；启停受父子守卫约束（停用需先停下级，启用需上级启用）
  * - 所有写操作都会追加 site_change_log，日志只读
  */
@@ -190,6 +198,7 @@ import SiteFormDialog from './components/SiteFormDialog.vue'
 import SiteMoveDialog from './components/SiteMoveDialog.vue'
 import SiteUsagePanel from './components/SiteUsagePanel.vue'
 import SiteChangeLogPanel from './components/SiteChangeLogPanel.vue'
+import OfficeLocationPanel from './office-location/components/OfficeLocationPanel.vue'
 
 const { proxy } = getCurrentInstance()
 
@@ -256,7 +265,6 @@ function loadTree() {
 }
 
 function handleNodeClick(node: SiteNode) {
-  activeTab.value = 'detail'
   getSiteDetail(node.id || '').then((res) => {
     selectedNode.value = res.data || node
   })

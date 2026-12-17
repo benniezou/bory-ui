@@ -50,6 +50,9 @@ const props = defineProps<{
   purposes: OfficeLocationOption[]
   /** 后端是否已具备文件服务与附件绑定能力；false 时只展示缺口说明 */
   attachmentsEnabled?: boolean
+  /** 嵌入地点档案页时按当前选中地点预填并锁定关联地点 */
+  fixedLocationId?: string
+  fixedLocationName?: string
 }>()
 
 const emit = defineEmits<{
@@ -97,6 +100,14 @@ const form = reactive<FormModel>({
 const isEdit = computed(() => props.record !== null)
 const title = computed(() => (isEdit.value ? '编辑办公场所' : '新增办公场所'))
 
+function fixedLocationIdValue(): string {
+  return cleanId(props.fixedLocationId ?? '')
+}
+
+const locationLocked = computed(
+  () => isEdit.value || fixedLocationIdValue() !== ''
+)
+
 function cleanId(value: string): string {
   return value.trim()
 }
@@ -111,7 +122,7 @@ function handleEmployeeUpdate(value: string | string[] | null): void {
 
 function fillForm(): void {
   const record = props.record
-  form.locationId = record?.locationId ?? ''
+  form.locationId = record?.locationId ?? fixedLocationIdValue()
   form.officeLocationName = record?.officeLocationName ?? ''
   form.purposeCode = record?.purposeCode ?? ''
   form.responsibleEmployeeId = record?.responsibleEmployeeId ?? ''
@@ -144,6 +155,9 @@ watch(
   (value: string | undefined, oldValue: string | undefined) => {
     if (oldValue === undefined || value === oldValue) return
     clearOfficeLocationCompanyScopedIds(form)
+    if (!props.record && fixedLocationIdValue() !== '') {
+      form.locationId = fixedLocationIdValue()
+    }
     // 附件同样绑定在当前公司单据上，切公司必须一起清，避免把 A 公司的文件
     // 带到 B 公司的档案里；后端拒绝跨公司引用，但前端不能靠后端兜。
     attachmentUploads.value = []
@@ -298,8 +312,12 @@ async function handleSubmit(): Promise<void> {
 
       <el-form-item label="关联地点" prop="locationId">
         <el-input
-          v-if="isEdit"
-          :model-value="record?.locationName || record?.locationId"
+          v-if="locationLocked"
+          :model-value="
+            isEdit
+              ? record?.locationName || record?.locationId
+              : fixedLocationName || fixedLocationId
+          "
           disabled
         />
         <LocationSelect

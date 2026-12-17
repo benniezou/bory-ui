@@ -1,5 +1,7 @@
 <template>
-  <div class="app-container">
+  <div class="app-container role-hub">
+    <el-tabs v-model="activeRoleTab" class="role-hub__tabs">
+      <el-tab-pane label="系统角色" name="system">
     <!-- ==================== 查询条件 ==================== -->
     <div class="erp-panel" v-show="showSearch">
       <SearchPanel :columns="4" :loading="loading" @search="handleQuery" @reset="resetQuery">
@@ -180,12 +182,19 @@
           </div>
        </template>
     </el-dialog>
+      </el-tab-pane>
+
+      <el-tab-pane label="行政角色" name="admin" lazy>
+        <GadRoleManagementPanel />
+      </el-tab-pane>
+    </el-tabs>
   </div>
 </template>
 
 <script setup lang="ts" name="Role">
 import SearchPanel from '@/components/SearchPanel/index.vue'
 import DataTable from '@/components/DataTable/index.vue'
+import GadRoleManagementPanel from '@/views/gad/base/role/RoleManagementPanel.vue'
 import { addRole, changeRoleStatus, dataScope, delRole, getRole, listRole, updateRole, deptTreeSelect } from "@/api/system/access/role"
 import { roleMenuTreeselect, treeselect as menuTreeselect } from "@/api/system/access/menu"
 import { parseTime } from '@/utils/ruoyi'
@@ -196,8 +205,24 @@ import type { RoleMenuTreeselectResult } from '@/types/api/system/access/menu'
 import type { ErpColumn } from '@/components/DataTable/types'
 
 const router = useRouter()
+const route = useRoute()
 const { proxy } = getCurrentInstance()
 const { sys_normal_disable } = useDict("sys_normal_disable")
+
+/** 统一角色管理：系统角色（sys_role）与行政角色（gad_role）双页签 */
+const GAD_ROLE_TAB_ALIASES = ['admin', 'gad', 'gad-role']
+const activeRoleTab = ref<'system' | 'admin'>(
+  GAD_ROLE_TAB_ALIASES.includes(String(route.query.tab ?? '')) ? 'admin' : 'system'
+)
+
+watch(
+  () => route.query.tab,
+  (tab: unknown) => {
+    if (GAD_ROLE_TAB_ALIASES.includes(String(tab ?? ''))) {
+      activeRoleTab.value = 'admin'
+    }
+  }
+)
 
 const roleList = ref<Role[]>([])
 const open = ref<boolean>(false)
@@ -564,3 +589,9 @@ function cancelDataScope() {
 
 getList()
 </script>
+
+<style scoped>
+.role-hub__tabs :deep(.el-tabs__header) {
+  margin-bottom: 12px;
+}
+</style>
