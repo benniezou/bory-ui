@@ -225,7 +225,7 @@
         </div>
         <div v-if="dryRunPlan.errors && dryRunPlan.errors.length" style="margin-bottom: 12px">
           <div style="font-weight: 600; margin-bottom: 4px">校验问题</div>
-          <ul class="dry-errs"><li v-for="(e, i) in dryRunPlan.errors" :key="i">{{ e }}</li></ul>
+          <ul class="dry-errs"><li v-for="(e, i) in dryRunPlan.errors" :key="e + '-' + i">{{ e }}</li></ul>
         </div>
         <div style="font-weight: 600; margin-bottom: 4px">样例行（前 {{ (dryRunPlan.sampleRows || []).length }} 行）</div>
         <el-table :data="dryRunPlan.sampleRows || []" border size="small" max-height="240">

@@ -14,8 +14,8 @@
           <draggable class="components-draggable" :list="inputComponents"
             :group="{ name: 'componentsGroup', pull: 'clone', put: false }" :clone="cloneComponent"
             draggable=".components-item" :sort="false" @end="onEnd" item-key="label">
-            <template #item="{ element, index }">
-              <div :key="index" class="components-item" @click="addComponent(element)">
+            <template #item="{ element }">
+              <div :key="element.label" class="components-item" @click="addComponent(element)">
                 <div class="components-body">
                   <svg-icon :icon-class="element.tagIcon" />
                   {{ element.label }}
@@ -29,8 +29,8 @@
           <draggable class="components-draggable" :list="selectComponents"
             :group="{ name: 'componentsGroup', pull: 'clone', put: false }" :clone="cloneComponent"
             draggable=".components-item" :sort="false" @end="onEnd" item-key="label">
-            <template #item="{ element, index }">
-              <div :key="index" class="components-item" @click="addComponent(element)">
+            <template #item="{ element }">
+              <div :key="element.label" class="components-item" @click="addComponent(element)">
                 <div class="components-body">
                   <svg-icon :icon-class="element.tagIcon" />
                   {{ element.label }}
@@ -44,8 +44,8 @@
           <draggable class="components-draggable" :list="layoutComponents"
             :group="{ name: 'componentsGroup', pull: 'clone', put: false }" :clone="cloneComponent"
             draggable=".components-item" :sort="false" @end="onEnd" item-key="label">
-            <template #item="{ element, index }">
-              <div :key="index" class="components-item" @click="addComponent(element)">
+            <template #item="{ element }">
+              <div :key="element.label" class="components-item" @click="addComponent(element)">
                 <div class="components-body">
                   <svg-icon :icon-class="element.tagIcon" />
                   {{ element.label }}
@@ -115,7 +115,30 @@ import CodeTypeDialog from './CodeTypeDialog.vue'
 
 initDrawingDefaultValue()
 
+let localRowKeySeq = 0
+function nextLocalRowKey(prefix: string): string {
+  localRowKeySeq += 1
+  return `${prefix}-${localRowKeySeq}`
+}
+function ensureLocalRowKeys(item: any): void {
+  if (!item) return
+  if (Array.isArray(item.options)) {
+    item.options.forEach((option: any) => {
+      if (option && option._key === undefined) option._key = nextLocalRowKey('option')
+    })
+  }
+  if (Array.isArray(item.regList)) {
+    item.regList.forEach((reg: any) => {
+      if (reg && reg._key === undefined) reg._key = nextLocalRowKey('reg')
+    })
+  }
+  if (Array.isArray(item.children)) {
+    item.children.forEach((child: any) => ensureLocalRowKeys(child))
+  }
+}
+
 const drawingList = ref<any[]>(drawingDefaultValue)
+drawingList.value.forEach((item: any) => ensureLocalRowKeys(item))
 const { proxy } = getCurrentInstance()
 const dialogVisible = ref<boolean>(false)
 const showFileName = ref<boolean>(false)
@@ -182,6 +205,7 @@ function cloneComponent(origin: any): any {
     clone.gutter = formConf.value.gutter
     tempActiveData = clone
   }
+  ensureLocalRowKeys(clone)
   return tempActiveData
 }
 
@@ -203,6 +227,7 @@ function createIdAndKey(item: any): any {
   if (Array.isArray(item.children)) {
     item.children = item.children.map((childItem: any) => createIdAndKey(childItem))
   }
+  ensureLocalRowKeys(item)
   return item
 }
 
@@ -230,6 +255,7 @@ function tagChange(newTag: any): void {
       clonedTag[key] = activeData.value[key]
     }
   })
+  ensureLocalRowKeys(clonedTag)
   activeData.value = clonedTag
   updateDrawingList(clonedTag, drawingList.value)
 }

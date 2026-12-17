@@ -17,8 +17,8 @@
                 周期从
                 <el-select clearable v-model="cycle01">
                     <el-option
-                        v-for="(item,index) of weekList"
-                        :key="index"
+                        v-for="item of weekList"
+                        :key="item.key"
                         :label="item.value"
                         :value="item.key"
                         :disabled="item.key === 7"
@@ -27,8 +27,8 @@
                 -
                 <el-select clearable v-model="cycle02">
                     <el-option
-                        v-for="(item,index) of weekList"
-                        :key="index"
+                        v-for="item of weekList"
+                        :key="item.key"
                         :label="item.value"
                         :value="item.key"
                         :disabled="item.key <= cycle01"

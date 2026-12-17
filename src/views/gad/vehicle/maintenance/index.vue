@@ -491,6 +491,7 @@ function handleDetailVisibleChange(value: boolean): void {
 // ---------------------------------------------------------------- 明细维护
 
 interface LineFormRow {
+  _key: string
   lineNo: number | undefined
   itemType: MaintenanceItemType
   itemName: string
@@ -508,9 +509,16 @@ const linesSubmitting = ref(false)
 const linesRow = ref<VehicleMaintenanceVO | null>(null)
 const lineRows = ref<LineFormRow[]>([])
 let linesLoadSeq = 0
+let lineRowKeySeq = 0
+
+function nextLineRowKey(): string {
+  lineRowKeySeq += 1
+  return `line-${lineRowKeySeq}`
+}
 
 function emptyLineRow(lineNo: number): LineFormRow {
   return {
+    _key: nextLineRowKey(),
     lineNo,
     itemType: 'PART',
     itemName: '',
@@ -525,6 +533,7 @@ function emptyLineRow(lineNo: number): LineFormRow {
 
 function lineRowFromVO(line: VehicleMaintenanceLineVO): LineFormRow {
   return {
+    _key: nextLineRowKey(),
     lineNo: line.lineNo ?? undefined,
     itemType: (line.itemType || 'PART') as MaintenanceItemType,
     itemName: line.itemName ?? '',
@@ -1545,7 +1554,7 @@ onMounted(() => {
         />
         <el-card
           v-for="(row, index) in lineRows"
-          :key="index"
+          :key="row._key"
           shadow="never"
           class="veh-maint-page__line-card"
         >

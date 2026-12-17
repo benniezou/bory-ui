@@ -69,7 +69,7 @@
             </el-row>
 
             <el-divider content-position="left">适用条件（按业务上下文自动选择规则）</el-divider>
-            <el-row v-for="(cond, idx) in conditions" :key="idx" :gutter="8" class="condition-row">
+            <el-row v-for="(cond, idx) in conditions" :key="cond._key" :gutter="8" class="condition-row">
               <el-col :span="8">
                 <el-select v-model="cond.field" filterable placeholder="选择条件字段" style="width: 100%">
                   <el-option v-for="f in conditionFields" :key="f.field" :label="`${f.label} (${f.field})`" :value="f.field" />
@@ -232,7 +232,7 @@
 
           <el-divider content-position="left">片段拆解</el-divider>
           <div class="segment-pieces">
-            <el-tag v-for="(piece, idx) in previewPieces" :key="idx" size="small" class="piece-tag" :type="piece.type">
+            <el-tag v-for="piece in previewPieces" :key="piece.key" size="small" class="piece-tag" :type="piece.type">
               {{ piece.value }}
             </el-tag>
           </div>
@@ -308,7 +308,14 @@ const isEdit = computed(() => !!rule.id)
 
 const rule = reactive<NumberRule>(defaultRule())
 const segments = ref<NumberRuleSegment[]>([])
-const conditions = ref<NumberCondition[]>([])
+type ConditionRow = NumberCondition & { _key: string }
+const conditions = ref<ConditionRow[]>([])
+let conditionKeySeq = 0
+
+function nextConditionKey(): string {
+  conditionKeySeq += 1
+  return `cond-${conditionKeySeq}`
+}
 const scopeFields = ref<string[]>([])
 
 const segmentTypes = ref<NumberOption[]>([])
@@ -320,7 +327,7 @@ const fieldOptions = ref<NumberFieldOption[]>([])
 
 const previewCode = ref<string>('')
 const previewError = ref<string>('')
-const previewPieces = ref<Array<{ value: string; type: string }>>([])
+const previewPieces = ref<Array<{ key: string; value: string; type: string }>>([])
 const contextValues = reactive<Record<string, string>>({})
 
 const segmentDialog = reactive<{ visible: boolean; type: string }>({ visible: false, type: 'FIXED' })
@@ -389,12 +396,13 @@ function onBusinessTypeChange(value: string) {
   schedulePreview()
 }
 
-function parseConditions(json?: string | null): NumberCondition[] {
+function parseConditions(json?: string | null): ConditionRow[] {
   if (!json) return []
   try {
     const config = JSON.parse(json) as NumberConditionConfig
     return (config.conditions || []).map(c => ({
       ...c,
+      _key: nextConditionKey(),
       value: Array.isArray(c.value) ? (c.value as unknown as string[]).join(',') : (c.value ?? '')
     }))
   } catch {
@@ -520,7 +528,7 @@ function applyMapping() {
 }
 
 function addCondition() {
-  conditions.value.push({ field: '', operator: 'EQ', value: '' })
+  conditions.value.push({ _key: nextConditionKey(), field: '', operator: 'EQ', value: '' })
 }
 
 // ---------------- 预览 ----------------
@@ -554,7 +562,8 @@ function doPreview() {
 function splitPieces(payloadSegments: NumberRuleSegment[]) {
   return payloadSegments
     .filter(s => s.enabled !== 0)
-    .map(s => ({
+    .map((s, index) => ({
+      key: String(s.segmentCode || s.id || index),
       value: s.segmentType === 'SEQUENCE'
         ? `#${s.segmentOrder}`
         : (s.segmentValue || s.formatPattern || s.sourceField || s.segmentType || ''),

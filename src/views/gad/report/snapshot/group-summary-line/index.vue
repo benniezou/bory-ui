@@ -185,6 +185,7 @@ watch(detailVisible, (visible: boolean) => {
 // ---------------------------------------------------------------- 追加明细
 
 interface AppendItemForm {
+  _key: string
   currencyCode: string
   metricSnapshot: string
   originalAmount: string
@@ -193,8 +194,16 @@ interface AppendItemForm {
   exchangeRate: string
 }
 
+let appendItemKeySeq = 0
+
+function nextAppendItemKey(): string {
+  appendItemKeySeq += 1
+  return `append-${appendItemKeySeq}`
+}
+
 function newAppendItem(): AppendItemForm {
   return {
+    _key: nextAppendItemKey(),
     currencyCode: '',
     metricSnapshot: '',
     originalAmount: '',
@@ -488,7 +497,7 @@ onMounted(() => {
 
         <el-card
           v-for="(item, index) in appendItems"
-          :key="index"
+          :key="item._key"
           shadow="never"
           class="group-summary-line-page__item-card"
         >

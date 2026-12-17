@@ -171,7 +171,12 @@ function buildOptions(conf, optionsList) {
   if (conf.dataType === 'dynamic') {
     conf.options = []
   }
-  const str = `const ${conf.vModel}Options = ref(${JSON.stringify(conf.options)})`
+  const options = conf.options.map((item) => {
+    const copy = { ...item }
+    delete copy._key
+    return copy
+  })
+  const str = `const ${conf.vModel}Options = ref(${JSON.stringify(options)})`
   optionsList.push(str)
 }
 /**

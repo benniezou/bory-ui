@@ -971,7 +971,7 @@ onMounted(() => {
             title="不一致差异清单"
           >
             <ul class="meeting-expense-sync-check__diff-list">
-              <li v-for="(item, index) in checkResult.differences" :key="index">{{ item }}</li>
+              <li v-for="(item, index) in checkResult.differences" :key="item + '-' + index">{{ item }}</li>
             </ul>
           </el-alert>
           <el-alert

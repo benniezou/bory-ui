@@ -152,7 +152,7 @@
         </el-form-item>
 
         <div v-if="filterMode === 'SIMPLE'" class="filter-box">
-          <div v-for="(c, i) in filterRows" :key="i" class="filter-row">
+          <div v-for="(c, i) in filterRows" :key="c._key" class="filter-row">
             <el-select v-if="Number(i) > 0" v-model="c.connector" style="width: 84px" size="small">
               <el-option v-for="j in ['AND', 'OR']" :key="j" :label="j === 'AND' ? '并且' : '或者'" :value="j" />
             </el-select>
@@ -485,8 +485,14 @@ const capHint = computed(() => {
 
 /** 取数条件：不筛选 / 构建器 / 直写 三态，最终都归一到 form.filterExpr 一个 WHERE 片段 */
 const filterMode = ref<'NONE' | 'SIMPLE' | 'SQL'>('NONE')
-interface FilterRow { connector: string; col: string; op: string; val: string }
+interface FilterRow { _key: string; connector: string; col: string; op: string; val: string }
 const filterRows = ref<FilterRow[]>([])
+let filterRowKeySeq = 0
+
+function nextFilterRowKey(): string {
+  filterRowKeySeq += 1
+  return `filter-${filterRowKeySeq}`
+}
 const FILTER_OPS = ['=', '<>', '>', '>=', '<', '<=', 'LIKE', 'NOT LIKE', 'IN', 'NOT IN', 'IS NULL', 'IS NOT NULL']
 
 function isNoValueOp(op: string) {
@@ -494,7 +500,7 @@ function isNoValueOp(op: string) {
 }
 
 function addFilterRow() {
-  filterRows.value.push({ connector: 'AND', col: '', op: '=', val: '' })
+  filterRows.value.push({ _key: nextFilterRowKey(), connector: 'AND', col: '', op: '=', val: '' })
 }
 
 function removeFilterRow(i: number) {
@@ -532,7 +538,7 @@ function buildFilterExpr() {
 function parseFilterExpr(expr: string) {
   const tokens = expr.trim().split(/\s+(AND|OR)\s+/i)
   if (tokens.length % 2 === 0) return null
-  const rows: { connector: string; col: string; op: string; val: string }[] = []
+  const rows: FilterRow[] = []
   for (let i = 0; i < tokens.length; i += 2) {
     const term = tokens[i].trim()
     const m = /^([A-Za-z_][A-Za-z0-9_]*)\s*(>=|<=|<>|!=|=|>|<|NOT\s+IN|IN|NOT\s+LIKE|LIKE|IS\s+NOT\s+NULL|IS\s+NULL)\s*(.*)$/i.exec(term)
@@ -548,7 +554,7 @@ function parseFilterExpr(expr: string) {
     } else {
       val = ''
     }
-    rows.push({ connector: conn, col: m[1], op, val })
+    rows.push({ _key: nextFilterRowKey(), connector: conn, col: m[1], op, val })
   }
   return rows.length ? rows : null
 }

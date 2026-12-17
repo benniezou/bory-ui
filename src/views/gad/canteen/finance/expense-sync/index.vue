@@ -784,7 +784,7 @@ onMounted(() => {
               :span="2"
             >
               <ul class="canteen-page__diff-list">
-                <li v-for="(item, index) in checkResult.differences" :key="index">{{ item }}</li>
+                <li v-for="(item, index) in checkResult.differences" :key="item + '-' + index">{{ item }}</li>
               </ul>
             </el-descriptions-item>
           </el-descriptions>

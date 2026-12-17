@@ -188,6 +188,7 @@ watch(detailVisible, (visible: boolean) => {
 // ---------------------------------------------------------------- 追加明细
 
 interface AppendItemForm {
+  _key: string
   dimensionKey: string
   dimensionSnapshot: string
   metricSnapshot: string
@@ -198,8 +199,16 @@ interface AppendItemForm {
   exchangeRate: string
 }
 
+let appendItemKeySeq = 0
+
+function nextAppendItemKey(): string {
+  appendItemKeySeq += 1
+  return `append-${appendItemKeySeq}`
+}
+
 function newAppendItem(): AppendItemForm {
   return {
+    _key: nextAppendItemKey(),
     dimensionKey: '',
     dimensionSnapshot: '',
     metricSnapshot: '',
@@ -515,7 +524,7 @@ onMounted(() => {
 
         <el-card
           v-for="(item, index) in appendItems"
-          :key="index"
+          :key="item._key"
           shadow="never"
           class="snapshot-data-page__item-card"
         >

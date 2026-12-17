@@ -607,6 +607,13 @@ const confirmVisible = ref(false)
 const confirmSaving = ref(false)
 const confirmRow = ref<AllocationApplicationVO | null>(null)
 const confirmDeptIds = ref<string[]>([])
+const confirmDeptKeys = ref<string[]>([])
+let confirmDeptKeySeq = 0
+
+function nextConfirmDeptKey(): string {
+  confirmDeptKeySeq += 1
+  return `dept-${confirmDeptKeySeq}`
+}
 
 function openConfirm(row: AllocationApplicationVO): void {
   if (!hasPermission(PERM.confirm)) {
@@ -618,7 +625,13 @@ function openConfirm(row: AllocationApplicationVO): void {
     return
   }
   confirmRow.value = row
-  confirmDeptIds.value = row.targetType === 'MULTI_DEPARTMENT' ? [''] : []
+  if (row.targetType === 'MULTI_DEPARTMENT') {
+    confirmDeptIds.value = ['']
+    confirmDeptKeys.value = [nextConfirmDeptKey()]
+  } else {
+    confirmDeptIds.value = []
+    confirmDeptKeys.value = []
+  }
   confirmVisible.value = true
 }
 
@@ -628,15 +641,18 @@ function handleConfirmVisibleChange(value: boolean): void {
     confirmSaving.value = false
     confirmRow.value = null
     confirmDeptIds.value = []
+    confirmDeptKeys.value = []
   }
 }
 
 function addConfirmDept(): void {
   confirmDeptIds.value.push('')
+  confirmDeptKeys.value.push(nextConfirmDeptKey())
 }
 
 function removeConfirmDept(index: number): void {
   confirmDeptIds.value.splice(index, 1)
+  confirmDeptKeys.value.splice(index, 1)
 }
 
 async function handleConfirmSubmit(): Promise<void> {
@@ -1270,7 +1286,7 @@ onMounted(() => {
         <el-form-item label="目标地点"><GadRefLabel kind="location" :value="confirmRow?.targetLocationId" :company-id="companyKey" /></el-form-item>
         <el-form-item v-if="confirmRow?.targetType === 'MULTI_DEPARTMENT'" label="目标部门清单" required>
           <div class="alloc-app-page__dept-list">
-            <div v-for="(item, index) in confirmDeptIds" :key="index" class="alloc-app-page__dept-row">
+            <div v-for="(item, index) in confirmDeptIds" :key="confirmDeptKeys[index]" class="alloc-app-page__dept-row">
               <GadRefInput
                 v-model="confirmDeptIds[index]"
                 kind="department"

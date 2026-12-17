@@ -398,6 +398,7 @@ function handleDetailVisibleChange(value: boolean): void {
 // ---------------------------------------------------------------- 停靠点维护
 
 interface StopFormRow {
+  _key: string
   stopSequence: number | undefined
   stopType: TripStopType
   locationId: string
@@ -415,9 +416,16 @@ const stopsSubmitting = ref(false)
 const stopsRow = ref<TripVO | null>(null)
 const stopRows = ref<StopFormRow[]>([])
 let stopsLoadSeq = 0
+let stopRowKeySeq = 0
+
+function nextStopRowKey(): string {
+  stopRowKeySeq += 1
+  return `stop-${stopRowKeySeq}`
+}
 
 function emptyStopRow(sequence: number): StopFormRow {
   return {
+    _key: nextStopRowKey(),
     stopSequence: sequence,
     stopType: 'STOP',
     locationId: '',
@@ -432,6 +440,7 @@ function emptyStopRow(sequence: number): StopFormRow {
 
 function stopRowFromVO(stop: TripStopVO): StopFormRow {
   return {
+    _key: nextStopRowKey(),
     stopSequence: stop.stopSequence ?? undefined,
     stopType: (stop.stopType || 'STOP') as TripStopType,
     locationId: stop.locationId ? String(stop.locationId) : '',
@@ -1338,7 +1347,7 @@ onMounted(() => {
         />
         <el-card
           v-for="(row, index) in stopRows"
-          :key="index"
+          :key="row._key"
           shadow="never"
           class="veh-trip-page__stop-card"
         >

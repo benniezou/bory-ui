@@ -6,7 +6,7 @@
     :ellipsis="false"
   >
     <template v-for="(item, index) in topMenus">
-      <el-menu-item :style="{'--theme': theme}" :index="item.path" :key="index" v-if="index < visibleNumber">
+      <el-menu-item :style="{'--theme': theme}" :index="item.path" :key="item.path" v-if="index < visibleNumber">
         <svg-icon
         v-if="item.meta && item.meta.icon && item.meta.icon !== '#'"
         :icon-class="item.meta.icon"/>
@@ -20,7 +20,7 @@
       <template v-for="(item, index) in topMenus">
         <el-menu-item
           :index="item.path"
-          :key="index"
+          :key="item.path"
           v-if="index >= visibleNumber">
         <svg-icon
           v-if="item.meta && item.meta.icon && item.meta.icon !== '#'"

@@ -217,7 +217,7 @@ defineExpose({ open })
       <template v-if="!readonly">
         <el-alert
           v-for="(item, index) in errors"
-          :key="index"
+          :key="item + '-' + index"
           type="error"
           :closable="false"
           show-icon

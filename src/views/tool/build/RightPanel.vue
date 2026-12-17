@@ -51,7 +51,7 @@
 
           <el-form-item v-if="activeData.justify !== undefined" label="水平排列">
             <el-select v-model="activeData.justify" placeholder="请选择水平排列" :style="{ width: '100%' }">
-              <el-option v-for="(item, index) in justifyOptions" :key="index" :label="item.label" :value="item.value" />
+              <el-option v-for="item in justifyOptions" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </el-form-item>
           <el-form-item v-if="activeData.align !== undefined" label="垂直排列">
@@ -158,7 +158,7 @@
           <el-form-item v-if="activeData.type !== undefined && 'el-date-picker' === activeData.tag" label="时间类型">
             <el-select v-model="activeData.type" placeholder="请选择时间类型" :style="{ width: '100%' }"
               @change="dateTypeChange">
-              <el-option v-for="(item, index) in dateOptions" :key="index" :label="item.label" :value="item.value" />
+              <el-option v-for="item in dateOptions" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </el-form-item>
           <el-form-item v-if="activeData.name !== undefined" label="文件字段名">
@@ -220,7 +220,7 @@
             <draggable :list="activeData.options" :animation="340" group="selectItem" handle=".option-drag"
               item-key="label">
               <template #item="{ element, index }">
-                <div :key="index" class="select-item">
+                <div :key="element._key" class="select-item">
                   <div class="select-line-icon option-drag">
                     <i class="el-icon-s-operation" />
                   </div>
@@ -318,7 +318,7 @@
           <el-form-item v-if="activeData.tag === 'el-color-picker'" label="颜色格式">
             <el-select v-model="activeData['color-format']" placeholder="请选择颜色格式" :style="{ width: '100%' }"
               @change="colorFormatChange">
-              <el-option v-for="(item, index) in colorFormatOptions" :key="index" :label="item.label"
+              <el-option v-for="item in colorFormatOptions" :key="item.value" :label="item.label"
                 :value="item.value" />
             </el-select>
           </el-form-item>
@@ -395,7 +395,7 @@
 
           <template v-if="activeData.layout === 'colFormItem'">
             <el-divider>正则校验</el-divider>
-            <div v-for="(item, index) in activeData.regList" :key="index" class="reg-item">
+            <div v-for="(item, index) in activeData.regList" :key="item._key" class="reg-item">
               <span class="close-btn" @click="activeData.regList.splice(index, 1)">
                 <el-icon>
                   <Close />
@@ -608,12 +608,18 @@ const tagList = ref([
 ])
 
 const emit = defineEmits(['tag-change'])
+let localRowKeySeq = 0
+function nextLocalRowKey(prefix: string): string {
+  localRowKeySeq += 1
+  return `${prefix}-${localRowKeySeq}`
+}
 
 function addReg(): void {
   if (!props.activeData.regList) {
     props.activeData.regList = []
   }
   props.activeData.regList.push({
+    _key: nextLocalRowKey('reg'),
     pattern: '',
     message: ''
   })
@@ -623,6 +629,7 @@ function addSelectItem(): void {
     props.activeData.options = []
   }
   props.activeData.options.push({
+    _key: nextLocalRowKey('option'),
     label: '',
     value: ''
   })

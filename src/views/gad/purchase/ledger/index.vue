@@ -593,6 +593,13 @@ async function refreshAfterWrite(): Promise<void> {
 
 // ------------------------------------------------------------ 登记 / 更正对话框
 
+let executionRefKeySeq = 0
+
+function nextExecutionRefKey(): string {
+  executionRefKeySeq += 1
+  return `exec-${executionRefKeySeq}`
+}
+
 const invoiceDialogVisible = ref(false)
 const invoiceSaving = ref(false)
 const invoiceMode = ref<'create' | 'edit'>('create')
@@ -609,6 +616,7 @@ const invoiceForm = reactive({
   taxRate: '',
   currencyCode: 'CNY',
   executionIds: [] as Id[],
+  executionRefKeys: [] as string[],
   remark: '',
   /** 原票身份字段，用于本地预判「改票号/开票日必须填更正说明」 */
   originalInvoiceNo: '',
@@ -637,6 +645,7 @@ function openInvoiceDialog(mode: 'create' | 'edit', presetRow?: PurchaseLedgerRo
     taxRate: '',
     currencyCode: presetRow?.currencyCode ?? 'CNY',
     executionIds: presetRow ? [presetRow.executionId || presetRow.id] : [],
+    executionRefKeys: presetRow ? [nextExecutionRefKey()] : [],
     remark: '',
     originalInvoiceNo: '',
     originalInvoiceDate: ''
@@ -665,6 +674,7 @@ async function fillInvoiceForm(id: Id): Promise<void> {
       taxRate: dash(detail.taxRate) === DASH ? '' : String(detail.taxRate),
       currencyCode: detail.currencyCode ?? 'CNY',
       executionIds: detail.executionIds ?? [],
+      executionRefKeys: (detail.executionIds ?? []).map(() => nextExecutionRefKey()),
       remark: detail.remark ?? '',
       originalInvoiceNo: detail.invoiceNo ?? '',
       originalInvoiceDate: detail.invoiceDate ?? ''
@@ -677,10 +687,12 @@ async function fillInvoiceForm(id: Id): Promise<void> {
 
 function addExecutionRef(): void {
   invoiceForm.executionIds.push('')
+  invoiceForm.executionRefKeys.push(nextExecutionRefKey())
 }
 
 function removeExecutionRef(index: number): void {
   invoiceForm.executionIds.splice(index, 1)
+  invoiceForm.executionRefKeys.splice(index, 1)
 }
 
 function validateInvoiceForm(): string | null {
@@ -1666,7 +1678,7 @@ watch(
         </el-row>
         <el-form-item label="关联执行单">
           <div class="ref-list">
-            <div v-for="(executionId, index) in invoiceForm.executionIds" :key="index" class="ref-list__row">
+            <div v-for="(executionId, index) in invoiceForm.executionIds" :key="invoiceForm.executionRefKeys[index]" class="ref-list__row">
               <el-input v-model="invoiceForm.executionIds[index]" placeholder="执行单 ID（字符串）" />
               <el-button link type="danger" @click="removeExecutionRef(index)">移除</el-button>
             </div>

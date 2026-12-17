@@ -759,6 +759,13 @@ const replaceError = ref('')
 const replaceParentValue = ref('')
 const replaceReason = ref('')
 const replaceItems = ref<Record<string, any>[]>([])
+let replaceItemKeySeq = 0
+
+function nextReplaceItemKey(): string {
+  replaceItemKeySeq += 1
+  return `replace-${replaceItemKeySeq}`
+}
+
 const replaceParentOptions = computed<DormOption[]>(() => {
   const refKey = resource.value.replace?.parentRefResource
   return refKey ? refOptions[refKey] ?? [] : []
@@ -790,7 +797,7 @@ async function loadReplaceItems(): Promise<void> {
       query: { [config.parentField]: replaceParentValue.value }
     })
     replaceItems.value = result.rows.map((row) => {
-      const item: Record<string, any> = {}
+      const item: Record<string, any> = { _key: nextReplaceItemKey() }
       config.itemFields.forEach((field: DormFieldMeta) => {
         const value = row[field.prop]
         item[field.prop] = value === null ? undefined : value
@@ -810,7 +817,7 @@ function handleReplaceParentChange(value: unknown): void {
 }
 
 function addReplaceItem(): void {
-  const item: Record<string, any> = {}
+  const item: Record<string, any> = { _key: nextReplaceItemKey() }
   replaceFields.value.forEach((field: DormFieldMeta) => {
     item[field.prop] = field.defaultValue ?? undefined
   })
@@ -1176,7 +1183,7 @@ async function submitReplace(): Promise<void> {
       <div v-loading="replaceLoading" class="dorm-page__replace-list">
         <div
           v-for="(item, index) in replaceItems"
-          :key="index"
+          :key="item._key"
           class="dorm-page__replace-item"
         >
           <div class="dorm-page__replace-item-header">
