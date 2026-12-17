@@ -4,13 +4,13 @@ import { computed } from 'vue'
 import RemoteSelect from './RemoteSelect.vue'
 import type { Id } from '@/types/gad/common/selector'
 import type { RemoteSelectLoader } from '@/composables/gad/common/useRemoteSelect'
-import { createUnavailableSelectorLoader } from '@/api/gad/common/selector'
+import { departmentSelectorLoader } from '@/api/gad/common/selector'
 
 /**
- * 部门选择器。
+ * 部门选择器（HRM 组织树）。
  *
- * 组织层级与公司隔离由 HRM/组织模块保证；当前没有公开部门选择接口，
- * 必须注入 loader，未注入时禁用并提示“接口未接入”。
+ * 组织层级与公司隔离由 HRM/组织模块保证；默认使用 `/hrm/organization/tree`，
+ * 调用方也可注入自定义 loader。
  */
 const props = withDefaults(
   defineProps<{
@@ -40,12 +40,10 @@ function handleUpdate(value: Id | Id[] | null): void {
   emit('update:modelValue', value)
 }
 
-const resolvedLoader = computed(
-  () => props.loader ?? createUnavailableSelectorLoader('部门')
-)
-const isDisabled = computed(() => props.disabled || props.loader === undefined)
+const resolvedLoader = computed(() => props.loader ?? departmentSelectorLoader)
+const isDisabled = computed(() => props.disabled || !props.companyId)
 const resolvedPlaceholder = computed(() =>
-  props.loader === undefined ? '部门选择接口未接入' : props.placeholder
+  props.companyId ? props.placeholder : '请先选择公司'
 )
 </script>
 
