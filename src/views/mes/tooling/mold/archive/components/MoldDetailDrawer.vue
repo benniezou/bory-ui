@@ -475,7 +475,7 @@ defineExpose({ open })
           <el-table v-else :data="detail.files" border size="small">
             <el-table-column label="文件名" min-width="200" show-overflow-tooltip>
               <template #default="scope">
-                <el-link v-if="scope.row.fileUrl" type="primary" :href="baseUrl + scope.row.fileUrl" target="_blank">
+                <el-link v-if="scope.row.fileUrl" type="primary" :href="baseUrl + scope.row.fileUrl" target="_blank" rel="noopener noreferrer">
                   {{ scope.row.fileName }}
                 </el-link>
                 <span v-else>{{ scope.row.fileName }}</span>

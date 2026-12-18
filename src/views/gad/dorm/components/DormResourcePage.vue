@@ -95,6 +95,7 @@ const pageNum = ref(1)
 const pageSize = ref(10)
 const listLoading = ref(false)
 const listError = ref('')
+let listRequestSeq = 0
 const queryModel = reactive<Record<string, any>>({})
 
 const resolver: DormRefResolver = createDormRefResolver()
@@ -299,6 +300,7 @@ function handleSizeChange(value: number): void {
 async function loadList(): Promise<void> {
   const cid = companyId.value
   if (!cid) return
+  const seq = ++listRequestSeq
   listLoading.value = true
   listError.value = ''
   try {
@@ -308,15 +310,19 @@ async function loadList(): Promise<void> {
       pageSize: pageSize.value,
       query: { ...queryModel }
     })
+    if (seq !== listRequestSeq) return
     rows.value = result.rows
     total.value = result.total
     prefetchRowLabels(rows.value)
   } catch (error) {
+    if (seq !== listRequestSeq) return
     rows.value = []
     total.value = 0
     listError.value = describeError(error)
   } finally {
-    listLoading.value = false
+    if (seq === listRequestSeq) {
+      listLoading.value = false
+    }
   }
 }
 

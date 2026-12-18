@@ -104,7 +104,8 @@ service.interceptors.response.use((res: any) => {
         isRelogin.show = false
       })
     }
-      return Promise.reject('无效的会话，或者会话已过期，请重新登录。')
+      const sessionError = Object.assign(new Error('无效的会话，或者会话已过期，请重新登录。'), { code: 401 })
+      return Promise.reject(sessionError)
     } else if (code === 500) {
       ElMessage({ message: msg, type: 'error' })
       return Promise.reject(new Error(msg))

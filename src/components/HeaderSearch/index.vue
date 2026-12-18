@@ -129,7 +129,7 @@ function change(val: SearchItem): void {
   if (isHttp(p)) {
     // http(s):// 路径新窗口打开
     const pindex = p.indexOf("http")
-    window.open(p.substr(pindex, p.length), "_blank")
+    window.open(p.substr(pindex, p.length), "_blank", "noopener,noreferrer")
   } else {
     if (query) {
       router.push({ path: p, query: safeParseQuery(query) as any })

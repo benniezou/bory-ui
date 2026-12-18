@@ -94,16 +94,18 @@ export class DormRefResolver {
 
   private async loadEmployees(): Promise<void> {
     const gen = this.generation
+    const pageSize = 500
     let pageNum = 1
     let total = Number.POSITIVE_INFINITY
-    while (pageNum <= 20) {
+    while (true) {
       const response = await request({
         url: '/hrm/employee/list',
         method: 'get',
-        params: { pageNum, pageSize: 500 }
+        params: { pageNum, pageSize }
       })
       const page = unwrapResponse<unknown>(response)
       const rows = normalizeRows<Row>(page)
+      const before = this.employeeMap.size
       rows.forEach((row) => {
         const id = str(row.id)
         if (id === '') return
@@ -117,7 +119,11 @@ export class DormRefResolver {
         const count = Number(record.total)
         if (Number.isFinite(count)) total = count
       }
-      if (rows.length < 500 || pageNum * 500 >= total) break
+      if (rows.length < pageSize || pageNum * pageSize >= total) break
+      if (this.employeeMap.size === before) {
+        console.warn(`[dorm-refs] 员工分页第 ${pageNum} 页未新增条目，停止继续翻页`)
+        break
+      }
       pageNum += 1
     }
     if (gen !== this.generation) {
@@ -169,16 +175,18 @@ export class DormRefResolver {
     if (!config || this.companyId === '') return
     const gen = this.generation
     const map = new Map<string, string>()
+    const pageSize = 500
     let pageNum = 1
     let total = Number.POSITIVE_INFINITY
-    while (pageNum <= 10) {
+    while (true) {
       const response = await request({
         url: `${config.baseUrl}/list`,
         method: 'get',
-        params: { companyId: this.companyId, pageNum, pageSize: 500 }
+        params: { companyId: this.companyId, pageNum, pageSize }
       })
       const page = unwrapResponse<unknown>(response)
       const rows = normalizeRows<Row>(page)
+      const before = map.size
       rows.forEach((row) => {
         const id = str(row.id)
         if (id === '') return
@@ -189,7 +197,11 @@ export class DormRefResolver {
         const count = Number(record.total)
         if (Number.isFinite(count)) total = count
       }
-      if (rows.length < 500 || pageNum * 500 >= total) break
+      if (rows.length < pageSize || pageNum * pageSize >= total) break
+      if (map.size === before) {
+        console.warn(`[dorm-refs] ${resourceKey} 分页第 ${pageNum} 页未新增条目，停止继续翻页`)
+        break
+      }
       pageNum += 1
     }
     if (gen === this.generation) this.resourceMaps.set(resourceKey, map)

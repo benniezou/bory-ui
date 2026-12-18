@@ -163,7 +163,7 @@ getList()
       <el-table-column label="注册地址" align="left" prop="regAddress" min-width="220" :show-overflow-tooltip="true" />
       <el-table-column label="官方网站" align="left" width="170" :show-overflow-tooltip="true">
         <template #default="scope">
-          <el-link v-if="scope.row.website" type="primary" :href="websiteHref(scope.row.website)" target="_blank">
+          <el-link v-if="scope.row.website" type="primary" :href="websiteHref(scope.row.website)" target="_blank" rel="noopener noreferrer">
             {{ scope.row.website }}
           </el-link>
           <span v-else>-</span>

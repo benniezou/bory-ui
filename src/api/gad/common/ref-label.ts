@@ -72,16 +72,21 @@ async function fetchPaged(
   const pageSize = 500
   let pageNum = 1
   let total = Number.POSITIVE_INFINITY
-  while (pageNum <= 20) {
+  while (true) {
     const response = await request({
       url,
       method: 'get',
       params: { ...params, pageNum, pageSize }
     })
     const page = normalizePage<Row>(unwrapResponse<unknown>(response))
+    const before = map.size
     page.rows.forEach((row) => collect(row, map))
     if (page.total > 0 && Number.isFinite(page.total)) total = page.total
     if (page.rows.length < pageSize || pageNum * pageSize >= total) break
+    if (map.size === before) {
+      console.warn(`[ref-label] 分页拉取 ${url} 第 ${pageNum} 页未新增条目，停止继续翻页`)
+      break
+    }
     pageNum += 1
   }
 }

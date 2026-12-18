@@ -6,20 +6,20 @@
   <component name="ChangeListManager">
     <list default="true" id="1700396c-ad9e-406a-89d6-1a086a60427a" name="更改" comment="feat(hrm-ui): 人事域 13 个视图页面与聚合详情">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/gad/common/selector 2.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/area/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/area/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/business-history/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/business-history/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/canteen/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/canteen/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/dish-category/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/dish-category/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/dish/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/dish/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/eligibility-rule/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/eligibility-rule/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/employee-eligibility/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/employee-eligibility/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/meal-period/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/meal-period/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/menu-line/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/menu-line/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/menu/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/menu/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/canteen/base/service-plan/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/canteen/base/service-plan/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/vehicle/expense/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/vehicle/expense/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/gad/vendor/components/ServiceProviderForm 2.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/gad/common/ref-label.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/gad/common/ref-label.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/gad/dorm/refs.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/gad/dorm/refs.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/DictTag/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/DictTag/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/FileUpload/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/FileUpload/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/HeaderSearch/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/HeaderSearch/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/layout/components/TopNav/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/layout/components/TopNav/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/store/modules/dict.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/store/modules/dict.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/utils/request.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/request.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/erp/supplier/info/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/erp/supplier/info/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/gad/dorm/components/DormResourcePage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/gad/dorm/components/DormResourcePage.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/mes/tooling/mold/archive/components/MoldDetailDrawer.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/mes/tooling/mold/archive/components/MoldDetailDrawer.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/supplier/info/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/supplier/info/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/tool/build/RightPanel.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/tool/build/RightPanel.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/tooling/archive/components/MoldDetailDrawer.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/tooling/archive/components/MoldDetailDrawer.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -112,7 +112,7 @@
       <workItem from="1796903965419" duration="5000" />
       <workItem from="1796947595864" duration="26448000" />
       <workItem from="1797071608074" duration="41376000" />
-      <workItem from="1797490976950" duration="9040000" />
+      <workItem from="1797490976950" duration="11031000" />
     </task>
     <task id="LOCAL-00001" summary="Merge pull request #1 from benniezou/feature/eam-frontend&#10;&#10;Feature/eam frontend">
       <option name="closed" value="true" />
@@ -378,7 +378,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797541272138</updated>
     </task>
-    <option name="localTasksCounter" value="34" />
+    <task id="LOCAL-00034" summary="feat(hrm-ui): 人事域 13 个视图页面与聚合详情">
+      <option name="closed" value="true" />
+      <created>1797545058804</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1797545058804</updated>
+    </task>
+    <option name="localTasksCounter" value="35" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

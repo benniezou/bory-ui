@@ -125,7 +125,7 @@ function handleSelect(key: string, keyPath: string[]): void {
   const route = routers.value.find((item: any) => item.path === key)
   if (isHttp(key)) {
     // http(s):// 路径新窗口打开
-    window.open(key, "_blank")
+    window.open(key, "_blank", "noopener,noreferrer")
   } else if (!route || !route.children) {
     // 没有子路由路径内部打开
     const routeMenu = childrenMenus.value.find((item: any) => item.path === key)
