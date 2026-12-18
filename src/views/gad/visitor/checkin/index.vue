@@ -854,12 +854,12 @@ onMounted(() => {
           </el-col>
           <el-col :span="12">
             <el-form-item label="来访地点">
-              <GadRefInput v-model="createForm.visitLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择来访地点" />
+              <GadRefInput v-model="createForm.visitLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择来访地点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="入口门岗">
-              <GadRefInput v-model="createForm.entryGateLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择入口门岗" />
+              <GadRefInput v-model="createForm.entryGateLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择入口门岗" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -962,12 +962,12 @@ onMounted(() => {
           </el-col>
           <el-col :span="12">
             <el-form-item label="来访地点">
-              <GadRefInput v-model="editForm.visitLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择来访地点" />
+              <GadRefInput v-model="editForm.visitLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择来访地点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="入口门岗">
-              <GadRefInput v-model="editForm.entryGateLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择入口门岗" />
+              <GadRefInput v-model="editForm.entryGateLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择入口门岗" />
             </el-form-item>
           </el-col>
           <el-col :span="12">

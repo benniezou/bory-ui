@@ -1031,7 +1031,7 @@ onMounted(() => {
               />
             </el-form-item>
             <el-form-item label="地点">
-              <GadRefInput v-model="eventQuery.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 130px" @keyup.enter="handleEventQuery" />
+              <GadRefInput v-model="eventQuery.locationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 130px" @keyup.enter="handleEventQuery" />
             </el-form-item>
             <el-form-item label="方向">
               <el-select v-model="eventQuery.direction" clearable placeholder="全部" style="width: 100px">
@@ -1205,7 +1205,7 @@ onMounted(() => {
           <el-table :data="issueLocations" border size="small" style="width: 100%">
             <el-table-column label="地点（必填）" min-width="150">
               <template #default="scope">
-                <GadRefInput v-model="scope.row.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点（必填）" />
+                <GadRefInput v-model="scope.row.locationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择地点（必填）" />
               </template>
             </el-table-column>
             <el-table-column label="授权" width="110">
@@ -1479,7 +1479,7 @@ onMounted(() => {
           </el-col>
           <el-col :span="12">
             <el-form-item label="通行地点" prop="locationId">
-              <GadRefInput v-model="reportForm.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择通行地点" />
+              <GadRefInput v-model="reportForm.locationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择通行地点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">

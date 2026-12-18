@@ -1619,7 +1619,7 @@ watch(companyKey, (value: string) => {
           </el-col>
           <el-col :span="6">
             <el-form-item label="送货点位">
-              <GadRefInput v-model="arrivalForm.deliveryLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择送货点位" />
+              <GadRefInput v-model="arrivalForm.deliveryLocationId" kind="location" domain-code="WAREHOUSE" :company-id="companyKey" clearable placeholder="请选择送货点位" />
             </el-form-item>
           </el-col>
         </el-row>

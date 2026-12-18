@@ -1456,7 +1456,7 @@ onMounted(() => {
           </el-col>
           <el-col :span="12">
             <el-form-item label="停车位置">
-              <GadRefInput v-model="vehicleForm.parkingLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择停车位置" />
+              <GadRefInput v-model="vehicleForm.parkingLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择停车位置" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -1482,7 +1482,7 @@ onMounted(() => {
           <span>{{ parkingTarget.vehiclePlate }}</span>
         </el-form-item>
         <el-form-item label="停车位置" prop="parkingLocationId">
-          <GadRefInput v-model="parkingForm.parkingLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择停车位置" />
+          <GadRefInput v-model="parkingForm.parkingLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择停车位置" />
         </el-form-item>
         <el-form-item label="车位号">
           <el-input v-model="parkingForm.parkingSpace" maxlength="64" placeholder="选填" />

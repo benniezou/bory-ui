@@ -1481,7 +1481,7 @@ onMounted(() => {
             />
           </el-form-item>
           <el-form-item label="地点" prop="locationId">
-            <GadRefInput v-model="form.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 260px" />
+            <GadRefInput v-model="form.locationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 260px" />
           </el-form-item>
           <el-form-item label="地点描述" prop="locationSnapshot">
             <el-input v-model="form.locationSnapshot" maxlength="500" placeholder="选填" />

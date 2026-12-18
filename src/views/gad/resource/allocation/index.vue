@@ -718,7 +718,7 @@ onMounted(() => {
           />
         </el-form-item>
         <el-form-item label="调拨单ID">
-          <GadRefInput v-model="historyQuery.allocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择调拨单ID" style="width: 130px" @keyup.enter="handleHistoryQuery" />
+          <el-input v-model="historyQuery.allocationId" maxlength="19" clearable placeholder="请输入调拨单ID" style="width: 130px" @keyup.enter="handleHistoryQuery" />
         </el-form-item>
         <el-form-item label="变更类型">
           <el-select v-model="historyQuery.changeType" clearable placeholder="全部" style="width: 130px">

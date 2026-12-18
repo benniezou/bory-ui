@@ -597,7 +597,7 @@ onMounted(() => {
             </el-select>
           </el-form-item>
           <el-form-item label="地点">
-            <GadRefInput v-model="form.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" />
+            <GadRefInput v-model="form.locationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择地点" />
           </el-form-item>
           <el-form-item label="座位容量">
             <el-input-number v-model="form.seatingCapacity" :min="0" :precision="0" controls-position="right" style="width: 200px" />

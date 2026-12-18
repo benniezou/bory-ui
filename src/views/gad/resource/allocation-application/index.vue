@@ -1033,7 +1033,7 @@ onMounted(() => {
           <GadRefInput v-model="form.targetEmployeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择目标人员" />
         </el-form-item>
         <el-form-item v-if="form.targetType === 'PUBLIC_AREA'" label="目标地点" required>
-          <GadRefInput v-model="form.targetLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择目标地点" />
+          <GadRefInput v-model="form.targetLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择目标地点" />
         </el-form-item>
         <el-alert
           v-if="form.targetType === 'MULTI_DEPARTMENT'"

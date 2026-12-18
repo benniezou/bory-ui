@@ -713,7 +713,7 @@ onMounted(() => {
           <el-input v-model="form.resourceId" maxlength="19" placeholder="资源档案数字ID" />
         </el-form-item>
         <el-form-item label="分配关系ID">
-          <GadRefInput v-model="form.allocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择分配关系ID" />
+          <el-input v-model="form.allocationId" maxlength="19" clearable placeholder="请输入分配关系ID" />
         </el-form-item>
         <el-form-item label="回收类型" required>
           <el-select v-model="form.recoveryType" placeholder="请选择回收类型" style="width: 100%">
@@ -736,7 +736,7 @@ onMounted(() => {
           />
         </el-form-item>
         <el-form-item label="存放地点">
-          <GadRefInput v-model="form.recoveryLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择存放地点" />
+          <GadRefInput v-model="form.recoveryLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择存放地点" />
         </el-form-item>
         <el-form-item label="资源状况">
           <el-input

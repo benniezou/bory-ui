@@ -1,5 +1,4 @@
 <script setup name="GadExpenseAllocationLine" lang="ts">
-import GadRefInput from '@/components/gad/common/GadRefInput.vue'
 import GadRefLabel from '@/components/gad/common/GadRefLabel.vue'
 import { onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -317,7 +316,7 @@ onMounted(() => {
     <el-card shadow="never" class="line-page__filter">
       <el-form :inline="true" :model="query" @submit.prevent="handleQuery">
         <el-form-item label="分摊单ID" required>
-          <GadRefInput v-model="query.allocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择分摊单ID" style="width: 170px" @keyup.enter="handleQuery" />
+          <el-input v-model="query.allocationId" maxlength="19" clearable placeholder="请输入分摊单ID" style="width: 170px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input

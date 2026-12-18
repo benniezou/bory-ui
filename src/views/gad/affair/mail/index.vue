@@ -1015,7 +1015,7 @@ onMounted(() => {
             <el-input v-model="form.recipientMobile" maxlength="64" placeholder="选填" style="width: 260px" />
           </el-form-item>
           <el-form-item label="收件地点" prop="receivedLocationId">
-            <GadRefInput v-model="form.receivedLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择收件地点" style="width: 260px" />
+            <GadRefInput v-model="form.receivedLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择收件地点" style="width: 260px" />
           </el-form-item>
           <el-form-item label="收件时间">
             <el-date-picker
@@ -1285,7 +1285,7 @@ onMounted(() => {
           />
         </el-form-item>
         <el-form-item label="交接地点" prop="handoverLocationId">
-          <GadRefInput v-model="handoverForm.handoverLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择交接地点" style="width: 240px" />
+          <GadRefInput v-model="handoverForm.handoverLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择交接地点" style="width: 240px" />
         </el-form-item>
         <el-form-item label="签收附件ID" prop="signatureFileRelationId">
           <el-input

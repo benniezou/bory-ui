@@ -1887,7 +1887,7 @@ onMounted(() => {
               </el-select>
             </el-form-item>
             <el-form-item label="地点">
-              <GadRefInput v-model="recordQuery.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 110px" @keyup.enter="handleRecordQuery" />
+              <GadRefInput v-model="recordQuery.locationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 110px" @keyup.enter="handleRecordQuery" />
             </el-form-item>
             <el-form-item label="巡检人">
               <GadRefInput v-model="recordQuery.inspectorId" kind="user" :company-id="companyKey" clearable placeholder="请选择巡检人" style="width: 110px" @keyup.enter="handleRecordQuery" />
@@ -2255,7 +2255,7 @@ onMounted(() => {
             </el-select>
           </el-form-item>
           <el-form-item label="巡检地点" prop="locationId">
-            <GadRefInput v-model="planForm.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择巡检地点" style="width: 240px" />
+            <GadRefInput v-model="planForm.locationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择巡检地点" style="width: 240px" />
           </el-form-item>
           <el-form-item label="责任部门" prop="responsibleDepartmentId">
             <GadRefInput v-model="planForm.responsibleDepartmentId" kind="department" :company-id="companyKey" clearable placeholder="请选择责任部门" style="width: 240px" />
@@ -2609,7 +2609,7 @@ onMounted(() => {
             </el-select>
           </el-form-item>
           <el-form-item label="巡检地点" prop="locationId">
-            <GadRefInput v-model="recordForm.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择巡检地点" style="width: 240px" />
+            <GadRefInput v-model="recordForm.locationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择巡检地点" style="width: 240px" />
           </el-form-item>
           <el-form-item label="地点描述" prop="locationSnapshot">
             <el-input v-model="recordForm.locationSnapshot" maxlength="500" placeholder="选填" />

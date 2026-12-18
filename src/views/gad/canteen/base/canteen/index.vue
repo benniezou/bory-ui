@@ -593,7 +593,7 @@ onMounted(() => {
             <el-input v-model="form.canteenName" maxlength="128" placeholder="请输入餐厅名称" />
           </el-form-item>
           <el-form-item label="位置" prop="locationId">
-            <GadRefInput v-model="form.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择位置" :disabled="lockLocation" />
+            <GadRefInput v-model="form.locationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择位置" :disabled="lockLocation" />
             <p v-if="lockLocation" class="canteen-page__hint">非草稿餐厅不允许变更地点与服务方式。</p>
           </el-form-item>
           <el-form-item label="地址快照" prop="addressSnapshot">

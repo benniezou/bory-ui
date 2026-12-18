@@ -1035,7 +1035,7 @@ onMounted(() => {
           </el-col>
           <el-col :span="12">
             <el-form-item label="离厂门岗">
-              <GadRefInput v-model="checkoutForm.checkoutGateLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择离厂门岗" />
+              <GadRefInput v-model="checkoutForm.checkoutGateLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择离厂门岗" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -1196,7 +1196,7 @@ onMounted(() => {
           />
         </el-form-item>
         <el-form-item label="离厂门岗">
-          <GadRefInput v-model="verifyForm.checkoutGateLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择离厂门岗" />
+          <GadRefInput v-model="verifyForm.checkoutGateLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择离厂门岗" />
         </el-form-item>
         <el-form-item label="核实说明" prop="remark">
           <el-input

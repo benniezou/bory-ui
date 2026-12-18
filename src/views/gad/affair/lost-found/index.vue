@@ -1459,7 +1459,7 @@ onMounted(() => {
             />
           </el-form-item>
           <el-form-item label="地点" prop="foundLocationId">
-            <GadRefInput v-model="recordForm.foundLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 240px" />
+            <GadRefInput v-model="recordForm.foundLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 240px" />
           </el-form-item>
           <el-form-item label="地点描述" prop="foundLocationSnapshot">
             <el-input v-model="recordForm.foundLocationSnapshot" maxlength="500" placeholder="选填" />
@@ -1714,7 +1714,7 @@ onMounted(() => {
       <el-form label-width="105px" @submit.prevent>
         <template v-if="recActionMode === 'store'">
           <el-form-item label="存放位置">
-            <GadRefInput v-model="recActionForm.storageLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择存放位置" style="width: 240px" />
+            <GadRefInput v-model="recActionForm.storageLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择存放位置" style="width: 240px" />
           </el-form-item>
           <el-form-item label="保管人">
             <GadRefInput v-model="recActionForm.custodianId" kind="user" :company-id="companyKey" clearable placeholder="请选择保管人" style="width: 240px" />

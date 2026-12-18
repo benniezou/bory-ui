@@ -850,12 +850,12 @@ onMounted(() => {
           </el-col>
           <el-col :span="12">
             <el-form-item label="来访地点">
-              <GadRefInput v-model="form.visitLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择来访地点" />
+              <GadRefInput v-model="form.visitLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择来访地点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="入厂门岗">
-              <GadRefInput v-model="form.entryGateLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择入厂门岗" />
+              <GadRefInput v-model="form.entryGateLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择入厂门岗" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -949,7 +949,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="地点" width="130">
           <template #default="scope">
-            <GadRefInput v-model="scope.row.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" />
+            <GadRefInput v-model="scope.row.locationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择地点" />
           </template>
         </el-table-column>
         <el-table-column label="操作" width="70" align="center">

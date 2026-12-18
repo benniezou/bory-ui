@@ -1288,7 +1288,7 @@ onMounted(() => {
           <GadRefInput v-model="useForm.witnessedBy" kind="user" :company-id="companyKey" clearable placeholder="请选择见证人" style="width: 220px" />
         </el-form-item>
         <el-form-item label="用印地点">
-          <GadRefInput v-model="useForm.usageLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择用印地点" style="width: 220px" />
+          <GadRefInput v-model="useForm.usageLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择用印地点" style="width: 220px" />
         </el-form-item>
         <el-form-item label="文件附件ID">
           <el-input

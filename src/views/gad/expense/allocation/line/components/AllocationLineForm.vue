@@ -309,7 +309,7 @@ async function submit(): Promise<void> {
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-form-item label="所属分摊单ID" prop="allocationId">
-          <GadRefInput v-model="form.allocationId" kind="location" :company-id="props.companyId" clearable placeholder="请选择所属分摊单ID" style="width: 260px" :disabled="isEdit" />
+          <el-input v-model="form.allocationId" maxlength="19" placeholder="请输入所属分摊单ID" style="width: 260px" :disabled="isEdit" />
           <p v-if="isEdit" class="line-form__hint">所属分摊单不允许修改。</p>
         </el-form-item>
 

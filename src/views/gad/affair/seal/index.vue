@@ -631,7 +631,7 @@ onMounted(() => {
             <el-input v-model="form.custodianName" maxlength="128" placeholder="请输入保管人姓名" />
           </el-form-item>
           <el-form-item label="存放位置" prop="storageLocationId">
-            <GadRefInput v-model="form.storageLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择存放位置" style="width: 260px" />
+            <GadRefInput v-model="form.storageLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择存放位置" style="width: 260px" />
           </el-form-item>
           <el-form-item label="印模附件ID" prop="imageFileRelationId">
             <el-input

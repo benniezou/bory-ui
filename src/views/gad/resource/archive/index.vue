@@ -1954,7 +1954,7 @@ onMounted(() => {
           </el-select>
         </el-form-item>
         <el-form-item label="变更后地点" required>
-          <GadRefInput v-model="locationForm.afterLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择变更后地点" />
+          <GadRefInput v-model="locationForm.afterLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择变更后地点" />
         </el-form-item>
         <el-form-item label="确认人">
           <GadRefInput v-model="locationForm.confirmerId" kind="user" :company-id="companyKey" clearable placeholder="请选择确认人" />
@@ -2022,7 +2022,7 @@ onMounted(() => {
           <GadRefInput v-model="ownershipForm.employeeId" kind="employee" :company-id="companyKey" clearable placeholder="请选择归属人员" />
         </el-form-item>
         <el-form-item label="归属地点">
-          <GadRefInput v-model="ownershipForm.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择归属地点" />
+          <GadRefInput v-model="ownershipForm.locationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择归属地点" />
         </el-form-item>
         <el-alert
           type="info"

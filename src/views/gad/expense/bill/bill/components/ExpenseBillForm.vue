@@ -617,7 +617,7 @@ async function submit(): Promise<void> {
         <el-row :gutter="12">
           <el-col :span="12">
             <el-form-item label="站点" prop="siteId">
-              <GadRefInput v-model="form.siteId" kind="location" :company-id="props.companyId" clearable placeholder="请选择站点" />
+              <GadRefInput v-model="form.siteId" kind="location" domain-code="OFFICE" :company-id="props.companyId" clearable placeholder="请选择站点" />
             </el-form-item>
           </el-col>
           <el-col :span="12">

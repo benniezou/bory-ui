@@ -876,7 +876,7 @@ onMounted(() => {
               </el-table-column>
               <el-table-column label="分配记录ID（选填）" min-width="160">
                 <template #default="{ row }">
-                  <GadRefInput v-model="row.allocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择分配记录ID（选填）" />
+                  <el-input v-model="row.allocationId" maxlength="19" clearable placeholder="请输入分配记录ID（选填）" />
                 </template>
               </el-table-column>
               <el-table-column label="交接数量" min-width="140">
