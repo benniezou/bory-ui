@@ -29,6 +29,14 @@ export interface SelectQuery {
   pageNum?: number
   pageSize?: number
   includeDisabled?: boolean
+  /** 地点 V2：顶级领域编码 */
+  domainCode?: string
+  /** 地点 V2：用途编码 */
+  usageCode?: string
+  /** 地点 V2：物理类型白名单 */
+  locationTypes?: string[]
+  /** 地点 V2：是否排除系统顶级根与不可选节点，默认 true */
+  excludeRoots?: boolean
 }
 
 export interface SelectPage {

@@ -110,6 +110,7 @@ function update(value: unknown): void {
     v-else-if="field.type === 'location'"
     :model-value="selectorValue"
     :company-id="companyId"
+    domain-code="DORMITORY"
     :placeholder="placeholder"
     :clearable="!compact"
     @update:model-value="update"

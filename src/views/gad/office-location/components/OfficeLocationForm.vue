@@ -16,7 +16,7 @@ import type {
   OfficeLocationSaveRequest,
   OfficeLocationUpdateRequest
 } from '@/types/gad/office-location'
-import type { GadFileUploadResult } from '@/types/gad/common/file'
+import type { FileUploadResult } from '@/types/gad/common/file'
 import { normalizeGadError } from '@/utils/gad/error-normalizer'
 import { clearOfficeLocationCompanyScopedIds } from '../office-location-page'
 import {
@@ -73,12 +73,12 @@ interface FormModel {
 const formRef = ref<FormInstance>()
 const saving = ref(false)
 /** 父组件维护的已上传文件列表；表单只在这里持有引用，不自己拼 ID */
-const attachmentUploads = ref<GadFileUploadResult[]>([])
+const attachmentUploads = ref<FileUploadResult[]>([])
 
 const attachmentsEnabled = computed(() => props.attachmentsEnabled === true)
 
 const attachmentFileIds = computed(() =>
-  attachmentUploads.value.map((item: GadFileUploadResult) => item.fileId)
+  attachmentUploads.value.map((item: FileUploadResult) => item.fileId)
 )
 
 const form = reactive<FormModel>({

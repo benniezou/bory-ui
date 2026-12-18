@@ -116,7 +116,7 @@ defineExpose({ open })
           <el-form-item label="入库仓库" required>
             <site-selector
               v-model="form.warehouseSiteId"
-              usage-code="WAREHOUSE"
+              domain-code="WAREHOUSE" usage-code="WAREHOUSE"
               placeholder="请选择仓库"
               @change="form.zoneSiteId = undefined; form.locationSiteId = undefined"
             />
@@ -126,7 +126,7 @@ defineExpose({ open })
           <el-form-item label="入库库区" required>
             <site-selector
               v-model="form.zoneSiteId"
-              usage-code="ZONE"
+              domain-code="WAREHOUSE" usage-code="ZONE"
               :parent-id="form.warehouseSiteId"
               :disabled="!form.warehouseSiteId"
               placeholder="先选仓库"
@@ -138,7 +138,7 @@ defineExpose({ open })
           <el-form-item label="入库库位" required>
             <site-selector
               v-model="form.locationSiteId"
-              usage-code="BIN"
+              domain-code="WAREHOUSE" usage-code="BIN"
               :parent-id="form.zoneSiteId"
               :disabled="!form.zoneSiteId"
               placeholder="先选库区"

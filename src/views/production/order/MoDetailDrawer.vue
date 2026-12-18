@@ -352,7 +352,7 @@ defineExpose({ open })
           <el-input v-model="reportForm.operationName" placeholder="选填，如 冲压 / 装配" maxlength="100" />
         </el-form-item>
         <el-form-item label="工位/产线">
-          <site-selector v-model="reportForm.workstationSiteId" usage-code="PRODUCTION" placeholder="请选择工位/产线" />
+          <site-selector v-model="reportForm.workstationSiteId" domain-code="PRODUCTION" usage-code="PRODUCTION" placeholder="请选择工位/产线" />
         </el-form-item>
         <el-form-item label="合格数量">
           <el-input-number v-model="reportForm.qualifiedQty" :min="0" :precision="4" :step="1" controls-position="right" style="width: 160px" />

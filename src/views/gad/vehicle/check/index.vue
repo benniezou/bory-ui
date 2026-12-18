@@ -300,7 +300,7 @@ onMounted(() => {
           />
         </el-form-item>
         <el-form-item label="站点">
-          <GadRefInput v-model="query.siteId" kind="location" :company-id="companyKey" clearable placeholder="请选择站点" style="width: 120px" @keyup.enter="handleQuery" />
+          <GadRefInput v-model="query.siteId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择站点" style="width: 120px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="车辆ID">
           <el-input

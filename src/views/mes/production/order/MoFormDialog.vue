@@ -181,7 +181,7 @@ defineExpose({ open })
         </el-col>
         <el-col :span="12">
           <el-form-item label="生产车间" prop="workshopSiteId">
-            <site-selector v-model="form.workshopSiteId" usage-code="PRODUCTION" placeholder="请选择车间/产线" />
+            <site-selector v-model="form.workshopSiteId" domain-code="PRODUCTION" usage-code="PRODUCTION" placeholder="请选择车间/产线" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -198,7 +198,7 @@ defineExpose({ open })
           <el-form-item label="完工仓库" prop="targetWarehouseSiteId">
             <site-selector
               v-model="form.targetWarehouseSiteId"
-              usage-code="WAREHOUSE"
+              domain-code="WAREHOUSE" usage-code="WAREHOUSE"
               placeholder="完工入库仓库"
               @change="form.targetZoneSiteId = undefined; form.targetLocationSiteId = undefined"
             />
@@ -208,7 +208,7 @@ defineExpose({ open })
           <el-form-item label="完工库区" prop="targetZoneSiteId">
             <site-selector
               v-model="form.targetZoneSiteId"
-              usage-code="ZONE"
+              domain-code="WAREHOUSE" usage-code="ZONE"
               :parent-id="form.targetWarehouseSiteId"
               :disabled="!form.targetWarehouseSiteId"
               placeholder="先选仓库"
@@ -220,7 +220,7 @@ defineExpose({ open })
           <el-form-item label="完工库位" prop="targetLocationSiteId">
             <site-selector
               v-model="form.targetLocationSiteId"
-              usage-code="BIN"
+              domain-code="WAREHOUSE" usage-code="BIN"
               :parent-id="form.targetZoneSiteId"
               :disabled="!form.targetZoneSiteId"
               placeholder="先选库区"
@@ -275,7 +275,7 @@ defineExpose({ open })
           </el-table-column>
           <el-table-column label="发料仓库" min-width="180">
             <template #default="scope">
-              <site-selector v-model="scope.row.issueWarehouseSiteId" usage-code="WAREHOUSE" placeholder="默认用工单仓库" />
+              <site-selector v-model="scope.row.issueWarehouseSiteId" domain-code="WAREHOUSE" usage-code="WAREHOUSE" placeholder="默认用工单仓库" />
             </template>
           </el-table-column>
           <el-table-column label="操作" width="70" align="center">

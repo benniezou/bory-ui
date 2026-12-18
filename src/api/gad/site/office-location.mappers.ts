@@ -28,7 +28,7 @@ import type { BusinessBlocker } from '@/types/gad/common/api'
  * 04.4.6 视图模型 ↔ 实际后端 `com.bory.gad.officesite` 的纯映射。
  *
  * 单独抽出来是为了：
- * - 页面不直接依赖后端 `officeLocationCode/contactEmployeeId/addressDetail` 这些列名；
+ * - 页面不直接依赖后端 `officeLocationCode/contactEmployeeId` 这些列名；
  * - 映射规则可单测，不需要挂载 Vue 组件或起后端；
  * - 真实接口路径变化时只改 API 适配层，不改页面。
  */
@@ -108,7 +108,6 @@ export function mapOfficeLocationListItem(row: OfficeSiteItem): OfficeLocationLi
     availableActions: mapOfficeLocationActions(row.availableActions),
     createdAt: row.createdAt ?? undefined,
     updatedAt: row.updatedAt ?? undefined,
-    siteType: row.siteType ?? undefined,
     contactPhone: row.contactPhone ?? undefined,
     effectiveDate: row.effectiveDate ?? undefined,
     description: row.description ?? undefined,
@@ -120,7 +119,6 @@ export function mapOfficeLocationDetail(row: OfficeSiteDetail): OfficeLocationDe
   return {
     ...mapOfficeLocationListItem(row),
     version: typeof row.version === 'number' ? row.version : undefined,
-    addressDescription: row.addressDetail ?? undefined,
     attachments: [],
     attachmentServiceAvailable: false,
     createdByName: row.createdByName ?? undefined,
@@ -282,13 +280,10 @@ export function toBackendSaveRequest(
   const base: OfficeSiteSaveRequest = {
     companyId: request.companyId,
     locationId: request.locationId,
-    officeLocationName: request.officeLocationName,
     purposeCode: request.purposeCode,
     contactEmployeeId: request.responsibleEmployeeId ?? null,
     contactPhone: request.contactPhone ?? null,
     description: request.description ?? null,
-    siteType: request.siteType ?? null,
-    addressDetail: request.addressDescription ?? null,
     effectiveDate: request.effectiveDate ?? null,
     remark: request.remark ?? null
   }

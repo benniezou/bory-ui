@@ -445,7 +445,7 @@ defineExpose({ open })
           <site-selector
             v-if="orderInfo?.inWarehouseId"
             v-model="scope.row.zoneSiteId"
-            usage-code="ZONE"
+            domain-code="WAREHOUSE" usage-code="ZONE"
             :parent-id="orderInfo.inWarehouseId"
             placeholder="选择库区"
             @change="handleZoneChange(scope.row)"
@@ -458,7 +458,7 @@ defineExpose({ open })
           <site-selector
             v-if="scope.row.zoneSiteId"
             v-model="scope.row.locationSiteId"
-            usage-code="BIN"
+            domain-code="WAREHOUSE" usage-code="BIN"
             :parent-id="scope.row.zoneSiteId"
             placeholder="选择库位"
           />

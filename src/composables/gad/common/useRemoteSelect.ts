@@ -21,6 +21,8 @@ export interface UseRemoteSelectOptions {
   companyId?: Ref<Id | undefined>
   multiple?: boolean
   loader: RemoteSelectLoader
+  /** 附加查询过滤条件（如地点 V2 领域/用途/物理类型） */
+  filters?: Ref<SelectQuery | undefined>
 }
 
 function mergeOptions(
@@ -78,8 +80,10 @@ export function useRemoteSelect(options: UseRemoteSelectOptions) {
     error.value = null
 
     try {
+      const filters = options.filters?.value ?? {}
       const result = await options.loader.search(
         {
+          ...filters,
           keyword: keyword.value.trim(),
           companyId: companyId.value,
           pageNum: 1,
@@ -160,6 +164,15 @@ export function useRemoteSelect(options: UseRemoteSelectOptions) {
     void loadSelected()
     void search()
   })
+
+  watch(
+    () => JSON.stringify(options.filters?.value ?? {}),
+    () => {
+      reset()
+      void loadSelected()
+      void search()
+    }
+  )
 
   onUnmounted(() => {
     searchController?.abort()

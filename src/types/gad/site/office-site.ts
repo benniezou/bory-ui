@@ -1,8 +1,9 @@
 /**
  * GAD-01 办公场所档案 —— 与 bory-gad `com.bory.gad.officesite` 对齐的前端类型。
  *
- * 字段来源以 `gad_office_site` 22 列为准：
- * - `officeLocationCode/Name` 是接口展示名，对应 DDL `site_code/site_name`；
+ * 字段来源以地点 V2 收敛后的 `gad_office_site` 列为准：
+ * - `officeLocationCode` 对应技术编号 `site_code`；
+ * - `officeLocationName` 为展示字段，由应用服务解析地点主档名称返回，不再落库副本；
  * - `contactEmployeeId` 对应 `contact_employee_id`，不是设计草案里的 `managerName`；
  * - 所有 Snowflake ID 一律 string，前端任何环节都不转 number；
  * - `availableActions` 由后端裁决，页面不按 status 自行推断。
@@ -26,8 +27,6 @@ export interface OfficeSiteItem {
   contactEmployeeId?: string | null
   contactPhone?: string | null
   description?: string | null
-  siteType?: string | null
-  addressDetail?: string | null
   effectiveDate?: string | null
   remark?: string | null
   createdAt?: string | null
@@ -55,13 +54,10 @@ export interface OfficeSiteDetail extends OfficeSiteItem {
 export interface OfficeSiteSaveRequest {
   companyId: string
   locationId: string
-  officeLocationName: string
   purposeCode: string
   contactEmployeeId?: string | null
   contactPhone?: string | null
   description?: string | null
-  siteType?: string | null
-  addressDetail?: string | null
   effectiveDate?: string | null
   remark?: string | null
   /** 仅编辑时必填 */

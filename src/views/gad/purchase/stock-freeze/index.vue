@@ -389,7 +389,7 @@ onMounted(() => {
         <el-input v-model="query.itemId" clearable placeholder="物品 ID" style="width: 110px" />
       </el-form-item>
       <el-form-item label="仓位">
-        <GadRefInput v-model="query.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择仓位" style="width: 110px" />
+        <GadRefInput v-model="query.locationId" kind="location" domain-code="WAREHOUSE" :company-id="companyKey" clearable placeholder="请选择仓位" style="width: 110px" />
       </el-form-item>
       <el-form-item label="冻结时间">
         <el-date-picker
@@ -505,7 +505,7 @@ onMounted(() => {
         <el-row :gutter="16">
           <el-col :span="12">
             <el-form-item label="仓位 ID" required>
-              <GadRefInput v-model="createForm.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择仓位 ID" />
+              <GadRefInput v-model="createForm.locationId" kind="location" domain-code="WAREHOUSE" :company-id="companyKey" clearable placeholder="请选择仓位 ID" />
             </el-form-item>
           </el-col>
           <el-col :span="12">

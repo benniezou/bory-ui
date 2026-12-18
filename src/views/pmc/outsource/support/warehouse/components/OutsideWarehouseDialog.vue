@@ -83,7 +83,7 @@ defineExpose({ open })
         </el-select>
       </el-form-item>
       <el-form-item label="外协仓地点" required>
-        <site-selector v-model="form.warehouseSiteId" usage-code="WAREHOUSE" placeholder="选择 WAREHOUSE 用途地点" />
+        <site-selector v-model="form.warehouseSiteId" domain-code="WAREHOUSE" usage-code="WAREHOUSE" placeholder="选择 WAREHOUSE 用途地点" />
       </el-form-item>
       <el-form-item label="状态" required>
         <el-select v-model="form.status" style="width: 100%">

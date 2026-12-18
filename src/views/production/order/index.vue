@@ -170,7 +170,7 @@ getList()
         </el-select>
       </el-form-item>
       <el-form-item label="生产车间" prop="workshopSiteId">
-        <site-selector v-model="query.workshopSiteId" usage-code="PRODUCTION" placeholder="全部车间" style="width: 180px" />
+        <site-selector v-model="query.workshopSiteId" domain-code="PRODUCTION" usage-code="PRODUCTION" placeholder="全部车间" style="width: 180px" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>

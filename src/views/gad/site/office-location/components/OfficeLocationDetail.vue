@@ -119,12 +119,6 @@ watch(
                 <template v-if="detail.locationName">{{ detail.locationName }}</template>
 <GadRefLabel v-else kind="location" :value="detail.locationId" />
               </el-descriptions-item>
-              <el-descriptions-item label="场所类型">
-                {{ detail.siteType || '—' }}
-              </el-descriptions-item>
-              <el-descriptions-item label="详细地址">
-                {{ detail.addressDescription || '—' }}
-              </el-descriptions-item>
               <el-descriptions-item label="责任人">
                 <template v-if="detail.responsibleEmployeeName">{{ detail.responsibleEmployeeName }}</template>
 <GadRefLabel v-else kind="employee" :value="detail.responsibleEmployeeId" />

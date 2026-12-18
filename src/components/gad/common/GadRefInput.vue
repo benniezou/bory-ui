@@ -25,6 +25,12 @@ const props = withDefaults(
     disabled?: boolean
     clearable?: boolean
     placeholder?: string
+    /** 仅 kind=location 生效：限定顶级领域 */
+    domainCode?: string
+    /** 仅 kind=location 生效：限定用途编码 */
+    usageCode?: string
+    /** 仅 kind=location 生效：限定物理类型白名单 */
+    locationTypes?: string[]
   }>(),
   {
     modelValue: null,
@@ -95,6 +101,15 @@ const company = computed<string>(() => {
   return String(value)
 })
 
+const locationFilterProps = computed<Record<string, unknown>>(() => {
+  if (props.kind !== 'location') return {}
+  return {
+    domainCode: props.domainCode || undefined,
+    usageCode: props.usageCode || undefined,
+    locationTypes: props.locationTypes && props.locationTypes.length > 0 ? props.locationTypes : undefined
+  }
+})
+
 const needsCompany = computed(() => props.kind === 'driver' || props.kind === 'visitor')
 const isDisabled = computed(() => props.disabled || (needsCompany.value && company.value === ''))
 const resolvedPlaceholder = computed(() => {
@@ -121,6 +136,7 @@ function handleUpdate(value: Id | Id[] | null): void {
     :disabled="isDisabled"
     :clearable="clearable"
     :placeholder="resolvedPlaceholder"
+    v-bind="locationFilterProps"
     style="width: 100%"
     @update:model-value="handleUpdate"
   />

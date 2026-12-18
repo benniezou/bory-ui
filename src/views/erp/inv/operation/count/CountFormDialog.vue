@@ -103,7 +103,7 @@ defineExpose({ open })
         </el-col>
         <el-col :span="12">
           <el-form-item label="盘点仓库" required>
-            <site-selector v-model="form.warehouseSiteId" usage-code="WAREHOUSE" placeholder="请选择盘点仓库" @change="handleWarehouseChange" />
+            <site-selector v-model="form.warehouseSiteId" domain-code="WAREHOUSE" usage-code="WAREHOUSE" placeholder="请选择盘点仓库" @change="handleWarehouseChange" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -111,7 +111,7 @@ defineExpose({ open })
             <site-selector
               v-if="form.countScope === 'ZONE'"
               v-model="form.zoneSiteId"
-              usage-code="ZONE"
+              domain-code="WAREHOUSE" usage-code="ZONE"
               :parent-id="form.warehouseSiteId"
               placeholder="请选择盘点库区"
             />

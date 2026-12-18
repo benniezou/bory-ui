@@ -408,7 +408,7 @@ defineExpose({ open })
         </el-col>
         <el-col :span="8">
           <el-form-item label="收货仓" prop="inWarehouseId">
-            <site-selector v-model="form.inWarehouseId" usage-code="WAREHOUSE" placeholder="请选择收货仓库" />
+            <site-selector v-model="form.inWarehouseId" domain-code="WAREHOUSE" usage-code="WAREHOUSE" placeholder="请选择收货仓库" />
           </el-form-item>
         </el-col>
       </el-row>

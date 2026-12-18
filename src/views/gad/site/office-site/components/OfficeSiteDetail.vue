@@ -194,12 +194,6 @@ function openEdit(): void {
                 <template v-if="detail.locationName">{{ detail.locationName }}</template>
                 <GadRefLabel v-else kind="location" :value="detail.locationId" :company-id="props.companyId" />
               </el-descriptions-item>
-              <el-descriptions-item label="场所类型">
-                {{ detail.siteType || '—' }}
-              </el-descriptions-item>
-              <el-descriptions-item label="详细地址">
-                {{ detail.addressDetail || '—' }}
-              </el-descriptions-item>
               <el-descriptions-item label="场所联系人">
                 <GadRefLabel kind="employee" :value="detail.contactEmployeeId" :company-id="props.companyId" />
               </el-descriptions-item>

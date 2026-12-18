@@ -639,7 +639,7 @@ onMounted(() => {
           </el-select>
         </el-form-item>
         <el-form-item label="地点">
-          <GadRefInput v-model="query.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 140px" @keyup.enter="handleQuery" />
+          <GadRefInput v-model="query.locationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 140px" @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item label="关键字">
           <el-input
@@ -865,7 +865,7 @@ onMounted(() => {
             </el-select>
           </el-form-item>
           <el-form-item label="地点" prop="locationId">
-            <GadRefInput v-model="form.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 240px" />
+            <GadRefInput v-model="form.locationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择地点" style="width: 240px" />
           </el-form-item>
           <el-form-item label="建筑名称" prop="buildingName">
             <el-input v-model="form.buildingName" maxlength="128" placeholder="选填" />

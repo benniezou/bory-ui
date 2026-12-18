@@ -689,7 +689,7 @@ onMounted(() => {
             </el-table-column>
             <el-table-column label="仓位 ID" width="105">
               <template #default="{ row }">
-                <GadRefInput v-model="row.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择仓位 ID" />
+                <GadRefInput v-model="row.locationId" kind="location" domain-code="WAREHOUSE" :company-id="companyKey" clearable placeholder="请选择仓位 ID" />
               </template>
             </el-table-column>
             <el-table-column label="批次号" width="120">

@@ -252,14 +252,14 @@ defineExpose({ open })
         </el-col>
         <el-col :span="6">
           <el-form-item label="调出仓库" required>
-            <site-selector v-model="form.fromWarehouseSiteId" usage-code="WAREHOUSE" placeholder="请选择调出仓库" @change="handleFromWarehouseChange" />
+            <site-selector v-model="form.fromWarehouseSiteId" domain-code="WAREHOUSE" usage-code="WAREHOUSE" placeholder="请选择调出仓库" @change="handleFromWarehouseChange" />
           </el-form-item>
         </el-col>
         <el-col :span="6">
           <el-form-item label="调入仓库" required>
             <site-selector
               v-model="form.toWarehouseSiteId"
-              usage-code="WAREHOUSE"
+              domain-code="WAREHOUSE" usage-code="WAREHOUSE"
               placeholder="请选择调入仓库"
               :disabled="form.transferType === 'INTRA_WAREHOUSE'"
               @change="handleToWarehouseChange"
@@ -334,7 +334,7 @@ defineExpose({ open })
           <site-selector
             v-if="form.fromWarehouseSiteId"
             v-model="scope.row.fromZoneSiteId"
-            usage-code="ZONE"
+            domain-code="WAREHOUSE" usage-code="ZONE"
             :parent-id="form.fromWarehouseSiteId"
             placeholder="选择库区"
             @change="handleFromZoneChange(scope.row)"
@@ -347,7 +347,7 @@ defineExpose({ open })
           <site-selector
             v-if="scope.row.fromZoneSiteId"
             v-model="scope.row.fromLocationSiteId"
-            usage-code="BIN"
+            domain-code="WAREHOUSE" usage-code="BIN"
             :parent-id="scope.row.fromZoneSiteId"
             placeholder="选择库位"
           />
@@ -359,7 +359,7 @@ defineExpose({ open })
           <site-selector
             v-if="form.toWarehouseSiteId"
             v-model="scope.row.toZoneSiteId"
-            usage-code="ZONE"
+            domain-code="WAREHOUSE" usage-code="ZONE"
             :parent-id="form.toWarehouseSiteId"
             placeholder="选择库区"
             @change="handleToZoneChange(scope.row)"
@@ -372,7 +372,7 @@ defineExpose({ open })
           <site-selector
             v-if="scope.row.toZoneSiteId"
             v-model="scope.row.toLocationSiteId"
-            usage-code="BIN"
+            domain-code="WAREHOUSE" usage-code="BIN"
             :parent-id="scope.row.toZoneSiteId"
             placeholder="选择库位"
           />

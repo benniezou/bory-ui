@@ -779,7 +779,7 @@ onMounted(() => {
         <el-input v-model="query.keyword" clearable placeholder="单号/备注" style="width: 150px" />
       </el-form-item>
       <el-form-item label="仓位">
-        <GadRefInput v-model="query.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择仓位" style="width: 110px" />
+        <GadRefInput v-model="query.locationId" kind="location" domain-code="WAREHOUSE" :company-id="companyKey" clearable placeholder="请选择仓位" style="width: 110px" />
       </el-form-item>
       <el-form-item label="负责人">
         <GadRefInput v-model="query.ownerId" kind="user" :company-id="companyKey" clearable placeholder="请选择负责人" style="width: 110px" />
@@ -914,7 +914,7 @@ onMounted(() => {
         <el-row :gutter="16">
           <el-col :span="12">
             <el-form-item label="仓位 ID" :required="editForm.countScope === 'LOCATION'">
-              <GadRefInput v-model="editForm.locationId" kind="location" :company-id="companyKey" clearable placeholder="请选择仓位 ID" />
+              <GadRefInput v-model="editForm.locationId" kind="location" domain-code="WAREHOUSE" :company-id="companyKey" clearable placeholder="请选择仓位 ID" />
             </el-form-item>
           </el-col>
           <el-col :span="12">

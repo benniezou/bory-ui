@@ -135,7 +135,7 @@ defineExpose({ validate })
       </el-select>
     </el-form-item>
     <el-form-item label="默认发货地点" prop="defaultWarehouseSiteId">
-      <SiteSelector v-model="model.defaultWarehouseSiteId" usage-code="WAREHOUSE" placeholder="请选择默认发货仓库" />
+      <SiteSelector v-model="model.defaultWarehouseSiteId" domain-code="WAREHOUSE" usage-code="WAREHOUSE" placeholder="请选择默认发货仓库" />
     </el-form-item>
 
     <div class="form-section">客商关系</div>

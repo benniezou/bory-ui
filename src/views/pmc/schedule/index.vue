@@ -963,7 +963,7 @@ getList()
           </el-col>
           <el-col :span="8">
             <el-form-item label="默认车间">
-              <site-selector v-model="autoForm.defaultWorkshopSiteId" usage-code="PRODUCTION" placeholder="可空：按物料历史工单推断" />
+              <site-selector v-model="autoForm.defaultWorkshopSiteId" domain-code="PRODUCTION" usage-code="PRODUCTION" placeholder="可空：按物料历史工单推断" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -995,7 +995,7 @@ getList()
                 </el-table-column>
                 <el-table-column label="指定车间（可空）" min-width="200">
                   <template #default="scope">
-                    <site-selector v-model="scope.row.workshopSiteId" usage-code="PRODUCTION" placeholder="走默认车间/历史车间" />
+                    <site-selector v-model="scope.row.workshopSiteId" domain-code="PRODUCTION" usage-code="PRODUCTION" placeholder="走默认车间/历史车间" />
                   </template>
                 </el-table-column>
                 <el-table-column label="操作" width="60" align="center">
@@ -1037,7 +1037,7 @@ getList()
           <span>{{ taskForm.info }}</span>
         </el-form-item>
         <el-form-item label="车间/产线">
-          <site-selector v-model="taskForm.workshopSiteId" usage-code="PRODUCTION" placeholder="保持原车间可不改" />
+          <site-selector v-model="taskForm.workshopSiteId" domain-code="PRODUCTION" usage-code="PRODUCTION" placeholder="保持原车间可不改" />
         </el-form-item>
         <el-form-item label="计划开工日" required>
           <el-date-picker

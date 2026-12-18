@@ -1,6 +1,6 @@
 import type { BaseEntity, PageDomain } from '../../common'
 
-/** 地点用途编码（与后端 SiteServiceImpl 白名单一致，展示文案走字典 erp_site_usage） */
+/** 地点用途编码（与后端 SiteV2Constants.USAGES 一致；SYSTEM 仅用于系统顶级领域根） */
 export type SiteUsageCode =
   | 'WAREHOUSE'
   | 'ZONE'
@@ -8,14 +8,48 @@ export type SiteUsageCode =
   | 'PRODUCTION'
   | 'EQUIPMENT'
   | 'OFFICE'
+  | 'MEETING'
+  | 'TRAINING'
+  | 'DORMITORY'
+  | 'DUTY'
   | 'SAFETY'
+  | 'IT_EQUIPMENT'
   | 'GENERAL'
+  | 'SYSTEM'
+
+/** 五大顶级领域编码（固定，由系统顶级根承载） */
+export type SiteDomainCode = 'OFFICE' | 'WAREHOUSE' | 'DUTY' | 'DORMITORY' | 'PRODUCTION'
+
+/** 地点物理结构类型 */
+export type SiteLocationType =
+  | 'BUILDING'
+  | 'FLOOR'
+  | 'AREA'
+  | 'ROOM'
+  | 'WORKSHOP'
+  | 'LINE'
+  | 'CELL'
+  | 'STATION'
+  | 'DOCK'
+  | 'UTILITY'
+  | 'WAREHOUSE'
+  | 'ZONE'
+  | 'BIN'
+  | 'OTHER'
 
 /** 地点状态（字典 erp_site_status） */
 export type SiteStatusCode = 'ENABLED' | 'DISABLED'
 
 /** 地点变更日志操作类型 */
-export type SiteLogOperationType = 'CREATE' | 'UPDATE' | 'MOVE' | 'ENABLE' | 'DISABLE' | 'DELETE' | 'USAGE_CHANGE'
+export type SiteLogOperationType =
+  | 'CREATE'
+  | 'UPDATE'
+  | 'MOVE'
+  | 'ENABLE'
+  | 'DISABLE'
+  | 'DELETE'
+  | 'USAGE_CHANGE'
+  | 'MIGRATE'
 
 /** 地点主档（表 site，后端 Long 序列化为字符串） */
 export interface Site extends BaseEntity {
@@ -33,8 +67,20 @@ export interface Site extends BaseEntity {
   nodeLevel?: number
   /** 同级排序号 */
   sortOrder?: number
-  /** 主要用途：字典 erp_site_usage */
+  /** 主要用途：字典 erp_site_usage；SYSTEM 仅用于系统顶级领域根 */
   primaryUsage?: SiteUsageCode
+  /** 所属顶级领域（由顶级根继承，创建/移动不可跨领域） */
+  domainCode?: SiteDomainCode
+  /** 物理结构类型（受上级类型约束） */
+  locationType?: SiteLocationType
+  /** 是否可作为业务选择器候选项：1 是 0 否（系统根固定 0） */
+  isSelectable?: number
+  /** 二维码存储内容（手工录入，最多 32 字符） */
+  qrContent?: string | null
+  /** 经度（WGS84，可选） */
+  longitude?: number | string | null
+  /** 纬度（WGS84，可选） */
+  latitude?: number | string | null
   /** 物理地址或位置描述 */
   address?: string
   /** 负责人 */
@@ -76,6 +122,10 @@ export interface SiteForm {
   parentId: string
   sortOrder?: number
   primaryUsage: SiteUsageCode
+  locationType?: SiteLocationType | ''
+  qrContent?: string
+  longitude?: number | null
+  latitude?: number | null
   address?: string
   managerName?: string
   status?: SiteStatusCode
@@ -132,6 +182,10 @@ export interface SiteQueryParams {
   usageCode?: string
   /** 状态 */
   status?: string
+  /** 顶级领域编码 */
+  domainCode?: string
+  /** 物理结构类型 */
+  locationType?: string
 }
 
 /** 地点选择器查询参数 */
@@ -144,6 +198,56 @@ export interface SiteSelectableQuery {
   keyword?: string
   /** 父节点ID（下钻时传，返回其子树） */
   parentId?: string
+  /** 顶级领域编码（推荐业务选择器显式传入） */
+  domainCode?: string
+  /** 物理类型白名单 */
+  locationTypes?: string[]
+  /** 是否排除系统顶级根与不可选节点，默认 true */
+  excludeRoots?: boolean
+}
+
+/** 地点 V2 元数据单项 */
+export interface SiteOptionMeta {
+  code: string
+  label: string
+}
+
+/** 领域元数据 */
+export interface SiteDomainMeta extends SiteOptionMeta {
+  code: SiteDomainCode
+  rootCode: string
+  allowedUsages: SiteUsageCode[]
+}
+
+/** 地点 V2 元数据（GET /site/meta，服务端单一事实源） */
+export interface SiteMeta {
+  domains: SiteDomainMeta[]
+  usages: SiteOptionMeta[]
+  locationTypes: SiteOptionMeta[]
+  domainUsages: Record<SiteDomainCode, SiteUsageCode[]>
+  childTypes: Record<SiteLocationType, SiteLocationType[]>
+  systemRootUsage: string
+}
+
+/** 五大领域顶级根汇总（GET /site/domains） */
+export interface SiteDomainSummary {
+  domainCode: SiteDomainCode
+  label: string
+  rootId: string | null
+  rootCode: string
+  rootName: string | null
+  totalCount: number
+  enabledCount: number
+  disabledCount: number
+}
+
+/** 地点结构化业务引用（GET /site/{id}/references） */
+export interface SiteReferenceItem {
+  module?: string
+  tableName?: string
+  label?: string
+  count?: number
+  description?: string
 }
 
 /** 变更日志分页查询参数 */
@@ -163,12 +267,13 @@ export const SITE_LOG_OPERATION_LABELS: Record<string, string> = {
   DISABLE: '停用地点',
   DELETE: '删除地点',
   USAGE_CHANGE: '用途变更',
+  MIGRATE: 'V2 数据迁移',
 }
 
 /** 变更日志操作类型标签色 */
 export function siteLogTagType(op?: string): 'success' | 'warning' | 'danger' | 'info' {
   if (op === 'CREATE') return 'success'
-  if (op === 'MOVE' || op === 'USAGE_CHANGE') return 'warning'
+  if (op === 'MOVE' || op === 'USAGE_CHANGE' || op === 'MIGRATE') return 'warning'
   if (op === 'DISABLE' || op === 'DELETE') return 'danger'
   return 'info'
 }

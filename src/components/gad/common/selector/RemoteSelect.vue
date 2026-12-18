@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, toRef, watch } from 'vue'
 
-import type { Id, SelectOption } from '@/types/gad/common/selector'
+import type { Id, SelectOption, SelectQuery } from '@/types/gad/common/selector'
 import type { RemoteSelectLoader } from '@/composables/gad/common/useRemoteSelect'
 import { useRemoteSelect } from '@/composables/gad/common/useRemoteSelect'
 
@@ -27,6 +27,8 @@ const props = withDefaults(
     fallbackLabel?: string
     /** 地点选择器使用树形下拉；普通选择器保持平铺 */
     tree?: boolean
+    /** 附加查询过滤条件（由 loaders 翻译为接口参数） */
+    filters?: SelectQuery
   }>(),
   {
     multiple: false,
@@ -46,7 +48,8 @@ const state = useRemoteSelect({
   modelValue: toRef(props, 'modelValue'),
   companyId: toRef(props, 'companyId'),
   multiple: props.multiple,
-  loader: props.loader
+  loader: props.loader,
+  filters: toRef(props, 'filters')
 })
 
 const { normalizedValue, optionsList, selectedOptions, loading, error, search } = state

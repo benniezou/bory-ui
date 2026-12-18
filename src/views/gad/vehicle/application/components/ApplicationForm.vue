@@ -335,7 +335,7 @@ async function submit(): Promise<void> {
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-form-item label="站点" prop="siteId">
-          <GadRefInput v-model="form.siteId" kind="location" :company-id="props.companyId" clearable placeholder="请选择站点" style="width: 260px" />
+          <GadRefInput v-model="form.siteId" kind="location" domain-code="OFFICE" :company-id="props.companyId" clearable placeholder="请选择站点" style="width: 260px" />
         </el-form-item>
         <el-form-item label="申请人" prop="applicantId">
           <GadRefInput v-model="form.applicantId" kind="user" :company-id="props.companyId" clearable placeholder="请选择申请人" style="width: 260px" :disabled="isEdit" />
@@ -390,13 +390,13 @@ async function submit(): Promise<void> {
           <p class="app-form__hint">不小于 1 的整数，默认 1。</p>
         </el-form-item>
         <el-form-item label="出发地点" prop="departureLocationId">
-          <GadRefInput v-model="form.departureLocationId" kind="location" :company-id="props.companyId" clearable placeholder="请选择出发地点" style="width: 260px" />
+          <GadRefInput v-model="form.departureLocationId" kind="location" domain-code="OFFICE" :company-id="props.companyId" clearable placeholder="请选择出发地点" style="width: 260px" />
         </el-form-item>
         <el-form-item label="出发地址" prop="departureAddress">
           <el-input v-model="form.departureAddress" maxlength="500" placeholder="选填" />
         </el-form-item>
         <el-form-item label="目的地" prop="destinationLocationId">
-          <GadRefInput v-model="form.destinationLocationId" kind="location" :company-id="props.companyId" clearable placeholder="请选择目的地" style="width: 260px" />
+          <GadRefInput v-model="form.destinationLocationId" kind="location" domain-code="OFFICE" :company-id="props.companyId" clearable placeholder="请选择目的地" style="width: 260px" />
         </el-form-item>
         <el-form-item label="目的地地址" prop="destinationAddress">
           <el-input v-model="form.destinationAddress" maxlength="500" placeholder="选填" />

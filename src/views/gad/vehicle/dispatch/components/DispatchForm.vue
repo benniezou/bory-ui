@@ -291,7 +291,7 @@ async function submit(): Promise<void> {
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-form-item label="站点" prop="siteId">
-          <GadRefInput v-model="form.siteId" kind="location" :company-id="props.companyId" clearable placeholder="请选择站点" style="width: 260px" />
+          <GadRefInput v-model="form.siteId" kind="location" domain-code="OFFICE" :company-id="props.companyId" clearable placeholder="请选择站点" style="width: 260px" />
         </el-form-item>
         <el-form-item label="关联申请ID" prop="applicationId">
           <el-input v-model="form.applicationId" maxlength="19" placeholder="选填，用车申请ID" style="width: 260px" />
@@ -350,10 +350,10 @@ async function submit(): Promise<void> {
           />
         </el-form-item>
         <el-form-item label="出发地点" prop="startLocationId">
-          <GadRefInput v-model="form.startLocationId" kind="location" :company-id="props.companyId" clearable placeholder="请选择出发地点" style="width: 260px" />
+          <GadRefInput v-model="form.startLocationId" kind="location" domain-code="OFFICE" :company-id="props.companyId" clearable placeholder="请选择出发地点" style="width: 260px" />
         </el-form-item>
         <el-form-item label="目的地" prop="destinationLocationId">
-          <GadRefInput v-model="form.destinationLocationId" kind="location" :company-id="props.companyId" clearable placeholder="请选择目的地" style="width: 260px" />
+          <GadRefInput v-model="form.destinationLocationId" kind="location" domain-code="OFFICE" :company-id="props.companyId" clearable placeholder="请选择目的地" style="width: 260px" />
         </el-form-item>
         <el-form-item label="派车事由" prop="dispatchPurpose">
           <el-input

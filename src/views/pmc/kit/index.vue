@@ -313,7 +313,7 @@ getList()
             </el-radio-group>
           </el-form-item>
           <el-form-item v-if="runForm.scopeType === 'SITE'" label="车间">
-            <site-selector v-model="runForm.scopeRefId" usage-code="PRODUCTION" placeholder="请选择车间/产线" />
+            <site-selector v-model="runForm.scopeRefId" domain-code="PRODUCTION" usage-code="PRODUCTION" placeholder="请选择车间/产线" />
           </el-form-item>
           <el-form-item v-if="runForm.scopeType === 'SCHEDULE'" label="排程计划">
             <el-select v-model="runForm.scopeRefId" placeholder="请选择排程计划" filterable style="width: 100%">

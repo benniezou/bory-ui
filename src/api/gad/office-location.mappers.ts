@@ -22,7 +22,7 @@ import type {
   OfficeLocationSaveRequest,
   OfficeLocationStatus
 } from '@/types/gad/office-location'
-import type { GadBusinessBlocker } from '@/types/gad/common/api'
+import type { BusinessBlocker } from '@/types/gad/common/api'
 
 /**
  * 04.4.6 视图模型 ↔ 实际后端 `com.bory.gad.officesite` 的纯映射。
@@ -173,7 +173,7 @@ export function mapOfficeLocationActionResult(
  * 保留 `businessType/businessNo/businessId`，不能再用 `relatedNames[0]` 猜业务类型。
  */
 export function mapOfficeLocationErrorBlockers(
-  blockers: GadBusinessBlocker[]
+  blockers: BusinessBlocker[]
 ): OfficeLocationBlocker[] {
   return blockers.map((blocker) => ({
     code: blocker.code,

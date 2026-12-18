@@ -4,7 +4,7 @@
  * 这里是页面使用的稳定视图模型，不是后端 JSON 的逐字复制：
  * - `officeLocationNo` 映射后端 `officeLocationCode`；
  * - `responsibleEmployeeId` 映射后端 `contactEmployeeId`；
- * - `addressDescription` 映射后端 `addressDetail`；
+ * - 场所名称/类型/地址统一取自地点主档（site），本模块不再保存副本字段；
  * - 后端 `availableActions` 当前是字符串数组，API 适配层统一成
  *   `{ code, enabled, disabledReason? }`，页面不再直接比较字符串；
  * - 所有 Snowflake ID 一律 string，`version` 使用 number（它是乐观锁计数，不是 ID）。
@@ -70,8 +70,6 @@ export interface OfficeLocationListItem {
   availableActions: OfficeLocationAction[]
   createdAt?: string
   updatedAt?: string
-  /** 后端 DDL 的真实字段，详情/编辑需要 */
-  siteType?: string
   contactPhone?: string
   effectiveDate?: string
   description?: string
@@ -79,8 +77,6 @@ export interface OfficeLocationListItem {
 }
 
 export interface OfficeLocationDetail extends OfficeLocationListItem {
-  /** 后端字段：addressDetail */
-  addressDescription?: string
   attachments: OfficeLocationAttachment[]
   /** 当前后端没有文件服务；true 时页面才允许上传/绑定 */
   attachmentServiceAvailable?: boolean
@@ -117,13 +113,9 @@ export interface OfficeLocationSaveRequest {
   companyId: Id
   locationId: Id
   purposeCode: string
-  officeLocationName: string
   responsibleEmployeeId?: Id
   description?: string
-  addressDescription?: string
   contactPhone?: string
-  /** 后端 DDL 的真实字段 */
-  siteType?: string
   effectiveDate?: string
   remark?: string
   /**

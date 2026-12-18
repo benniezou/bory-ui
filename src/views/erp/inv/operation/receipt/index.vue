@@ -167,7 +167,7 @@ getList()
       </el-form-item>
       <el-form-item label="仓库" prop="warehouseSiteId">
         <div style="width: 200px">
-          <site-selector v-model="query.warehouseSiteId" usage-code="WAREHOUSE" placeholder="全部仓库" />
+          <site-selector v-model="query.warehouseSiteId" domain-code="WAREHOUSE" usage-code="WAREHOUSE" placeholder="全部仓库" />
         </div>
       </el-form-item>
       <el-form-item>

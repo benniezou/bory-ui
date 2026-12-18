@@ -27,10 +27,12 @@
 /**
  * 全局统一地点选择器
  *
- * 用法：<site-selector v-model="form.siteId" usage-code="WAREHOUSE" />
+ * 用法：<site-selector v-model="form.siteId" domain-code="WAREHOUSE" usage-code="WAREHOUSE" />
  * - v-model 绑定地点ID（string，后端 Long→String 序列化口径）
+ * - domainCode 限定顶级领域（地点 V2 推荐业务选择器显式指定）
  * - usageCode 按用途过滤（字典 erp_site_usage 的 value）
  * - onlyEnabled 默认 true，停用节点不可选
+ * - excludeRoots 默认 true，排除系统顶级领域根与不可选节点
  * - selectableLevel 可限定树层级（如仓储只允许选 3 库区 / 4 库位）
  * - change 事件回传完整节点，便于业务侧取编码快照
  */
@@ -47,14 +49,18 @@ interface SiteSelectorNode extends SiteNode {
 const props = withDefaults(
   defineProps<{
     modelValue?: string
+    domainCode?: string
     usageCode?: SiteUsageCode
     parentId?: string
     onlyEnabled?: boolean
+    locationTypes?: string[]
+    excludeRoots?: boolean
     selectableLevel?: number
     placeholder?: string
   }>(),
   {
     onlyEnabled: true,
+    excludeRoots: true,
   }
 )
 
@@ -91,16 +97,29 @@ function decorateTree(nodes: SiteNode[]): SiteSelectorNode[] {
 function loadSelectable() {
   flatMap.clear()
   querySelectableSites({
+    domainCode: props.domainCode,
     usageCode: props.usageCode,
     onlyEnabled: props.onlyEnabled,
     parentId: props.parentId,
+    locationTypes: props.locationTypes,
+    excludeRoots: props.excludeRoots,
   }).then((res) => {
     treeOptions.value = decorateTree(res.data || [])
+  }).catch(() => {
+    treeOptions.value = []
   })
 }
 
 watch(
-  () => [props.usageCode, props.parentId, props.onlyEnabled, props.selectableLevel],
+  () => [
+    props.domainCode,
+    props.usageCode,
+    props.parentId,
+    props.onlyEnabled,
+    props.locationTypes,
+    props.excludeRoots,
+    props.selectableLevel,
+  ],
   loadSelectable,
   { immediate: true }
 )

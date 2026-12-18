@@ -1292,7 +1292,7 @@ onMounted(() => {
             </el-col>
             <el-col :span="12">
               <el-form-item label="服务地点" prop="serviceLocationId">
-                <GadRefInput v-model="form.serviceLocationId" kind="location" :company-id="companyKey" clearable placeholder="请选择服务地点" />
+                <GadRefInput v-model="form.serviceLocationId" kind="location" domain-code="OFFICE" :company-id="companyKey" clearable placeholder="请选择服务地点" />
               </el-form-item>
             </el-col>
             <el-col :span="12">

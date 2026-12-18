@@ -35,12 +35,9 @@ const emit = defineEmits<{
 
 interface FormModel {
   locationId: string
-  officeLocationName: string
   purposeCode: string
   contactEmployeeId: string
   contactPhone: string
-  siteType: string
-  addressDetail: string
   effectiveDate: string
   description: string
   remark: string
@@ -51,12 +48,9 @@ const saving = ref(false)
 
 const form = reactive<FormModel>({
   locationId: '',
-  officeLocationName: '',
   purposeCode: '',
   contactEmployeeId: '',
   contactPhone: '',
-  siteType: '',
-  addressDetail: '',
   effectiveDate: '',
   description: '',
   remark: ''
@@ -76,12 +70,9 @@ function handleEmployeeUpdate(value: string | string[] | null): void {
 function fillForm(): void {
   const record = props.record
   form.locationId = record?.locationId ?? ''
-  form.officeLocationName = record?.officeLocationName ?? ''
   form.purposeCode = record?.purposeCode ?? ''
   form.contactEmployeeId = record?.contactEmployeeId ?? ''
   form.contactPhone = record?.contactPhone ?? ''
-  form.siteType = record?.siteType ?? ''
-  form.addressDetail = record?.addressDetail ?? ''
   form.effectiveDate = record?.effectiveDate ?? ''
   form.description = record?.description ?? ''
   form.remark = record?.remark ?? ''
@@ -98,10 +89,6 @@ watch(
 
 const rules: FormRules = {
   locationId: [{ required: true, message: '请选择关联地点', trigger: 'change' }],
-  officeLocationName: [
-    { required: true, message: '请输入办公场所名称', trigger: 'blur' },
-    { max: 128, message: '名称不能超过 128 个字符', trigger: 'blur' }
-  ],
   purposeCode: [{ required: true, message: '请选择场所用途', trigger: 'change' }],
   contactPhone: [
     {
@@ -139,12 +126,9 @@ function payload(): OfficeSiteSaveRequest {
   const base: OfficeSiteSaveRequest = {
     companyId: props.companyId,
     locationId: form.locationId,
-    officeLocationName: form.officeLocationName.trim(),
     purposeCode: form.purposeCode,
     contactEmployeeId: optional(form.contactEmployeeId),
     contactPhone: optional(form.contactPhone),
-    siteType: optional(form.siteType),
-    addressDetail: optional(form.addressDetail),
     effectiveDate: optional(form.effectiveDate),
     description: optional(form.description),
     remark: optional(form.remark)
@@ -212,22 +196,15 @@ async function handleSubmit(): Promise<void> {
           v-else
           :model-value="form.locationId"
           :company-id="companyId"
-          placeholder="搜索地点名称或编码"
+          domain-code="OFFICE"
+          placeholder="搜索顶级办公地点下的可选地点"
           @update:model-value="handleLocationUpdate"
         />
         <p class="form__hint">
-          地点来自 md_location 主档，GAD 只引用不复制；同一地点可被多个业务对象引用。
+          仅可选择地点主档（site）中顶级办公领域下的启用地点；场所名称、类型、地址统一取自地点档案，不再在本模块复制字段。
         </p>
       </el-form-item>
 
-      <el-form-item label="场所名称" prop="officeLocationName">
-        <el-input
-          v-model="form.officeLocationName"
-          maxlength="128"
-          show-word-limit
-          placeholder="如：一厂 A 栋 3F 行政办公室"
-        />
-      </el-form-item>
 
       <el-form-item label="场所用途" prop="purposeCode">
         <el-select
@@ -247,9 +224,6 @@ async function handleSubmit(): Promise<void> {
         <p class="form__hint">同一地点同一用途只能有一个档案，重复创建会被后端拒绝。</p>
       </el-form-item>
 
-      <el-form-item label="场所类型">
-        <el-input v-model="form.siteType" maxlength="32" placeholder="选填，最多 32 个字符" />
-      </el-form-item>
 
       <el-form-item label="场所联系人">
         <EmployeeSelect
@@ -266,9 +240,6 @@ async function handleSubmit(): Promise<void> {
         <el-input v-model="form.contactPhone" maxlength="32" placeholder="选填" />
       </el-form-item>
 
-      <el-form-item label="详细地址">
-        <el-input v-model="form.addressDetail" maxlength="500" placeholder="选填，最多 500 个字符" />
-      </el-form-item>
 
       <el-form-item label="生效日期" prop="effectiveDate">
         <el-date-picker

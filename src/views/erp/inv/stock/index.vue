@@ -103,17 +103,17 @@ getList()
       </el-form-item>
       <el-form-item label="仓库" prop="warehouseSiteId">
         <div style="width: 200px">
-          <site-selector v-model="query.warehouseSiteId" usage-code="WAREHOUSE" placeholder="全部仓库" @change="handleWarehouseChange" />
+          <site-selector v-model="query.warehouseSiteId" domain-code="WAREHOUSE" usage-code="WAREHOUSE" placeholder="全部仓库" @change="handleWarehouseChange" />
         </div>
       </el-form-item>
       <el-form-item label="库区" prop="zoneSiteId">
         <div style="width: 200px">
-          <site-selector v-model="query.zoneSiteId" usage-code="ZONE" :parent-id="query.warehouseSiteId" placeholder="全部库区" @change="handleZoneChange" />
+          <site-selector v-model="query.zoneSiteId" domain-code="WAREHOUSE" usage-code="ZONE" :parent-id="query.warehouseSiteId" placeholder="全部库区" @change="handleZoneChange" />
         </div>
       </el-form-item>
       <el-form-item label="库位" prop="locationSiteId">
         <div style="width: 200px">
-          <site-selector v-model="query.locationSiteId" usage-code="BIN" :parent-id="query.zoneSiteId" placeholder="全部库位" />
+          <site-selector v-model="query.locationSiteId" domain-code="WAREHOUSE" usage-code="BIN" :parent-id="query.zoneSiteId" placeholder="全部库位" />
         </div>
       </el-form-item>
       <el-form-item label="批次号" prop="lotNo">

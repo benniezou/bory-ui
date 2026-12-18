@@ -3,10 +3,13 @@ import type { AjaxResult, TableDataInfo } from '@/types'
 import type {
   SiteChangeLog,
   SiteChangeLogQuery,
+  SiteDomainSummary,
   SiteForm,
+  SiteMeta,
   SiteMoveForm,
   SiteNode,
   SiteQueryParams,
+  SiteReferenceItem,
   SiteSelectableQuery,
   SiteStatusForm,
   SiteUsage,
@@ -23,6 +26,21 @@ export function getSiteTree(params?: SiteQueryParams): Promise<AjaxResult<SiteNo
 /** 查询地点详情（含用途配置） */
 export function getSiteDetail(id: string): Promise<AjaxResult<SiteNode>> {
   return request({ url: '/site/' + id, method: 'get' })
+}
+
+/** 查询地点 V2 元数据（五大领域、允许用途、物理类型与子类型约束） */
+export function getSiteMeta(): Promise<AjaxResult<SiteMeta>> {
+  return request({ url: '/site/meta', method: 'get' })
+}
+
+/** 查询五大顶级领域根汇总（节点数与启停统计） */
+export function getSiteDomains(): Promise<AjaxResult<SiteDomainSummary[]>> {
+  return request({ url: '/site/domains', method: 'get' })
+}
+
+/** 查询地点结构化业务引用（删除/停用拦截依据） */
+export function getSiteReferences(id: string): Promise<AjaxResult<SiteReferenceItem[]>> {
+  return request({ url: '/site/' + id + '/references', method: 'get' })
 }
 
 // ==================== 地点维护 ====================
@@ -78,5 +96,18 @@ export function listSiteChangeLogs(
 
 /** 供仓库、设备、生产、消防、办公等业务模块调用的统一地点选择器接口 */
 export function querySelectableSites(params?: SiteSelectableQuery): Promise<AjaxResult<SiteNode[]>> {
-  return request({ url: '/site/selectable', method: 'get', params })
+  const requestParams = params
+    ? {
+        ...params,
+        locationTypes: Array.isArray(params.locationTypes)
+          ? params.locationTypes.join(',')
+          : params.locationTypes
+      }
+    : undefined
+  return request({ url: '/site/selectable', method: 'get', params: requestParams })
+}
+
+/** 按 ID 回显单个地点（不要求 is_selectable=1，供选择器历史值回显） */
+export function getSelectableSite(id: string): Promise<AjaxResult<SiteNode>> {
+  return request({ url: '/site/selectable/' + id, method: 'get' })
 }

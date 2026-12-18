@@ -182,7 +182,7 @@ defineExpose({ open })
 
     <el-form label-width="90px">
       <el-form-item label="出库仓库" required>
-        <site-selector v-model="warehouseSiteId" usage-code="WAREHOUSE" placeholder="请选择出库仓库" @change="handleWarehouseChange" />
+        <site-selector v-model="warehouseSiteId" domain-code="WAREHOUSE" usage-code="WAREHOUSE" placeholder="请选择出库仓库" @change="handleWarehouseChange" />
       </el-form-item>
     </el-form>
 
@@ -225,7 +225,7 @@ defineExpose({ open })
           <site-selector
             v-if="warehouseSiteId"
             v-model="scope.row.zoneSiteId"
-            usage-code="ZONE"
+            domain-code="WAREHOUSE" usage-code="ZONE"
             :parent-id="warehouseSiteId"
             placeholder="选择库区"
             @change="handleRowZoneChange(scope.row as PartRow)"
@@ -238,7 +238,7 @@ defineExpose({ open })
           <site-selector
             v-if="scope.row.zoneSiteId"
             v-model="scope.row.locationSiteId"
-            usage-code="BIN"
+            domain-code="WAREHOUSE" usage-code="BIN"
             :parent-id="scope.row.zoneSiteId"
             placeholder="选择库位"
           />

@@ -33,6 +33,16 @@ interface SiteRow {
   siteName?: string
   status?: string
   parentId?: string | number | null
+  nodePath?: string
+  nodeLevel?: number
+  domainCode?: string
+  locationType?: string
+  primaryUsage?: string
+  isSelectable?: number
+  qrContent?: string | null
+  longitude?: string | number | null
+  latitude?: string | number | null
+  address?: string | null
   children?: SiteRow[]
 }
 
@@ -84,7 +94,20 @@ function mapSiteOption(item: SiteRow): SelectOption {
     status: item.status,
     parentId: item.parentId === null || item.parentId === undefined ? null : String(item.parentId),
     disabled: item.status !== 'ENABLED',
-    extra: { siteName: item.siteName, siteCode: item.siteCode },
+    extra: {
+      siteName: item.siteName,
+      siteCode: item.siteCode,
+      domainCode: item.domainCode,
+      locationType: item.locationType,
+      primaryUsage: item.primaryUsage,
+      isSelectable: item.isSelectable,
+      qrContent: item.qrContent,
+      longitude: item.longitude,
+      latitude: item.latitude,
+      address: item.address,
+      nodePath: item.nodePath,
+      nodeLevel: item.nodeLevel
+    },
     children
   }
 }
@@ -121,17 +144,6 @@ function mapOrgOption(item: OrgRow): SelectOption {
 
 function toOptions(value: unknown): SelectOption[] {
   return normalizeRows<SelectRow>(value).map(mapOption)
-}
-
-function findSiteRow(rows: SiteRow[], id: string): SiteRow | undefined {
-  for (const row of rows) {
-    if (String(row.id) === id) return row
-    if (row.children?.length) {
-      const hit = findSiteRow(row.children, id)
-      if (hit) return hit
-    }
-  }
-  return undefined
 }
 
 function filterOrgRows(rows: OrgRow[], keyword: string): OrgRow[] {
@@ -262,12 +274,17 @@ async function searchSiteOptions(
   signal?: AbortSignal
 ): Promise<SelectOption[]> {
   const keyword = query.keyword?.trim()
+  const locationTypes = query.locationTypes?.filter((item) => item)
   const response = await request({
     url: '/site/selectable',
     method: 'get',
     params: {
       keyword: keyword === '' ? undefined : keyword,
       parentId: query.parentId || undefined,
+      domainCode: query.domainCode || undefined,
+      usageCode: query.usageCode || undefined,
+      locationTypes: locationTypes && locationTypes.length > 0 ? locationTypes.join(',') : undefined,
+      excludeRoots: query.excludeRoots === false ? false : undefined,
       onlyEnabled: query.includeDisabled === true ? false : true
     },
     signal
@@ -282,14 +299,13 @@ async function loadSiteSelected(
 ): Promise<SelectOption | null> {
   try {
     const response = await request({
-      url: '/site/selectable',
+      url: `/site/selectable/${encodeURIComponent(String(id))}`,
       method: 'get',
-      params: { onlyEnabled: false },
       signal
     })
-    const rows = normalizeRows<SiteRow>(unwrapResponse<unknown>(response))
-    const hit = findSiteRow(rows, String(id))
-    return hit ? mapSiteOption(hit) : null
+    const data = unwrapResponse<SiteRow | null>(response)
+    if (!data || typeof data !== 'object' || data.id === undefined || data.id === null) return null
+    return mapSiteOption(data)
   } catch {
     return null
   }
