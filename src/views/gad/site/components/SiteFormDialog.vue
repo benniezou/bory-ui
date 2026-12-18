@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     v-model="visible"
-    :title="isEdit ? `编辑地点档案 · ${form.siteCode}` : '新增下级地点档案'"
+    :title="dialogTitle"
     width="680px"
     :close-on-click-modal="false"
     append-to-body
@@ -11,9 +11,22 @@
         <el-input :model-value="parentDisplay" disabled />
       </el-form-item>
       <el-form-item label="所属领域">
-        <el-input :model-value="domainDisplay" disabled />
+        <el-select
+          v-if="isTopLevelCreate"
+          v-model="domainCode"
+          placeholder="请选择所属领域"
+          style="width: 100%"
+          @change="handleDomainChange"
+        >
+          <el-option v-for="item in domainOptions" :key="item.value" :label="item.label" :value="item.value" />
+        </el-select>
+        <el-input v-else :model-value="domainDisplay" disabled />
         <p class="form-hint">
-          {{ isSystemRoot ? '系统顶级领域根所属领域固定，不可修改。' : '所属顶级领域由上级自动继承，不可在此修改，也不允许跨领域移动。' }}
+          {{ isSystemRoot
+            ? '系统顶级领域根所属领域固定，不可修改。'
+            : isTopLevelCreate
+              ? '顶级地点与五大领域顶级根并列，创建后所属领域不可修改，且不可跨领域移动。'
+              : '所属顶级领域由上级自动继承，不可在此修改，也不允许跨领域移动。' }}
         </p>
       </el-form-item>
       <el-row :gutter="12">
@@ -22,7 +35,7 @@
             <el-input
               v-model="form.siteCode"
               :disabled="isEdit"
-              placeholder="留空自动生成（如 A01）"
+              :placeholder="isTopLevelCreate ? '留空自动分配 A-Z（用完需手工填写）' : '留空自动生成（如 A01）'"
               maxlength="48"
             />
           </el-form-item>
@@ -36,7 +49,12 @@
       <el-row :gutter="12">
         <el-col :span="12">
           <el-form-item label="主要用途" prop="primaryUsage">
-            <el-select v-model="form.primaryUsage" placeholder="请选择主要用途" :disabled="isSystemRoot" style="width: 100%">
+            <el-select
+              v-model="form.primaryUsage"
+              :placeholder="isTopLevelCreate && !domainCode ? '请先选择所属领域' : '请选择主要用途'"
+              :disabled="isSystemRoot || (isTopLevelCreate && !domainCode)"
+              style="width: 100%"
+            >
               <el-option v-if="isSystemRoot" label="系统根固定（SYSTEM）" value="SYSTEM" />
               <el-option v-for="item in usageOptions" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
@@ -138,7 +156,7 @@
 /**
  * 地点新增/修改弹窗（地点 V2）
  *
- * - 仅允许在具体领域节点下新增下级，不允许新增顶级节点；所属领域由上级继承
+ * - 支持新增与五大领域根并列的顶级地点（需选择领域、用途、物理类型），以及在具体节点下新增下级
  * - 主要用途受所属领域允许集合约束；物理类型受上级物理类型子类型约束
  * - 二维码内容手工录入，最多 32 字符；系统顶级领域根仅可编辑基础信息，用途/类型/状态/二维码保持只读
  * - 修改时编码不可变更；状态变更走与启停接口一致的父子守卫与业务引用守卫
@@ -173,6 +191,7 @@ const parentDisplay = ref('')
 const domainCode = ref<SiteDomainCode | ''>('')
 const parentLocationType = ref<SiteLocationType | ''>('')
 const isSystemRoot = ref(false)
+const isTopLevelCreate = ref(false)
 const formRef = ref()
 
 const form = reactive<SiteForm>({
@@ -196,6 +215,19 @@ const rules = reactive({
   primaryUsage: [{ required: true, message: '请选择主要用途', trigger: 'change' }],
 })
 
+const dialogTitle = computed(() => {
+  if (isEdit.value) return `编辑地点档案 · ${form.siteCode}`
+  return isTopLevelCreate.value ? '新增顶级地点档案' : '新增下级地点档案'
+})
+
+const domainOptions = computed<Array<{ value: string; label: string }>>(() => {
+  if (!props.meta) return []
+  return props.meta.domains.map((item: { code: string; label: string; rootCode?: string }) => ({
+    value: item.code,
+    label: item.rootCode ? `${item.label}（${item.code} / ${item.rootCode}）` : `${item.label}（${item.code}）`,
+  }))
+})
+
 const domainDisplay = computed(() => {
   if (!domainCode.value) return ''
   const fromMeta = props.meta?.domains.find((item: { code: string; label: string; rootCode?: string }) => item.code === domainCode.value)
@@ -206,6 +238,7 @@ const qrAllowed = computed(() => !isSystemRoot.value)
 
 const usageOptions = computed<Array<{ value: string; label: string }>>(() => {
   if (props.meta) {
+    if (isTopLevelCreate.value && !domainCode.value) return []
     const allowed = domainCode.value ? props.meta.domainUsages[domainCode.value] : undefined
     return props.meta.usages
       .filter((item: { code: string; label: string }) => !allowed || allowed.includes(item.code as SiteUsageCode))
@@ -267,21 +300,44 @@ function defaultUsageForDomain(): string {
 
 function isSystemRootNode(node?: SiteNode): boolean {
   if (!node) return false
-  return String(node.parentId) === '0' || node.primaryUsage === 'SYSTEM'
+  return String(node.parentId) === '0' && node.primaryUsage === 'SYSTEM'
 }
 
-/** 新增：必须在已选父节点下新增下级，不支持新增顶级领域根 */
+function handleDomainChange() {
+  const allowed = domainCode.value && props.meta ? props.meta.domainUsages[domainCode.value] : undefined
+  if (allowed && allowed.length > 0)
+  {
+    form.primaryUsage = allowed[0] as SiteUsageCode
+  }
+}
+
+/** 新增顶级：与五大领域顶级根并列，需选择所属领域、用途与物理类型 */
+function openCreateTop() {
+  isEdit.value = false
+  editId.value = ''
+  isTopLevelCreate.value = true
+  isSystemRoot.value = false
+  domainCode.value = ''
+  parentLocationType.value = ''
+  resetForm()
+  form.parentId = '0'
+  parentDisplay.value = '无（顶级根）'
+  visible.value = true
+}
+
+/** 新增下级：必须在已选父节点下新增 */
 function openCreate(parent?: SiteNode) {
+  isEdit.value = false
+  editId.value = ''
+  isTopLevelCreate.value = false
   if (!parent || !parent.id) {
-    ElMessage.warning('地点 V2 已固定五大领域顶级根，请先在树中选择一个上级地点再新增下级')
+    ElMessage.warning('请先选择上级地点，或使用“新增顶级”创建顶级地点')
     return
   }
   if (parent.status !== 'ENABLED') {
     ElMessage.warning('上级地点已停用，禁止在其下新增下级')
     return
   }
-  isEdit.value = false
-  editId.value = ''
   domainCode.value = parent.domainCode || ''
   parentLocationType.value = parent.locationType || ''
   isSystemRoot.value = false
@@ -294,6 +350,7 @@ function openCreate(parent?: SiteNode) {
 /** 修改 */
 function openEdit(node: SiteNode, parentLabel?: string, parent?: SiteNode) {
   isEdit.value = true
+  isTopLevelCreate.value = false
   editId.value = node.id || ''
   domainCode.value = node.domainCode || ''
   parentLocationType.value = parent?.locationType || ''
@@ -303,6 +360,7 @@ function openEdit(node: SiteNode, parentLabel?: string, parent?: SiteNode) {
     siteCode: node.siteCode || '',
     siteName: node.siteName || '',
     parentId: String(node.parentId ?? ''),
+    domainCode: node.domainCode || '',
     sortOrder: node.sortOrder ?? 10,
     primaryUsage: (node.primaryUsage || defaultUsageForDomain()) as SiteUsageCode,
     locationType: node.locationType || '',
@@ -315,7 +373,7 @@ function openEdit(node: SiteNode, parentLabel?: string, parent?: SiteNode) {
     remark: node.remark || '',
   })
   parentDisplay.value = parentLabel
-    || (node.parentId && String(node.parentId) !== '0' ? `上级ID: ${node.parentId}` : '无（顶级领域根）')
+    || (node.parentId && String(node.parentId) !== '0' ? `上级ID: ${node.parentId}` : '无（顶级根）')
   visible.value = true
 }
 
@@ -325,6 +383,7 @@ function buildPayload(): SiteForm {
     siteCode: (form.siteCode || '').trim(),
     siteName: form.siteName.trim(),
     parentId: form.parentId,
+    domainCode: isTopLevelCreate.value ? domainCode.value : undefined,
     sortOrder: form.sortOrder ?? 10,
     primaryUsage: form.primaryUsage,
     locationType: form.locationType || '',
@@ -341,6 +400,14 @@ function buildPayload(): SiteForm {
 function submit() {
   formRef.value?.validate((valid: boolean) => {
     if (!valid) return
+    if (isTopLevelCreate.value && !domainCode.value) {
+      ElMessage.warning('请选择所属领域')
+      return
+    }
+    if (isTopLevelCreate.value && !form.locationType) {
+      ElMessage.warning('请选择物理类型')
+      return
+    }
     const hasLongitude = form.longitude !== undefined && form.longitude !== null
     const hasLatitude = form.latitude !== undefined && form.latitude !== null
     if (hasLongitude !== hasLatitude) {
@@ -374,7 +441,7 @@ function submit() {
   })
 }
 
-defineExpose({ openCreate, openEdit })
+defineExpose({ openCreate, openCreateTop, openEdit })
 </script>
 
 <style scoped>

@@ -91,7 +91,7 @@ function childTypeAllowed(target?: SiteNode): boolean {
 function markDisabledSubtree(nodes: SiteNode[], forbiddenPrefix: string, selfId: string): MoveOptionNode[] {
   return (nodes || []).map((node: SiteNode) => {
     const isSelfOrDescendant = node.id === selfId || (!!node.nodePath && node.nodePath.startsWith(forbiddenPrefix))
-    const systemRoot = String(node.parentId) === '0' || node.primaryUsage === 'SYSTEM'
+    const systemRoot = String(node.parentId) === '0' && node.primaryUsage === 'SYSTEM'
     const disabled = isSelfOrDescendant
       || node.status !== 'ENABLED'
       || !childTypeAllowed(node)
@@ -131,7 +131,7 @@ function loadDomainTree(node: SiteNode) {
 }
 
 function open(node: SiteNode) {
-  if (String(node.parentId) === '0' || node.primaryUsage === 'SYSTEM') {
+  if (String(node.parentId) === '0' && node.primaryUsage === 'SYSTEM') {
     ElMessage.warning('系统顶级领域根不可移动')
     return
   }

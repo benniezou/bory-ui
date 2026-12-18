@@ -30,7 +30,7 @@
             <div class="panel-header">
               <span class="panel-title">地点库</span>
               <span class="panel-sub">
-                五大领域顶级根固定；业务地点挂在对应领域根下，跨领域不可移动
+                五大领域系统根固定；可新增并列顶级节点，业务地点挂在所属领域下，跨领域不可移动
               </span>
             </div>
           </template>
@@ -68,6 +68,14 @@
               <el-radio-button value="DISABLED">停用</el-radio-button>
             </el-radio-group>
             <div class="tree-actions-btns">
+              <el-button
+                v-hasPermi="['site:info:add']"
+                type="primary"
+                icon="Plus"
+                @click="formDialogRef?.openCreateTop()"
+              >
+                新增顶级
+              </el-button>
               <el-button v-hasPermi="['site:info:import']" plain icon="Upload" @click="importDialogRef?.open()">导入</el-button>
               <el-button v-hasPermi="['site:info:export']" plain icon="Download" @click="handleExport">导出</el-button>
               <el-button icon="Refresh" @click="loadTree">刷新</el-button>
@@ -284,7 +292,7 @@
  *
  * - 顶部五大顶级领域卡片：汇总各领域根与节点启停统计，点击卡片按领域筛选树
  * - 左树右详情：树按编码/名称关键字、领域、用途、物理类型、状态过滤，命中节点由后端补齐全部祖先
- * - 系统顶级领域根仅可编辑基础信息，不可移动/启停/删除，可继续在其下新增下级
+ * - 系统顶级领域根仅可编辑基础信息，不可移动/启停/删除，可继续在其下新增下级；管理员可新增并列顶级节点
  * - 右侧 Tab：基础档案 / 多用途配置（唯一主用途） / 办公场所档案（仅办公领域） / 业务引用 / 不可篡改变更日志
  */
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -382,7 +390,7 @@ const locationTypeOptions = computed<Array<{ value: string; label: string }>>(()
 
 function isSystemRootNode(node?: SiteNode): boolean {
   if (!node) return false
-  return String(node.parentId) === '0' || node.primaryUsage === 'SYSTEM'
+  return String(node.parentId) === '0' && node.primaryUsage === 'SYSTEM'
 }
 
 function usageLabel(code?: string): string {

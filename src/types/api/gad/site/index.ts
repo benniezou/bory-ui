@@ -120,6 +120,8 @@ export interface SiteForm {
   siteCode: string
   siteName: string
   parentId: string
+  /** 新增顶级节点时必填；下级节点由后端从上级继承 */
+  domainCode?: SiteDomainCode | ''
   sortOrder?: number
   primaryUsage: SiteUsageCode
   locationType?: SiteLocationType | ''
