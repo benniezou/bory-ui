@@ -133,7 +133,6 @@
                 </el-button>
                 <el-button
                   v-hasPermi="['site:info:edit']"
-                  :disabled="isSystemRootNode(selectedNode)"
                   @click="openEdit"
                 >
                   编辑
@@ -285,7 +284,7 @@
  *
  * - 顶部五大顶级领域卡片：汇总各领域根与节点启停统计，点击卡片按领域筛选树
  * - 左树右详情：树按编码/名称关键字、领域、用途、物理类型、状态过滤，命中节点由后端补齐全部祖先
- * - 系统顶级领域根固定不可编辑/移动/启停/删除，仅可在其下新增下级
+ * - 系统顶级领域根仅可编辑基础信息，不可移动/启停/删除，可继续在其下新增下级
  * - 右侧 Tab：基础档案 / 多用途配置（唯一主用途） / 办公场所档案（仅办公领域） / 业务引用 / 不可篡改变更日志
  */
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -544,7 +543,7 @@ watch(
 )
 
 function openEdit() {
-  if (!selectedNode.value || isSystemRootNode(selectedNode.value)) return
+  if (!selectedNode.value) return
   formDialogRef.value?.openEdit(
     selectedNode.value,
     parentLabel(selectedNode.value),

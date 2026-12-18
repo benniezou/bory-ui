@@ -12,7 +12,9 @@
       </el-form-item>
       <el-form-item label="所属领域">
         <el-input :model-value="domainDisplay" disabled />
-        <p class="form-hint">所属顶级领域由上级自动继承，不可在此修改，也不允许跨领域移动。</p>
+        <p class="form-hint">
+          {{ isSystemRoot ? '系统顶级领域根所属领域固定，不可修改。' : '所属顶级领域由上级自动继承，不可在此修改，也不允许跨领域移动。' }}
+        </p>
       </el-form-item>
       <el-row :gutter="12">
         <el-col :span="12">
@@ -34,7 +36,8 @@
       <el-row :gutter="12">
         <el-col :span="12">
           <el-form-item label="主要用途" prop="primaryUsage">
-            <el-select v-model="form.primaryUsage" placeholder="请选择主要用途" style="width: 100%">
+            <el-select v-model="form.primaryUsage" placeholder="请选择主要用途" :disabled="isSystemRoot" style="width: 100%">
+              <el-option v-if="isSystemRoot" label="系统根固定（SYSTEM）" value="SYSTEM" />
               <el-option v-for="item in usageOptions" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </el-form-item>
@@ -44,6 +47,7 @@
             <el-select
               v-model="form.locationType"
               placeholder="请选择物理类型"
+              :disabled="isSystemRoot"
               clearable
               style="width: 100%"
             >
@@ -63,7 +67,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="启停状态" prop="status">
-            <el-radio-group v-model="form.status">
+            <el-radio-group v-model="form.status" :disabled="isSystemRoot">
               <el-radio v-for="item in erp_site_status" :key="item.value" :value="item.value">{{ item.label }}</el-radio>
             </el-radio-group>
           </el-form-item>
@@ -136,7 +140,7 @@
  *
  * - 仅允许在具体领域节点下新增下级，不允许新增顶级节点；所属领域由上级继承
  * - 主要用途受所属领域允许集合约束；物理类型受上级物理类型子类型约束
- * - 二维码内容手工录入，最多 32 字符；系统顶级领域根不可编辑
+ * - 二维码内容手工录入，最多 32 字符；系统顶级领域根仅可编辑基础信息，用途/类型/状态/二维码保持只读
  * - 修改时编码不可变更；状态变更走与启停接口一致的父子守卫与业务引用守卫
  */
 import { ElMessage } from 'element-plus'
@@ -289,20 +293,16 @@ function openCreate(parent?: SiteNode) {
 
 /** 修改 */
 function openEdit(node: SiteNode, parentLabel?: string, parent?: SiteNode) {
-  if (isSystemRootNode(node)) {
-    ElMessage.warning('系统顶级领域根不可编辑')
-    return
-  }
   isEdit.value = true
   editId.value = node.id || ''
   domainCode.value = node.domainCode || ''
   parentLocationType.value = parent?.locationType || ''
-  isSystemRoot.value = false
   resetForm()
+  isSystemRoot.value = isSystemRootNode(node)
   Object.assign(form, {
     siteCode: node.siteCode || '',
     siteName: node.siteName || '',
-    parentId: node.parentId || '',
+    parentId: String(node.parentId ?? ''),
     sortOrder: node.sortOrder ?? 10,
     primaryUsage: (node.primaryUsage || defaultUsageForDomain()) as SiteUsageCode,
     locationType: node.locationType || '',
@@ -314,7 +314,8 @@ function openEdit(node: SiteNode, parentLabel?: string, parent?: SiteNode) {
     status: (node.status || 'ENABLED') as SiteStatusCode,
     remark: node.remark || '',
   })
-  parentDisplay.value = parentLabel || (node.parentId && String(node.parentId) !== '0' ? `上级ID: ${node.parentId}` : '')
+  parentDisplay.value = parentLabel
+    || (node.parentId && String(node.parentId) !== '0' ? `上级ID: ${node.parentId}` : '无（顶级领域根）')
   visible.value = true
 }
 
