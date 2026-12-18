@@ -1,3 +1,6 @@
+import { safeGetItem, safeSetItem, safeRemoveItem, safeGetJSON } from '@/utils/storage'
+import type { StorageKind } from '@/utils/storage'
+
 interface CacheInterface {
   set(key: string, value: string): void
   get(key: string): string | null
@@ -6,75 +9,53 @@ interface CacheInterface {
   remove(key: string): void
 }
 
-const sessionCache: CacheInterface = {
-  set (key: string, value: string) {
-    if (!sessionStorage) {
-      return
+function createCache(kind: StorageKind): CacheInterface {
+  return {
+    set(key: string, value: string) {
+      if (key != null && value != null) {
+        safeSetItem(key, value, kind)
+      }
+    },
+    get(key: string): string | null {
+      if (key == null) {
+        return null
+      }
+      const result = safeGetItem(key, kind)
+      return result.ok ? result.value : null
+    },
+    setJSON(key: string, jsonValue: any) {
+      if (jsonValue == null) {
+        return
+      }
+      let serialized: string
+      try {
+        serialized = JSON.stringify(jsonValue)
+      } catch (error) {
+        console.warn('[cache]', 'setJSON failed', {
+          key,
+          kind,
+          errorName: error instanceof Error ? error.name : undefined
+        })
+        return
+      }
+      if (serialized !== undefined) {
+        safeSetItem(key, serialized, kind)
+      }
+    },
+    getJSON(key: string): any {
+      const result = safeGetJSON<any>(key, { kind })
+      return result.ok ? result.value : null
+    },
+    remove(key: string) {
+      if (key != null) {
+        safeRemoveItem(key, kind)
+      }
     }
-    if (key != null && value != null) {
-      sessionStorage.setItem(key, value)
-    }
-  },
-  get (key: string): string | null {
-    if (!sessionStorage) {
-      return null
-    }
-    if (key == null) {
-      return null
-    }
-    return sessionStorage.getItem(key)
-  },
-  setJSON (key: string, jsonValue: any) {
-    if (jsonValue != null) {
-      this.set(key, JSON.stringify(jsonValue))
-    }
-  },
-  getJSON (key: string): any {
-    const value = this.get(key)
-    if (value != null) {
-      return JSON.parse(value)
-    }
-    return null
-  },
-  remove (key: string) {
-    sessionStorage.removeItem(key)
   }
 }
 
-const localCache: CacheInterface = {
-  set (key: string, value: string) {
-    if (!localStorage) {
-      return
-    }
-    if (key != null && value != null) {
-      localStorage.setItem(key, value)
-    }
-  },
-  get (key: string): string | null {
-    if (!localStorage) {
-      return null
-    }
-    if (key == null) {
-      return null
-    }
-    return localStorage.getItem(key)
-  },
-  setJSON (key: string, jsonValue: any) {
-    if (jsonValue != null) {
-      this.set(key, JSON.stringify(jsonValue))
-    }
-  },
-  getJSON (key: string): any {
-    const value = this.get(key)
-    if (value != null) {
-      return JSON.parse(value)
-    }
-    return null
-  },
-  remove (key: string) {
-    localStorage.removeItem(key)
-  }
-}
+const sessionCache = createCache('session')
+const localCache = createCache('local')
 
 export default {
   /**

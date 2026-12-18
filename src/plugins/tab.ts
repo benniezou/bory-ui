@@ -1,22 +1,19 @@
-import useTagsViewStore from '@/store/modules/tagsView'
+import useTagsViewStore, { resolveRouteComponentName } from '@/store/modules/tagsView'
 import router from '@/router'
 
 export default {
   // 刷新当前tab页签
   refreshPage(obj?: any) {
-    const { path, query, matched } = router.currentRoute.value
+    const currentRoute = router.currentRoute.value
+    const { path, query } = currentRoute
     // 防止在重定向过程中重复刷新
     if (path.startsWith('/redirect/')) {
       return Promise.resolve()
     }
     if (obj === undefined) {
-      matched.forEach((m: any) => {
-        if (m.components && m.components.default && m.components.default.name) {
-          if (!['Layout', 'ParentView'].includes(m.components.default.name)) {
-            obj = { name: m.components.default.name, path: path, query: query }
-          }
-        }
-      })
+      const componentName = resolveRouteComponentName(currentRoute)
+        || (typeof currentRoute.name === 'string' ? currentRoute.name : undefined)
+      obj = { componentName, path, query }
     }
     return useTagsViewStore().delCachedView(obj).then(() => {
       const { path, query } = obj

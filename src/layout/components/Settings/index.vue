@@ -139,6 +139,7 @@ import useAppStore from '@/store/modules/app'
 import useSettingsStore from '@/store/modules/settings'
 import usePermissionStore from '@/store/modules/permission'
 import { handleThemeStyle } from '@/utils/theme'
+import { safeRemoveItem, safeSetItem, STORAGE_KEYS } from '@/utils/storage'
 
 const { proxy } = getCurrentInstance()
 const appStore = useAppStore()
@@ -203,7 +204,7 @@ watch(() => navType, (val: any) => {
 function saveSetting(): void {
   proxy.$modal.loading("正在保存到本地，请稍候...")
   if (!tagsViewPersist.value) {
-    proxy.$cache.local.remove('tags-view-visited')
+    proxy.$cache.local.remove(STORAGE_KEYS.TAGS_VIEW_VISITED)
   }
   const layoutSetting = {
     "navType": storeSettings.value.navType,
@@ -220,14 +221,21 @@ function saveSetting(): void {
     "sideTheme": storeSettings.value.sideTheme,
     "theme": storeSettings.value.theme
   }
-  localStorage.setItem("layout-setting", JSON.stringify(layoutSetting))
+  try {
+    safeSetItem(STORAGE_KEYS.LAYOUT_SETTING, JSON.stringify(layoutSetting))
+  } catch (error) {
+    console.warn('[Settings] save layout-setting failed', {
+      key: STORAGE_KEYS.LAYOUT_SETTING,
+      errorName: error instanceof Error ? error.name : undefined
+    })
+  }
   setTimeout(proxy.$modal.closeLoading(), 1000)
 }
 
 function resetSetting(): void {
-  proxy.$cache.local.remove('tags-view-visited')
+  proxy.$cache.local.remove(STORAGE_KEYS.TAGS_VIEW_VISITED)
   proxy.$modal.loading("正在清除设置缓存并刷新，请稍候...")
-  localStorage.removeItem("layout-setting")
+  safeRemoveItem(STORAGE_KEYS.LAYOUT_SETTING)
   setTimeout(() => {
     window.location.reload()
   }, 1000)

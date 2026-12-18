@@ -2,7 +2,7 @@
   <section class="app-main">
     <router-view v-slot="{ Component, route }">
       <transition name="fade-transform" mode="out-in">
-        <keep-alive :include="tagsViewStore.cachedViews">
+        <keep-alive :include="tagsViewStore.cachedViews" :max="MAX_CACHED_VIEWS">
           <component v-if="!route.meta.link" :is="Component" :key="route.path"/>
         </keep-alive>
       </transition>
@@ -15,7 +15,7 @@
 <script setup lang="ts">
 import copyright from "./Copyright/index.vue"
 import iframeToggle from "./IframeToggle/index.vue"
-import useTagsViewStore from '@/store/modules/tagsView'
+import useTagsViewStore, { MAX_CACHED_VIEWS } from '@/store/modules/tagsView'
 
 const route = useRoute()
 const tagsViewStore = useTagsViewStore()

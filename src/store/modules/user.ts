@@ -4,6 +4,8 @@ import { ElMessageBox } from 'element-plus'
 import { login, logout, getInfo } from '@/api/login'
 import { getToken, setToken, removeToken } from '@/utils/auth'
 import { isHttp, isEmpty } from "@/utils/validate"
+import { STORAGE_KEYS } from '@/utils/storage'
+import { resetDynamicRoutes } from '@/store/modules/permission'
 import useLockStore from '@/store/modules/lock'
 import defAva from '@/assets/images/profile.jpg'
 
@@ -48,9 +50,9 @@ const useUserStore = defineStore(
         })
       },
       // 获取用户信息
-      getInfo() {
-        return new Promise((resolve, reject) => {
-          getInfo().then(res => {
+      getInfo(options?: Record<string, any>) {
+        return new Promise<any>((resolve, reject) => {
+          getInfo(options).then(res => {
             const user = res.user
             let avatar = user.avatar || ''
             if (!isHttp(avatar)) {
@@ -66,7 +68,7 @@ const useUserStore = defineStore(
             this.name = user.userName || ''
             this.cnName = user.cnName || ''
             this.avatar = avatar
-            cache.session.set('pwrChrtype', res.pwdChrtype ?? '0')
+            cache.session.set(STORAGE_KEYS.PWR_CHRTYPE, res.pwdChrtype ?? '0')
             /* 初始密码提示 */
             if(res.isDefaultModifyPwd) {
               ElMessageBox.confirm('您的密码还是初始密码，请修改密码！',  '安全提示', {  confirmButtonText: '确定',  cancelButtonText: '取消',  type: 'warning' }).then(() => {
@@ -85,19 +87,29 @@ const useUserStore = defineStore(
           })
         })
       },
-      // 退出系统
-      logOut() {
-        return new Promise<void>((resolve, reject) => {
-          logout().then(() => {
-            this.token = ''
-            this.roles = []
-            this.permissions = []
-            removeToken()
-            resolve()
-          }).catch((error: any) => {
-            reject(error)
-          })
-        })
+      // 仅清理本地会话与动态路由，不依赖服务端 /logout 结果
+      clearLocalSession(): void {
+        this.token = ''
+        this.id = ''
+        this.name = ''
+        this.cnName = ''
+        this.avatar = ''
+        this.roles = []
+        this.permissions = []
+        removeToken()
+        cache.session.remove(STORAGE_KEYS.PWR_CHRTYPE)
+        cache.session.remove(STORAGE_KEYS.SESSION_REQUEST)
+        resetDynamicRoutes()
+      },
+      // 退出系统：服务端退出失败也必须完成本地清理
+      async logOut(): Promise<void> {
+        try {
+          await logout({ silentAuthDialog: true, silentErrorMessage: true, timeout: 5000 })
+        } catch (error) {
+          // 服务端退出失败不阻塞本地会话清理
+        } finally {
+          this.clearLocalSession()
+        }
       }
     }
   })

@@ -3,13 +3,22 @@ import { useDark, useToggle } from '@vueuse/core'
 import { useDynamicTitle } from '@/utils/dynamicTitle'
 import { handleThemeStyle } from '@/utils/theme'
 import { applyDensity, normalizeDensity } from '@/utils/density'
+import { safeGetJSON, safeSetItem, STORAGE_KEYS } from '@/utils/storage'
 
 const isDark = useDark()
 const toggleDark = useToggle(isDark)
 
 const { sideTheme, showSettings, navType, topMenuCount, tagsView, tagsViewPersist, tagsIcon, tagsViewStyle, density, fixedHeader, sidebarLogo, dynamicTitle, footerVisible, footerContent } = defaultSettings
 
-const storageSetting = JSON.parse(localStorage.getItem('layout-setting') || '{}') || {} 
+function isPlainObject(value: unknown): value is Record<string, any> {
+  return Object.prototype.toString.call(value) === '[object Object]'
+}
+
+const layoutSettingResult = safeGetJSON<Record<string, any>>(STORAGE_KEYS.LAYOUT_SETTING, {
+  fallback: {},
+  validate: isPlainObject
+})
+const storageSetting: Record<string, any> = layoutSettingResult.value || {}
 
 interface SettingsState {
   title: string
@@ -74,10 +83,14 @@ const useSettingsStore = defineStore(
         const next = normalizeDensity(value)
         this.density = next
         applyDensity(next)
+        const savedResult = safeGetJSON<Record<string, any>>(STORAGE_KEYS.LAYOUT_SETTING, {
+          fallback: {},
+          validate: isPlainObject
+        })
+        const saved = savedResult.value || {}
+        saved.density = next
         try {
-          const saved = JSON.parse(localStorage.getItem('layout-setting') || '{}') || {}
-          saved.density = next
-          localStorage.setItem('layout-setting', JSON.stringify(saved))
+          safeSetItem(STORAGE_KEYS.LAYOUT_SETTING, JSON.stringify(saved))
         } catch {
           // 本地存储不可用时只保留当前会话内的密度
         }

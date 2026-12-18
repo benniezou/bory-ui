@@ -1,14 +1,16 @@
 import router from './router'
-import { ElMessage } from 'element-plus'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 import { getToken } from '@/utils/auth'
-import { isHttp, isPathMatch } from '@/utils/validate'
-import { isRelogin } from '@/utils/request'
+import { isPathMatch } from '@/utils/validate'
 import useUserStore from '@/store/modules/user'
 import useLockStore from '@/store/modules/lock'
 import useSettingsStore from '@/store/modules/settings'
-import usePermissionStore from '@/store/modules/permission'
+import usePermissionStore, {
+  initRoutes,
+  isAuthFailure,
+  RouteInitFailure
+} from '@/store/modules/permission'
 
 NProgress.configure({ showSpinner: false })
 
@@ -19,56 +21,87 @@ const isWhiteList = (path: string): boolean => {
   return whiteList.some((pattern: string) => isPathMatch(pattern, path))
 }
 
-router.beforeEach(async (to, from) => {
+function clearSessionQuietly(): void {
+  try {
+    useUserStore().clearLocalSession()
+  } catch (error) {
+    console.warn('[permission] clear session failed', {
+      errorName: error instanceof Error ? error.name : undefined
+    })
+  }
+}
+
+function routeInitFailureKind(error: unknown): string {
+  if (error instanceof RouteInitFailure) return error.kind
+  return 'service'
+}
+
+router.beforeEach(async (to) => {
   NProgress.start()
-  if (getToken()) {
-    to.meta.title && useSettingsStore().setTitle(to.meta.title as string)
-    const isLock = useLockStore().isLock
-    if (to.path === '/login') {
-      NProgress.done()
-      return { path: '/' }
-    }
-    if (isWhiteList(to.path)) {
-      return true
-    }
-    if (isLock && to.path !== '/lock') {
-      NProgress.done()
-      return { path: '/lock' }
-    }
-    if (!isLock && to.path === '/lock') {
-      NProgress.done()
-      return { path: '/' }
-    }
-    if (useUserStore().roles.length === 0) {
-      isRelogin.show = true
-      try {
-        // 拉取user_info信息
-        await useUserStore().getInfo()
-        isRelogin.show = false
-        // 根据roles权限生成可访问的路由
-        const accessRoutes = await usePermissionStore().generateRoutes()
-        accessRoutes.forEach((route: any) => {
-          if (!isHttp(route.path)) {
-            router.addRoute(route)
-          }
-        })
-        // 重新导航到目标路由，确保动态路由已注册
-        return { ...to, replace: true }
-      } catch (err) {
-        await useUserStore().logOut()
-        ElMessage.error(err)
+  try {
+    if (getToken()) {
+      if (to.meta.title) {
+        useSettingsStore().setTitle(to.meta.title as string)
+      }
+      if (to.path === '/login') {
         return { path: '/' }
       }
+      // 重试页自身放行，避免再次触发路由初始化循环
+      if (to.path === '/route-init-error') {
+        return true
+      }
+      if (isWhiteList(to.path)) {
+        return true
+      }
+      const isLock = useLockStore().isLock
+      if (isLock && to.path !== '/lock') {
+        return { path: '/lock' }
+      }
+      if (!isLock && to.path === '/lock') {
+        return { path: '/' }
+      }
+
+      const permissionStore = usePermissionStore()
+      if (permissionStore.routeInitStatus === 'SUCCESS') {
+        return true
+      }
+      try {
+        await initRoutes()
+        return { path: to.path, query: to.query, hash: to.hash, replace: true }
+      } catch (error) {
+        if (isAuthFailure(error) || !getToken()) {
+          clearSessionQuietly()
+          return { path: '/login', query: { redirect: to.fullPath }, replace: true }
+        }
+        console.warn('[permission] route init failed', {
+          kind: routeInitFailureKind(error),
+          path: to.path
+        })
+        return { path: '/route-init-error', query: { redirect: to.fullPath }, replace: true }
+      }
+    } else {
+      if (isWhiteList(to.path)) {
+        return true
+      }
+      return { path: '/login', query: { redirect: to.fullPath }, replace: true }
     }
-    return true
-  } else {
-    // 没有token
+  } catch (error) {
+    console.warn('[permission] navigation guard failed', {
+      errorName: error instanceof Error ? error.name : undefined
+    })
+    if (getToken()) {
+      if (isAuthFailure(error)) {
+        clearSessionQuietly()
+        return { path: '/login', query: { redirect: to.fullPath }, replace: true }
+      }
+      return { path: '/route-init-error', query: { redirect: to.fullPath }, replace: true }
+    }
     if (isWhiteList(to.path)) {
-      // 在免登录白名单，直接进入
       return true
     }
+    return { path: '/login', query: { redirect: to.fullPath }, replace: true }
+  } finally {
     NProgress.done()
-    return `/login?redirect=${to.fullPath}` // 否则全部重定向到登录页
   }
 })
 

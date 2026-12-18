@@ -194,7 +194,7 @@ function filterAffixTags(routes: any[], basePath = ''): any[] {
 }
 
 function initTags(): void {
-  if (tagsViewPersist) {
+  if (tagsViewPersist.value) {
     useTagsViewStore().loadPersistedViews()
   }
   const res = filterAffixTags(routes.value)

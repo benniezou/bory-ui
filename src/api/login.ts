@@ -36,10 +36,11 @@ export function register(data: Register): Promise<AjaxResult> {
 }
 
 // 获取用户详细信息
-export function getInfo(): Promise<UserInfoResult> {
+export function getInfo(config?: Record<string, any>): Promise<UserInfoResult> {
   return request({
     url: '/getInfo',
-    method: 'get'
+    method: 'get',
+    ...(config || {})
   })
 }
 
@@ -53,10 +54,11 @@ export function unlockScreen(password: string) {
 }
 
 // 退出方法
-export function logout() {
+export function logout(config?: Record<string, any>) {
   return request({
     url: '/logout',
-    method: 'post'
+    method: 'post',
+    ...(config || {})
   })
 }
 

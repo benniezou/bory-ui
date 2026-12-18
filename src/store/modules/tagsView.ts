@@ -1,24 +1,85 @@
 import cache from '@/plugins/cache'
 import useSettingsStore from '@/store/modules/settings'
+import { STORAGE_KEYS } from '@/utils/storage'
 
-const PERSIST_KEY = 'tags-view-visited'
+export const MAX_CACHED_VIEWS = 20
+const EXCLUDED_COMPONENT_NAMES = new Set(['Layout', 'ParentView', 'InnerLink'])
 
-function isPersistEnabled() {
-  return useSettingsStore().tagsViewPersist
+function componentNameOf(component: any): string | undefined {
+  if (!component) return undefined
+  if (typeof component === 'function') {
+    const explicitName = typeof component.name === 'string' ? component.name : ''
+    if (explicitName && explicitName !== 'component') return explicitName
+    const inferred = component.__name
+    return typeof inferred === 'string' && inferred ? inferred : undefined
+  }
+  const candidates = [
+    component.name,
+    component.__name,
+    component.default?.name,
+    component.default?.__name
+  ]
+  for (const candidate of candidates) {
+    if (typeof candidate === 'string' && candidate) {
+      return candidate
+    }
+  }
+  return undefined
+}
+
+export function resolveRouteComponentName(route: any): string | undefined {
+  if (!route) return undefined
+  const matched = Array.isArray(route.matched) ? route.matched : []
+  for (let i = matched.length - 1; i >= 0; i--) {
+    const component = matched[i]?.components?.default
+    const name = componentNameOf(component)
+    if (name && !EXCLUDED_COMPONENT_NAMES.has(name)) {
+      return name
+    }
+  }
+  const direct = componentNameOf(route.components?.default || route.component)
+  if (direct && !EXCLUDED_COMPONENT_NAMES.has(direct)) {
+    return direct
+  }
+  return undefined
+}
+
+export function resolveViewComponentName(view: any): string | undefined {
+  if (!view) return undefined
+  if (typeof view.componentName === 'string' && view.componentName) {
+    return view.componentName
+  }
+  const resolved = resolveRouteComponentName(view)
+  if (resolved) return resolved
+  if (typeof view.name === 'string' && view.name && !EXCLUDED_COMPONENT_NAMES.has(view.name)) {
+    return view.name
+  }
+  return undefined
 }
 
 function saveVisitedViews(views: any) {
-  if (!isPersistEnabled()) return
-  const toSave = views.filter((v: any) => !(v.meta && v.meta.affix)).map((v: any) => ({ path: v.path, fullPath: v.fullPath, name: v.name, title: v.title, query: v.query, meta: v.meta }))
-  cache.local.setJSON(PERSIST_KEY, toSave)
+  if (!useSettingsStore().tagsViewPersist) return
+  const toSave = views
+    .filter((v: any) => !(v.meta && v.meta.affix))
+    .map((v: any) => ({
+      path: v.path,
+      fullPath: v.fullPath,
+      name: v.name,
+      componentName: v.componentName,
+      title: v.title,
+      query: v.query,
+      meta: v.meta
+    }))
+  cache.local.setJSON(STORAGE_KEYS.TAGS_VIEW_VISITED, toSave)
 }
 
-function loadVisitedViews() {
-  return cache.local.getJSON(PERSIST_KEY) || []
+function loadVisitedViews(): any[] {
+  const views = cache.local.getJSON(STORAGE_KEYS.TAGS_VIEW_VISITED)
+  return Array.isArray(views) ? views : []
 }
 
 function clearVisitedViews() {
-  cache.local.remove(PERSIST_KEY)
+  cache.local.remove(STORAGE_KEYS.TAGS_VIEW_VISITED)
 }
 
 interface ViewMeta {
@@ -32,6 +93,7 @@ interface ViewMeta {
 interface View {
   path: string
   name?: string
+  componentName?: string
   meta: ViewMeta
   [key: string]: any
 }
@@ -61,28 +123,49 @@ const useTagsViewStore = defineStore(
       },
 
       addVisitedView(view: any) {
-        if (this.visitedViews.some((v: any) => v.path === view.path)) return
-        this.visitedViews.push(
-          Object.assign({}, view, {
-            title: view.meta?.title || 'no-name'
-          })
-        )
+        const componentName = resolveViewComponentName(view)
+        const existing = this.visitedViews.find((v: any) => v.path === view.path)
+        if (existing) {
+          if (componentName) {
+            existing.componentName = componentName
+          }
+          return
+        }
+        const next: any = Object.assign({}, view, {
+          title: view.meta?.title || 'no-name'
+        })
+        if (componentName) {
+          next.componentName = componentName
+        }
+        this.visitedViews.push(next)
         saveVisitedViews(this.visitedViews)
       },
 
       addAffixView(view: any) {
         if (this.visitedViews.some((v: any) => v.path === view.path)) return
-        this.visitedViews.unshift(
-          Object.assign({}, view, {
-            title: view.meta.title || 'no-name'
-          })
-        )
+        const componentName = resolveViewComponentName(view)
+        const next: any = Object.assign({}, view, {
+          title: view.meta.title || 'no-name'
+        })
+        if (componentName) {
+          next.componentName = componentName
+        }
+        this.visitedViews.unshift(next)
       },
 
       addCachedView(view: any) {
-        if (this.cachedViews.includes(view.name)) return
-        if (!view.meta?.noCache) {
-          this.cachedViews.push(view.name)
+        if (!view || view.meta?.noCache) return
+        const componentName = resolveViewComponentName(view)
+        if (!componentName || EXCLUDED_COMPONENT_NAMES.has(componentName)) return
+        const index = this.cachedViews.indexOf(componentName)
+        if (index > -1) {
+          this.cachedViews.splice(index, 1)
+          this.cachedViews.push(componentName)
+          return
+        }
+        this.cachedViews.push(componentName)
+        while (this.cachedViews.length > MAX_CACHED_VIEWS) {
+          this.cachedViews.shift()
         }
       },
 
@@ -120,8 +203,13 @@ const useTagsViewStore = defineStore(
 
       delCachedView(view: any) {
         return new Promise<string[]>(resolve => {
-          const index = this.cachedViews.indexOf(view.name)
-          index > -1 && this.cachedViews.splice(index, 1)
+          if (view) {
+            const componentName = resolveViewComponentName(view)
+            const index = componentName ? this.cachedViews.indexOf(componentName) : -1
+            if (index > -1) {
+              this.cachedViews.splice(index, 1)
+            }
+          }
           resolve([...this.cachedViews])
         })
       },
@@ -150,9 +238,9 @@ const useTagsViewStore = defineStore(
 
       delOthersCachedViews(view: any) {
         return new Promise<string[]>(resolve => {
-          const index = this.cachedViews.indexOf(view.name)
-          if (index > -1) {
-            this.cachedViews = this.cachedViews.slice(index, index + 1)
+          const componentName = resolveViewComponentName(view)
+          if (componentName && this.cachedViews.includes(componentName)) {
+            this.cachedViews = [componentName]
           } else {
             this.cachedViews = []
           }
@@ -189,9 +277,13 @@ const useTagsViewStore = defineStore(
       },
 
       updateVisitedView(view: any) {
+        const componentName = resolveViewComponentName(view)
         for (let v of this.visitedViews) {
           if (v.path === view.path) {
             v = Object.assign(v, view)
+            if (componentName) {
+              v.componentName = componentName
+            }
             break
           }
         }
@@ -201,21 +293,25 @@ const useTagsViewStore = defineStore(
         return new Promise<View[]>(resolve => {
           const index = this.visitedViews.findIndex((v: any) => v.path === view.path)
           if (index === -1) {
+            resolve([...this.visitedViews])
             return
           }
           this.visitedViews = this.visitedViews.filter((item: any, idx: number) => {
             if (idx <= index || (item.meta && item.meta.affix)) {
               return true
             }
-            if (item.name) {
-              const i = this.cachedViews.indexOf(item.name)
+            const componentName = resolveViewComponentName(item)
+            if (componentName) {
+              const i = this.cachedViews.indexOf(componentName)
               if (i > -1) {
                 this.cachedViews.splice(i, 1)
               }
             }
             if (item.meta?.link) {
               const fi = this.iframeViews.findIndex((v: any) => v.path === item.path)
-              this.iframeViews.splice(fi, 1)
+              if (fi > -1) {
+                this.iframeViews.splice(fi, 1)
+              }
             }
             return false
           })
@@ -228,21 +324,25 @@ const useTagsViewStore = defineStore(
         return new Promise<View[]>(resolve => {
           const index = this.visitedViews.findIndex((v: any) => v.path === view.path)
           if (index === -1) {
+            resolve([...this.visitedViews])
             return
           }
           this.visitedViews = this.visitedViews.filter((item: any, idx: number) => {
             if (idx >= index || (item.meta && item.meta.affix)) {
               return true
             }
-            if (item.name) {
-              const i = this.cachedViews.indexOf(item.name)
+            const componentName = resolveViewComponentName(item)
+            if (componentName) {
+              const i = this.cachedViews.indexOf(componentName)
               if (i > -1) {
                 this.cachedViews.splice(i, 1)
               }
             }
             if (item.meta?.link) {
               const fi = this.iframeViews.findIndex((v: any) => v.path === item.path)
-              this.iframeViews.splice(fi, 1)
+              if (fi > -1) {
+                this.iframeViews.splice(fi, 1)
+              }
             }
             return false
           })

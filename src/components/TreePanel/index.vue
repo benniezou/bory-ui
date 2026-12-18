@@ -72,6 +72,7 @@
 </template>
 
 <script setup lang="ts">
+import { safeGetItem, safeSetItem } from '@/utils/storage'
 const props = defineProps({
   // 树形数据
   treeData: {
@@ -276,16 +277,12 @@ const getSavedWidth = (): number | null => {
   if (!props.enableStorage) {
     return null
   }
-  try {
-    const savedWidth = localStorage.getItem(props.storageKey)
-    if (savedWidth) {
-      const width = parseInt(savedWidth, 10)
-      if (!isNaN(width) && width >= props.minWidth && width <= props.maxWidth) {
-        return width
-      }
+  const result = safeGetItem(props.storageKey)
+  if (result.ok && result.value) {
+    const width = parseInt(result.value, 10)
+    if (!isNaN(width) && width >= props.minWidth && width <= props.maxWidth) {
+      return width
     }
-  } catch (error) {
-    console.warn(`Failed to load sidebar width from storage with key ${props.storageKey}:`, error)
   }
   return null
 }
@@ -293,11 +290,7 @@ const getSavedWidth = (): number | null => {
 // 保存宽度到本地存储
 const saveWidthToStorage = (): void => {
   if (collapsed.value || !props.enableStorage) return
-  try {
-    localStorage.setItem(props.storageKey, sidebarWidth.value.toString())
-  } catch (error) {
-    console.warn(`Failed to save sidebar width to storage with key ${props.storageKey}:`, error)
-  }
+  safeSetItem(props.storageKey, sidebarWidth.value.toString())
 }
 
 // 切换侧边栏收起/展开状态

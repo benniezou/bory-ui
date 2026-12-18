@@ -4,8 +4,17 @@ import { getToken } from '@/utils/auth'
 import errorCode from '@/utils/errorCode'
 import { tansParams, blobValidate } from '@/utils/ruoyi'
 import cache from '@/plugins/cache'
+import { STORAGE_KEYS } from '@/utils/storage'
 import { saveAs } from 'file-saver'
 import useUserStore from '@/store/modules/user'
+
+function isSilentAuth(config: any): boolean {
+  return Boolean(config?.silentAuthDialog || config?.headers?.silentAuthDialog)
+}
+
+function isSilentError(config: any): boolean {
+  return Boolean(config?.silentErrorMessage || config?.headers?.silentErrorMessage)
+}
 
 // 是否显示重新登录
 export let isRelogin = { show: false }
@@ -60,9 +69,9 @@ service.interceptors.request.use((config: any) => {
       console.warn(`[${config.url}]: ` + '请求数据大小超出允许的5M限制，无法进行防重复提交验证。')
       return config
     }
-    const sessionObj = cache.session.getJSON('sessionObj')
+    const sessionObj = cache.session.getJSON(STORAGE_KEYS.SESSION_REQUEST)
     if (sessionObj === undefined || sessionObj === null || sessionObj === '') {
-      cache.session.setJSON('sessionObj', requestObj)
+      cache.session.setJSON(STORAGE_KEYS.SESSION_REQUEST, requestObj)
     } else {
       const s_url = sessionObj.url                // 请求地址
       const s_data = sessionObj.data              // 请求数据
@@ -72,7 +81,7 @@ service.interceptors.request.use((config: any) => {
         console.warn(`[${s_url}]: ` + message)
         return Promise.reject(new Error(message))
       } else {
-        cache.session.setJSON('sessionObj', requestObj)
+        cache.session.setJSON(STORAGE_KEYS.SESSION_REQUEST, requestObj)
       }
     }
   }
@@ -88,32 +97,41 @@ service.interceptors.response.use((res: any) => {
     const code = res.data.code || 200
     // 获取错误信息
     const msg = errorCode[code] || res.data.msg || errorCode['default']
+    const requestConfig = res.config || {}
     // 二进制数据则直接返回
     if (res.request.responseType ===  'blob' || res.request.responseType ===  'arraybuffer') {
       return res.data
     }
     if (code === 401) {
-      if (!isRelogin.show) {
+      if (!isSilentAuth(requestConfig) && !isRelogin.show) {
         isRelogin.show = true
-        ElMessageBox.confirm('登录状态已过期，您可以继续留在该页面，或者重新登录', '系统提示', { confirmButtonText: '重新登录', cancelButtonText: '取消', type: 'warning' }).then(() => {
-          isRelogin.show = false
-          useUserStore().logOut().then(() => {
+        ElMessageBox.confirm('登录状态已过期，您可以继续留在该页面，或者重新登录', '系统提示', { confirmButtonText: '重新登录', cancelButtonText: '取消', type: 'warning' }).then(async () => {
+          try {
+            await useUserStore().logOut()
+          } finally {
+            isRelogin.show = false
             location.href = import.meta.env.BASE_URL + 'index'
-          })
-      }).catch(() => {
-        isRelogin.show = false
-      })
-    }
-      const sessionError = Object.assign(new Error('无效的会话，或者会话已过期，请重新登录。'), { code: 401 })
+          }
+        }).catch(() => {
+          isRelogin.show = false
+        })
+      }
+      const sessionError = Object.assign(new Error('无效的会话，或者会话已过期，请重新登录。'), { code: 401, isSessionInvalid: true })
       return Promise.reject(sessionError)
     } else if (code === 500) {
-      ElMessage({ message: msg, type: 'error' })
+      if (!isSilentError(requestConfig)) {
+        ElMessage({ message: msg, type: 'error' })
+      }
       return Promise.reject(new Error(msg))
     } else if (code === 601) {
-      ElMessage({ message: msg, type: 'warning' })
+      if (!isSilentError(requestConfig)) {
+        ElMessage({ message: msg, type: 'warning' })
+      }
       return Promise.reject(new Error(msg))
     } else if (code !== 200) {
-      ElNotification.error({ title: msg })
+      if (!isSilentError(requestConfig)) {
+        ElNotification.error({ title: msg })
+      }
       // 拒绝值带原始文案：此前 reject('error') 让调用方拿不到后端 msg（如乐观锁冲突、唯一性冲突），
       // 页面只能显示兜底文案；仓库内无任何代码比较 'error' 字面量，改为 Error(msg) 不破坏既有分支。
       return Promise.reject(new Error(msg))
@@ -122,7 +140,17 @@ service.interceptors.response.use((res: any) => {
     }
   },
   (error: any) => {
-    console.error(error)
+    const requestConfig = error?.config || {}
+    const silentError = isSilentError(requestConfig)
+    if (silentError) {
+      console.warn('[request] request failed', {
+        url: requestConfig.url,
+        status: error?.response?.status,
+        code: error?.code
+      })
+    } else {
+      console.error(error)
+    }
     let { message } = error
     if (message == "Network Error") {
       message = "后端接口连接异常"
@@ -132,7 +160,9 @@ service.interceptors.response.use((res: any) => {
     } else if (message.includes("Request failed with status code")) {
       message = "系统接口" + message.slice(-3) + "异常"
     }
-    ElMessage({ message: message, type: 'error', duration: 5 * 1000 })
+    if (!silentError) {
+      ElMessage({ message: message, type: 'error', duration: 5 * 1000 })
+    }
     return Promise.reject(error)
   }
 )

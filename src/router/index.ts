@@ -48,6 +48,12 @@ export const constantRoutes = [
     hidden: true
   },
   {
+    path: '/route-init-error',
+    component: () => import('@/views/error/route-init-error.vue'),
+    hidden: true,
+    meta: { title: '页面加载失败' }
+  },
+  {
     path: "/:pathMatch(.*)*",
     component: () => import('@/views/error/404.vue'),
     hidden: true
